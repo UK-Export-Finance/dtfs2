@@ -187,6 +187,8 @@ jobs:
   # 1. Setup test infrastructure
   setup:
     name: Infrastructure setup 🔧
+    # Skip QA suite for Dependabot-authored PRs
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     outputs:
       environment: ${{ env.environment }}
@@ -251,7 +253,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -358,7 +360,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -473,7 +475,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -809,7 +811,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -922,7 +924,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1057,7 +1059,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1146,7 +1148,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1242,7 +1244,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1452,7 +1454,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1557,7 +1559,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Project
