@@ -43,7 +43,7 @@ reviews, prices and manages through to maturity.
 | [azure-functions](/azure-functions)                     | Background tasks triggered during deal submission to UKEF/TFM                                           | n/a                                                             |
 | [libs/common](/libs/common)                             | Shared code (schemas, types, helpers) used across services                                              | n/a (imported as `@ukef/dtfs2-common`)                          |
 | [e2e-tests](/e2e-tests)                                 | Cypress end-to-end tests covering BSS, GEF, TFM and submission flows                                    | n/a                                                             |
-| [utils](/utils)                                         | Mock data loader and data migration scripts                                                             | n/a                                                             |
+| [utils](/utils)                                         | Mock data loader, database seeding, and validation scripts                                              | n/a                                                             |
 
 Data is stored in **MongoDB** (document data such as deals and facilities) and
 **Microsoft SQL Server** via TypeORM (relational data, e.g. for utilisation
