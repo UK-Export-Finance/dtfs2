@@ -1,11 +1,8 @@
 import relative from '../../../../relativeURL';
 import portalPages from '../../../../../../../portal/cypress/e2e/pages';
-import { tfmPages } from '../../../../../../../tfm/cypress/e2e/pages';
-import tfmPartials from '../../../../../../../tfm/cypress/e2e/partials';
 
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import MOCK_DEAL_READY_TO_SUBMIT from '../../test-data/MIA-deal/dealReadyToSubmit';
-import { BUSINESS_SUPPORT_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
+import MOCK_MIN_DEAL_READY_TO_SUBMIT from '../../test-data/min-deal/dealReadyToSubmit';
 
 const { BANK1_MAKER1, BANK1_CHECKER1 } = MOCK_USERS;
 
@@ -15,7 +12,7 @@ context('Portal to TFM deal submission', () => {
   const dealFacilities = [];
 
   before(() => {
-    cy.insertManyDeals([MOCK_DEAL_READY_TO_SUBMIT()], BANK1_MAKER1).then((insertedDeals) => {
+    cy.insertManyDeals([MOCK_MIN_DEAL_READY_TO_SUBMIT()], BANK1_MAKER1).then((insertedDeals) => {
       [deal] = insertedDeals;
       dealId = deal._id;
 
@@ -37,7 +34,7 @@ context('Portal to TFM deal submission', () => {
     cy.clearSessionCookies();
   });
 
-  it('Portal MIA deal is submitted to UKEF, tasks are added to the deal in TFM.', () => {
+  it('Portal MIN deal is submitted to UKEF, TFM acknowledges the submission and updates the portal deal status from `Submitted` to `Acknowledged`', () => {
     //---------------------------------------------------------------
     // portal maker submits deal for review
     //---------------------------------------------------------------
@@ -54,6 +51,9 @@ context('Portal to TFM deal submission', () => {
     //---------------------------------------------------------------
     cy.login(BANK1_CHECKER1);
     portalPages.contract.visit(deal);
+
+    cy.assertText(portalPages.contract.status(), "Ready for Checker's approval");
+
     portalPages.contract.proceedToSubmit().click();
 
     portalPages.contractConfirmSubmission.confirmSubmit().check();
@@ -63,26 +63,12 @@ context('Portal to TFM deal submission', () => {
     cy.url().should('include', '/dashboard');
 
     //---------------------------------------------------------------
-    // user login to TFM
+    // portal deal status should be updated
     //---------------------------------------------------------------
-    cy.clearCookie('dtfs-session');
-    cy.clearCookie('_csrf');
-    cy.getCookies().should('be.empty');
+    portalPages.contract.visit(deal);
 
-    cy.forceVisit(TFM_URL);
+    cy.assertText(portalPages.contract.status(), 'Acknowledged');
 
-    cy.tfmLogin(BUSINESS_SUPPORT_USER_1);
-
-    const row = tfmPages.dealsPage.dealsTable.row(dealId);
-    row.dealLink().click();
-    cy.url().should('eq', `${TFM_URL}/case/${dealId}/deal`);
-
-    tfmPartials.caseSubNavigation.tasksLink().click();
-    cy.url().should('eq', `${TFM_URL}/case/${dealId}/tasks`);
-
-    tfmPages.tasksPage.filterRadioAllTasks().click();
-
-    const TOTAL_MIA_TASKS = 13;
-    tfmPages.tasksPage.tasksTableRows().should('have.length', TOTAL_MIA_TASKS);
+    cy.assertText(portalPages.contract.previousStatus(), 'Submitted');
   });
 });
