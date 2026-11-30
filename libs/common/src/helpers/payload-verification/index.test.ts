@@ -1,4 +1,4 @@
-import z from 'zod';
+import zod from 'zod';
 import { isVerifiedPayload } from '.';
 import { isVerifiedPayloadByZod } from './is-verified-payload-by-zod';
 import { isVerifiedPayloadByType } from './is-verified-payload-by-type';
@@ -20,7 +20,7 @@ describe('isVerifiedPayload', () => {
     it('should call isVerifiedPayloadByZod with the correct parameters', () => {
       // Arrange
       const payload = { name: 'First', age: 30 };
-      const template = z.object({ name: z.string(), age: z.number() });
+      const template = zod.object({ name: zod.string(), age: zod.number() });
 
       // Act
       isVerifiedPayload({ payload, template });
@@ -32,7 +32,7 @@ describe('isVerifiedPayload', () => {
     it('should not call isVerifiedPayloadByType', () => {
       // Arrange
       const payload = { name: 'First', age: 30 };
-      const template = z.object({ name: z.string(), age: z.number() });
+      const template = zod.object({ name: zod.string(), age: zod.number() });
 
       // Act
       isVerifiedPayload({ payload, template });
