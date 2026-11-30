@@ -1,5 +1,5 @@
 import { Collection, ObjectId, WithoutId, Filter } from 'mongodb';
-import { flatten } from 'mongo-dot-notation/dist/flatten';
+import { flatten } from 'mongo-dot-notation';
 import { InvalidDealIdError, MONGO_DB_COLLECTIONS, Facility, AuditDetails } from '@ukef/dtfs2-common';
 import { generateAuditDatabaseRecordFromAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import { mongoDbClient } from '../../drivers/db-client';
