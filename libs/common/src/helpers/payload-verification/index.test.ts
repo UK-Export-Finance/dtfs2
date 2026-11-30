@@ -44,7 +44,7 @@ describe('isVerifiedPayload', () => {
     it('should recognise a transformed zod schema', () => {
       // Arrange
       const payload = { name: 'First' };
-      const template = z.object({ name: z.string() }).transform(({ name }) => ({ name: name.toUpperCase() }));
+      const template = zod.object({ name: zod.string() }).transform(({ name }) => ({ name: name.toUpperCase() }));
 
       // Act
       isVerifiedPayload({ payload, template });
