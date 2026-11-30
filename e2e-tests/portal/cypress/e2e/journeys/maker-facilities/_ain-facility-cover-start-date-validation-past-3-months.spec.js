@@ -2,7 +2,7 @@ const { oneYear } = require('@ukef/dtfs2-common/test-helpers');
 const { format, addMonths } = require('date-fns');
 const pages = require('../../pages');
 const relative = require('../../relativeURL');
-const AINDeal = require('./fixtures/ain-deal-submitted-3-months-more');
+const AINDeal = require('./_fixtures/ain-deal-submitted-3-months-more');
 const MOCK_USERS = require('../../../../../e2e-fixtures');
 const { LONG_FORM_DATE_FORMAT } = require('../../../fixtures/constants');
 
