@@ -2,18 +2,18 @@ import { tomorrow } from '@ukef/dtfs2-common/test-helpers';
 import { DEAL_STATUS } from '@ukef/dtfs2-common';
 import portalPages from '../../../../../../../portal/cypress/e2e/pages';
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import generateMinReadyToSubmit from '../../test-data/MIN-deal/dealReadyToSubmit';
-import { PIM_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
+import generateAinReadyToSubmit from '../../test-data/ain-deal/dealReadyToSubmit';
+import { TFM_URL, PIM_USER_1 } from '../../../../../../../e2e-fixtures';
 
 const { BANK1_MAKER1, BANK1_CHECKER1 } = MOCK_USERS;
 
-context('BSS/EWCS MIN deal - When TFM submits a pending deal cancellation - Portal statuses should be updated', () => {
+context('BSS/EWCS AIN deal - When TFM submits a pending deal cancellation - Portal statuses should be updated', () => {
   let deal;
   let dealId;
   const dealFacilities = [];
 
   before(() => {
-    cy.insertOneDeal(generateMinReadyToSubmit(), BANK1_MAKER1).then((insertedDeal) => {
+    cy.insertOneDeal(generateAinReadyToSubmit(), BANK1_MAKER1).then((insertedDeal) => {
       deal = insertedDeal;
       dealId = deal._id;
 
@@ -46,9 +46,6 @@ context('BSS/EWCS MIN deal - When TFM submits a pending deal cancellation - Port
 
       cy.login(BANK1_CHECKER1);
       portalPages.contract.visit(deal);
-
-      cy.assertText(portalPages.contract.status(), "Ready for Checker's approval");
-
       portalPages.contract.proceedToSubmit().click();
 
       portalPages.contractConfirmSubmission.confirmSubmit().check();
@@ -64,13 +61,13 @@ context('BSS/EWCS MIN deal - When TFM submits a pending deal cancellation - Port
       cy.submitDealCancellation({ dealId, effectiveDate: tomorrow.date });
     });
 
-    it(`displays deal status ${DEAL_STATUS.PENDING_CANCELLATION} on deal summary page`, () => {
+    it(`should render deal status ${DEAL_STATUS.PENDING_CANCELLATION} on deal summary page`, () => {
       portalPages.contract.visit(deal);
 
       cy.assertText(portalPages.contract.status(), DEAL_STATUS.PENDING_CANCELLATION);
     });
 
-    it(`displays deal status ${DEAL_STATUS.PENDING_CANCELLATION} on check details tab`, () => {
+    it(`should render deal status ${DEAL_STATUS.PENDING_CANCELLATION} on check details tab`, () => {
       portalPages.contract.visit(deal);
 
       portalPages.contract.checkDealDetailsTab().click();

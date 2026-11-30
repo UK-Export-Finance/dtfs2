@@ -2,18 +2,18 @@ import { yesterday } from '@ukef/dtfs2-common/test-helpers';
 import { DEAL_STATUS, FACILITY_STAGE } from '@ukef/dtfs2-common';
 import portalPages from '../../../../../../../portal/cypress/e2e/pages';
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import generateAinReadyToSubmit from '../../test-data/AIN-deal/dealReadyToSubmit';
+import generateMinReadyToSubmit from '../../test-data/min-deal/dealReadyToSubmit';
 import { PIM_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
 
 const { BANK1_MAKER1, BANK1_CHECKER1 } = MOCK_USERS;
 
-context('BSS/EWCS AIN deal - When TFM submits a deal cancellation - Portal statuses should be updated', () => {
+context('BSS/EWCS MIN deal - When TFM submits a deal cancellation - Portal statuses should be updated', () => {
   let deal;
   let dealId;
   const dealFacilities = [];
 
   before(() => {
-    cy.insertOneDeal(generateAinReadyToSubmit(), BANK1_MAKER1).then((insertedDeal) => {
+    cy.insertOneDeal(generateMinReadyToSubmit(), BANK1_MAKER1).then((insertedDeal) => {
       deal = insertedDeal;
       dealId = deal._id;
 
@@ -46,6 +46,9 @@ context('BSS/EWCS AIN deal - When TFM submits a deal cancellation - Portal statu
 
       cy.login(BANK1_CHECKER1);
       portalPages.contract.visit(deal);
+
+      cy.assertText(portalPages.contract.status(), "Ready for Checker's approval");
+
       portalPages.contract.proceedToSubmit().click();
 
       portalPages.contractConfirmSubmission.confirmSubmit().check();
@@ -75,7 +78,7 @@ context('BSS/EWCS AIN deal - When TFM submits a deal cancellation - Portal statu
       cy.assertText(portalPages.contract.status(), DEAL_STATUS.CANCELLED);
     });
 
-    it(`should render facility status ${FACILITY_STAGE.RISK_EXPIRED} on deal summary page`, () => {
+    it(`should render facility stage ${FACILITY_STAGE.RISK_EXPIRED} on deal summary page`, () => {
       portalPages.contract.visit(deal);
 
       cy.assertText(portalPages.contract.bondTransactionsTable.row(dealFacilities[1]._id).facilityStage(), FACILITY_STAGE.RISK_EXPIRED);

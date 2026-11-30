@@ -1,13 +1,13 @@
-import { yesterday } from '@ukef/dtfs2-common/test-helpers';
-import { DEAL_STATUS, FACILITY_STAGE } from '@ukef/dtfs2-common';
+import { tomorrow } from '@ukef/dtfs2-common/test-helpers';
+import { DEAL_STATUS } from '@ukef/dtfs2-common';
 import portalPages from '../../../../../../../portal/cypress/e2e/pages';
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import generateMinReadyToSubmit from '../../test-data/MIN-deal/dealReadyToSubmit';
+import generateMinReadyToSubmit from '../../test-data/min-deal/dealReadyToSubmit';
 import { PIM_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
 
 const { BANK1_MAKER1, BANK1_CHECKER1 } = MOCK_USERS;
 
-context('BSS/EWCS MIN deal - When TFM submits a deal cancellation - Portal statuses should be updated', () => {
+context('BSS/EWCS MIN deal - When TFM submits a pending deal cancellation - Portal statuses should be updated', () => {
   let deal;
   let dealId;
   const dealFacilities = [];
@@ -35,7 +35,7 @@ context('BSS/EWCS MIN deal - When TFM submits a deal cancellation - Portal statu
     cy.clearSessionCookies();
   });
 
-  describe('effective date in the past', () => {
+  describe('effective date in the future', () => {
     before(() => {
       cy.login(BANK1_MAKER1);
       portalPages.contract.visit(deal);
@@ -61,28 +61,21 @@ context('BSS/EWCS MIN deal - When TFM submits a deal cancellation - Portal statu
       cy.visit(TFM_URL);
       cy.tfmLogin(PIM_USER_1);
 
-      cy.submitDealCancellation({ dealId, effectiveDate: yesterday.date });
+      cy.submitDealCancellation({ dealId, effectiveDate: tomorrow.date });
     });
 
-    it(`should render deal status ${DEAL_STATUS.CANCELLED} on deal summary page`, () => {
+    it(`displays deal status ${DEAL_STATUS.PENDING_CANCELLATION} on deal summary page`, () => {
       portalPages.contract.visit(deal);
 
-      cy.assertText(portalPages.contract.status(), DEAL_STATUS.CANCELLED);
+      cy.assertText(portalPages.contract.status(), DEAL_STATUS.PENDING_CANCELLATION);
     });
 
-    it(`should render deal status ${DEAL_STATUS.CANCELLED} on check details tab`, () => {
+    it(`displays deal status ${DEAL_STATUS.PENDING_CANCELLATION} on check details tab`, () => {
       portalPages.contract.visit(deal);
 
       portalPages.contract.checkDealDetailsTab().click();
 
-      cy.assertText(portalPages.contract.status(), DEAL_STATUS.CANCELLED);
-    });
-
-    it(`should render facility stage ${FACILITY_STAGE.RISK_EXPIRED} on deal summary page`, () => {
-      portalPages.contract.visit(deal);
-
-      cy.assertText(portalPages.contract.bondTransactionsTable.row(dealFacilities[1]._id).facilityStage(), FACILITY_STAGE.RISK_EXPIRED);
-      cy.assertText(portalPages.contract.loansTransactionsTable.row(dealFacilities[0]._id).facilityStage(), FACILITY_STAGE.RISK_EXPIRED);
+      cy.assertText(portalPages.contract.status(), DEAL_STATUS.PENDING_CANCELLATION);
     });
   });
 });
