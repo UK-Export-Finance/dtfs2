@@ -1,4 +1,4 @@
-const deal = require('./MIA-deal-with-accepted-status-issued-facilities-cover-start-date-in-past');
+const deal = require('./mia-deal-with-accepted-status-issued-facilities-cover-start-date-in-past');
 const CONSTANTS = require('../../../../fixtures/constants');
 
 const fourMonthsPast = () => {
