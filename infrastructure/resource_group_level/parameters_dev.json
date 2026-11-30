@@ -319,9 +319,6 @@
       },
       "CONTACT_US_SELF_SERVICE_PORTAL_URL": {
         "value": "{{CONTACT_US_SELF_SERVICE_PORTAL_URL}}"
-      },
-      "FF_TFM_PAYMENT_RECONCILIATION_ENABLED": {
-        "value": "{{FF_TFM_PAYMENT_RECONCILIATION_ENABLED}}"
       }
     }
 }
