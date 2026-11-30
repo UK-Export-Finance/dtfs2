@@ -14,7 +14,7 @@ describe('isUserAllowedToCancelDeal', () => {
     expect(result).toEqual(true);
   });
 
-  it('should return true when user is not a PIM user', () => {
+  it('should return false when user is not a PIM user', () => {
     const result = isUserAllowedToCancelDeal(nonPimUser);
 
     expect(result).toEqual(false);
