@@ -84,8 +84,8 @@ const handler = async (payload) => {
       ...data,
     };
   } catch (error) {
-    console.error('Unable to create facility master record for deal %s %o', dealId, error);
-    throw new Error(`Unable to create facility master record for deal ${dealId} ${error}`);
+    console.error('Unable to create facility master record for facility %s (deal %s) %o', payload?.facilityIdentifier, dealId, error);
+    throw new Error(`Unable to create facility master record for facility ${payload?.facilityIdentifier} (deal ${dealId}) ${error}`);
   }
 };
 
