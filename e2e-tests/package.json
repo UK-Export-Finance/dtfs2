@@ -18,8 +18,8 @@
   "license": "MIT",
   "author": "UK Export Finance",
   "scripts": {
-    "lint": "eslint . --ext .js,.ts",
-    "lint:fix": "eslint . --ext .js,.ts --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "prettier": "prettier --no-error-on-unmatched-pattern --check **/*.{ts,js} --ignore-path ../.prettierignore",
     "prettier:fix": "prettier --write **/*.{ts,js} --ignore-path ../.prettierignore",
     "type-check": "tsc --noEmit --pretty"
@@ -30,7 +30,7 @@
     "@ukef/dtfs2-common": "1.0.0",
     "bson": "6.10.4",
     "chance": "1.1.13",
-    "cypress": "16.1.1",
+    "cypress": "16.4.0",
     "cypress-file-upload": "5.0.8",
     "cypress-plugin-tab": "2.0.0",
     "date-fns": "4.4.0",
@@ -45,7 +45,7 @@
     "@ukef/dtfs2-common": "1.0.0",
     "bson": "^6.10.4",
     "chance": "^1.1.13",
-    "cypress": "^16.1.1",
+    "cypress": "^16.4.0",
     "cypress-file-upload": "^5.0.8",
     "cypress-plugin-tab": "^2.0.0",
     "date-fns": "^4.4.0",
@@ -63,8 +63,8 @@
     "typescript-eslint": "8.71.1"
   },
   "engines": {
-    "node": ">=24.17.0",
-    "npm": ">=11.3.0"
+    "node": ">=24.22.1",
+    "npm": ">=11.19.1"
   },
   "engineStrict": true
 }
