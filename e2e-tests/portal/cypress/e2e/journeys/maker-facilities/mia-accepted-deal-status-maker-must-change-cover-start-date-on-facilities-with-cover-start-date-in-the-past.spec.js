@@ -1,7 +1,7 @@
-const { sevenDaysAgo } = require('@ukef/dtfs2-common/test-helpers');
+const { oneMonth } = require('@ukef/dtfs2-common/test-helpers');
 const pages = require('../../pages');
 const relative = require('../../relativeURL');
-const MIADealWithAcceptedStatusIssuedFacilitiesCoverStartDateInPast = require('./_fixtures/mia-deal-with-accepted-status-issued-facilities-cover-start-date-in-past');
+const MIADealWithAcceptedStatusIssuedFacilitiesCoverStartDateInPast = require('./fixtures/mia-deal-with-accepted-status-issued-facilities-cover-start-date-in-past');
 const MOCK_USERS = require('../../../../../e2e-fixtures');
 
 const { ADMIN, BANK1_MAKER1 } = MOCK_USERS;
@@ -44,74 +44,67 @@ context('Given a deal that has `Accepted` status with Issued, Unissued, Uncondit
     });
   });
 
-  it('When a maker clicks `confirm start date` on Issued & Unconditional facilities, enters an invalid date, the date should not be saved', () => {
+  it('Maker can `Confirm or change start date` for Issued & Unconditional facilities and only resubmit the deal once all Issued & Unconditional facilities have had their start date confirmed', () => {
     cy.login(BANK1_MAKER1);
-
     pages.contract.visit(deal);
 
     const issuedSubmittedBond = dealFacilities.bonds.find((b) => b.facilityStage === 'Issued' && b.status === 'Submitted');
 
+    const unconditionalSubmittedLoan = dealFacilities.loans.find((l) => l.facilityStage === 'Unconditional' && l.status === 'Submitted');
+
     const issuedSubmittedBondId = issuedSubmittedBond._id;
     const issuedSubmittedBondRow = pages.contract.bondTransactionsTable.row(issuedSubmittedBondId);
-
-    const unconditionalSubmittedLoan = dealFacilities.loans.find((l) => l.facilityStage === 'Unconditional' && l.status === 'Submitted');
 
     const unconditionalSubmittedLoanId = unconditionalSubmittedLoan._id;
     const unconditionalSubmittedLoanRow = pages.contract.loansTransactionsTable.row(unconditionalSubmittedLoanId);
 
-    const INVALID_DATE = sevenDaysAgo.date;
-
     //---------------------------------------------------------------
-    // Issued Bond - enter and submit an invalid date in 'Confirm start date' form
+    // Maker must change Cover start date for Bond facility when existing cover start date is in the past
     //---------------------------------------------------------------
     issuedSubmittedBondRow.changeOrConfirmCoverStartDateLink().click();
+    cy.url().should('eq', relative(`/contract/${dealId}/bond/${issuedSubmittedBondId}/confirm-requested-cover-start-date`));
 
-    cy.completeDateFormFields({ idPrefix: 'requestedCoverStartDate', date: INVALID_DATE });
+    const NEW_BOND_COVER_START_DATE = () => {
+      const date = new Date(parseInt(deal.details.submissionDate, 10));
+      date.setDate(date.getDate() + 7);
+      return date;
+    };
+
+    pages.facilityConfirmCoverStartDate.needToChangeCoverStartDateYes().should('not.exist');
+    pages.facilityConfirmCoverStartDate.needToChangeCoverStartDateNo().should('not.exist');
+
+    cy.completeDateFormFields({ idPrefix: 'requestedCoverStartDate', date: NEW_BOND_COVER_START_DATE() });
+
     cy.clickSubmitButton();
-
-    pages.facilityConfirmCoverStartDate.coverStarDateErrorMessage().should('be.visible');
-
-    //---------------------------------------------------------------
-    // go back to the deal page
-    //---------------------------------------------------------------
-    cy.clickCancelButton();
     cy.url().should('eq', relative(`/contract/${dealId}`));
 
     //---------------------------------------------------------------
-    // Unconditional Loan - enter and submit an invalid date in 'Confirm start date' form
+    // Maker must change Cover start date for Loan facility when existing cover start date is in the past
     //---------------------------------------------------------------
     unconditionalSubmittedLoanRow.changeOrConfirmCoverStartDateLink().click();
+    cy.url().should('eq', relative(`/contract/${dealId}/loan/${unconditionalSubmittedLoanId}/confirm-requested-cover-start-date`));
 
-    cy.completeDateFormFields({ idPrefix: 'requestedCoverStartDate', date: INVALID_DATE });
+    pages.facilityConfirmCoverStartDate.needToChangeCoverStartDateYes().should('not.exist');
+    pages.facilityConfirmCoverStartDate.needToChangeCoverStartDateNo().should('not.exist');
+
+    cy.completeDateFormFields({ idPrefix: 'requestedCoverStartDate', date: oneMonth.date });
 
     cy.clickSubmitButton();
-
-    pages.facilityConfirmCoverStartDate.coverStarDateErrorMessage().should('be.visible');
-
-    //---------------------------------------------------------------
-    // go back to the deal page
-    //---------------------------------------------------------------
-    cy.clickCancelButton();
     cy.url().should('eq', relative(`/contract/${dealId}`));
 
     //---------------------------------------------------------------
-    // facility tables should display original dates
-    // the date submitted in 'Confirm start date' form should not be displayed
+    // `confirm start date` link/text should be updated
     //---------------------------------------------------------------
-    const originalBondCoverStartDate = new Date(parseInt(issuedSubmittedBond.requestedCoverStartDate, 10));
-
-    cy.assertText(issuedSubmittedBondRow.requestedCoverStartDate(), originalBondCoverStartDate.toLocaleDateString('en-GB'));
-
-    const originalLoanCoverStartDate = new Date(parseInt(unconditionalSubmittedLoan.requestedCoverStartDate, 10));
-
-    cy.assertText(unconditionalSubmittedLoanRow.requestedCoverStartDate(), originalLoanCoverStartDate.toLocaleDateString('en-GB'));
+    issuedSubmittedBondRow.changeOrConfirmCoverStartDateLink().should('contain.text', 'Start date confirmed');
+    unconditionalSubmittedLoanRow.changeOrConfirmCoverStartDateLink().should('contain.text', 'Start date confirmed');
 
     //---------------------------------------------------------------
-    // facility tables should display 'Confirm start date',
-    // not 'Start date confirmed'
+    // Maker can resubmit deal now, after all cover start dates have been changed/confirmed
     //---------------------------------------------------------------
-    cy.assertText(issuedSubmittedBondRow.changeOrConfirmCoverStartDateLink(), 'Confirm start date');
-
-    cy.assertText(unconditionalSubmittedLoanRow.changeOrConfirmCoverStartDateLink(), 'Confirm start date');
+    pages.contract.proceedToReview().should('not.be.disabled');
+    cy.clickProceedToReviewButton();
+    cy.keyboardInput(pages.contractReadyForReview.comments(), 'Updated cover start dates');
+    pages.contractReadyForReview.readyForCheckersApproval().click();
+    cy.url().should('eq', relative('/dashboard/deals/0'));
   });
 });
