@@ -73,8 +73,9 @@ when rerunning failed jobs so those jobs can reuse images from the same run.
 Feature flags, maintenance settings, health checks, migrations and data loading
 remain specific to each test job.
 
-Docker-based matrices run at most 10 jobs each concurrently to limit bursts of
-GHCR requests. Each runner downloads one image at a time and reuses images
+Docker-based matrices have no additional per-matrix concurrency cap; jobs run
+as runner capacity and GitHub account concurrency limits allow. Each runner
+downloads one image at a time to reduce GHCR request bursts and reuses images
 already downloaded if a pull needs retrying. Failed pulls are retried up to five
 total attempts, with exponential delays starting at 15 seconds and a random
 0-9 second offset to avoid runners retrying simultaneously. Containers start
