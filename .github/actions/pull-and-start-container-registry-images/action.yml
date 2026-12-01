@@ -35,9 +35,31 @@ runs:
         username: ${{ github.actor }}
         password: ${{ inputs.registry-token }}
 
-    - name: Download Docker images and start test containers without rebuilding
+    - name: Download Docker images one at a time with retry delays
+      shell: bash
+      run: |
+        delay=15
+        for attempt in 1 2 3 4 5; do
+          if docker compose --parallel 1 pull --policy missing; then
+            exit 0
+          else
+            status=$?
+          fi
+
+          if (( attempt == 5 )); then
+            echo "::error::Docker image downloads failed after $attempt attempts."
+            exit "$status"
+          fi
+
+          wait_seconds=$((delay + RANDOM % 10))
+          echo "::warning::Docker image download attempt $attempt failed. Retrying in $wait_seconds seconds."
+          sleep "$wait_seconds"
+          delay=$((delay * 2))
+        done
+
+    - name: Start test containers without rebuilding or downloading images
       uses: ./.github/actions/rerun
       with:
-        command: docker compose pull && docker compose up --no-build --pull never -d
+        command: docker compose up --no-build --pull never -d
         env: ${{ inputs.env }}
         retries: ${{ inputs.retries }}

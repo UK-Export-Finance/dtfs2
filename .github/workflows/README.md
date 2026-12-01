@@ -73,9 +73,16 @@ when rerunning failed jobs so those jobs can reuse images from the same run.
 Feature flags, maintenance settings, health checks, migrations and data loading
 remain specific to each test job.
 
+Docker-based matrices run at most 10 jobs each concurrently to limit bursts of
+GHCR requests. Each runner downloads one image at a time and reuses images
+already downloaded if a pull needs retrying. Failed pulls are retried up to five
+total attempts, with exponential delays starting at 15 seconds and a random
+0-9 second offset to avoid runners retrying simultaneously. Containers start
+only after all images have been downloaded successfully.
+
 The [CI Compose override](../../docker-compose.ci.yml) is selected only by the
-[test-stack action](../actions/test-stack/action.yml). Local development,
-deployment workflows and production Dockerfiles are unchanged.
+[container startup action](../actions/pull-and-start-container-registry-images/action.yml).
+Local development, deployment workflows and production Dockerfiles are unchanged.
 
 MongoDB uses a [test-only Dockerfile](../docker/mongodb/Dockerfile), with the
 same MongoDB version and authenticated startup command as the existing image.
