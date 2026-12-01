@@ -1,5 +1,5 @@
 const { generatePortalAuditDetails } = require('@ukef/dtfs2-common/change-stream');
-const { isSalesforceCustomerCreationEnabled, isCountryUk, CUSTOMER_TYPE } = require('@ukef/dtfs2-common');
+const { isCountryUk, CUSTOMER_TYPE } = require('@ukef/dtfs2-common');
 const { addPartyUrns, identifyDealParties } = require('./deal.party-db');
 const { MOCK_GEF_MAPPED_DEAL } = require('../__mocks__/mock-deal');
 const { getOrCreatePartyDbInfo, getPartyDbInfo, updateDeal } = require('../api');
@@ -14,7 +14,6 @@ jest.mock('../../../server/v1/api', () => ({
 
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
-  isSalesforceCustomerCreationEnabled: jest.fn(),
 }));
 
 const {
@@ -53,7 +52,6 @@ describe('addPartyUrns', () => {
   beforeEach(() => {
     console.error = jest.fn();
 
-    jest.mocked(isSalesforceCustomerCreationEnabled).mockReturnValue(true);
     jest.mocked(getPartyDbInfo).mockResolvedValue([]);
   });
 
