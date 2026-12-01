@@ -4,9 +4,9 @@ Local-only SSO for DTFS, adapted from the GIFT Microsoft Entra mock - to ensure
 consistency
 Do not deploy this service to shared or production environments.
 
-## Start and load mock data
+## Load mock data without starting the mock
 
-Prerequisites: the normal DTFS local setup, Docker Compose, Node/npm and OpenSSL.
+Prerequisites: the normal DTFS local setup with its services already running.
 Set `FF_TFM_SSO_ENABLED=true` in `utils/.env`, then run these commands from
 the repository root:
 
@@ -17,28 +17,26 @@ npm run load
 
 **The loader deletes existing mock data, including TFM users and teams.**
 Use it only against your own local development databases.
-The loader starts the mock, waits for TFM to be ready and checks that the TFM API
-is using the local mock before deleting data.
-Normal Portal seeding still runs, followed by TFM teams and SSO users.
-No temporary password-based TFM account is needed.
-The loader stops the SSO mock on completion or failure, including when startup
-fails partway through. It then recreates TFM API and UI with the normal root
-environment settings, clearing the cached mock authentication configuration.
-Other DTFS services remain running.
-Docker commands inherit the shell environment captured before the loader imports
-its local configuration. This keeps host-only database settings in `utils/.env`
-out of containers; Compose resolves its normal settings from the root `.env`.
-This ensures that after running, you can login normally using the Azure localhost
-enterprise app for SSO.
+Normal Portal seeding still runs, followed by TFM teams and SSO-ready users.
+The loader validates the shared account fixtures with the same schema used by
+normal SSO, then inserts them directly into MongoDB with active status and
+system audit records. It does not create login sessions or tokens.
+No temporary password-based TFM account or mock authentication exchange is needed.
+The loader does not build, start, stop or restart any containers, or modify
+the running TFM configuration.
 
 After loading, <http://localhost:5003> uses your normal TFM login configuration.
 If normal SSO is enabled, valid Microsoft Entra settings and an account are
 required; the loader does not change those settings.
-For manual mock login instead, run `npm run start-sso-mock` and select a mock
+Existing local API keys and database settings are still required.
+
+## Manual mock login
+
+The standalone mock is optional and is not used by the data loader.
+It requires Docker Compose and OpenSSL.
+Run `npm run start-sso-mock`, open <http://localhost:5003> and select a mock
 account. No Microsoft account, password or real tenant is needed in this mode.
 This manually started mock stays running.
-Existing local API keys and database settings are still required.
-`TFM_API_URL` in `utils/.env` must point to <http://localhost:5004>.
 
 The Compose override enables SSO only for TFM and supplies dummy Entra settings.
 Startup generates a self-signed TLS certificate under the git-ignored
@@ -69,7 +67,7 @@ data. `npm run load` selects the loading flow using `FF_TFM_SSO_ENABLED`.
 - TFM API exchanges the code for an RS256-signed token containing DTFS claims,
   including `verified_primary_email` and TFM team IDs in `roles`.
 - TFM's existing SSO redirect endpoint creates/updates the user and issues its
-  normal session JWT. The loader uses this same endpoint to seed each account.
+  normal session JWT. The data loader seeds account records directly instead.
 
 Accounts are shared between the mock and loader in
 [`sso-users.js`](../mock-data-loader/tfm/mocks/sso-users.js).
