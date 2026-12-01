@@ -48,6 +48,14 @@ You can run mock data loader directly using
 npm run load
 ```
 
+`npm run load` checks `FF_TFM_SSO_ENABLED` in the loader's environment
+(`utils/.env`). When `true`, it starts the local SSO mock and seeds TFM users
+and teams through SSO, then stops the mock and restores the normal TFM
+configuration when loading finishes or fails.
+When `false`, it uses the existing non-SSO loading flow.
+Both flows replace existing local mock data.
+See the [local SSO mock setup](./login-microsoftonline-com-mock/README.md).
+
 ## SQL DB Seeder
 
 The `sql-db-seeder` directory contains a script which seeds random data into

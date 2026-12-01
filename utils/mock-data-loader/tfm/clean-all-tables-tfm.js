@@ -38,18 +38,16 @@ const cleanTfmFacilities = async () => {
   await tfmFacilitiesCollection.deleteMany({});
 };
 
-const cleanAllTables = async ({ preserveUsersAndTeams = false } = {}) => {
-  /**
-   * if SSO is not enabled,
-   * then the TFM users and teams will be wiped
-   * if SSO is enabled,
-   * then the TFM users and teams will be preserved
-   * as they do not need to be wiped or recreated locally
-   */
-  if (!preserveUsersAndTeams) {
-    await cleanTeams();
-    await cleanUsers();
-  }
+/**
+ * Removes TFM teams, users, deals and facilities before reseeding.
+ * User cleanup preserves the temporary re-insert-mocks account used by the
+ * password-based loader; that account is removed separately after insertion.
+ *
+ * @returns {Promise<void>} Resolves when all TFM cleanup operations complete.
+ */
+const cleanAllTables = async () => {
+  await cleanTeams();
+  await cleanUsers();
 
   await cleanTfmDeals();
   await cleanTfmFacilities();
