@@ -44,7 +44,7 @@
     "prettier:fix:all": "npm run prettier:fix --workspaces --if-present",
     "spellcheck": "cspell lint --gitignore --no-must-find-files --unique --no-progress --show-suggestions --color **/*",
     "start": "docker compose up",
-    "start:build": "-npm run start -- --build",
+    "start:build": "npm run start -- --build",
     "start:build:detach": "npm run start:build -- --detach",
     "start:detach": "npm run start -- --detach",
     "start-acbs": "docker compose -f docker-compose.yml -f docker-compose.acbs.yml --profile acbs-local build acbs-local && docker compose -f docker-compose.yml -f docker-compose.acbs.yml --profile acbs-local up -d --no-build acbs-local external-api trade-finance-manager-api",

@@ -1,4 +1,3 @@
-# Local-only override used temporarily by the mock data loader.
 services:
   login-microsoftonline-com-mock:
     build:
