@@ -57,6 +57,65 @@ Deployments are initiated by a `push` to the respective branch i.e. `dev`,
 `staging` and `prod`. When `main` is merged to either of the above deployment
 branch this will trigger the respective GitHub Action (GHA) YML pipeline.
 
+## Shared test images
+
+This is to speed up the test run. Each matrix builds docker, wastes minutes
+and time doing this. By building once and pulling, it would speed up the test
+runs and save GHA minutes.
+The [test workflow](./test.yml) builds each test-stack image once, in parallel,
+and publishes it to `ghcr.io/uk-export-finance/dtfs2-ci/<service>`. API and E2E
+matrix jobs pull these images instead of rebuilding the stack. Unit tests and
+Webpack builds do not wait for the images. ACBS has a separate cached build
+check because the test stack does not start it.
+
+Tags contain the checked-out commit SHA and workflow run ID. They remain stable
+when rerunning failed jobs so those jobs can reuse images from the same run.
+Feature flags, maintenance settings, health checks, migrations and data loading
+remain specific to each test job.
+
+The [CI Compose override](../../docker-compose.ci.yml) is selected only by the
+[test-stack action](../actions/test-stack/action.yml). Local development,
+deployment workflows and production Dockerfiles are unchanged.
+
+MongoDB uses a [test-only Dockerfile](../docker/mongodb/Dockerfile), with the
+same MongoDB version and authenticated startup command as the existing image.
+It declares no credential build arguments or environment variables. The CI
+override also clears the inherited MongoDB build-argument values. Credentials
+are supplied through the existing Compose runtime environment, not baked into
+published images or build caches.
+
+### GitHub configuration
+
+1. An organisation owner must allow private package creation in the
+   organisation's package settings.
+2. The workflow uses the automatic `GITHUB_TOKEN`: only the image-publishing
+   job requests `packages: write`; test jobs use `packages: read`. No PAT,
+   additional repository secret or Azure configuration is required.
+3. Newly created GHCR packages are private by default. Keep them private and
+   confirm each package is linked to this repository. Images include the
+   `org.opencontainers.image.source` label to establish that link.
+4. If package permissions are not inherited from the repository, grant
+   `UK-Export-Finance/dtfs2` access under each package's **Manage Actions access**
+   settings. Publishing needs write access and test jobs need read access.
+5. Arrange cleanup of old test-image versions in GHCR and monitor package
+   storage/transfer usage. Retain images for workflow runs that may be rerun;
+   deleting them prevents rerunning individual failed jobs.
+6. If branch protection explicitly requires the previous per-webapp `Build`
+   matrix checks, replace those requirements with the corresponding
+   `Test image - <service>` checks and the remaining ACBS build check.
+7. If the organisation restricts allowed actions, allow
+   `docker/setup-buildx-action`, `docker/login-action` and
+   `docker/build-push-action`.
+
+The first run populates the service-specific BuildKit caches. Subsequent runs
+reuse them. Registry authentication, publishing or pulling errors fail the
+workflow rather than silently testing another image.
+
+The workflow supports branches in this repository only. Each Docker-based test
+job downloads the images built earlier in the workflow and starts its own test
+containers without rebuilding. There is no alternative image-build path in
+test jobs. Fork pull requests are excluded at the workflow's setup gate.
+
 ## Secrets 🔒
 
 To add a new secret, set it in GitHub Secrets (under repository settings), then

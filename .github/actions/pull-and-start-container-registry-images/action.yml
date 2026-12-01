@@ -1,0 +1,43 @@
+name: 'Download Docker images and start test containers'
+description: 'Downloads the images built earlier in this workflow from GHCR and starts the DTFS test containers.'
+
+inputs:
+  image-prefix:
+    description: 'Github container registry namespace containing the test images'
+    required: true
+  registry-token:
+    description: 'GitHub token with permission to read the test images'
+    required: true
+  env:
+    description: 'Runtime environment overrides for Docker Compose'
+    required: false
+    default: ''
+  retries:
+    description: 'Maximum number of attempts to start the stack'
+    required: false
+    default: '3'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure test images
+      shell: bash
+      env:
+        CI_IMAGE_PREFIX: ${{ inputs.image-prefix }}
+      run: |
+        echo "CI_IMAGE_PREFIX=$CI_IMAGE_PREFIX" >> "$GITHUB_ENV"
+        echo "COMPOSE_FILE=$GITHUB_WORKSPACE/docker-compose.yml:$GITHUB_WORKSPACE/docker-compose.ci.yml" >> "$GITHUB_ENV"
+
+    - name: Log in to GitHub Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ inputs.registry-token }}
+
+    - name: Download Docker images and start test containers without rebuilding
+      uses: ./.github/actions/rerun
+      with:
+        command: docker compose pull && docker compose up --no-build --pull never -d
+        env: ${{ inputs.env }}
+        retries: ${{ inputs.retries }}

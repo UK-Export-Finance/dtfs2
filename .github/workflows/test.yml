@@ -39,16 +39,15 @@
 #
 # 9. Docker build
 # Verified docker build step for `acbs` microservice.
-# All other microservice builds are not tested due to docker compose
-# execution prior to test suits initiation.
-# Since ACBS pertinent tests do not require `acbs` docker service initialisation
-# any build failure would be missed without this Quality Assurance - Tests job.
+# Test stack images are built once and shared through GHCR.
+# ACBS is built separately because the test stack does not start it.
 
 name: Quality Assurance - Tests
 run-name: ✅ Executing test QA on ${{ github.event.number }}
 
 permissions:
   contents: read
+  packages: read
 
 on:
   pull_request:
@@ -100,6 +99,8 @@ on:
 
 env:
   environment: dev
+  # Keep the tag stable when rerunning only failed jobs.
+  CI_IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}
   CYPRESS_BROWSER: chrome
   TZ: ${{ vars.TIMEZONE_LONDON }}
   credentials: ${{ secrets.AZURE_DIGITAL_DEV }}
@@ -188,12 +189,13 @@ jobs:
   # 1. Setup test infrastructure
   setup:
     name: Infrastructure setup 🔧
-    # Skip QA suite for Dependabot-authored PRs
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
+    # Run QA for repository branches, excluding Dependabot-authored PRs.
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     outputs:
       environment: ${{ env.environment }}
       TZ: ${{ env.TZ }}
+      image-prefix: ${{ steps.images.outputs.prefix }}
     steps:
       - name: Environment 🧪
         run: echo "Environment set to ${{ env.environment }}"
@@ -205,10 +207,82 @@ jobs:
         id: timestamp
         run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
 
+      - name: Test image namespace
+        id: images
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}-ci" >> "$GITHUB_OUTPUT"
+
+  build-docker-images:
+    name: Test image - ${{ matrix.service }}
+    needs: [setup]
+    environment:
+      name: ${{ needs.setup.outputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.GHA_TEST_TIMEOUT_MINUTES) }}
+    permissions:
+      contents: read
+      packages: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          [
+            'portal-ui',
+            'gef-ui',
+            'trade-finance-manager-ui',
+            'portal-api',
+            'dtfs-central-api',
+            'external-api',
+            'trade-finance-manager-api',
+            'reverse-proxy',
+            'dtfs-sql',
+            'dtfs-mongo',
+          ]
+        include:
+          - service: reverse-proxy
+            context: ./reverse-proxy
+            dockerfile: ./reverse-proxy/Dockerfile
+          - service: dtfs-sql
+            context: ./libs/common/src/sql-db-connection
+            dockerfile: ./libs/common/src/sql-db-connection/Dockerfile
+          - service: dtfs-mongo
+            context: ./.github/docker/mongodb
+            dockerfile: ./.github/docker/mongodb/Dockerfile
+
+    concurrency:
+      group: build-docker-images-${{ github.workflow }}-${{ github.workflow_ref }}-${{ matrix.service }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Repository
+        uses: actions/checkout@v7
+
+      - name: Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Github container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish docker test images
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context || '.' }}
+          file: ${{ matrix.dockerfile || format('./{0}/Dockerfile', matrix.service) }}
+          push: true
+          tags: ${{ needs.setup.outputs.image-prefix }}/${{ matrix.service }}:${{ env.CI_IMAGE_TAG }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha,scope=test-${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=test-${{ matrix.service }}
+
   # 2.1. API tests
   api-tests:
     name: API 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -246,9 +320,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Start
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Microservices health check
@@ -297,7 +372,7 @@ jobs:
   # 2.2 dtfs-central-api API tests
   dtfs-central-api-api-tests:
     name: API - dtfs-central-api 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -350,9 +425,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Start
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
@@ -405,7 +481,7 @@ jobs:
   # 2.3 portal-api API tests
   portal-api-api-tests:
     name: API - portal-api 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -465,9 +541,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Start
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
@@ -723,7 +800,7 @@ jobs:
   # 4. E2E - PORTAL
   e2e-tests-portal:
     name: E2E Portal 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -801,9 +878,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
@@ -855,7 +933,7 @@ jobs:
   # 5. E2E - GEF
   e2e-tests-gef:
     name: E2E GEF 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -914,9 +992,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
@@ -968,7 +1047,7 @@ jobs:
   #6. E2E - TFM
   e2e-tests-tfm:
     name: E2E TFM 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     env:
       FF_TFM_APIM_GIFT_INTEGRATION_ENABLED: 'false'
     environment:
@@ -1049,14 +1128,15 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
             MOCK_E2E_NUMBER_GENERATOR=${{ vars.MOCK_E2E_NUMBER_GENERATOR }}
-      
+
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
@@ -1103,7 +1183,7 @@ jobs:
   #7.1. E2E - UKEF
   e2e-tests-ukef:
     name: E2E UKEF 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -1141,9 +1221,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Microservices health check
@@ -1190,7 +1271,7 @@ jobs:
   #7.2. E2E - UKEF - Mocked
   e2e-tests-ukef-mocked-calls:
     name: E2E UKEF - MOCKED 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -1235,13 +1316,14 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             MOCK_E2E_NUMBER_GENERATOR=${{ vars.MOCK_E2E_NUMBER_GENERATOR }}
-          
+
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
@@ -1287,7 +1369,7 @@ jobs:
   #8. E2E - FF
   e2e-tests-ff:
     name: E2E feature flag 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     env:
       # Various feature flags
       FF_TFM_DEAL_CANCELLATION_ENABLED: 'true'
@@ -1407,7 +1489,7 @@ jobs:
             './ukef/cypress/e2e/journeys/portal/amendments/journeys/tfm/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/amendment-details/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/*.spec.js',
-            './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/all-facilities-page/*.spec.js', 
+            './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/all-facilities-page/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/application-details/amendment-values/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/application-details/status/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/application-details/*.spec.js',
@@ -1441,14 +1523,15 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
             MOCK_E2E_NUMBER_GENERATOR=${{ vars.MOCK_E2E_NUMBER_GENERATOR }}
-      
+
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
@@ -1501,7 +1584,7 @@ jobs:
   #9. E2E - Maintenance
   e2e-tests-maintenance:
     name: E2E maintenance 👷
-    needs: [setup]
+    needs: [setup, build-docker-images]
     env:
       MAINTENANCE_ACTIVE: 'true'
       MAINTENANCE_TIMESTAMP: ${{ vars.MAINTENANCE_TIMESTAMP }}
@@ -1547,9 +1630,10 @@ jobs:
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: Docker
-        uses: ./.github/actions/rerun
+        uses: ./.github/actions/pull-and-start-container-registry-images
         with:
-          command: docker compose up --build -d
+          image-prefix: ${{ needs.setup.outputs.image-prefix }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
           retries: ${{ vars.RETRY_LIMIT }}
           env: |
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
@@ -1600,37 +1684,25 @@ jobs:
       # Single dimension matrix
       matrix:
         functions: ['acbs']
-        webapp: ['portal-ui', 'gef-ui', 'trade-finance-manager-ui', 'portal-api', 'dtfs-central-api', 'external-api', 'trade-finance-manager-api']
 
     concurrency:
-      group: docker-build-${{ github.workflow }}-${{ github.workflow_ref }}-${{ matrix.functions }}-${{ matrix.webapp }}
+      group: docker-build-${{ github.workflow }}-${{ github.workflow_ref }}-${{ matrix.functions }}
       cancel-in-progress: true
 
     steps:
-      - name: Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ vars.NODE_VERSION }}
-
       - name: Repository
         uses: actions/checkout@v7
 
-      - name: Timezone
-        uses: szenius/set-timezone@v2.0
-        with:
-          timezoneLinux: ${{ needs.setup.outputs.TZ }}
-
-      - name: Dependencies
-        uses: ./.github/actions/rerun
-        with:
-          command: npm ci
-          retries: ${{ vars.RETRY_LIMIT }}
+      - name: Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Function
-        run: docker build -f ./azure-functions/${{ matrix.functions }}/Dockerfile .
-
-      - name: WebApp
-        run: docker build -f ./${{ matrix.webapp }}/Dockerfile . --build-arg GITHUB_SHA=${{ github.sha }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./azure-functions/${{ matrix.functions }}/Dockerfile
+          cache-from: type=gha,scope=test-${{ matrix.functions }}
+          cache-to: type=gha,mode=max,scope=test-${{ matrix.functions }}
 
   #11. Webpack build
   webpack:
@@ -1685,7 +1757,7 @@ jobs:
       - e2e-tests-ukef-mocked-calls
       - e2e-tests-ff
       - e2e-tests-maintenance
-    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]')
+    if: always() && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'))
     runs-on: ubuntu-latest
 
     steps:

@@ -1,0 +1,37 @@
+services:
+  dtfs-sql:
+    image: ${CI_IMAGE_PREFIX:?}/dtfs-sql:${CI_IMAGE_TAG:?}
+
+  dtfs-mongo:
+    image: ${CI_IMAGE_PREFIX:?}/dtfs-mongo:${CI_IMAGE_TAG:?}
+    build:
+      context: ./.github/docker/mongodb
+      dockerfile: Dockerfile
+      args:
+        MONGO_INITDB_DATABASE: ''
+        MONGO_INITDB_ROOT_USERNAME: ''
+        MONGO_INITDB_ROOT_PASSWORD: ''
+
+  dtfs-central-api:
+    image: ${CI_IMAGE_PREFIX:?}/dtfs-central-api:${CI_IMAGE_TAG:?}
+
+  trade-finance-manager-ui:
+    image: ${CI_IMAGE_PREFIX:?}/trade-finance-manager-ui:${CI_IMAGE_TAG:?}
+
+  trade-finance-manager-api:
+    image: ${CI_IMAGE_PREFIX:?}/trade-finance-manager-api:${CI_IMAGE_TAG:?}
+
+  portal-ui:
+    image: ${CI_IMAGE_PREFIX:?}/portal-ui:${CI_IMAGE_TAG:?}
+
+  portal-api:
+    image: ${CI_IMAGE_PREFIX:?}/portal-api:${CI_IMAGE_TAG:?}
+
+  external-api:
+    image: ${CI_IMAGE_PREFIX:?}/external-api:${CI_IMAGE_TAG:?}
+
+  gef-ui:
+    image: ${CI_IMAGE_PREFIX:?}/gef-ui:${CI_IMAGE_TAG:?}
+
+  reverse-proxy:
+    image: ${CI_IMAGE_PREFIX:?}/reverse-proxy:${CI_IMAGE_TAG:?}
