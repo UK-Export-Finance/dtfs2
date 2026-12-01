@@ -22,7 +22,7 @@
     "dependencies": {
         "@faker-js/faker": "^10.5.0",
         "@ukef/dtfs2-common": "1.0.0",
-        "axios": "1.20.0",
+        "axios": "1.21.1",
         "big.js": "^6.2.2",
         "bson": "^6.10.4",
         "chance": "^1.1.13",
@@ -35,7 +35,7 @@
         "minimist": "^1.2.8",
         "moment": "^2.31.0",
         "mongodb": "^4.17.2",
-        "mssql": "^12.7.2",
+        "mssql": "^12.8.3",
         "reflect-metadata": "^0.2.2",
         "tsconfig-paths": "^3.15.0",
         "typeorm": "^0.3.31",
@@ -54,7 +54,7 @@
         "eslint-plugin-jest": "29.16.6",
         "eslint-plugin-no-relative-import-paths": "1.6.1",
         "eslint-plugin-prettier": "5.5.5",
-        "globals": "17.13.0",
+        "globals": "17.14.0",
         "typescript-eslint": "8.74.0"
     },
     "engines": {
