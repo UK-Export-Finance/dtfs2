@@ -3,7 +3,7 @@ import portalPages from '../../../../../../../portal/cypress/e2e/pages';
 import { tfmPages } from '../../../../../../../tfm/cypress/e2e/pages';
 
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import MOCK_MIN_UNISSUED_FACILITIES_DEAL_READY_TO_SUBMIT from '../../test-data/MIN-deal-unissued-facilities/dealReadyToSubmit';
+import MOCK_MIN_UNISSUED_FACILITIES_DEAL_READY_TO_SUBMIT from '../../test-data/min-deal-unissued-facilities/dealReadyToSubmit';
 
 import {
   COVER_START_DATE_VALUE as BOND_COVER_START_DATE_VALUE,
