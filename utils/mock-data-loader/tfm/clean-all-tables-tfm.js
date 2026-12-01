@@ -38,9 +38,19 @@ const cleanTfmFacilities = async () => {
   await tfmFacilitiesCollection.deleteMany({});
 };
 
-const cleanAllTables = async () => {
-  await cleanTeams();
-  await cleanUsers();
+const cleanAllTables = async ({ preserveUsersAndTeams = false } = {}) => {
+  /**
+   * if SSO is not enabled,
+   * then the TFM users and teams will be wiped
+   * if SSO is enabled,
+   * then the TFM users and teams will be preserved
+   * as they do not need to be wiped or recreated locally
+   */
+  if (!preserveUsersAndTeams) {
+    await cleanTeams();
+    await cleanUsers();
+  }
+
   await cleanTfmDeals();
   await cleanTfmFacilities();
 };

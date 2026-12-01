@@ -53,23 +53,25 @@ const init = async () => {
     await deleteInitialUser(portalToken);
 
     // TFM
-    if (!isTfmSsoEnabled) {
-      console.info('\n\r➕ TFM\n\r');
+    if (isTfmSsoEnabled) {
+      /**
+       * if SSO is enabled,
+       * then the TFM users and teams will be preserved
+       * as they do not need to be wiped or recreated locally
+       */
+      console.info('\n\r🧹 Clean-up (preserving TFM users and teams)\n\r');
+      await cleanAllTablesTfm({ preserveUsersAndTeams: true });
+    } else {
       const tfmToken = await createAndLogInAsInitialTfmUser();
 
-      // Clean tables
       console.info('\n\r🧹 Clean-up\n\r');
       await cleanAllTablesTfm();
 
-      // Insert mocks
       console.info('\n\r💾 Insertion\n\r');
       await insertMocksTfm(tfmToken);
 
-      // Residual accounts removal
       console.info('\n\r🗑️ Housekeeping\n\r');
       await deleteInitialTFMUser(tfmToken);
-    } else {
-      console.info('\n\r⚠️ Skipping TFM, SSO is enabled.\n\r');
     }
   } catch (error) {
     console.error('❌ An error has occurred while insert mock data');
@@ -82,7 +84,7 @@ const init = async () => {
       const portalToken = await createAndLogInAsInitialUser();
       await cleanAllTablesPortal(portalToken);
       await cleanAllTablesGef(portalToken);
-      await cleanAllTablesTfm();
+      await cleanAllTablesTfm({ preserveUsersAndTeams: isTfmSsoEnabled });
     } catch (cleanError) {
       console.error('❌ An error has occurred while trying to clean tables %o', cleanError);
     }
