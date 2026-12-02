@@ -20,7 +20,7 @@ describe('validateToken', () => {
     await validateToken(req, res, next);
 
     // Assert
-    expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
+    expect(res.setHeader).toHaveBeenNthCalledWith(1, 'Cache-Control', 'no-store');
     expect(next).toHaveBeenCalled();
   });
 });
