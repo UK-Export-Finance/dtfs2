@@ -66,14 +66,44 @@ describe('user service', () => {
       });
 
       it('should update the user in the database', async () => {
+        // Act
         await userService.upsertTfmUserFromEntraIdUser({ idTokenClaims, auditDetails });
 
+        // Assert
         expect(updateUserByIdSpy).toHaveBeenCalledWith({
           userId,
           userUpdate: transformedUser,
           auditDetails,
         });
         expect(updateUserByIdSpy).toHaveBeenCalledTimes(1);
+      });
+
+      it('should leave the last login unchanged during upsert and save it separately after login', async () => {
+        // Arrange
+        const loginTime = new Date('2026-01-02T12:00:00.000Z');
+        const existingUserWithLastLogin = { ...existingUser, lastLogin: 1234567890123 };
+
+        jest.setSystemTime(loginTime);
+        jest.spyOn(UserRepo, 'findUserByEmailAddress').mockResolvedValue(existingUserWithLastLogin);
+        updateUserByIdSpy.mockResolvedValue(existingUserWithLastLogin);
+
+        const user = await userService.upsertTfmUserFromEntraIdUser({ idTokenClaims, auditDetails });
+
+        // Act
+        await userService.saveUserLoginInformation({ userId: user._id, sessionIdentifier: 'session-id', auditDetails });
+
+        // Assert
+        expect(transformedUser).not.toHaveProperty('lastLogin');
+        expect(updateUserByIdSpy).toHaveBeenNthCalledWith(1, {
+          userId,
+          userUpdate: transformedUser,
+          auditDetails,
+        });
+        expect(updateUserByIdSpy).toHaveBeenNthCalledWith(2, {
+          userId,
+          userUpdate: { lastLogin: loginTime.getTime(), sessionIdentifier: 'session-id' },
+          auditDetails,
+        });
       });
     });
   });

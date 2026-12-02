@@ -1,39 +1,31 @@
 import { mockRecordCorrectionDetails } from '@ukef/dtfs2-common/test-helpers';
 import httpMocks, { RequestOptions } from 'node-mocks-http';
 import { SessionData } from 'express-session';
-import {
-  CURRENCY,
-  FEE_RECORD_STATUS,
-  FeeRecordUtilisation,
-  isFeeRecordCorrectionFeatureFlagEnabled,
-  UTILISATION_REPORT_STATUS_TAG_COLOURS,
-} from '@ukef/dtfs2-common';
-import api from '../../../api';
-import { getUtilisationReportReconciliationByReportId, GetUtilisationReportReconciliationRequest } from '.';
-import { MOCK_TFM_SESSION_USER } from '../../../test-mocks/mock-tfm-session-user';
-import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
-import { aPremiumPaymentsGroup, aUtilisationReportReconciliationDetailsResponse, aPayment, aFeeRecord, aPaymentDetails } from '../../../../test-helpers';
-import { PaymentDetails, PremiumPaymentsGroup, UtilisationReportReconciliationDetailsResponseBody } from '../../../api-response-types';
+import { CURRENCY, FEE_RECORD_STATUS, FeeRecordUtilisation, UTILISATION_REPORT_STATUS_TAG_COLOURS } from '@ukef/dtfs2-common';
+import api from '@tfm-ui/api';
+import { MOCK_TFM_SESSION_USER } from '@tfm-ui/test-mocks/mock-tfm-session-user';
+import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
+import { PaymentDetails, PremiumPaymentsGroup, UtilisationReportReconciliationDetailsResponseBody } from '@tfm-ui/api-response-types';
 import {
   PremiumPaymentsViewModelItem,
   PaymentDetailsViewModel,
   UtilisationReportReconciliationForReportViewModel,
   UtilisationDetailsViewModel,
   PremiumPaymentsViewModel,
-} from '../../../types/view-models';
-import { mapPaymentDetailsFiltersToViewModel } from '../helpers';
+} from '@tfm-ui/types/view-models';
+import { mapPaymentDetailsFiltersToViewModel } from '@tfm-ui/controllers/utilisation-reports/helpers';
+import { ADD_PAYMENT_ERROR_KEY, GENERATE_KEYING_DATA_ERROR_KEY } from '@tfm-ui/constants/premium-payment-tab-error-keys';
+import { PREMIUM_PAYMENTS_TABLE_ERROR_HREF } from '@tfm-ui/constants/premium-payments-table-error-href';
+import { mapToRecordCorrectionViewModel } from '@tfm-ui/controllers/utilisation-reports/helpers/record-correction-helpers';
 import { mapToSelectedPaymentDetailsFiltersViewModel } from './map-to-selected-payment-details-filters-view-model';
-import { ADD_PAYMENT_ERROR_KEY, GENERATE_KEYING_DATA_ERROR_KEY } from '../../../constants/premium-payment-tab-error-keys';
-import { PREMIUM_PAYMENTS_TABLE_ERROR_HREF } from '../../../constants/premium-payments-table-error-href';
-import { mapToRecordCorrectionViewModel } from '../helpers/record-correction-helpers';
+import { aPremiumPaymentsGroup, aUtilisationReportReconciliationDetailsResponse, aPayment, aFeeRecord, aPaymentDetails } from '../../../../test-helpers';
+import { getUtilisationReportReconciliationByReportId, GetUtilisationReportReconciliationRequest } from '.';
 
 jest.mock('../../../api');
 jest.mock('../../../helpers/date');
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-return
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
-  isFeeRecordCorrectionFeatureFlagEnabled: jest.fn().mockReturnValue(true),
 }));
 
 console.error = jest.fn();
@@ -259,7 +251,6 @@ describe('controllers/utilisation-reports/utilisation-report-reconciliation-for-
       };
 
       jest.mocked(api.getUtilisationReportReconciliationDetailsById).mockResolvedValue(utilisationReportReconciliationDetails);
-      jest.mocked(isFeeRecordCorrectionFeatureFlagEnabled).mockReturnValue(true);
 
       // Act
       await getUtilisationReportReconciliationByReportId(req, res);
@@ -278,7 +269,6 @@ describe('controllers/utilisation-reports/utilisation-report-reconciliation-for-
         keyingSheet: [],
         utilisationDetails: expectedUtilisationDetails,
         recordCorrectionDetails: expectedRecordCorrectionDetails,
-        isFeeRecordCorrectionFeatureFlagEnabled: true,
         statusTagColours: UTILISATION_REPORT_STATUS_TAG_COLOURS,
       });
     });
@@ -314,58 +304,6 @@ describe('controllers/utilisation-reports/utilisation-report-reconciliation-for-
       expect(viewModel.premiumPayments.tableDataError?.href).toEqual(PREMIUM_PAYMENTS_TABLE_ERROR_HREF);
       expect(viewModel.premiumPayments.tableDataError?.text).toEqual('Select a fee or fees with the same status');
       expect(viewModel.premiumPayments.payments[0].isChecked).toEqual(true);
-    });
-
-    describe('when the fee record correction feature flag is enabled', () => {
-      beforeEach(() => {
-        jest.mocked(isFeeRecordCorrectionFeatureFlagEnabled).mockReturnValue(true);
-      });
-
-      it("renders the page with 'isFeeRecordCorrectionFeatureFlagEnabled' set to true if the feature flag is enabled", async () => {
-        // Arrange
-        const { req, res } = createHttpMocks({
-          session,
-          params: {
-            reportId,
-          },
-        });
-
-        jest.mocked(api.getUtilisationReportReconciliationDetailsById).mockResolvedValue(aUtilisationReportReconciliationDetailsResponse());
-
-        // Act
-        await getUtilisationReportReconciliationByReportId(req, res);
-
-        // Assert
-        expect(res._getRenderView()).toEqual('utilisation-reports/utilisation-report-reconciliation-for-report.njk');
-        const viewModel = res._getRenderData() as UtilisationReportReconciliationForReportViewModel;
-        expect(viewModel.isFeeRecordCorrectionFeatureFlagEnabled).toEqual(true);
-      });
-    });
-
-    describe('when the fee record correction feature flag is not enabled', () => {
-      beforeEach(() => {
-        jest.mocked(isFeeRecordCorrectionFeatureFlagEnabled).mockReturnValue(false);
-      });
-
-      it("renders the page with 'isFeeRecordCorrectionFeatureFlagEnabled' set to false", async () => {
-        // Arrange
-        const { req, res } = createHttpMocks({
-          session,
-          params: {
-            reportId,
-          },
-        });
-
-        jest.mocked(api.getUtilisationReportReconciliationDetailsById).mockResolvedValue(aUtilisationReportReconciliationDetailsResponse());
-
-        // Act
-        await getUtilisationReportReconciliationByReportId(req, res);
-
-        // Assert
-        expect(res._getRenderView()).toEqual('utilisation-reports/utilisation-report-reconciliation-for-report.njk');
-        const viewModel = res._getRenderData() as UtilisationReportReconciliationForReportViewModel;
-        expect(viewModel.isFeeRecordCorrectionFeatureFlagEnabled).toEqual(false);
-      });
     });
 
     it("renders the page with 'showMatchSuccessNotification' set to true if matchSuccess query param is set to 'true'", async () => {

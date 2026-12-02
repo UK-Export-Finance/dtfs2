@@ -1,21 +1,22 @@
-import { CronScheduleFunc, CronSchedulerJobTask } from './scheduler.types';
+import { CronSchedulerJobTask } from './scheduler.types';
 
 /**
- * 'node-cron' requires the task function to be synchronous (return type `void`)
- * but some of the scheduler functions are asynchronous (return type
- * `Promise<void>`). This function takes in any task and uses an IIFE to turn it
- * into a synchronous function
+ * Runs a task without returning its promise to the scheduler, allowing asynchronous runs to overlap.
+ * Promise rejections are not handled by this wrapper.
+ * @param task The task to run
+ * @returns A callback that forwards the scheduled time and returns void
  */
 export const asyncTaskToSyncTask =
-  (task: CronSchedulerJobTask): CronScheduleFunc =>
+  (task: CronSchedulerJobTask): ((now: Date | 'manual' | 'init') => void) =>
   (now) => {
-    (async () => {
-      await task(now);
-    })();
+    void task(now);
   };
 
 /**
- * Wraps the given task to add logging of any errors that occur during execution
+ * Logs errors thrown or rejected by a task, then rethrows them.
+ * @param description The job description to include in the error log
+ * @param task The task to run
+ * @returns An asynchronous task that forwards the scheduled time
  */
 export const taskWithErrorLogging =
   (description: string, task: CronSchedulerJobTask): CronSchedulerJobTask =>

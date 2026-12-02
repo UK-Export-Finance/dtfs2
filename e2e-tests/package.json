@@ -18,34 +18,53 @@
   "license": "MIT",
   "author": "UK Export Finance",
   "scripts": {
-    "lint": "eslint --color **/*.{ts,js} --ignore-path ../.eslintignore",
-    "lint:fix": "eslint --color **/*.{ts,js} --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "prettier": "prettier --no-error-on-unmatched-pattern --check **/*.{ts,js} --ignore-path ../.prettierignore",
     "prettier:fix": "prettier --write **/*.{ts,js} --ignore-path ../.prettierignore",
     "type-check": "tsc --noEmit --pretty"
   },
   "dependencies": {
-    "dotenv": "^17.4.2",
-    "typescript": "^5.9.3"
-  },
-  "devDependencies": {
     "@cypress/webpack-batteries-included-preprocessor": "^5.0.0",
     "@cypress/webpack-preprocessor": "^6.0.4",
     "@ukef/dtfs2-common": "1.0.0",
+    "bson": "6.10.4",
+    "chance": "1.1.13",
+    "cypress": "16.4.0",
+    "cypress-file-upload": "5.0.8",
+    "cypress-plugin-tab": "2.0.0",
+    "date-fns": "4.4.0",
+    "dotenv": "^17.4.2",
+    "mongodb": "4.17.2",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@ukef/dtfs2-common": "1.0.0",
     "bson": "^6.10.4",
     "chance": "^1.1.13",
-    "cypress": "^16.1.1",
+    "cypress": "^16.4.0",
     "cypress-file-upload": "^5.0.8",
     "cypress-plugin-tab": "^2.0.0",
     "date-fns": "^4.4.0",
-    "eslint": "^8.57.1",
-    "eslint-plugin-cypress": "^2.15.2",
+    "eslint": "9.39.4",
+    "eslint-config-prettier": "9.1.2",
+    "eslint-plugin-check-file": "3.3.2",
+    "eslint-plugin-cypress": "6.4.4",
+    "eslint-plugin-import-x": "4.18.1",
+    "eslint-plugin-jest": "29.16.6",
+    "eslint-plugin-no-relative-import-paths": "1.6.1",
+    "eslint-plugin-prettier": "5.5.5",
+    "globals": "17.13.0",
     "mongodb": "^4.17.2",
-    "ts-loader": "^9.6.2"
+    "ts-loader": "^9.6.2",
+    "typescript-eslint": "8.74.0"
   },
   "engines": {
-    "node": ">=24.17.0",
-    "npm": ">=11.3.0"
+    "node": ">=24.22.1",
+    "npm": ">=11.19.1"
   },
   "engineStrict": true
 }

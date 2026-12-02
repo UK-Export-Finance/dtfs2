@@ -617,7 +617,7 @@ const getCurrentTimePlusMinutes = (minutesToAdd = 0) => new Date(new Date().getT
  * checks application object for submission count or if preview mode
  * if is ^ then returns false
  * used to display supporting info change or add links
- * should be hidden if checker/MIA/AIN and returning to maker
+ * should be hidden if checker/mia/ain and returning to maker
  * logic done in nunjucks template so needs this function
  * @param {object} application
  * @param {boolean} preview

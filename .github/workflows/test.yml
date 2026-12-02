@@ -58,6 +58,7 @@ on:
 
     paths:
       - 'package*.json'
+      - 'doc/**'
       - 'docker*.yml'
       - '.github/**'
       - 'gef-ui/**'
@@ -73,6 +74,7 @@ on:
       - 'libs/**'
       - 'README.md'
       - 'reverse-proxy/**'
+      - '*.md'
 
   push:
     branches:
@@ -175,7 +177,6 @@ env:
   DEAL_CANCELLATION_SCHEDULE: ${{ vars.DEAL_CANCELLATION_SCHEDULE }}
   RECORD_CORRECTION_TRANSIENT_FORM_DATA_DELETE_SCHEDULE: ${{ vars.RECORD_CORRECTION_TRANSIENT_FORM_DATA_DELETE_SCHEDULE }}
   UKEF_GEF_REPORTING_EMAIL_RECIPIENT: ${{ secrets.UKEF_GEF_REPORTING_EMAIL_RECIPIENT }}
-  FF_FEE_RECORD_CORRECTION_ENABLED: ${{ vars.FF_FEE_RECORD_CORRECTION_ENABLED }}
   FF_TFM_DEAL_CANCELLATION_ENABLED: ${{ vars.FF_TFM_DEAL_CANCELLATION_ENABLED }}
   FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: ${{ vars.FF_PORTAL_FACILITY_AMENDMENTS_ENABLED }}
   FF_TFM_SSO_ENABLED: ${{ vars.FF_TFM_SSO_ENABLED }}
@@ -253,7 +254,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -360,7 +361,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -475,7 +476,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -649,7 +650,6 @@ jobs:
     needs: [setup]
     env:
       # Various feature flags
-      FF_FEE_RECORD_CORRECTION_ENABLED: 'true'
       FF_TFM_DEAL_CANCELLATION_ENABLED: 'true'
       FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: 'true'
       FF_TFM_SSO_ENABLED: 'true'
@@ -772,7 +772,8 @@ jobs:
             'reports/**/*.spec.js',
             'payment-report-officer/utilisation-report-upload/**/*.spec.js',
             'payment-report-officer/previous-reports/**/*.spec.js',
-            'payment-report-officer/record-corrections/feature-flag-disabled/**/*.spec.js',
+            'payment-report-officer/record-corrections/**/*.spec.js',
+            'filesize/**/*.spec.js',
           ]
 
     concurrency:
@@ -811,7 +812,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -878,8 +879,8 @@ jobs:
             'facility/pre-submission/**/*.spec.js',
             'facility/review-ukef-approval/**/*.spec.js',
             'facility/version-0/*.spec.js',
-            'facility/unissued-facilities/AIN/**/*.spec.js',
-            'facility/unissued-facilities/MIN/**/*.spec.js',
+            'facility/unissued-facilities/ain/**/*.spec.js',
+            'facility/unissued-facilities/min/**/*.spec.js',
             'feature-flag-disabled/**/*.spec.js',
             'maker/**/*.spec.js',
             'scenarios/**/*.spec.js',
@@ -924,7 +925,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -983,11 +984,11 @@ jobs:
         spec:
           [
             'case/activities/*.spec.js',
-            'case/AIN/*.spec.js',
+            'case/ain/*.spec.js',
             'case/deal-cancellation-disabled/*.spec.js',
             'case/documents/*.spec.js',
-            'case/GEF/*.spec.js',
-            'case/MIA/*.spec.js',
+            'case/gef/*.spec.js',
+            'case/mia/*.spec.js',
             'case/parties/*.spec.js',
             'case/parties/agent/*.spec.js',
             'case/parties/bond/*.spec.js',
@@ -995,8 +996,8 @@ jobs:
             'case/parties/exporter/*.spec.js',
             'case/parties/indemnifier/*.spec.js',
             'case/tasks/*.spec.js',
-            'case/tasks/AIN/*.spec.js',
-            'case/tasks/MIA/*.spec.js',
+            'case/tasks/ain/*.spec.js',
+            'case/tasks/mia/*.spec.js',
             'case-amendments/add-bank-decision/*.spec.js',
             'case-amendments/add-underwriter-decision/*.spec.js',
             'case-amendments/amendment-changes-multiple-single-amendments/*.spec.js',
@@ -1020,7 +1021,7 @@ jobs:
             'login/**/*.spec.js',
             'users/**/*.spec.js',
             'utilisation-reports/report-reconciliation/**/*.spec.js',
-            'utilisation-reports/fee-record-correction/feature-flag-disabled/**/*.spec.js',
+            'utilisation-reports/fee-record-correction/**/*.spec.js',
           ]
 
     concurrency:
@@ -1059,7 +1060,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1113,7 +1114,7 @@ jobs:
       fail-fast: false
       # Single dimension matrix
       matrix:
-        spec: ['portal/MIA-underwriter/**/*.spec.js']
+        spec: ['portal/mia-underwriter/**/*.spec.js']
 
     concurrency:
       group: e2e-tests-ukef-${{ github.workflow }}-${{ github.workflow_ref }}-${{ matrix.spec }}
@@ -1148,7 +1149,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1202,9 +1203,9 @@ jobs:
       matrix:
         spec:
           [
-            'portal/submit-AIN/**/*.spec.js',
-            'portal/submit-MIA/**/*.spec.js',
-            'portal/submit-MIN/**/*.spec.js',
+            'portal/submit-ain/**/*.spec.js',
+            'portal/submit-mia/**/*.spec.js',
+            'portal/submit-min/**/*.spec.js',
             'portal/submit-deal/**/*.spec.js',
             'utilisation-reports/**/*.spec.js',
           ]
@@ -1244,7 +1245,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1289,7 +1290,6 @@ jobs:
     needs: [setup]
     env:
       # Various feature flags
-      FF_FEE_RECORD_CORRECTION_ENABLED: 'true'
       FF_TFM_DEAL_CANCELLATION_ENABLED: 'true'
       FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: 'true'
       FF_TFM_SSO_ENABLED: 'false'
@@ -1342,7 +1342,6 @@ jobs:
             './portal/cypress/e2e/journeys/reports/**/*.spec.js',
             './portal/cypress/e2e/journeys/payment-report-officer/utilisation-report-upload/**/*.spec.js',
             './portal/cypress/e2e/journeys/payment-report-officer/previous-reports/**/*.spec.js',
-            './portal/cypress/e2e/journeys/payment-report-officer/record-corrections/feature-flag-enabled/**/*.spec.js',
             './gef/cypress/e2e/feature-flag-enabled/**/*.spec.js',
             './gef/cypress/e2e/application/**/*.spec.js',
             './gef/cypress/e2e/checker/**/*.spec.js',
@@ -1354,8 +1353,8 @@ jobs:
             './gef/cypress/e2e/facility/pre-submission/**/*.spec.js',
             './gef/cypress/e2e/facility/review-ukef-approval/**/*.spec.js',
             './gef/cypress/e2e/facility/version-0/*.spec.js',
-            './gef/cypress/e2e/facility/unissued-facilities/AIN/**/*.spec.js',
-            './gef/cypress/e2e/facility/unissued-facilities/MIN/**/*.spec.js',
+            './gef/cypress/e2e/facility/unissued-facilities/ain/**/*.spec.js',
+            './gef/cypress/e2e/facility/unissued-facilities/min/**/*.spec.js',
             './gef/cypress/e2e/maker/**/*.spec.js',
             './gef/cypress/e2e/scenarios/**/*.spec.js',
             './gef/cypress/e2e/security/**/*.spec.js',
@@ -1363,11 +1362,11 @@ jobs:
             './gef/cypress/e2e/upload/**/*.spec.js',
             './gef/cypress/e2e/amendments/portal-amendments-enabled/**/*.spec.js',
             './tfm/cypress/e2e/journeys/case/activities/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/AIN/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/ain/*.spec.js',
             './tfm/cypress/e2e/journeys/case/deal-cancellation-enabled/*.spec.js',
             './tfm/cypress/e2e/journeys/case/documents/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/GEF/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/MIA/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/gef/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/mia/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/agent/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/bond/*.spec.js',
@@ -1375,8 +1374,8 @@ jobs:
             './tfm/cypress/e2e/journeys/case/parties/exporter/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/indemnifier/*.spec.js',
             './tfm/cypress/e2e/journeys/case/tasks/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/tasks/AIN/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/tasks/MIA/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/tasks/ain/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/tasks/mia/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/add-bank-decision/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/add-underwriter-decision/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/amendment-changes-multiple-single-amendments/*.spec.js',
@@ -1400,7 +1399,6 @@ jobs:
             './tfm/cypress/e2e/journeys/header/**/*.spec.js',
             './tfm/cypress/e2e/journeys/login/**/*.spec.js',
             './tfm/cypress/e2e/journeys/users/**/*.spec.js',
-            './tfm/cypress/e2e/journeys/utilisation-reports/fee-record-correction/feature-flag-enabled/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/deal-cancellation/BSS-EWCS/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/deal-cancellation/gef/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/change/*.spec.js',
@@ -1454,7 +1452,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Initialise
@@ -1559,7 +1557,7 @@ jobs:
       - name: Microservices health check
         uses: ./.github/actions/healthchecks
         with:
-          timeout: 480000 # 8 minutes
+          timeout: 600000 # 10 minutes
           interval: 10000 # 10 seconds
 
       - name: Project
@@ -1676,3 +1674,34 @@ jobs:
 
       - name: WebApp
         run: npm run build -w=${{ matrix.webapp }}
+
+  e2e-required:
+    name: E2E tests ✅
+    needs:
+      - e2e-tests-portal
+      - e2e-tests-gef
+      - e2e-tests-tfm
+      - e2e-tests-ukef
+      - e2e-tests-ukef-mocked-calls
+      - e2e-tests-ff
+      - e2e-tests-maintenance
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify E2E tests
+        run: |
+          if [[ \
+            "${{ needs.e2e-tests-portal.result }}" != "success" || \
+            "${{ needs.e2e-tests-gef.result }}" != "success" || \
+            "${{ needs.e2e-tests-tfm.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef-mocked-calls.result }}" != "success" || \
+            "${{ needs.e2e-tests-ff.result }}" != "success" || \
+            "${{ needs.e2e-tests-maintenance.result }}" != "success" \
+          ]]; then
+            echo "One or more E2E test jobs failed"
+            exit 1
+          fi
+
+          echo "All E2E test jobs passed"
