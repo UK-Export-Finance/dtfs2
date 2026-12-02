@@ -13,7 +13,7 @@ and ESTORE). **EXTERNAL** primarily interacts with MDM endpoints.
 #### 1. MDM
 
 Master Data Management (MDM) endpoints are responsible for providing a wide
-variety of critical data, For example `/currencies`, `/customers`, `/markets`.
+variety of critical data, such as `/currencies`, `/customers` and `/markets`.
 To use these MDM endpoints, the **EXTERNAL** service requires the following three
 environment variables to be properly configured:
 
