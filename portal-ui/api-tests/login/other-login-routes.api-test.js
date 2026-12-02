@@ -13,6 +13,7 @@ const { ROLES } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
 const { withRoleValidationApiTests } = require('../common-tests/role-validation-api-tests');
 const app = require('../../server/createApp');
+const { generateApp } = require('../../server/generateApp');
 
 const { get, post } = createApi(app);
 
@@ -26,6 +27,39 @@ describe('GET /logout', () => {
     whitelistedRoles: allRoles,
     successCode: 302,
     successHeaders: { location: '/login' },
+  });
+
+  describe('session cookie expiry', () => {
+    const originalEnv = process.env;
+
+    afterEach(() => {
+      process.env = originalEnv;
+    });
+
+    it.each([
+      {
+        protocol: 'http',
+        https: 'false',
+        expectedCookie: 'dtfs-session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict',
+      },
+      {
+        protocol: 'https',
+        https: 'true',
+        expectedCookie: '__Host-dtfs-session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict',
+      },
+    ])('should expire the session cookie over $protocol', async ({ protocol, https, expectedCookie }) => {
+      // Arrange
+      process.env = { ...originalEnv, HTTPS: https };
+      const { get: getForProtocol } = createApi(generateApp());
+
+      // Act
+      const response = await getForProtocol('/logout', {}, { 'X-Forwarded-Proto': protocol });
+
+      // Assert
+      expect(response.status).toEqual(302);
+      expect(response.headers.location).toEqual('/login');
+      expect(response.headers['set-cookie']).toContain(expectedCookie);
+    });
   });
 });
 
