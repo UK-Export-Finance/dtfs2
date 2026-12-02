@@ -9,6 +9,7 @@ jest.mock('../../server/api', () => ({
   validateToken: () => true,
 }));
 
+const { HttpStatusCode } = require('axios');
 const { ROLES } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
 const { withRoleValidationApiTests } = require('../common-tests/role-validation-api-tests');
@@ -25,7 +26,7 @@ describe('GET /logout', () => {
   withRoleValidationApiTests({
     makeRequestWithHeaders: (headers) => get('/logout', {}, headers),
     whitelistedRoles: allRoles,
-    successCode: 302,
+    successCode: HttpStatusCode.Found,
     successHeaders: { location: '/login' },
   });
 
@@ -56,7 +57,7 @@ describe('GET /logout', () => {
       const response = await getForProtocol('/logout', {}, { 'X-Forwarded-Proto': protocol });
 
       // Assert
-      expect(response.status).toEqual(302);
+      expect(response.status).toEqual(HttpStatusCode.Found);
       expect(response.headers.location).toEqual('/login');
       expect(response.headers['set-cookie']).toContain(expectedCookie);
     });
