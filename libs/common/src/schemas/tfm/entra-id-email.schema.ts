@@ -6,4 +6,4 @@ import zod from 'zod';
  *
  * @see https://zod.dev/?id=string-email
  */
-export const ENTRA_ID_EMAIL_SCHEMA = zod.string().email();
+export const ENTRA_ID_EMAIL_SCHEMA = zod.email();
