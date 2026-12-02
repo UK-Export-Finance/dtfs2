@@ -355,25 +355,25 @@ describe('requestDateValidation()', () => {
       jest.useRealTimers();
     });
 
-    it.each([
-      [0, 0],
-      [1, 59],
-      [2, 3],
-    ])('should accept today at %i:%i, including the notice submission date', (hour, minute) => {
-      // Arrange
-      jest.useFakeTimers().setSystemTime(new Date(2026, 11, 2, hour, minute));
-      const facility = {
-        facilitySnapshot: {
-          dates: { inclusionNoticeReceived: new Date(2026, 11, 2, 0, 0).getTime() },
-        },
-      };
+    it.each(['00:00:00.000', '00:30:00.000', '01:59:59.999', '02:00:00.000', '02:02:02.001', '02:02:02.002', '02:03:00.000', '12:00:00.000', '23:59:59.999'])(
+      'should accept today at %s, including the notice submission date',
+      (time) => {
+        // Arrange
+        const [hour, minute, second, millisecond] = time.split(/[:.]/).map(Number);
+        jest.useFakeTimers().setSystemTime(new Date(2026, 11, 2, hour, minute, second, millisecond));
+        const facility = {
+          facilitySnapshot: {
+            dates: { inclusionNoticeReceived: new Date(2026, 11, 2, 0, 0).getTime() },
+          },
+        };
 
-      // Act
-      const result = requestDateValidation.amendmentRequestDateValidation(body, facility);
+        // Act
+        const result = requestDateValidation.amendmentRequestDateValidation(body, facility);
 
-      // Assert
-      expect(result.amendmentRequestDateErrors).toEqual([]);
-    });
+        // Assert
+        expect(result.amendmentRequestDateErrors).toEqual([]);
+      },
+    );
 
     it('should reject tomorrow even just before midnight', () => {
       // Arrange
