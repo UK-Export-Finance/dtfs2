@@ -1,6 +1,6 @@
 const sanitizeUser = (user) => ({
   username: user.username,
-  firstname: user.firstname,
+  firstName: user.firstName,
   lastName: user.lastName,
   email: user.email,
   roles: user.roles,

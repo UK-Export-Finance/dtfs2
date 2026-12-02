@@ -57,7 +57,7 @@ describe('a user', () => {
       it("a user's details can be updated", async () => {
         const updatedUserCredentials = {
           roles: [CHECKER, MAKER],
-          firstname: 'NEW_FIRSTNAME',
+          firstName: 'NEW_FIRSTNAME',
           lastName: 'NEW_LASTNAME',
           'user-status': STATUS.BLOCKED,
         };
@@ -71,7 +71,7 @@ describe('a user', () => {
         expect(body).toEqual(
           expect.objectContaining({
             roles: [CHECKER, MAKER],
-            firstname: 'NEW_FIRSTNAME',
+            firstName: 'NEW_FIRSTNAME',
             lastName: 'NEW_LASTNAME',
             'user-status': STATUS.BLOCKED,
           }),

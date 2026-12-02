@@ -4,7 +4,7 @@ import { CHECKER, MAKER, READ_ONLY } from '../constants/roles';
 
 const makerUser = {
   username: 'MAKER',
-  firstname: 'mock',
+  firstName: 'mock',
   lastName: 'mock',
   email: 'maker@ukexportfinance.gov.uk',
   roles: [MAKER],
@@ -14,7 +14,7 @@ const makerUser = {
 
 const checkerUser = {
   username: 'CHECKER',
-  firstname: 'mock',
+  firstName: 'mock',
   lastName: 'Ker',
   email: 'checker@ukexportfinance.gov.uk',
   roles: [CHECKER],
@@ -24,7 +24,7 @@ const checkerUser = {
 
 const combinedUser = {
   username: 'COMBINED',
-  firstname: 'mock',
+  firstName: 'mock',
   lastName: 'mock',
   email: 'combined@ukexportfinance.gov.uk',
   roles: [MAKER, CHECKER],
@@ -34,7 +34,7 @@ const combinedUser = {
 
 const userWithoutMakerOrCheckerRole = {
   username: 'USER_WITHOUT_MAKER_OR_CHECKER',
-  firstname: 'user without',
+  firstName: 'user without',
   lastName: 'maker or checker',
   email: 'user-without-maker-or-checker@ukexportfinance.gov.uk',
   roles: [READ_ONLY],

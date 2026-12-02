@@ -15,7 +15,7 @@
  *       timezone:
  *         type: string
  *         example: Europe/London
- *       firstname:
+ *       firstName:
  *         type: string
  *         example: Joe
  *       lastName:

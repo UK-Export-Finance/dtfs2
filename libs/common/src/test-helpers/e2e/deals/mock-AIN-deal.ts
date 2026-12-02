@@ -16,7 +16,7 @@ export const MOCK_DEAL_AIN = {
   },
   maker: {
     username: BANK1_MAKER1.username,
-    firstname: 'Joe',
+    firstName: 'Joe',
     lastName: 'Bloggs',
     email: BANK1_MAKER1.email,
   },
@@ -24,7 +24,7 @@ export const MOCK_DEAL_AIN = {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
+      firstName: 'Emilio',
       lastName: 'Largo',
     },
     submissionDate: today.unixMillisecondsString,

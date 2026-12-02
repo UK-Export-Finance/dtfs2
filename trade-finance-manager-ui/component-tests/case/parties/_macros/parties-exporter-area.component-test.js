@@ -17,7 +17,7 @@ describe(page, () => {
       },
       submissionType: 'Automatic Inclusion Notice',
       maker: {
-        firstname: 'John',
+        firstName: 'John',
         lastName: 'Doe',
         email: 'john.doe@exporter.com',
       },

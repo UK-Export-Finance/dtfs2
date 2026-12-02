@@ -10,7 +10,7 @@ const insertTfmUsersAndTeams = async () => {
   const token = await tokenFor({
     username: 're-insert-mocks',
     password: 'AbC!2345',
-    firstname: 'Mock',
+    firstName: 'Mock',
     lastName: 'DataLoader',
     roles: [ADMIN],
     email: 're-insert-mocks-tfm@ukexportfinance.gov.uk',

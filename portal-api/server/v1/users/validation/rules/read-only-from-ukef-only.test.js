@@ -14,7 +14,7 @@ const noError = [];
 const existingUser = {
   'user-status': 'active',
   timezone: 'Europe/London',
-  firstname: 'First',
+  firstName: 'First',
   lastName: 'Last',
   email: 'maker1@ukexportfinance.gov.uk',
   username: 'maker1@ukexportfinance.gov.uk',

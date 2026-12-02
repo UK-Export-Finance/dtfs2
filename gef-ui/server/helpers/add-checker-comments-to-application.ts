@@ -20,7 +20,7 @@ export const addCheckerCommentsToApplication = async (dealId: string, userToken:
       {
         roles: checker.roles,
         userName: checker.username,
-        firstname: checker.firstname,
+        firstName: checker.firstName,
         lastName: checker.lastName,
         email: checker.email,
         createdAt: Date.now(),

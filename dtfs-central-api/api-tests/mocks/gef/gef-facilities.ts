@@ -37,7 +37,7 @@ export const mockFacilities: Facility[] = [
     issueDate: '2021-12-01T12:32:00.000+00:00',
     ukefFacilityId: '1234567890',
     unissuedToIssuedByMaker: {
-      firstname: 'Mister',
+      firstName: 'Mister',
       lastName: 'One',
       _id: '61e567d7db41bd65b00bd47a',
     },
@@ -51,7 +51,7 @@ export const mockFacilities: Facility[] = [
     issueDate: '2021-12-01T12:32:00.000+00:00',
     ukefFacilityId: '321',
     unissuedToIssuedByMaker: {
-      firstname: 'Mister',
+      firstName: 'Mister',
       lastName: 'Two',
       _id: '61e567d7db41bd65b00bd47b',
     },
@@ -73,7 +73,7 @@ export const facilityWithDealId = (dealId: string | ObjectId) => ({
         issueDate: '2021-12-01T12:32:00.000+00:00',
         ukefFacilityId: '1234567890',
         unissuedToIssuedByMaker: {
-          firstname: 'Mister',
+          firstName: 'Mister',
           lastName: 'One',
           _id: '61e567d7db41bd65b00bd47a',
         },

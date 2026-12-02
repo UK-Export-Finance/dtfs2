@@ -30,18 +30,18 @@
     <input type="hidden" name="_csrf" value="{{ csrfToken }}">
 
     {{ govukInput({
-    attributes: {"data-cy": "firstname"},
+    attributes: {"data-cy": "firstName"},
     label: {
       text: "First name",
       classes: "govuk-label--s"
     },
     classes: "govuk-!-width-one-third",
-    id: "firstname",
-    name: "firstname",
-    value: displayedUser.firstname,
-    errorMessage: validationErrors.errorList.firstname and {
-      text: validationErrors.errorList.firstname.text,
-      attributes: { "data-cy": "firstname-error-message" }
+    id: "firstName",
+    name: "firstName",
+    value: displayedUser.firstName,
+    errorMessage: validationErrors.errorList.firstName and {
+      text: validationErrors.errorList.firstName.text,
+      attributes: { "data-cy": "firstName-error-message" }
     }
   }) }}
 

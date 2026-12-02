@@ -20,7 +20,7 @@ const MOCK_DEAL_AIN_SUBMITTED = {
     ukefDealId: '20010739',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
+      firstName: 'Emilio',
       lastName: 'Largo',
     },
     submissionDate: '1606900616651',

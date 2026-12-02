@@ -24,7 +24,7 @@ const deal = {
       emails: ['maker@ukexportfinance.gov.uk', 'checker@ukexportfinance.gov.uk'],
     },
     lastLogin: now,
-    firstname: 'Hugo',
+    firstName: 'Hugo',
     lastName: 'Drax',
     email: 'maker@ukexportfinance.gov.uk',
     timezone: 'Europe/London',

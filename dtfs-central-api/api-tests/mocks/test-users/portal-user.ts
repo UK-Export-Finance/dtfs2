@@ -4,7 +4,7 @@ import { MOCK_BANKS } from '../banks';
 
 export const aPortalUser = (): PortalUser => ({
   _id: new ObjectId(),
-  firstname: 'Test',
+  firstName: 'Test',
   lastName: 'User',
   username: 'test-user',
   email: 'user@test.com',

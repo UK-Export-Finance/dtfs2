@@ -92,7 +92,7 @@ describe('controllers/application-submission', () => {
             {
               roles: [MAKER],
               userName: 'maker',
-              firstname: 'Bob',
+              firstName: 'Bob',
               lastName: 'Smith',
               email: MOCK_EMAIL,
               createdAt: expect.any(Number),

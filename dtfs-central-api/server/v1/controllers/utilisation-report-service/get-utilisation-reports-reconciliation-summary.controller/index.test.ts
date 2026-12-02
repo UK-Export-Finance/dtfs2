@@ -164,13 +164,13 @@ describe('getReconciliationSummary', () => {
 
       const mockUploadedByUser: UploadedByUserDetails = {
         id: '5ce819935e539c343f141ece',
-        firstname: 'Test',
+        firstName: 'Test',
         lastName: 'User',
       };
 
       const mockGetUserByIdResponse = {
         _id: new ObjectId(mockUploadedByUser.id),
-        firstname: mockUploadedByUser.firstname,
+        firstName: mockUploadedByUser.firstName,
         lastName: mockUploadedByUser.lastName,
       } as PortalUser;
 

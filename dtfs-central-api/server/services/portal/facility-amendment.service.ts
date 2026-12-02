@@ -96,7 +96,7 @@ export class PortalFacilityAmendmentService {
       eligibilityCriteria: { version, criteria: updatedCriteria },
       createdBy: {
         username: user.username,
-        name: `${user.firstname} ${user.lastName}`,
+        name: `${user.firstName} ${user.lastName}`,
         email: user.email,
       },
       tfm: {},

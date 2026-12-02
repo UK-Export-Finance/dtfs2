@@ -13,7 +13,7 @@ describe('updatePortalDealFromMIAtoMIN()', () => {
       id: '1',
       name: 'bank',
     },
-    firstname: 'bob',
+    firstName: 'bob',
     lastName: 'bob',
   };
 

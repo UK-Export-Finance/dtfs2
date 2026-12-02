@@ -59,7 +59,7 @@ describe('controllers - facility amendment', () => {
         eligibilityCriteria: { version: 1, criteria: [] },
         createdBy: {
           username: user.username,
-          name: user.firstname,
+          name: user.firstName,
           email: user.email,
         },
         tfm: {},

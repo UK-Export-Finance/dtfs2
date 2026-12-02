@@ -3,10 +3,10 @@ const CONSTANTS = require('../../../constants');
 const bssEmailVariables = (deal, facilityLists) => {
   const { ukefDealId, name, submissionType, maker, exporter } = deal;
 
-  const { firstname, lastName } = maker;
+  const { firstName, lastName } = maker;
 
   const emailVariables = {
-    firstname,
+    firstName,
     lastName,
     exporterName: exporter.companyName,
     name,

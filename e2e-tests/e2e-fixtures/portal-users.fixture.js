@@ -5,7 +5,7 @@ const USER_WITH_INJECTION = {
   username: '{ "$gt": "" }',
   email: '{ "$gt": "" }',
   password: 'TestPassword123!',
-  firstname: 'test',
+  firstName: 'test',
   lastName: 'injection',
   bank: {
     id: '9',

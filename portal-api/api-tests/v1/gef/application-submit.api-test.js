@@ -59,7 +59,7 @@ describe('submissionPortalActivity()', () => {
 
     // get author object from checker from db
     const author = {
-      firstName: checker1.firstname,
+      firstName: checker1.firstName,
       lastName: checker1.lastName,
       _id: checker1._id,
     };
@@ -147,12 +147,12 @@ describe('submissionPortalActivity()', () => {
 
     // checker object - checks matches test checker
     const checkerInObject = {
-      firstname: checker1.firstname,
+      firstName: checker1.firstName,
       lastName: checker1.lastName,
       _id: JSON.stringify(checker1._id),
     };
 
-    expect(portalActivityObject.checker.firstname).toEqual(checkerInObject.firstname);
+    expect(portalActivityObject.checker.firstName).toEqual(checkerInObject.firstName);
     expect(portalActivityObject.checker.lastName).toEqual(checkerInObject.lastName);
     expect(JSON.stringify(portalActivityObject.checker._id)).toEqual(checkerInObject._id);
 

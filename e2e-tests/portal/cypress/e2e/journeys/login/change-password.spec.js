@@ -14,7 +14,7 @@ context('Admin user creates a new user; the new user sets their password and the
     username: 'email@example.com',
     email: 'email@example.com',
     password: 'AbC!2345',
-    firstname: 'first',
+    firstName: 'first',
     lastName: 'last',
     bank: UKEF_BANK_1,
     roles: [MAKER],
@@ -40,7 +40,7 @@ context('Admin user creates a new user; the new user sets their password and the
       });
 
       cy.keyboardInput(createUser.username(), userToCreate.username);
-      cy.keyboardInput(createUser.firstname(), userToCreate.firstname);
+      cy.keyboardInput(createUser.firstName(), userToCreate.firstName);
       cy.keyboardInput(createUser.lastName(), userToCreate.lastName);
       createUser.bank().select(userToCreate.bank.id);
 

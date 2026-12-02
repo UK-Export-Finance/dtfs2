@@ -72,7 +72,7 @@ describe('submissionPortalActivity()', () => {
 
     // get author object from checker from db
     const author = {
-      firstName: checker.firstname,
+      firstName: checker.firstName,
       lastName: checker.lastName,
       _id: checker._id,
     };
@@ -95,7 +95,7 @@ describe('facilityChangePortalActivity()', () => {
     MOCK_APPLICATION_FACILITIES.checkerId = checker._id;
 
     const makerToInsert = {
-      firstname: maker.firstname,
+      firstName: maker.firstName,
       lastName: maker.lastName,
       _id: maker._id,
       email: maker.email,
@@ -132,18 +132,18 @@ describe('facilityChangePortalActivity()', () => {
 
     // checker object - checks matches test checker
     const checkerInObject = {
-      firstname: checker.firstname,
+      firstName: checker.firstName,
       lastName: checker.lastName,
       _id: JSON.stringify(checker._id),
     };
 
-    expect(portalActivityObject.checker.firstname).toEqual(checkerInObject.firstname);
+    expect(portalActivityObject.checker.firstName).toEqual(checkerInObject.firstName);
     expect(portalActivityObject.checker.lastName).toEqual(checkerInObject.lastName);
     expect(JSON.stringify(portalActivityObject.checker._id)).toEqual(checkerInObject._id);
 
     // maker object matches the unissuedToIssuedByMaker
     const makerInObject = {
-      firstname: mockFacilityOne[0].unissuedToIssuedByMaker.firstname,
+      firstName: mockFacilityOne[0].unissuedToIssuedByMaker.firstName,
       lastName: mockFacilityOne[0].unissuedToIssuedByMaker.lastName,
       _id: mockFacilityOne[0].unissuedToIssuedByMaker._id,
     };
@@ -169,7 +169,7 @@ describe('facilityChangePortalActivity()', () => {
     MOCK_APPLICATION_FACILITIES.checkerId = checker._id;
 
     const makerToInsert = {
-      firstname: maker.firstname,
+      firstName: maker.firstName,
       lastName: maker.lastName,
       _id: maker._id,
       email: maker.email,
@@ -202,7 +202,7 @@ describe('getUserInfo()', () => {
     const returnedUser = await getUserInfo(checker._id);
 
     const expectedUserObject = {
-      firstname: checker.firstname,
+      firstName: checker.firstName,
       lastName: checker.lastName,
       _id: checker._id,
     };
@@ -214,7 +214,7 @@ describe('getUserInfo()', () => {
 describe('portalActivityGenerator()', () => {
   const applicationType = 'Manual Inclusion Application submitted to UKEF';
   const user = {
-    firstname: 'tester',
+    firstName: 'tester',
     lastName: 'testing',
     _id: 12345,
   };

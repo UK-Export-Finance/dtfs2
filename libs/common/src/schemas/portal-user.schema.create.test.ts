@@ -15,7 +15,7 @@ describe('PORTAL_USER', () => {
           type: 'string',
         },
         {
-          parameterPath: 'firstname',
+          parameterPath: 'firstName',
           type: 'string',
         },
         {
@@ -73,7 +73,7 @@ describe('PORTAL_USER', () => {
 function aValidPayload(): z.infer<typeof CREATE> {
   return {
     username: 'maker-1',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'One',
     email: 'one@ukexportfinance.gov.uk',
     timezone: 'Europe/London',

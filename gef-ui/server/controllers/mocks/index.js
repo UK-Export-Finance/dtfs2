@@ -139,7 +139,7 @@ const MockApplicationResponseSubmitted = () => {
 const MockUserResponse = () => ({
   username: 'maker',
   bank: { id: 'BANKID' },
-  firstname: 'Joe',
+  firstName: 'Joe',
   lastName: 'Bloggs',
   timezone: 'Europe/London',
 });
@@ -147,7 +147,7 @@ const MockUserResponse = () => ({
 const MockUserResponseChecker = () => ({
   username: 'checker',
   bank: { id: 'BANKID' },
-  firstname: 'Joe',
+  firstName: 'Joe',
   lastName: 'Bloggs',
   timezone: 'Europe/London',
 });
@@ -282,7 +282,7 @@ const MockSubmissionRequest = () => ({
     userToken: '',
     user: {
       username: 'maker',
-      firstname: 'Bob',
+      firstName: 'Bob',
       lastName: 'Smith',
       email: MOCK_EMAIL,
       bank: { id: 'BANKID' },
@@ -312,7 +312,7 @@ const MockRequestUnissued = () => {
       bank: { id: 'BANKID' },
       roles: [MAKER],
       _id: '12345',
-      firstname: 'Test',
+      firstName: 'Test',
       lastName: 'Test',
     },
     userToken: 'TEST',
@@ -337,7 +337,7 @@ const MockRequestIssuedToUnissued = () => {
       bank: { id: 'BANKID' },
       roles: [MAKER],
       _id: '12345',
-      firstname: 'Test',
+      firstName: 'Test',
       lastName: 'Test',
     },
     userToken: 'TEST',

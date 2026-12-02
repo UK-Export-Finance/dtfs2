@@ -199,7 +199,7 @@ describe('postReturnAmendmentToMaker', () => {
           {
             roles: mockUser.roles,
             userName: mockUser.username,
-            firstname: mockUser.firstname,
+            firstName: mockUser.firstName,
             lastName: mockUser.lastName,
             email: mockUser.email,
             createdAt: expect.any(Number) as number,
@@ -241,8 +241,8 @@ describe('postReturnAmendmentToMaker', () => {
           newCoverEndDate: '-',
           newFacilityEndDate: '-',
           newFacilityValue: '-',
-          makersName: `${mockDeal.maker.firstname} ${mockDeal.maker.lastName}`,
-          checkersName: `${mockUser.firstname} ${mockUser.lastName}`,
+          makersName: `${mockDeal.maker.firstName} ${mockDeal.maker.lastName}`,
+          checkersName: `${mockUser.firstName} ${mockUser.lastName}`,
           checkersEmail: mockUser.email,
         },
       });

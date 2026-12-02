@@ -19,7 +19,7 @@ const params = {
       emails: [chance.email()],
     },
     maker: {
-      firstname: chance.first(),
+      firstName: chance.first(),
       lastName: chance.last(),
       email: chance.email(),
     },
@@ -55,7 +55,7 @@ describe(`${page} when deal is BSS`, () => {
   });
 
   it('should render contact name', () => {
-    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstname} ${params.deal.maker.lastName}`);
+    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstName} ${params.deal.maker.lastName}`);
   });
 
   it('should render email', () => {
@@ -102,7 +102,7 @@ describe(`${page} when deal is GEF`, () => {
   });
 
   it('should render contact name', () => {
-    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstname} ${params.deal.maker.lastName}`);
+    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstName} ${params.deal.maker.lastName}`);
   });
 
   it('should render email', () => {
@@ -153,7 +153,7 @@ describe(`${page} when deal is NDB`, () => {
   });
 
   it('should render contact name', () => {
-    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstname} ${params.deal.maker.lastName}`);
+    wrapper.expectText('[data-cy="contact-name"]').toRead(`${params.deal.maker.firstName} ${params.deal.maker.lastName}`);
   });
 
   it('should render email', () => {

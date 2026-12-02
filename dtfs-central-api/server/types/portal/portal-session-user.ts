@@ -5,7 +5,7 @@ export type PortalSessionUser = Prettify<
   Pick<
     PortalUser,
     | 'username'
-    | 'firstname'
+    | 'firstName'
     | 'lastName'
     | 'email'
     | 'roles'

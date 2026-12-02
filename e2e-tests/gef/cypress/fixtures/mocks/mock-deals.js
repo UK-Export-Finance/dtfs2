@@ -173,7 +173,7 @@ const commonApplicationDetails = {
   checkerCanSubmit: false,
   maker: {
     username: BANK1_MAKER1.username,
-    firstname: chance.first(),
+    firstName: chance.first(),
     lastName: chance.last(),
     email: BANK1_MAKER1.email,
     roles: [],
@@ -185,7 +185,7 @@ const commonApplicationDetails = {
   },
   checker: {
     username: BANK1_CHECKER1.username,
-    firstname: chance.first(),
+    firstName: chance.first(),
     lastName: chance.last(),
     email: BANK1_CHECKER1.email,
     roles: ['maker'],

@@ -132,7 +132,7 @@ const mapComments = (v1Comments, v2Users) => {
       email: user.email,
       roles: user.roles,
       userName: user.username,
-      firstname: user.firstname,
+      firstName: user.firstName,
       lastName: user.lastName,
       comment: v1Comment.comment,
     };

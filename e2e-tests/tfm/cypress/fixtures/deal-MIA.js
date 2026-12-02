@@ -15,14 +15,14 @@ const MOCK_DEAL = {
   },
   maker: {
     username: 'JOE',
-    firstname: 'Joe',
+    firstName: 'Joe',
     lastName: 'Bloggs',
   },
   details: {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
+      firstName: 'Emilio',
       lastName: 'Largo',
     },
     submissionDate: '1606900616651',

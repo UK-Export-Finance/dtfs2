@@ -2,12 +2,12 @@
 {% extends "index.njk" %}
 
 {% block pageTitle -%}
-  Profile for {{ user.firstname }} {{ user.lastName }}
+  Profile for {{ user.firstName }} {{ user.lastName }}
 {%- endblock %}
 
 {% block content %}
 
-  <h1 class="govuk-heading-l">Logged in as {{ user.firstname }} {{ user.lastName }}</h1>
+  <h1 class="govuk-heading-l">Logged in as {{ user.firstName }} {{ user.lastName }}</h1>
 
   <h2 class="govuk-heading-m">Account information</h2>
 
@@ -16,7 +16,7 @@
       <p class="govuk-body">First name:</p>
     </div>
     <div class="govuk-grid-column-one-quarter">
-       <p class="govuk-body" data-cy="user-firstname">{{ user.firstname }} </p>
+       <p class="govuk-body" data-cy="user-firstName">{{ user.firstName }} </p>
     </div>
   </div>
 

@@ -6,7 +6,7 @@ export const aPortalUser = (): PortalUser => ({
   _id: new ObjectId(),
   username: 'Test user',
   email: 'test-user@test.com',
-  firstname: 'Test',
+  firstName: 'Test',
   lastName: 'User',
   roles: [],
   bank: aBank(),

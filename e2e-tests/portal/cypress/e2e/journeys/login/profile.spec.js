@@ -16,7 +16,7 @@ describe('User profile page', () => {
     });
 
     it('should display the correct user profile information', () => {
-      cy.assertText(userProfile.firstname(), BANK1_MAKER1.firstname);
+      cy.assertText(userProfile.firstName(), BANK1_MAKER1.firstName);
       cy.assertText(userProfile.lastName(), BANK1_MAKER1.lastName);
       cy.assertText(userProfile.email(), BANK1_MAKER1.email);
       cy.assertText(userProfile.roles(), BANK1_MAKER1.roles.join(', '));
@@ -36,7 +36,7 @@ describe('User profile page', () => {
     });
 
     it('should display the correct user profile information', () => {
-      cy.assertText(userProfile.firstname(), ADMIN.firstname);
+      cy.assertText(userProfile.firstName(), ADMIN.firstName);
       cy.assertText(userProfile.lastName(), ADMIN.lastName);
       cy.assertText(userProfile.email(), ADMIN.email);
       userProfile.roles().should('contain', ADMIN.roles[0]);
@@ -56,7 +56,7 @@ describe('User profile page', () => {
     });
 
     it('should display the correct user profile information', () => {
-      cy.assertText(userProfile.firstname(), BANK1_CHECKER1.firstname);
+      cy.assertText(userProfile.firstName(), BANK1_CHECKER1.firstName);
       cy.assertText(userProfile.lastName(), BANK1_CHECKER1.lastName);
       cy.assertText(userProfile.email(), BANK1_CHECKER1.email);
       cy.assertText(userProfile.roles(), BANK1_CHECKER1.roles.join(', '));
@@ -76,7 +76,7 @@ describe('User profile page', () => {
     });
 
     it('should display the correct user profile information', () => {
-      cy.assertText(userProfile.firstname(), BANK1_PAYMENT_REPORT_OFFICER1.firstname);
+      cy.assertText(userProfile.firstName(), BANK1_PAYMENT_REPORT_OFFICER1.firstName);
       cy.assertText(userProfile.lastName(), BANK1_PAYMENT_REPORT_OFFICER1.lastName);
       cy.assertText(userProfile.email(), BANK1_PAYMENT_REPORT_OFFICER1.email);
       cy.assertText(userProfile.roles(), BANK1_PAYMENT_REPORT_OFFICER1.roles.join(', '));

@@ -1383,7 +1383,7 @@ describe('displayTaskComments()', () => {
         {
           roles: [ROLES.MAKER],
           userName: 'maker1@ukexportfinance.gov.uk',
-          firstname: 'First',
+          firstName: 'First',
           lastName: 'Last',
           email: 'maker1@ukexportfinance.gov.uk',
           createdAt: 1744014786955,

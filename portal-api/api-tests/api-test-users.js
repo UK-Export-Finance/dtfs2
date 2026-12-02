@@ -44,7 +44,7 @@ const testUsers = [
   {
     username: 'testbank2-maker-1@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'One',
     email: 'testbank2-maker-1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -55,7 +55,7 @@ const testUsers = [
   {
     username: 'testbank2-maker-2@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Two',
     email: 'testbank2-maker-2@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -66,7 +66,7 @@ const testUsers = [
   {
     username: 'testbank2-payment-report-officer@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Three',
     email: 'testbank2-payment-report-officer@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -77,7 +77,7 @@ const testUsers = [
   {
     username: 'testbank1-maker-1@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Three',
     email: 'testbank1-maker-1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -88,7 +88,7 @@ const testUsers = [
   {
     username: 'testbank1-maker-2@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Four',
     email: 'testbank1-maker-2@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -99,7 +99,7 @@ const testUsers = [
   {
     username: 'testbank1-checker-1@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Five',
     email: 'testbank1-checker-1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -110,7 +110,7 @@ const testUsers = [
   {
     username: 'testbank1-read-only@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Read Only',
+    firstName: 'Read Only',
     lastName: 'testbank1',
     email: 'testbank1-read-only@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -121,7 +121,7 @@ const testUsers = [
   {
     username: 'testbank1-admin@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Admin',
+    firstName: 'Admin',
     lastName: 'testbank1',
     email: 'testbank1-admin@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -132,7 +132,7 @@ const testUsers = [
   {
     username: 'testbank1-payment-officer@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Payton',
+    firstName: 'Payton',
     lastName: 'Archer',
     email: 'testbank1-payment-officer@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -143,7 +143,7 @@ const testUsers = [
   {
     username: 'Ukef-maker-1@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Six',
     email: 'Ukef-maker-1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -154,7 +154,7 @@ const testUsers = [
   {
     username: 'ukef-payment-report-officer@ukexportfinance.gov.uk',
     password: 'AbC!2345',
-    firstname: 'Payton',
+    firstName: 'Payton',
     lastName: 'Archer',
     email: 'ukef-payment-report-officer@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -165,7 +165,7 @@ const testUsers = [
   {
     username: 'any-bank-super-user@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Seven',
     email: 'any-bank-super-user@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -176,7 +176,7 @@ const testUsers = [
   {
     username: 'testbank1-maker-checker-1@ukexportfinance.gov.uk',
     password: 'P@ssword1234',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Nine',
     email: 'testbank1-maker-checker-1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -188,7 +188,7 @@ const testUsers = [
   {
     username: 'ukef-maker@ukexportfinance.gov.uk',
     password: 'AbC!2345',
-    firstname: 'First',
+    firstName: 'First',
     lastName: 'Last',
     email: 'ukef-maker@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -199,7 +199,7 @@ const testUsers = [
   {
     username: 'ukef-checker-tfm@ukexportfinance.gov.uk',
     password: 'AbC!2345',
-    firstname: 'Mister',
+    firstName: 'Mister',
     lastName: 'Checker',
     email: 'ukef-checker-tfm@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
@@ -246,7 +246,7 @@ const finder = () => {
 const apiTestUser = {
   username: 'api-tester@ukexportfinance.gov.uk',
   password: 'P@ssword1234',
-  firstname: 'API',
+  firstName: 'API',
   lastName: 'Test User',
   email: 'api-tester@ukexportfinance.gov.uk',
   timezone: 'Europe/London',

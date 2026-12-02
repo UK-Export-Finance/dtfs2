@@ -70,7 +70,7 @@ module.exports = [
     comments: [
       {
         user: {
-          firstname: 'bob',
+          firstName: 'bob',
           lastName: 'builder',
         },
         timestamp: '2020 07 01 11:12:08:194 +0100',
@@ -98,7 +98,7 @@ module.exports = [
     comments: [
       {
         user: {
-          firstname: 'bob',
+          firstName: 'bob',
           lastName: 'builder',
         },
         timestamp: '2020 07 01 11:12:08:194 +0100',
@@ -139,7 +139,7 @@ module.exports = [
     comments: [
       {
         user: {
-          firstname: 'bob',
+          firstName: 'bob',
           lastName: 'builder',
         },
         timestamp: '2020 07 01 11:12:08:194 +0100',
@@ -163,7 +163,7 @@ module.exports = [
     comments: [
       {
         user: {
-          firstname: 'bob',
+          firstName: 'bob',
           lastName: 'builder',
         },
         timestamp: '2020 07 01 11:12:08:194 +0100',
@@ -187,7 +187,7 @@ module.exports = [
     comments: [
       {
         user: {
-          firstname: 'bob',
+          firstName: 'bob',
           lastName: 'builder',
         },
         timestamp: '2020 07 01 11:12:08:194 +0100',

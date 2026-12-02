@@ -7,12 +7,12 @@ const { generateMandatoryCriteriaString } = require('../../helpers/generate-mand
 const gefEmailVariables = async (deal, facilityLists) => {
   const { submissionType, maker, exporter, bankInternalRefName, additionalRefName, ukefDealId } = deal;
 
-  const { firstname, lastName } = maker;
+  const { firstName, lastName } = maker;
   const mandatoryCriteria = await generateMandatoryCriteriaString(deal.mandatoryVersionId);
   const eligibilityCriteria = generateEligibilityCriteriaString(deal.eligibility.criteria);
   const emailVariables = {
     submissionType,
-    firstname,
+    firstName,
     lastName,
     exporterName: exporter.companyName,
     ukefDealId,

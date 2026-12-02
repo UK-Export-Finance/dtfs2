@@ -134,7 +134,7 @@ const commonApplicationDetails = {
   facilities: { status: DEAL_STATUS.COMPLETED, items: [] },
   maker: {
     username: BANK1_MAKER1.username,
-    firstname: chance.first(),
+    firstName: chance.first(),
     lastName: chance.last(),
     email: BANK1_MAKER1.email,
     roles: [],

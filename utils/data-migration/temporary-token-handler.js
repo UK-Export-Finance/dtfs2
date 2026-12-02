@@ -18,7 +18,7 @@ let migrationUserId;
 const migrationUserFields = {
   username: 'data-migration',
   password: 'AbC!2345',
-  firstname: 'V1 Migration',
+  firstName: 'V1 Migration',
   lastName: 'DataLoader',
   email: 'data-migration',
   roles: [MAKER, ADMIN],

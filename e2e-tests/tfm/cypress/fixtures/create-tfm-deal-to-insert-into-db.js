@@ -59,7 +59,7 @@ const createTfmDealToInsertIntoDb = (ukefDealId, companyName, dealObjectId) => (
     details: {
       bank: 'Mock bank',
       checker: {
-        firstname: 'Emilio',
+        firstName: 'Emilio',
         lastName: 'Largo',
         username: 'CHECKER',
       },
@@ -190,7 +190,7 @@ const createTfmDealToInsertIntoDb = (ukefDealId, companyName, dealObjectId) => (
         partyUrn: '00318345',
       },
       email: 'maker1@ukexportfinance.gov.uk',
-      firstname: 'First',
+      firstName: 'First',
       lastLogin: 1707232702188,
       roles: ['maker'],
       lastName: 'Last',

@@ -31,11 +31,11 @@ const updateChangedToIssued = async ({ facilities, auditDetails }) => {
 const getUserInfo = async (userId) => {
   if (ObjectId.isValid(userId)) {
     const userCollection = await db.getCollection(MONGO_DB_COLLECTIONS.USERS);
-    const { firstname, lastName = '' } = userId ? await userCollection.findOne({ _id: { $eq: new ObjectId(userId) } }) : {};
+    const { firstName, lastName = '' } = userId ? await userCollection.findOne({ _id: { $eq: new ObjectId(userId) } }) : {};
 
     // creates user object which can be used
     const user = {
-      firstname,
+      firstName,
       lastName,
       _id: userId,
     };
@@ -50,7 +50,7 @@ const portalActivityGenerator = (activityParams) => {
   const { type, user, activityType, activityText, activityHTML, facility, maker, checker } = activityParams;
 
   const userToAdd = {
-    firstName: user.firstname,
+    firstName: user.firstName,
     lastName: user.lastName,
     _id: user._id,
   };

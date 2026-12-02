@@ -50,7 +50,7 @@ export const aDeal = (ukefDealId: string, dealId: ObjectId, portalUserId: Object
       ],
       isVisibleInTfmUtilisationReports: true,
     },
-    firstname: 'Maker',
+    firstName: 'Maker',
     lastName: 'Maker',
     email: 'maker1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',

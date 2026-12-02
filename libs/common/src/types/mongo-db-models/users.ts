@@ -16,7 +16,7 @@ export type PortalUser = Prettify<
     'user-status': string;
     disabled?: boolean;
     timezone: string;
-    firstname: string;
+    firstName: string;
     lastName: string;
     roles: PortalRole[];
     email: string;

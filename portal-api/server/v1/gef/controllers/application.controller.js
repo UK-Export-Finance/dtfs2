@@ -224,7 +224,7 @@ const sendStatusUpdateEmail = async (user, existingApplication, status) => {
   const { maker, status: previousStatus, bankInternalRefName, exporter } = existingApplication;
 
   // get maker user details
-  const { firstname: firstName = '', lastName = '' } = maker;
+  const { firstName: firstName = '', lastName = '' } = maker;
 
   // get exporter name
   const { companyName = '' } = exporter;
@@ -238,7 +238,7 @@ const sendStatusUpdateEmail = async (user, existingApplication, status) => {
       bankInternalRefName,
       currentStatus: status,
       previousStatus,
-      updatedByName: `${user.firstname} ${user.lastName}`,
+      updatedByName: `${user.firstName} ${user.lastName}`,
       updatedByEmail: user.email,
     });
   });

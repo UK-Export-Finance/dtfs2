@@ -205,7 +205,7 @@ describe('postChangeUnissuedFacility()', () => {
 
   const maker = {
     _id: '12345',
-    firstname: 'Test',
+    firstName: 'Test',
     lastName: 'Test',
   };
 
@@ -672,7 +672,7 @@ describe('postChangeUnissuedFacilityPreview()', () => {
 
   const maker = {
     _id: '12345',
-    firstname: 'Test',
+    firstName: 'Test',
     lastName: 'Test',
   };
 

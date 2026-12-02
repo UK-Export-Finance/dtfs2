@@ -46,7 +46,7 @@ const MOCK_DEAL_ACBS = {
       {
         roles: ['maker'],
         userName: 'maker1@ukexportfinance.gov.uk',
-        firstname: 'First',
+        firstName: 'First',
         lastName: 'Last',
         email: 'maker1@ukexportfinance.gov.uk',
         createdAt: 1722528769349,
@@ -256,7 +256,7 @@ const MOCK_DEAL_ACBS = {
       },
       disabled: null,
       email: 'maker1@ukexportfinance.gov.uk',
-      firstname: 'First',
+      firstName: 'First',
       isTrusted: true,
       roles: ['maker'],
       lastName: 'Last',

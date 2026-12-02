@@ -32,7 +32,7 @@ module.exports = {
         emails: ['checker@ukexportfinance.gov.uk'],
       },
       lastLogin: '1626971784058',
-      firstname: 'Hugo',
+      firstName: 'Hugo',
       lastName: 'Drax',
       email: BANK1_MAKER1.email,
       timezone: 'Europe/London',

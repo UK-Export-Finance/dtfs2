@@ -217,7 +217,7 @@ describe('PUT /v1/deals/:id/status - status changes to `Submitted`', () => {
         email: testbank1Checker.email,
         username: testbank1Checker.username,
         roles: testbank1Checker.roles,
-        firstname: testbank1Checker.firstname,
+        firstName: testbank1Checker.firstName,
         lastName: testbank1Checker.lastName,
         timezone: testbank1Checker.timezone,
         lastLogin: expect.any(String),

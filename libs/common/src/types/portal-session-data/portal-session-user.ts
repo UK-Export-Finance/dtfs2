@@ -8,7 +8,7 @@ import { PortalSessionBank } from './portal-session-bank';
 export type PortalSessionUser = {
   _id: string;
   username: string;
-  firstname: string;
+  firstName: string;
   lastName: string;
   email: string;
   roles: Role[];

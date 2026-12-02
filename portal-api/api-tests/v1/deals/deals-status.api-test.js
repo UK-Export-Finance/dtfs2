@@ -238,7 +238,7 @@ describe('/v1/deals/:id/status', () => {
           lastLogin: expect.any(String),
           username: testbank1Maker.username,
           email: testbank1Maker.email,
-          firstname: testbank1Maker.firstname,
+          firstName: testbank1Maker.firstName,
           lastName: testbank1Maker.lastName,
           timezone: 'Europe/London',
           'user-status': STATUS.ACTIVE,

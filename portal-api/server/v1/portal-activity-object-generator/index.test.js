@@ -4,7 +4,7 @@ const portalActivityGenerator = require('.');
 describe('portalActivityGenerator()', () => {
   const applicationType = 'Manual Inclusion Application submitted to UKEF';
   const user = {
-    firstname: 'tester',
+    firstName: 'tester',
     lastName: 'testing',
     _id: 12345,
   };
@@ -15,12 +15,12 @@ describe('portalActivityGenerator()', () => {
     ukefFacilityId: 123456,
   };
   const maker = {
-    firstname: 'Joe',
+    firstName: 'Joe',
     lastName: 'Bloggs',
     id: '12345',
   };
   const checker = {
-    firstname: 'Bob',
+    firstName: 'Bob',
     lastName: 'Smith',
     id: '4567',
   };

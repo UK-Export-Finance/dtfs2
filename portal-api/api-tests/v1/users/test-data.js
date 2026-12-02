@@ -4,7 +4,7 @@ module.exports = {
   noBankNoRole: {
     username: 'noBankNoRole@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'One',
     email: 'noBankNoRole@ukexportfinance.gov.uk',
     roles: [],
@@ -13,7 +13,7 @@ module.exports = {
   testBank1Maker1: {
     username: 'testBank1Maker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Two',
     email: 'testBank1Maker1@ukexportfinance.gov.uk',
     roles: [MAKER],
@@ -27,7 +27,7 @@ module.exports = {
   testBank1Maker2: {
     username: 'testBank1Maker2@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Two',
     email: 'testBank1Maker2@ukexportfinance.gov.uk',
     roles: [MAKER],
@@ -41,7 +41,7 @@ module.exports = {
   testBank1Checker1: {
     username: 'testBank1Checker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Three',
     email: 'testBank1Checker1@ukexportfinance.gov.uk',
     roles: [CHECKER],
@@ -55,7 +55,7 @@ module.exports = {
   testBank1MakerChecker1: {
     username: 'testBank1MakerChecker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Four',
     email: 'testBank1MakerChecker1@ukexportfinance.gov.uk',
     roles: [MAKER, CHECKER],
@@ -69,7 +69,7 @@ module.exports = {
   testBank1Reader1: {
     username: 'testBank1Reader1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Five',
     email: 'testBank1Reader1@ukexportfinance.gov.uk',
     roles: ['reader'],
@@ -83,7 +83,7 @@ module.exports = {
   testBank2Maker1: {
     username: 'testBank2Maker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Six',
     email: 'testBank2Maker1@ukexportfinance.gov.uk',
     roles: [MAKER],
@@ -96,7 +96,7 @@ module.exports = {
   testBank2Checker1: {
     username: 'testBank2Checker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Seven',
     email: 'testBank2Checker1@ukexportfinance.gov.uk',
     roles: [CHECKER],
@@ -109,7 +109,7 @@ module.exports = {
   testBank2MakerChecker1: {
     username: 'testBank2MakerChecker1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Eight',
     email: 'testBank2MakerChecker1@ukexportfinance.gov.uk',
     roles: [MAKER, CHECKER],
@@ -122,7 +122,7 @@ module.exports = {
   testBank2Reader1: {
     username: 'testBank2Reader1@ukexportfinance.gov.uk',
     password: '1!aB5678',
-    firstname: 'Miss',
+    firstName: 'Miss',
     lastName: 'Nine',
     email: 'testBank2Reader1@ukexportfinance.gov.uk',
     roles: ['reader'],

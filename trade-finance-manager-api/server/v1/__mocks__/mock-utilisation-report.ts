@@ -23,7 +23,7 @@ export const MOCK_UTILISATION_REPORT: UtilisationReportResponseBody = {
   status: PENDING_RECONCILIATION,
   uploadedByUser: {
     id: '5099803df3f4948bd2f98391',
-    firstname: 'Test',
+    firstName: 'Test',
     lastName: 'User',
   },
 };

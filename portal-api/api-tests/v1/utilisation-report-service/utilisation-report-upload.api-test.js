@@ -27,7 +27,7 @@ describe('/v1/utilisation-reports', () => {
   const uploadingUser = {
     username: 'payment-report-officer',
     password: 'AbC!2345',
-    firstname: 'Payton',
+    firstName: 'Payton',
     lastName: 'Archer',
     email: 'payment-officer1@ukexportfinance.gov.uk',
     timezone: 'Europe/London',

@@ -2,7 +2,7 @@ const { getReportAndUserDetails } = require('./utilisation-report-details');
 
 describe('utilisation-report-details', () => {
   const user = {
-    firstname: 'John',
+    firstName: 'John',
     lastName: 'Smith',
   };
   const morningReport = {

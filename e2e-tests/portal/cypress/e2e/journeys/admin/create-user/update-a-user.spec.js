@@ -11,7 +11,7 @@ context('Admin user updates an existing user', () => {
     username: 'email@example.com',
     email: 'email@example.com',
     password: 'AbC!2345',
-    firstname: 'first',
+    firstName: 'first',
     lastName: 'last',
     bank: UKEF_BANK_1,
     roles: [MAKER],
@@ -42,7 +42,7 @@ context('Admin user updates an existing user', () => {
 
     // Fill in details
     cy.keyboardInput(createUser.username(), userToUpdate.username);
-    cy.keyboardInput(createUser.firstname(), userToUpdate.firstname);
+    cy.keyboardInput(createUser.firstName(), userToUpdate.firstName);
     cy.keyboardInput(createUser.lastName(), userToUpdate.lastName);
 
     userToUpdate.roles.forEach((role) => {
@@ -111,7 +111,7 @@ context('Admin user updates an existing user', () => {
 
     openPageToEdit(userToUpdate);
 
-    cy.keyboardInput(editUser.firstname(), `{selectAll}{backspace}${newFirstName}`);
+    cy.keyboardInput(editUser.firstName(), `{selectAll}{backspace}${newFirstName}`);
     cy.keyboardInput(editUser.lastName(), `{selectAll}{backspace}${newLastName}`);
 
     // switch off all of the users roles
@@ -123,7 +123,7 @@ context('Admin user updates an existing user', () => {
 
     openPageToEdit(userToUpdate);
 
-    editUser.firstname().should('have.value', newFirstName);
+    editUser.firstName().should('have.value', newFirstName);
     editUser.lastName().should('have.value', newLastName);
     userToUpdate.roles.forEach((role) => {
       editUser.role(role).should('not.be.checked');
@@ -167,7 +167,7 @@ context('Admin user updates an existing user', () => {
 
     // Create a new UKEF user
     cy.keyboardInput(createUser.username(), ukefEmailUser.username);
-    cy.keyboardInput(createUser.firstname(), ukefEmailUser.firstname);
+    cy.keyboardInput(createUser.firstName(), ukefEmailUser.firstName);
     cy.keyboardInput(createUser.lastName(), ukefEmailUser.lastName);
 
     userToUpdate.roles.forEach((role) => {

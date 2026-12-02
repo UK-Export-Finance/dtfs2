@@ -7,7 +7,7 @@ const render = pageRenderer(page);
 
 describe(page, () => {
   const user = {
-    firstname: 'John',
+    firstName: 'John',
     lastName: 'Smith',
     roles: [ROLES.PAYMENT_REPORT_OFFICER],
   };

@@ -20,7 +20,7 @@ const sanitize = (user) => ({
   roles: user.roles,
   bank: user.bank,
   lastLogin: user.lastLogin,
-  firstname: user.firstname,
+  firstName: user.firstName,
   lastName: user.lastName,
   email: user.email,
   timezone: user.timezone,

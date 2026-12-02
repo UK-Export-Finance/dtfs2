@@ -11,7 +11,7 @@ export { BANK1_MAKER1 };
 export const BANK1_MAKER2 = {
   username: 'maker2@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Tamara',
+  firstName: 'Tamara',
   lastName: 'last',
   email: 'maker2@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -23,7 +23,7 @@ export const BANK1_MAKER2 = {
 export const BANK1_MAKER3 = {
   username: 'maker33@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'First',
+  firstName: 'First',
   lastName: 'Last',
   email: 'maker33@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -35,7 +35,7 @@ export const BANK1_MAKER3 = {
 export const BANK1_READ_ONLY1 = {
   username: 'readOnly1@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Bank1',
+  firstName: 'Bank1',
   lastName: 'Read-only',
   email: 'readOnly1@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -47,7 +47,7 @@ export const BANK1_READ_ONLY1 = {
 export const BANK3_GEF_MAKER1 = {
   username: 'maker3@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Benito',
+  firstName: 'Benito',
   lastName: 'Sutton',
   email: 'maker3@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -59,7 +59,7 @@ export const BANK3_GEF_MAKER1 = {
 export const BANK3_GEF_CHECKER1 = {
   username: 'maker4@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Tony',
+  firstName: 'Tony',
   lastName: 'Sheridan',
   email: 'maker4@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -71,7 +71,7 @@ export const BANK3_GEF_CHECKER1 = {
 export const BANK1_CHECKER1 = {
   username: 'checker1@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Mister',
+  firstName: 'Mister',
   lastName: 'Checker',
   email: 'checker1@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -83,7 +83,7 @@ export const BANK1_CHECKER1 = {
 export const BANK1_MAKER_CHECKER1 = {
   username: 'checker2@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Vladimir',
+  firstName: 'Vladimir',
   lastName: 'Scorpius',
   email: 'checker2@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -95,7 +95,7 @@ export const BANK1_MAKER_CHECKER1 = {
 export const BANK1_MAKER_CHECKER2 = {
   username: 'checker3@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Vladimir',
+  firstName: 'Vladimir',
   lastName: 'Scorpius',
   email: 'checker3@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -107,7 +107,7 @@ export const BANK1_MAKER_CHECKER2 = {
 export const BANK1_PAYMENT_REPORT_OFFICER1 = {
   username: 'payment-officer1@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Payton',
+  firstName: 'Payton',
   lastName: 'Archer',
   email: 'payment-officer1@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -119,7 +119,7 @@ export const BANK1_PAYMENT_REPORT_OFFICER1 = {
 export const BANK1_MAKER_PAYMENT_REPORT_OFFICER1 = {
   username: 'payment-officer2@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Payton',
+  firstName: 'Payton',
   lastName: 'Archer',
   email: 'payment-officer2@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -131,7 +131,7 @@ export const BANK1_MAKER_PAYMENT_REPORT_OFFICER1 = {
 export const BANK2_PAYMENT_REPORT_OFFICER1 = {
   username: 'payment-officer3@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Payton',
+  firstName: 'Payton',
   lastName: 'Archer',
   email: 'payment-officer3@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -143,7 +143,7 @@ export const BANK2_PAYMENT_REPORT_OFFICER1 = {
 export const BANK2_MAKER2 = {
   username: 'maker5@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Tamara',
+  firstName: 'Tamara',
   lastName: 'last',
   email: 'maker5@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -155,7 +155,7 @@ export const BANK2_MAKER2 = {
 export const BANK2_MAKER1 = {
   username: 'maker6@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'First',
+  firstName: 'First',
   lastName: 'Last',
   email: 'maker6@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -167,7 +167,7 @@ export const BANK2_MAKER1 = {
 export const BANK2_CHECKER1 = {
   username: 'checker4@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Mister',
+  firstName: 'Mister',
   lastName: 'Checker',
   email: 'checker4@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -179,7 +179,7 @@ export const BANK2_CHECKER1 = {
 export const BANK2_READ_ONLY1 = {
   username: 'readonly2@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Reid',
+  firstName: 'Reid',
   lastName: 'Oakley',
   email: 'readonly2@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -191,7 +191,7 @@ export const BANK2_READ_ONLY1 = {
 export const ADMIN = {
   username: 'test2@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Julius',
+  firstName: 'Julius',
   lastName: 'No',
   email: 'test2@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -205,7 +205,7 @@ export const ADMIN = {
 export const READ_ONLY = {
   username: 'readonly@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Reid',
+  firstName: 'Reid',
   lastName: 'Oakley',
   email: 'readonly@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -219,7 +219,7 @@ export const READ_ONLY = {
 export const ADMINNOMAKER = {
   username: 'adminnomaker@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Julius',
+  firstName: 'Julius',
   lastName: 'No',
   email: 'adminnomaker@ukexportfinance.gov.uk',
   timezone: 'Europe/London',
@@ -233,7 +233,7 @@ export const ADMINNOMAKER = {
 export const TEST_EMAIL_NO_GOV_NOTIFY = {
   username: 'test_no_notify@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Wolfgang',
+  firstName: 'Wolfgang',
   lastName: 'Weisen',
   email: 'test_no_notify@ukexportfinance.gov.uk',
   timezone: 'Europe/London',

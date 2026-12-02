@@ -70,7 +70,7 @@ const MOCK_TFM_DEAL_BSS_EWCS_AIN_SUBMITTED = {
         partyUrn: '00318345',
       },
       email: 'maker1@ukexportfinance.gov.uk',
-      firstname: 'First',
+      firstName: 'First',
       roles: ['maker'],
       lastName: 'Last',
       timezone: 'Europe/London',

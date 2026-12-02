@@ -4,7 +4,7 @@ import { aPortalSessionBank } from './portal-session-bank';
 export const aPortalSessionUser = (): PortalSessionUser => ({
   _id: 'abc123',
   username: 'firstlast',
-  firstname: 'first',
+  firstName: 'first',
   lastName: 'last',
   email: 'first.last@ukexportfinance.gov.uk',
   roles: [],

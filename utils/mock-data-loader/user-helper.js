@@ -6,7 +6,7 @@ const FailedToCreateLoggedInUserSessionError = require('./errors/failed-to-creat
 const mockDataLoaderUser = {
   username: 're-insert-mocks-data-loader@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'Mock',
+  firstName: 'Mock',
   lastName: 'DataLoader',
   roles: [ROLES.MAKER, ROLES.ADMIN],
   email: 're-insert-mocks-data-loader@ukexportfinance.gov.uk',

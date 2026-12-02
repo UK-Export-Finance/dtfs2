@@ -32,14 +32,14 @@ export const getApplicationAmendments = async (req: GetApplicationAmendmentsRequ
     let checkedBy;
 
     if (checker) {
-      checkedBy = `${String(checker.firstname)} ${String(checker.lastName)}`;
+      checkedBy = `${String(checker.firstName)} ${String(checker.lastName)}`;
     }
 
     let createdBy;
 
     if (deal.maker) {
       const { maker } = deal;
-      createdBy = `${String(maker.firstname)} ${String(maker.lastName)}`;
+      createdBy = `${String(maker.firstName)} ${String(maker.lastName)}`;
     }
 
     const applicationAmendmentsOnDeal = await api.getAmendmentsOnDeal({

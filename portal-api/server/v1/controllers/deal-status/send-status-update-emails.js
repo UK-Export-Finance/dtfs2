@@ -39,13 +39,13 @@ const send = async (deal, fromStatus, user) => {
 
   const { 'supplier-name': supplierName } = deal.submissionDetails;
 
-  const { firstname, lastName, username } = user;
+  const { firstName, lastName, username } = user;
 
-  const updatedByName = `${firstname} ${lastName}`;
+  const updatedByName = `${firstName} ${lastName}`;
   const updatedByEmail = username;
 
   const baseEmailVariables = {
-    firstName: maker.firstname,
+    firstName: maker.firstName,
     lastName: maker.lastName,
     submissionType,
     supplierName,

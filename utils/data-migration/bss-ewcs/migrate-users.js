@@ -83,7 +83,7 @@ const migrateUsers = async () => {
       'user-status': 'active',
       timezone: 'Europe/London',
       username: userV1.Mail,
-      firstname: userV1.First_name,
+      firstName: userV1.First_name,
       lastName: userV1.Last_name,
       email: userV1.Mail,
       roles: generateRoles(userV1.Roles),

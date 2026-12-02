@@ -30,7 +30,7 @@ const insertUser = async (overrides: Partial<PortalUser> = {}): Promise<PortalUs
     ...aPortalUser(),
     _id: new ObjectId(),
     email: TEST_EMAIL,
-    firstname: 'Test',
+    firstName: 'Test',
     lastName: 'User',
     ...overrides,
   };

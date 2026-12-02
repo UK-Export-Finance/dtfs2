@@ -160,7 +160,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
           expect(typeof updatedLoan.submittedAsIssuedDate).toEqual('number');
           expect(updatedLoan.submittedAsIssuedBy.username).toEqual(testbank1Checker.username);
           expect(updatedLoan.submittedAsIssuedBy.email).toEqual(testbank1Checker.email);
-          expect(updatedLoan.submittedAsIssuedBy.firstname).toEqual(testbank1Checker.firstname);
+          expect(updatedLoan.submittedAsIssuedBy.firstName).toEqual(testbank1Checker.firstName);
           expect(updatedLoan.submittedAsIssuedBy.lastname).toEqual(testbank1Checker.lastname);
           expect(updatedLoan.status).toEqual('Completed');
         });
@@ -192,7 +192,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
           expect(typeof updatedBond.submittedAsIssuedDate).toEqual('number');
           expect(updatedBond.submittedAsIssuedBy.username).toEqual(testbank1Checker.username);
           expect(updatedBond.submittedAsIssuedBy.email).toEqual(testbank1Checker.email);
-          expect(updatedBond.submittedAsIssuedBy.firstname).toEqual(testbank1Checker.firstname);
+          expect(updatedBond.submittedAsIssuedBy.firstName).toEqual(testbank1Checker.firstName);
           expect(updatedBond.submittedAsIssuedBy.lastname).toEqual(testbank1Checker.lastname);
           expect(updatedBond.status).toEqual('Completed');
         });

@@ -6,7 +6,7 @@ const UKEF_TEST_BANK_1 = MOCK_BANKS.find((bank) => bank.name === 'Bank 1');
 export const BANK1_MAKER1 = {
   username: 'maker1@ukexportfinance.gov.uk',
   password: 'AbC!2345',
-  firstname: 'First',
+  firstName: 'First',
   lastName: 'Last',
   email: 'maker1@ukexportfinance.gov.uk',
   timezone: 'Europe/London',

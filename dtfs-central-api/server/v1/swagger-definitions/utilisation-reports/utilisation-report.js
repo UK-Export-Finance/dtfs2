@@ -45,7 +45,7 @@
  *           id:
  *             type: string
  *             example: '9'
- *           firstname:
+ *           firstName:
  *             type: string
  *             example: 'John'
  *           lastName:

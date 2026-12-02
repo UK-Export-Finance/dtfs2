@@ -75,7 +75,7 @@ const mockChecker = {
     name: 'UKEF test bank (Delegated) (TFM)',
   },
   email: MOCK_EMAIL,
-  firstname: 'Test',
+  firstName: 'Test',
   lastName: 'User',
   roles: ['checker'],
   timezone: 'Europe/London',
@@ -374,7 +374,7 @@ describe('/v1/deals', () => {
           sendToEmailAddress: mockDeal.maker.email,
           emailVariables: {
             exporterName: mockDeal.exporter.companyName,
-            recipientName: mockDeal.maker.firstname,
+            recipientName: mockDeal.maker.firstName,
             bankReferenceNumber: mockDeal.bankInternalRefName,
             ukefDealID: mockDeal.details.ukefDealId,
             facilitiesList: generateIssuedFacilitiesListString(allFacilities),
@@ -814,7 +814,7 @@ describe('/v1/deals', () => {
           sendToEmailAddress: mockDeal.maker.email,
           emailVariables: {
             exporterName: mockDeal.exporter.companyName,
-            recipientName: mockDeal.maker.firstname,
+            recipientName: mockDeal.maker.firstName,
             bankReferenceNumber: mockDeal.bankInternalRefName,
             ukefDealID: mockDeal.details.ukefDealId,
             facilitiesList: generateIssuedFacilitiesListString(allFacilities),

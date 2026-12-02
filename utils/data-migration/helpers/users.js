@@ -22,7 +22,7 @@ const getUserByEmail = (userData, email) => {
   return {
     _id: user._id,
     username: user.username,
-    firstname: user.firstname,
+    firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
     roles: user.roles,
@@ -48,7 +48,7 @@ const getBssUserByEmail = (email) => {
   return {
     _id: user._id,
     username: user.username,
-    firstname: user.firstname,
+    firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
     bank: {

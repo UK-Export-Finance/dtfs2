@@ -719,7 +719,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             expect(typeof updatedLoan.submittedAsIssuedDate).toEqual('number');
             expect(updatedLoan.submittedAsIssuedBy.username).toEqual(expectedFacilitiesSubmittedBy.username);
             expect(updatedLoan.submittedAsIssuedBy.email).toEqual(expectedFacilitiesSubmittedBy.email);
-            expect(updatedLoan.submittedAsIssuedBy.firstname).toEqual(expectedFacilitiesSubmittedBy.firstname);
+            expect(updatedLoan.submittedAsIssuedBy.firstName).toEqual(expectedFacilitiesSubmittedBy.firstName);
             expect(updatedLoan.submittedAsIssuedBy.lastname).toEqual(expectedFacilitiesSubmittedBy.lastname);
           });
         });
@@ -745,7 +745,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             expect(typeof updatedBond.submittedAsIssuedDate).toEqual('number');
             expect(updatedBond.submittedAsIssuedBy.username).toEqual(expectedFacilitiesSubmittedBy.username);
             expect(updatedBond.submittedAsIssuedBy.email).toEqual(expectedFacilitiesSubmittedBy.email);
-            expect(updatedBond.submittedAsIssuedBy.firstname).toEqual(expectedFacilitiesSubmittedBy.firstname);
+            expect(updatedBond.submittedAsIssuedBy.firstName).toEqual(expectedFacilitiesSubmittedBy.firstName);
             expect(updatedBond.submittedAsIssuedBy.lastname).toEqual(expectedFacilitiesSubmittedBy.lastname);
           });
         });

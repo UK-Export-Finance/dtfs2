@@ -1,5 +1,5 @@
 const userProfile = {
-  firstname: () => cy.get('[data-cy="user-firstname"]'),
+  firstName: () => cy.get('[data-cy="user-firstName"]'),
   lastName: () => cy.get('[data-cy="user-lastName"]'),
   roles: () => cy.get('[data-cy="user-roles"]'),
   bank: () => cy.get('[data-cy="user-bank"]'),

@@ -10,7 +10,7 @@ jest.mock('../repositories/users-repo');
 describe('mapUtilisationReportEntityToGetUtilisationReportResponse', () => {
   const mockPortalUser = {
     _id: new ObjectId(),
-    firstname: 'Test',
+    firstName: 'Test',
     lastName: 'User',
   } as PortalUser;
 
@@ -106,7 +106,7 @@ describe('mapUtilisationReportEntityToGetUtilisationReportResponse', () => {
       dateUploaded: mockDate,
       uploadedByUser: {
         id: uploadedByUserId,
-        firstname: mockPortalUser.firstname,
+        firstName: mockPortalUser.firstName,
         lastName: mockPortalUser.lastName,
       },
       azureFileInfo: MOCK_AZURE_FILE_INFO,

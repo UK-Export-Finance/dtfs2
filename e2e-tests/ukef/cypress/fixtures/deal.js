@@ -18,14 +18,14 @@ export const MOCK_DEAL = {
   },
   maker: {
     username: 'JOE',
-    firstname: chance.first(),
+    firstName: chance.first(),
     lastName: chance.last(),
   },
   details: {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: chance.first(),
+      firstName: chance.first(),
       lastName: chance.last(),
     },
     submissionDate: '1606900616651',

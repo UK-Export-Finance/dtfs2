@@ -17,7 +17,7 @@ const MOCK_DEAL = {
   },
   maker: {
     username: BANK1_MAKER1.username,
-    firstname: 'Joe',
+    firstName: 'Joe',
     lastName: 'Bloggs',
     email: BANK1_MAKER1.email,
   },
@@ -25,7 +25,7 @@ const MOCK_DEAL = {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
+      firstName: 'Emilio',
       lastName: 'Largo',
     },
     submissionDate: today.unixMillisecondsString,

@@ -5,7 +5,7 @@ import { UNIX_TIMESTAMP_MILLISECONDS_SCHEMA } from './unix-timestamp.schema';
 const BASE_PORTAL_USER_SCHEMA = z
   .object({
     username: z.string(),
-    firstname: z.string(),
+    firstName: z.string(),
     lastName: z.string(),
     email: z.string(),
     timezone: z.string(),

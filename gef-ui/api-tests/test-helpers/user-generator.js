@@ -17,7 +17,7 @@ export const getUserWithRoles = (roles) => {
   const lastLogin = Date.now().toString();
   return {
     username,
-    firstname: 'First Name',
+    firstName: 'First Name',
     lastName: 'Last name',
     email,
     roles,

@@ -20,7 +20,7 @@ const MOCK_BSS_EWCS_DEAL = {
     ukefDealId: '0020010739',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
+      firstName: 'Emilio',
       lastName: 'Largo',
     },
     submissionDate: '1606900616651',
@@ -301,7 +301,7 @@ const MOCK_GEF_MAPPED_DEAL = {
     },
     disabled: null,
     email: 'maker1@ukexportfinance.gov.uk',
-    firstname: 'Maker',
+    firstName: 'Maker',
     isTrusted: null,
     roles: ['maker'],
     lastName: '1',

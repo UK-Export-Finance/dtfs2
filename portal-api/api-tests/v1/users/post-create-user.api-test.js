@@ -103,7 +103,7 @@ describe('a user', () => {
                 roles: MOCK_USER.roles,
                 bank: MOCK_USER.bank,
                 _id: expect.any(String),
-                firstname: MOCK_USER.firstname,
+                firstName: MOCK_USER.firstName,
                 lastName: MOCK_USER.lastName,
                 timezone: 'Europe/London',
                 'user-status': STATUS.ACTIVE,
