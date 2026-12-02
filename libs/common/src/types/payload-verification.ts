@@ -5,7 +5,7 @@ import { AnyObject } from './any-object';
 type BaseIsVerifiedPayloadParams = {
   payload: AnyObject;
 };
-export type IsVerifiedPayloadByZodParams = Prettify<BaseIsVerifiedPayloadParams & { template: zod.Schema }>;
+export type IsVerifiedPayloadByZodParams = Prettify<BaseIsVerifiedPayloadParams & { template: zod.ZodType }>;
 
 export type IsVerifiedPayloadByTypeParams = Prettify<BaseIsVerifiedPayloadParams & { template: Record<string, string> }>;
 
