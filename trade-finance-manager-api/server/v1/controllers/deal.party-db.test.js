@@ -1,4 +1,4 @@
-const { isSalesforceCustomerCreationEnabled, DEAL_TYPE } = require('@ukef/dtfs2-common');
+const { CUSTOMER_TYPE, DEAL_TYPE } = require('@ukef/dtfs2-common');
 const { getPartyDbInfo, getOrCreatePartyDbInfo, updateDeal } = require('../api.js');
 
 const api = require('./deal.party-db');
@@ -93,7 +93,6 @@ jest.mock('../api.js', () => ({
 
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
-  isSalesforceCustomerCreationEnabled: jest.fn(),
 }));
 
 beforeEach(() => {
@@ -195,6 +194,14 @@ describe('extractPartyUrn', () => {
 });
 
 describe('getOrCreatePartyUrn', () => {
+  const companyData = {
+    companyRegNo: '12345678',
+    companyName: 'Test Company',
+    probabilityOfDefault: 0.5,
+    isUkEntity: true,
+    code: 10110,
+  };
+
   it('should return an empty string if no companyRegNo is provided', async () => {
     // Act
     const result = await api.getOrCreatePartyUrn({});
@@ -203,49 +210,39 @@ describe('getOrCreatePartyUrn', () => {
     expect(result).toBe('');
   });
 
-  it('should call getPartyDbInfo and return the URN', async () => {
+  it('should call getOrCreatePartyDbInfo and return the URN', async () => {
     // Arrange
-    getPartyDbInfo.mockResolvedValue([{ partyUrn: 'TEST_URN' }]);
-    isSalesforceCustomerCreationEnabled.mockReturnValue(false);
-
-    const companyData = { companyRegNo: '12345678' };
+    getOrCreatePartyDbInfo.mockResolvedValue([{ partyUrn: 'TEST_URN' }]);
 
     // Act
     const result = await api.getOrCreatePartyUrn(companyData);
 
     // Assert
-    expect(getPartyDbInfo).toHaveBeenCalledWith(companyData);
-    expect(getPartyDbInfo).toHaveBeenCalledTimes(1);
+    expect(getOrCreatePartyDbInfo).toHaveBeenCalledWith({ ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
+    expect(getOrCreatePartyDbInfo).toHaveBeenCalledTimes(1);
+    expect(getPartyDbInfo).not.toHaveBeenCalled();
     expect(result).toBe('TEST_URN');
   });
 
-  it('should not call getOrCreatePartyDbInfo', async () => {
-    // Arrange
-    getPartyDbInfo.mockResolvedValue([{ partyUrn: 'TEST_URN' }]);
-    isSalesforceCustomerCreationEnabled.mockReturnValue(false);
-
-    const companyData = { companyRegNo: '12345678' };
-
+  it('should not call getOrCreatePartyDbInfo if customer details are incomplete', async () => {
     // Act
-    await api.getOrCreatePartyUrn(companyData);
+    const result = await api.getOrCreatePartyUrn({ companyRegNo: '12345678' });
 
     // Assert
-    expect(getOrCreatePartyDbInfo).toHaveBeenCalledTimes(0);
+    expect(getOrCreatePartyDbInfo).not.toHaveBeenCalled();
+    expect(result).toBe('');
   });
 
-  it('should return an empty string if getPartyDbInfo returns false', async () => {
+  it('should return an empty string if getOrCreatePartyDbInfo returns false', async () => {
     // Arrange
-    getPartyDbInfo.mockResolvedValue(false);
-    isSalesforceCustomerCreationEnabled.mockReturnValue(false);
-
-    const companyData = { companyRegNo: '12345678' };
+    getOrCreatePartyDbInfo.mockResolvedValue(false);
 
     // Act
     const result = await api.getOrCreatePartyUrn(companyData);
 
     // Assert
-    expect(getPartyDbInfo).toHaveBeenCalledWith(companyData);
-    expect(getPartyDbInfo).toHaveBeenCalledTimes(1);
+    expect(getOrCreatePartyDbInfo).toHaveBeenCalledWith({ ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
+    expect(getOrCreatePartyDbInfo).toHaveBeenCalledTimes(1);
     expect(result).toBe('');
   });
 });
@@ -289,7 +286,6 @@ describe('addPartyUrns', () => {
    * @param {boolean} partyExistedBefore - Whether the party existed before
    */
   const setupPartyUrnMocks = (partyUrn = 'Mock URN', partyExistedBefore = false) => {
-    isSalesforceCustomerCreationEnabled.mockReturnValue(true);
     getPartyDbInfo.mockResolvedValue(partyExistedBefore ? [{ partyUrn }] : null);
     getOrCreatePartyDbInfo.mockResolvedValue([{ partyUrn }]);
     updateDeal.mockResolvedValue(createUpdateDealMockResponse(partyUrn));
@@ -377,10 +373,10 @@ describe('addPartyUrns', () => {
   });
 
   describe('when a party URN is empty', () => {
-    it('should return deal with newPartyUrnCreated flag set to false', async () => {
+    it('should return deal with newPartyUrnCreated', async () => {
       // Arrange
-      isSalesforceCustomerCreationEnabled.mockReturnValue(false);
       getPartyDbInfo.mockResolvedValue([{ partyUrn: '' }]);
+      getOrCreatePartyDbInfo.mockResolvedValue([{ partyUrn: '' }]);
       updateDeal.mockResolvedValue(createUpdateDealMockResponse(''));
 
       // Act

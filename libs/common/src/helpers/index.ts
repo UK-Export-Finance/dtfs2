@@ -9,7 +9,6 @@ export {
   isChangeStreamEnabled,
   isTfmSsoFeatureFlagEnabled,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
-  isSalesforceCustomerCreationEnabled,
   isPortal2FAFeatureFlagEnabled,
   isTfmApimGiftIntegrationEnabled,
 } from './is-feature-flag-enabled';

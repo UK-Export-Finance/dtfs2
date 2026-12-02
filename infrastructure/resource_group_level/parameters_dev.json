@@ -311,9 +311,6 @@
       "ENTRA_ID_REDIRECT_URL": {
         "value": "{{ENTRA_ID_REDIRECT_URL}}"
       },
-      "FF_SALESFORCE_CUSTOMER_CREATION_ENABLED": {
-        "value": "{{FF_SALESFORCE_CUSTOMER_CREATION_ENABLED}}"
-      },
       "FF_TFM_FACILITY_END_DATE_ENABLED": {
         "value": "{{FF_TFM_FACILITY_END_DATE_ENABLED}}"
       },

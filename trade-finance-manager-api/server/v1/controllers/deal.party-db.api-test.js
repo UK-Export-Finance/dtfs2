@@ -1,4 +1,3 @@
-const { isSalesforceCustomerCreationEnabled } = require('@ukef/dtfs2-common');
 const { addPartyUrns } = require('./deal.party-db');
 const { getPartyDbInfo, getOrCreatePartyDbInfo, updateDeal } = require('../api');
 
@@ -10,13 +9,11 @@ jest.mock('../api', () => ({
 
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
-  isSalesforceCustomerCreationEnabled: jest.fn(),
 }));
 
 describe('deal.party-db API tests', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.mocked(isSalesforceCustomerCreationEnabled).mockReturnValue(true);
     jest.mocked(updateDeal).mockResolvedValue({ tfm: { parties: {} } });
   });
 
