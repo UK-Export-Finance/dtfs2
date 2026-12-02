@@ -1,8 +1,8 @@
-import { ZodSchema } from 'zod';
+import { ZodType } from 'zod';
 import { WithSchemaTestParams } from '@ukef/test-helpers/schemas/types/with-schema-test.type';
 import { withDefaultOptionsTests } from '@ukef/test-helpers/schemas/primitive-types-tests/with-default-options.tests';
 
-export const withIsoDateTimeStampToDateSchemaTests = <Schema extends ZodSchema>({
+export const withIsoDateTimeStampToDateSchemaTests = <Schema extends ZodType>({
   schema,
   options = {},
   getTestObjectWithUpdatedParameter,
@@ -31,6 +31,20 @@ export const withIsoDateTimeStampToDateSchemaTests = <Schema extends ZodSchema>(
 
       const { data } = schema.safeParse(getTestObjectWithUpdatedParameter(testDateAsIsoTimeStamp));
       expect(getUpdatedParameterFromParsedTestObject(data)).toEqual(new Date(testDateAsIsoTimeStamp));
+    });
+
+    it.each([
+      ['2023-10-01T12:00:00+0530', '2023-10-01T06:30:00Z'],
+      ['2023-10-01T12:00:00+05:30', '2023-10-01T06:30:00Z'],
+      ['2023-10-01T12:00:00-0230', '2023-10-01T14:30:00Z'],
+      ['2023-10-01T12:00:00-02:30', '2023-10-01T14:30:00Z'],
+    ])('should transform %s to the correct date', (timestamp, expected) => {
+      const data = schema.parse(getTestObjectWithUpdatedParameter(timestamp));
+      expect(getUpdatedParameterFromParsedTestObject(data)).toEqual(new Date(expected));
+    });
+
+    it.each(['2023-10-01T12:00:00+01', '2023-10-01T12:00:00+0100extra'])('should reject a malformed offset: %s', (timestamp) => {
+      expect(schema.safeParse(getTestObjectWithUpdatedParameter(timestamp)).success).toBe(false);
     });
   });
 };

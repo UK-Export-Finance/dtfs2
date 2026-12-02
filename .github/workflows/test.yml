@@ -879,8 +879,8 @@ jobs:
             'facility/pre-submission/**/*.spec.js',
             'facility/review-ukef-approval/**/*.spec.js',
             'facility/version-0/*.spec.js',
-            'facility/unissued-facilities/AIN/**/*.spec.js',
-            'facility/unissued-facilities/MIN/**/*.spec.js',
+            'facility/unissued-facilities/ain/**/*.spec.js',
+            'facility/unissued-facilities/min/**/*.spec.js',
             'feature-flag-disabled/**/*.spec.js',
             'maker/**/*.spec.js',
             'scenarios/**/*.spec.js',
@@ -984,11 +984,11 @@ jobs:
         spec:
           [
             'case/activities/*.spec.js',
-            'case/AIN/*.spec.js',
+            'case/ain/*.spec.js',
             'case/deal-cancellation-disabled/*.spec.js',
             'case/documents/*.spec.js',
-            'case/GEF/*.spec.js',
-            'case/MIA/*.spec.js',
+            'case/gef/*.spec.js',
+            'case/mia/*.spec.js',
             'case/parties/*.spec.js',
             'case/parties/agent/*.spec.js',
             'case/parties/bond/*.spec.js',
@@ -996,8 +996,8 @@ jobs:
             'case/parties/exporter/*.spec.js',
             'case/parties/indemnifier/*.spec.js',
             'case/tasks/*.spec.js',
-            'case/tasks/AIN/*.spec.js',
-            'case/tasks/MIA/*.spec.js',
+            'case/tasks/ain/*.spec.js',
+            'case/tasks/mia/*.spec.js',
             'case-amendments/add-bank-decision/*.spec.js',
             'case-amendments/add-underwriter-decision/*.spec.js',
             'case-amendments/amendment-changes-multiple-single-amendments/*.spec.js',
@@ -1353,8 +1353,8 @@ jobs:
             './gef/cypress/e2e/facility/pre-submission/**/*.spec.js',
             './gef/cypress/e2e/facility/review-ukef-approval/**/*.spec.js',
             './gef/cypress/e2e/facility/version-0/*.spec.js',
-            './gef/cypress/e2e/facility/unissued-facilities/AIN/**/*.spec.js',
-            './gef/cypress/e2e/facility/unissued-facilities/MIN/**/*.spec.js',
+            './gef/cypress/e2e/facility/unissued-facilities/ain/**/*.spec.js',
+            './gef/cypress/e2e/facility/unissued-facilities/min/**/*.spec.js',
             './gef/cypress/e2e/maker/**/*.spec.js',
             './gef/cypress/e2e/scenarios/**/*.spec.js',
             './gef/cypress/e2e/security/**/*.spec.js',
@@ -1362,11 +1362,11 @@ jobs:
             './gef/cypress/e2e/upload/**/*.spec.js',
             './gef/cypress/e2e/amendments/portal-amendments-enabled/**/*.spec.js',
             './tfm/cypress/e2e/journeys/case/activities/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/AIN/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/ain/*.spec.js',
             './tfm/cypress/e2e/journeys/case/deal-cancellation-enabled/*.spec.js',
             './tfm/cypress/e2e/journeys/case/documents/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/GEF/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/MIA/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/gef/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/mia/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/agent/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/bond/*.spec.js',
@@ -1374,8 +1374,8 @@ jobs:
             './tfm/cypress/e2e/journeys/case/parties/exporter/*.spec.js',
             './tfm/cypress/e2e/journeys/case/parties/indemnifier/*.spec.js',
             './tfm/cypress/e2e/journeys/case/tasks/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/tasks/AIN/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/tasks/MIA/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/tasks/ain/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/tasks/mia/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/add-bank-decision/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/add-underwriter-decision/*.spec.js',
             './tfm/cypress/e2e/journeys/case-amendments/amendment-changes-multiple-single-amendments/*.spec.js',
@@ -1674,3 +1674,34 @@ jobs:
 
       - name: WebApp
         run: npm run build -w=${{ matrix.webapp }}
+
+  e2e-required:
+    name: E2E tests ✅
+    needs:
+      - e2e-tests-portal
+      - e2e-tests-gef
+      - e2e-tests-tfm
+      - e2e-tests-ukef
+      - e2e-tests-ukef-mocked-calls
+      - e2e-tests-ff
+      - e2e-tests-maintenance
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify E2E tests
+        run: |
+          if [[ \
+            "${{ needs.e2e-tests-portal.result }}" != "success" || \
+            "${{ needs.e2e-tests-gef.result }}" != "success" || \
+            "${{ needs.e2e-tests-tfm.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef-mocked-calls.result }}" != "success" || \
+            "${{ needs.e2e-tests-ff.result }}" != "success" || \
+            "${{ needs.e2e-tests-maintenance.result }}" != "success" \
+          ]]; then
+            echo "One or more E2E test jobs failed"
+            exit 1
+          fi
+
+          echo "All E2E test jobs passed"
