@@ -3,7 +3,8 @@ import { add, format } from 'date-fns';
 import requestDateValidation from './amendmentRequestDate.validate';
 
 describe('requestDateValidation()', () => {
-  it('returns error if no request amendment date', async () => {
+  it('should return an error if no request amendment date is provided', async () => {
+    // Arrange
     const body = {
       'amendment-request-date-day': '',
       'amendment-request-date-month': '',
@@ -22,8 +23,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: null,
       errorsObject: {
@@ -55,7 +58,8 @@ describe('requestDateValidation()', () => {
     expect(result).toEqual(expected);
   });
 
-  it('returns error if amendment date in the past', async () => {
+  it('should return an error if the amendment date is before the submission date', async () => {
+    // Arrange
     const body = {
       'amendment-request-date-day': '5',
       'amendment-request-date-month': '04',
@@ -74,8 +78,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: result.amendmentRequestDate,
       errorsObject: {
@@ -107,7 +113,8 @@ describe('requestDateValidation()', () => {
     expect(result).toEqual(expected);
   });
 
-  it('returns error if amendment date in the future', async () => {
+  it('should return an error if the amendment date is in the future', async () => {
+    // Arrange
     const today = new Date();
     const future = add(today, { days: 7 });
 
@@ -133,8 +140,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: result.amendmentRequestDate,
       errorsObject: {
@@ -166,7 +175,8 @@ describe('requestDateValidation()', () => {
     expect(result).toEqual(expected);
   });
 
-  it('returns error if amendment date has 2 numbers for year', async () => {
+  it('should return an error if the amendment date has 2 numbers for the year', async () => {
+    // Arrange
     const today = new Date();
     const future = add(today, { days: 7 });
 
@@ -191,8 +201,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: result.amendmentRequestDate,
       errorsObject: {
@@ -224,7 +236,8 @@ describe('requestDateValidation()', () => {
     expect(result).toEqual(expected);
   });
 
-  it('returns error if amendment date has space between numbers for year', async () => {
+  it('should return an error if the amendment date has a space between the year numbers', async () => {
+    // Arrange
     const today = new Date();
     const future = add(today, { days: 7 });
 
@@ -249,8 +262,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: result.amendmentRequestDate,
       errorsObject: {
@@ -282,7 +297,8 @@ describe('requestDateValidation()', () => {
     expect(result).toEqual(expected);
   });
 
-  it('returns no errors if amendment date now', async () => {
+  it('should return no errors if the amendment date is today', async () => {
+    // Arrange
     const today = new Date();
 
     const todayDay = format(today, 'dd');
@@ -307,8 +323,10 @@ describe('requestDateValidation()', () => {
       amendments: [],
     };
 
+    // Act
     const result = await requestDateValidation.amendmentRequestDateValidation(body, mockFacility);
 
+    // Assert
     const expected = {
       amendmentRequestDate: result.amendmentRequestDate,
       errorsObject: {
@@ -324,5 +342,53 @@ describe('requestDateValidation()', () => {
     };
 
     expect(result).toEqual(expected);
+  });
+
+  describe('date-only comparisons', () => {
+    const body = {
+      'amendment-request-date-day': '02',
+      'amendment-request-date-month': '12',
+      'amendment-request-date-year': '2026',
+    };
+
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
+    it.each([
+      [0, 0],
+      [1, 59],
+      [2, 3],
+    ])('should accept today at %i:%i, including the notice submission date', (hour, minute) => {
+      // Arrange
+      jest.useFakeTimers().setSystemTime(new Date(2026, 11, 2, hour, minute));
+      const facility = {
+        facilitySnapshot: {
+          dates: { inclusionNoticeReceived: new Date(2026, 11, 2, 0, 0).getTime() },
+        },
+      };
+
+      // Act
+      const result = requestDateValidation.amendmentRequestDateValidation(body, facility);
+
+      // Assert
+      expect(result.amendmentRequestDateErrors).toEqual([]);
+    });
+
+    it('should reject tomorrow even just before midnight', () => {
+      // Arrange
+      jest.useFakeTimers().setSystemTime(new Date(2026, 11, 1, 23, 59));
+      const facility = {
+        facilitySnapshot: {
+          dates: { inclusionNoticeReceived: new Date(2026, 11, 1, 0, 0).getTime() },
+        },
+      };
+
+      // Act
+      const result = requestDateValidation.amendmentRequestDateValidation(body, facility);
+
+      // Assert
+      expect(result.amendmentRequestDateErrors).toEqual([{ errRef: 'amendmentRequestDate', errMsg: 'Amendment request date cannot be in the future' }]);
+    });
   });
 });
