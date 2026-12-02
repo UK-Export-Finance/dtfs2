@@ -19,7 +19,7 @@ export const TFM_FACILITY_AMENDMENT = zod.object({
   createdBy: zod.object({
     username: zod.string(),
     name: zod.string(),
-    email: zod.string().email(),
+    email: zod.email(),
   }),
   facilityType: zod.string().optional(),
   changeCoverEndDate: zod.boolean().optional(),

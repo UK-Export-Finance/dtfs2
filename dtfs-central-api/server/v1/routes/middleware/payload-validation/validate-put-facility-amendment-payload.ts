@@ -7,7 +7,7 @@ const SubmittedBySchema = zod.object({
   _id: MongoObjectIdSchema,
   username: zod.string(),
   name: zod.string(),
-  email: zod.string().email(),
+  email: zod.email(),
 });
 
 const PutFacilityAmendmentSchema = zod.object({
@@ -71,7 +71,7 @@ const PutFacilityAmendmentSchema = zod.object({
       createdBy: zod.object({
         username: zod.string(),
         name: zod.string(),
-        email: zod.string().email(),
+        email: zod.email(),
       }),
       tfm: zod
         .object({
