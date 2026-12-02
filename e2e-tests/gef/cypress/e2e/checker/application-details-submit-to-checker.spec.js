@@ -141,7 +141,7 @@ context('Application Details Submission', () => {
       applicationDetails.abandonLink().should('not.exist');
     });
 
-    it('shows the latest comment with the firstName and lastname', () => {
+    it('shows the latest comment with the firstName and lastName', () => {
       applicationDetails.comments().contains(`Comments from ${BANK1_MAKER1.firstName} ${BANK1_MAKER1.lastName}`);
       applicationDetails.comments().contains('test');
     });

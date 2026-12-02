@@ -293,7 +293,7 @@ describe('getUserInfo()', () => {
     expect(returnedUser).toEqual(expectedUserObject);
   });
 
-  it('Should return empty `firstName` and `lastname` when user does not exists', async () => {
+  it('Should return empty `firstName` and `lastName` when user does not exists', async () => {
     // Wipe existing collections
     await databaseHelper.wipe([collectionName]);
     await databaseHelper.wipe([applicationCollectionName]);
