@@ -1479,9 +1479,11 @@ jobs:
 
       - name: Project
         id: project
+        env:
+          SPEC: ${{ matrix.spec }}
         run: |
-          directory=$(echo ${{ matrix.spec }} | cut -d / -f2)
-          echo "::set-output name=directory::$directory"
+          directory=$(printf '%s\n' "$SPEC" | cut -d / -f2)
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
 
       - name: Execute
         uses: ./.github/actions/rerun
@@ -1568,9 +1570,11 @@ jobs:
 
       - name: Project
         id: project
+        env:
+          SPEC: ${{ matrix.spec }}
         run: |
-          directory=$(echo ${{ matrix.spec }} | cut -d / -f2)
-          echo "::set-output name=directory::$directory"
+          directory=$(printf '%s\n' "$SPEC" | cut -d / -f2)
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
 
       - name: Execute
         uses: ./.github/actions/rerun
