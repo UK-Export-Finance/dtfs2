@@ -14,7 +14,7 @@ ESTORE). Azure functions consumes `currencies`, `sector-industries` and
 #### 1. MDM
 
 Master data management endpoints are responsible for providing wide variety of
-imperative data. imperative data, such as `/currencies`, `/customers` and `/markets`.
+imperative data, such as `/currencies`, `/customers` and `/markets`.
 EXTERNAL `.env` requires following three variables to be fulfilled before any
 consumption.
 
