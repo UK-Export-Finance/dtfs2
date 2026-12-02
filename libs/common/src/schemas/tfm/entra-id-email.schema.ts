@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import zod from 'zod';
 
 /**
  * Zod schema for validating an email address using Entra ID requirements.
@@ -6,4 +6,4 @@ import { z } from 'zod';
  *
  * @see https://zod.dev/?id=string-email
  */
-export const ENTRA_ID_EMAIL_SCHEMA = z.email();
+export const ENTRA_ID_EMAIL_SCHEMA = zod.email();
