@@ -95,7 +95,6 @@ describe('Validation Rules', () => {
       expect(emailMustBeUnique).toHaveBeenCalledWith(null, candidateChange);
       expect(firstNameMustNotBeEmpty).toHaveBeenCalledWith(null, candidateChange);
       expect(lastNameMustNotBeEmpty).toHaveBeenCalledWith(null, candidateChange);
-      expect(lastNameMustNotBeEmpty).toHaveBeenCalledWith(null, candidateChange);
       expect(selectAtLeastOneRole).toHaveBeenCalledWith(null, candidateChange);
       expect(selectAtLeastOneBank).toHaveBeenCalledWith(null, candidateChange);
       expect(adminFromUkefOnly).toHaveBeenCalledWith(null, candidateChange);
