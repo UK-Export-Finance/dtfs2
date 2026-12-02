@@ -90,6 +90,7 @@ router.get('/logout', (req, res) => {
     const secureCookie = isHttps();
     const cookieName = secureCookie ? COOKIE.NAME.SECURE : COOKIE.NAME.UNSECURE;
 
+    // Clear the session cookie to ensure the user is fully logged out
     res.clearCookie(cookieName, {
       path: COOKIE.PATH,
       httpOnly: COOKIE.HTTP_ONLY,

@@ -8,15 +8,18 @@ jest.mock('../../../api', () => ({
 jest.mock('../../../utils/destroy-session-and-redirect-to-start', () => jest.fn());
 
 describe('validateToken', () => {
-  it('marks authenticated responses as not cacheable', async () => {
+  it('should mark authenticated responses as not cacheable', async () => {
+    // Arrange
     api.validateToken.mockResolvedValue(true);
 
     const req = { session: { userToken: 'user-token' } };
     const res = { setHeader: jest.fn() };
     const next = jest.fn();
 
+    // Act
     await validateToken(req, res, next);
 
+    // Assert
     expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
     expect(next).toHaveBeenCalled();
   });
