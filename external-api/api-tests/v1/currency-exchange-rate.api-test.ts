@@ -26,103 +26,125 @@ const currencyMidPrices = {
   RON: 5.6507,
 };
 
-const mockResponses = {
-  [GBP]: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#${GBP}#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: GBP,
-        currencyPair: `${GBP}-${GBP} X-RATE`,
-        bidPrice: currencyMidPrices[GBP],
-        askPrice: currencyMidPrices[GBP],
-        lastPrice: currencyMidPrices[GBP],
-        midPrice: currencyMidPrices[GBP],
-      },
-    ],
-  },
-  [USD]: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#${USD}#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: USD,
-        currencyPair: `${GBP}-${USD} X-RATE`,
-        bidPrice: 1.2516,
-        askPrice: 1.2518,
-        lastPrice: 1.2517,
-        midPrice: currencyMidPrices[USD],
-      },
-    ],
-  },
-  [EUR]: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#${EUR}#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: EUR,
-        currencyPair: `${GBP}-${EUR} X-RATE`,
-        bidPrice: 1.1466,
-        askPrice: 1.1468,
-        lastPrice: 1.1467,
-        midPrice: currencyMidPrices[EUR],
-      },
-    ],
-  },
-  [JPY]: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#${JPY}#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: JPY,
-        currencyPair: `${GBP}-${JPY} X-RATE`,
-        bidPrice: 168.2,
-        askPrice: 168.224,
-        lastPrice: 168.212,
-        midPrice: currencyMidPrices[JPY],
-      },
-    ],
-  },
-  CAD: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#CAD#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: 'CAD',
-        currencyPair: `${GBP}-CAD X-RATE`,
-        bidPrice: 1.6874,
-        askPrice: 1.6877,
-        lastPrice: 1.6876,
-        midPrice: currencyMidPrices.CAD,
-      },
-    ],
-  },
-  RON: {
-    status: HttpStatusCode.Ok,
-    data: [
-      {
-        ...commonMockExchangeRateFields,
-        id: `${GBP}#RON#20261201`,
-        sourceCurrencyId: GBP,
-        targetCurrencyId: 'RON',
-        currencyPair: `${GBP}-RON X-RATE`,
-        bidPrice: 5.6453,
-        askPrice: 5.6561,
-        lastPrice: 5.6507,
-        midPrice: currencyMidPrices.RON,
-      },
-    ],
-  },
+const GBP_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#${GBP}#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: GBP,
+      currencyPair: `${GBP}-${GBP} X-RATE`,
+      bidPrice: currencyMidPrices[GBP],
+      askPrice: currencyMidPrices[GBP],
+      lastPrice: currencyMidPrices[GBP],
+      midPrice: currencyMidPrices[GBP],
+    },
+  ],
+};
+
+const USD_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#${USD}#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: USD,
+      currencyPair: `${GBP}-${USD} X-RATE`,
+      bidPrice: 1.2516,
+      askPrice: 1.2518,
+      lastPrice: 1.2517,
+      midPrice: currencyMidPrices[USD],
+    },
+  ],
+};
+
+const EUR_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#${EUR}#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: EUR,
+      currencyPair: `${GBP}-${EUR} X-RATE`,
+      bidPrice: 1.1466,
+      askPrice: 1.1468,
+      lastPrice: 1.1467,
+      midPrice: currencyMidPrices[EUR],
+    },
+  ],
+};
+
+const JPY_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#${JPY}#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: JPY,
+      currencyPair: `${GBP}-${JPY} X-RATE`,
+      bidPrice: 168.2,
+      askPrice: 168.224,
+      lastPrice: 168.212,
+      midPrice: currencyMidPrices[JPY],
+    },
+  ],
+};
+
+const CAD_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#CAD#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: 'CAD',
+      currencyPair: `${GBP}-CAD X-RATE`,
+      bidPrice: 1.6874,
+      askPrice: 1.6877,
+      lastPrice: 1.6876,
+      midPrice: currencyMidPrices.CAD,
+    },
+  ],
+};
+
+const RON_RESPONSE = {
+  status: HttpStatusCode.Ok,
+  data: [
+    {
+      ...commonMockExchangeRateFields,
+      id: `${GBP}#RON#20261201`,
+      sourceCurrencyId: GBP,
+      targetCurrencyId: 'RON',
+      currencyPair: `${GBP}-RON X-RATE`,
+      bidPrice: 5.6453,
+      askPrice: 5.6561,
+      lastPrice: 5.6507,
+      midPrice: currencyMidPrices.RON,
+    },
+  ],
+};
+
+const mockResponsesMap = new Map([
+  [GBP, GBP_RESPONSE],
+  [USD, USD_RESPONSE],
+  [EUR, EUR_RESPONSE],
+  [JPY, JPY_RESPONSE],
+  ['CAD', CAD_RESPONSE],
+  ['RON', RON_RESPONSE],
+]);
+
+const getMockResponse = (currency: string) => {
+  const response = mockResponsesMap.get(currency);
+
+  if (!response) {
+    throw new Error(`Unknown currency: ${currency}`);
+  }
+
+  return response;
 };
 
 /**
@@ -130,6 +152,7 @@ const mockResponses = {
  * Use a broad regex to match all currency exchange rate calls with or without date
  * Pattern: v2/ods/currencies/exchange?source=X&target=Y[&exchangeRateDate=YYYY-MM-DD]
  */
+
 axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
   // Parse the URL to determine which response to return
   const url = config.url || '';
@@ -145,57 +168,13 @@ axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
   const source = sourceMatch[1].toUpperCase();
   const target = targetMatch[1].toUpperCase();
 
-  // Map to the appropriate mock response
-  // If source is not GBP, we need to return the target->GBP rate (inverted)
   if (source === GBP) {
     // GBP -> X, return X data
-    if (target === GBP) {
-      return [HttpStatusCode.Ok, mockResponses[GBP].data];
-    }
-
-    if (target === USD) {
-      return [HttpStatusCode.Ok, mockResponses[USD].data];
-    }
-
-    if (target === EUR) {
-      return [HttpStatusCode.Ok, mockResponses[EUR].data];
-    }
-
-    if (target === JPY) {
-      return [HttpStatusCode.Ok, mockResponses[JPY].data];
-    }
-
-    if (target === 'CAD') {
-      return [HttpStatusCode.Ok, mockResponses.CAD.data];
-    }
-
-    if (target === 'RON') {
-      return [HttpStatusCode.Ok, mockResponses.RON.data];
-    }
-  } else {
-    // X -> GBP, controller inverts to GBP -> X, so return X data
-    if (source === USD) {
-      return [HttpStatusCode.Ok, mockResponses[USD].data];
-    }
-
-    if (source === EUR) {
-      return [HttpStatusCode.Ok, mockResponses[EUR].data];
-    }
-
-    if (source === JPY) {
-      return [HttpStatusCode.Ok, mockResponses[JPY].data];
-    }
-
-    if (source === 'CAD') {
-      return [HttpStatusCode.Ok, mockResponses.CAD.data];
-    }
-
-    if (source === 'RON') {
-      return [HttpStatusCode.Ok, mockResponses.RON.data];
-    }
+    return [HttpStatusCode.Ok, getMockResponse(target).data];
   }
 
-  return [404, { error: 'Unknown currency pair' }];
+  // X -> GBP, controller inverts to GBP -> X, so return X data
+  return [HttpStatusCode.Ok, getMockResponse(source).data];
 });
 
 describe('/currency-exchange-rate', () => {
@@ -207,7 +186,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses[GBP].data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse(GBP).data[0].midPrice);
       });
 
       it(`${GBP} -> ${USD}`, async () => {
@@ -216,7 +195,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses[USD].data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse(USD).data[0].midPrice);
       });
 
       it(`${GBP} -> ${EUR}`, async () => {
@@ -225,7 +204,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses[EUR].data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse(EUR).data[0].midPrice);
       });
 
       it(`${GBP} -> ${JPY}`, async () => {
@@ -234,7 +213,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses[JPY].data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse(JPY).data[0].midPrice);
       });
 
       it(`${GBP} -> CAD`, async () => {
@@ -243,7 +222,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses.CAD.data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse('CAD').data[0].midPrice);
       });
 
       it(`${GBP} -> RON`, async () => {
@@ -252,7 +231,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses.RON.data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse('RON').data[0].midPrice);
       });
     });
 
@@ -264,7 +243,7 @@ describe('/currency-exchange-rate', () => {
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
 
-        const inverted = Number((1 / mockResponses[USD].data[0].midPrice).toFixed(2));
+        const inverted = Number((1 / getMockResponse(USD).data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
       });
 
@@ -275,7 +254,7 @@ describe('/currency-exchange-rate', () => {
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
 
-        const inverted = Number((1 / mockResponses[JPY].data[0].midPrice).toFixed(2));
+        const inverted = Number((1 / getMockResponse(JPY).data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
       });
 
@@ -286,7 +265,7 @@ describe('/currency-exchange-rate', () => {
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
 
-        const inverted = Number((1 / mockResponses[EUR].data[0].midPrice).toFixed(2));
+        const inverted = Number((1 / getMockResponse(EUR).data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
       });
 
@@ -297,7 +276,7 @@ describe('/currency-exchange-rate', () => {
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
 
-        const inverted = Number((1 / mockResponses.CAD.data[0].midPrice).toFixed(2));
+        const inverted = Number((1 / getMockResponse('CAD').data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
       });
 
@@ -308,7 +287,7 @@ describe('/currency-exchange-rate', () => {
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
 
-        const inverted = Number((1 / mockResponses.RON.data[0].midPrice).toFixed(2));
+        const inverted = Number((1 / getMockResponse('RON').data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
       });
     });
@@ -334,7 +313,7 @@ describe('/currency-exchange-rate', () => {
           const target = targetMatch[1].toUpperCase();
 
           if (source === GBP && target === USD) {
-            return [HttpStatusCode.Ok, mockResponses[USD].data];
+            return [HttpStatusCode.Ok, getMockResponse(USD).data];
           }
 
           return [404, { error: 'Unknown currency pair' }];
@@ -345,7 +324,7 @@ describe('/currency-exchange-rate', () => {
 
         // Assert
         expect(status).toEqual(HttpStatusCode.Ok);
-        expect(body.exchangeRate).toEqual(mockResponses[USD].data[0].midPrice);
+        expect(body.exchangeRate).toEqual(getMockResponse(USD).data[0].midPrice);
         expect(capturedUrl).toContain(`exchangeRateDate=${testDate}`);
       });
 
@@ -368,7 +347,7 @@ describe('/currency-exchange-rate', () => {
           const target = targetMatch[1].toUpperCase();
 
           if (source === GBP && target === USD) {
-            return [HttpStatusCode.Ok, mockResponses[USD].data];
+            return [HttpStatusCode.Ok, getMockResponse(USD).data];
           }
 
           return [404, { error: 'Unknown currency pair' }];
