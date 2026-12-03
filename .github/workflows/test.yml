@@ -75,6 +75,7 @@ on:
       - 'README.md'
       - 'reverse-proxy/**'
       - '*.md'
+      - 'infrastructure/**'
 
   push:
     branches:
@@ -1690,12 +1691,18 @@ jobs:
 
     steps:
       - name: Verify E2E tests
-        if: |
-          needs.e2e-tests-portal.result != 'success' ||
-          needs.e2e-tests-gef.result != 'success' ||
-          needs.e2e-tests-tfm.result != 'success' ||
-          needs.e2e-tests-ukef.result != 'success' ||
-          needs.e2e-tests-ukef-mocked-calls.result != 'success' ||
-          needs.e2e-tests-ff.result != 'success' ||
-          needs.e2e-tests-maintenance.result != 'success'
-        run: exit 1
+        run: |
+          if [[ \
+            "${{ needs.e2e-tests-portal.result }}" != "success" || \
+            "${{ needs.e2e-tests-gef.result }}" != "success" || \
+            "${{ needs.e2e-tests-tfm.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef-mocked-calls.result }}" != "success" || \
+            "${{ needs.e2e-tests-ff.result }}" != "success" || \
+            "${{ needs.e2e-tests-maintenance.result }}" != "success" \
+          ]]; then
+            echo "One or more E2E test jobs failed"
+            exit 1
+          fi
+
+          echo "All E2E test jobs passed"
