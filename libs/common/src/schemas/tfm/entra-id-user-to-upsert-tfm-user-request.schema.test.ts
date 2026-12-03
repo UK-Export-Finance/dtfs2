@@ -23,6 +23,16 @@ describe('ENTRA_ID_USER_TO_TFM_UPSERT_REQUEST_SCHEMA', () => {
     itShouldReturnAValidUpsertTfmUserRequest(request);
   });
 
+  describe('when provided a lowercase email address', () => {
+    const request = { ...anEntraIdUser(), verified_primary_email: ['test@ukexportfinance.gov.uk'] };
+    itShouldReturnAValidUpsertTfmUserRequest(request);
+  });
+
+  describe('when provided an uppercase email address', () => {
+    const request = { ...anEntraIdUser(), verified_primary_email: ['Test@ukexportfinance.gov.uk'] };
+    itShouldReturnAValidUpsertTfmUserRequest(request);
+  });
+
   describe('when provided with an empty entra id user', () => {
     const request = {};
     itShouldThrowAnError(request);
@@ -47,10 +57,11 @@ describe('ENTRA_ID_USER_TO_TFM_UPSERT_REQUEST_SCHEMA', () => {
 function itShouldReturnAValidUpsertTfmUserRequest(request: EntraIdUser) {
   it('should return a valid user upsert request', () => {
     const result = ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(request);
+
     expect(result).toEqual({
       azureOid: request.oid,
-      email: request.verified_primary_email[0],
-      username: request.verified_primary_email[0],
+      email: request.verified_primary_email[0]?.toLowerCase(),
+      username: request.verified_primary_email[0]?.toLowerCase(),
       teams: request.roles,
       timezone,
       firstName: request.given_name,
