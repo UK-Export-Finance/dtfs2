@@ -1360,21 +1360,30 @@ const findTeamMembers = async (teamId) => {
  * Gets a currency exchange rate.
  * @param {string} source - Source currency code.
  * @param {string} target - Target currency code.
+ * @param {string} [exchangeRateDate] - Optional exchange rate date in ISO format (YYYY-MM-DD). Defaults to today if not provided.
  * @returns {Promise<object | { status: number, data: string }>} Exchange rate payload or error object.
  */
-const getCurrencyExchangeRate = async (source, target) => {
+const getCurrencyExchangeRate = async (source, target, exchangeRateDate) => {
   try {
     const sourceIsValid = isValidCurrencyCode(source);
     const targetIsValid = isValidCurrencyCode(target);
 
     if (!sourceIsValid || !targetIsValid) {
       console.error('getCurrencyExchangeRate: Invalid currency provided %s, %s', source, target);
+
       return { status: 400, data: 'Invalid currency provided' };
+    }
+
+    let url = `${EXTERNAL_API_URL}/currency-exchange-rate/${source}/${target}`;
+
+    // If a date is provided, append it as a path parameter
+    if (exchangeRateDate) {
+      url = `${url}/${exchangeRateDate}`;
     }
 
     const response = await axios({
       method: 'get',
-      url: `${EXTERNAL_API_URL}/currency-exchange-rate/${source}/${target}`,
+      url,
       headers: headers.external,
     });
     return response.data;

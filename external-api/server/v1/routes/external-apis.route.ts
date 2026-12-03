@@ -506,9 +506,9 @@ apiRoutes.get('/party-db/urn/:urn', partyUrn.lookup);
  *         name: date
  *         schema:
  *           type: string
- *           example: 1970-01-01
+ *           example: 2026-12-02
  *         required: false
- *         description: Historic date, in a valid ISO 8601 format.
+ *         description: Exchange rate date, in ISO 8601 date format (YYYY-MM-DD). Defaults to today if not provided.
  *     responses:
  *       200:
  *         description: OK
@@ -520,6 +520,7 @@ apiRoutes.get('/party-db/urn/:urn', partyUrn.lookup);
  *         description: Not found
  */
 apiRoutes.get('/currency-exchange-rate/:source/:target', currencyExchangeRate.getExchangeRate);
+apiRoutes.get('/currency-exchange-rate/:source/:target/:date', currencyExchangeRate.getExchangeRate);
 
 /**
  * @openapi
