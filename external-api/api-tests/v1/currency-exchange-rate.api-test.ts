@@ -17,14 +17,12 @@ const commonMockExchangeRateFields = {
 };
 
 // Distinct midPrice values per currency for proper test coverage
-const currencyMidPrices = {
-  [GBP]: 1,
-  [USD]: 1.2517,
-  [EUR]: 1.1467,
-  [JPY]: 168.212,
-  CAD: 1.68755,
-  RON: 5.6507,
-};
+const GBP_MID_PRICE = 1;
+const USD_MID_PRICE = 1.2517;
+const EUR_MID_PRICE = 1.1467;
+const JPY_MID_PRICE = 168.212;
+const CAD_MID_PRICE = 1.68755;
+const RON_MID_PRICE = 5.6507;
 
 const GBP_RESPONSE = {
   status: HttpStatusCode.Ok,
@@ -35,10 +33,10 @@ const GBP_RESPONSE = {
       sourceCurrencyId: GBP,
       targetCurrencyId: GBP,
       currencyPair: `${GBP}-${GBP} X-RATE`,
-      bidPrice: currencyMidPrices[GBP],
-      askPrice: currencyMidPrices[GBP],
-      lastPrice: currencyMidPrices[GBP],
-      midPrice: currencyMidPrices[GBP],
+      bidPrice: GBP_MID_PRICE,
+      askPrice: GBP_MID_PRICE,
+      lastPrice: GBP_MID_PRICE,
+      midPrice: GBP_MID_PRICE,
     },
   ],
 };
@@ -55,7 +53,7 @@ const USD_RESPONSE = {
       bidPrice: 1.2516,
       askPrice: 1.2518,
       lastPrice: 1.2517,
-      midPrice: currencyMidPrices[USD],
+      midPrice: USD_MID_PRICE,
     },
   ],
 };
@@ -72,7 +70,7 @@ const EUR_RESPONSE = {
       bidPrice: 1.1466,
       askPrice: 1.1468,
       lastPrice: 1.1467,
-      midPrice: currencyMidPrices[EUR],
+      midPrice: EUR_MID_PRICE,
     },
   ],
 };
@@ -89,7 +87,7 @@ const JPY_RESPONSE = {
       bidPrice: 168.2,
       askPrice: 168.224,
       lastPrice: 168.212,
-      midPrice: currencyMidPrices[JPY],
+      midPrice: JPY_MID_PRICE,
     },
   ],
 };
@@ -106,7 +104,7 @@ const CAD_RESPONSE = {
       bidPrice: 1.6874,
       askPrice: 1.6877,
       lastPrice: 1.6876,
-      midPrice: currencyMidPrices.CAD,
+      midPrice: CAD_MID_PRICE,
     },
   ],
 };
@@ -123,7 +121,7 @@ const RON_RESPONSE = {
       bidPrice: 5.6453,
       askPrice: 5.6561,
       lastPrice: 5.6507,
-      midPrice: currencyMidPrices.RON,
+      midPrice: RON_MID_PRICE,
     },
   ],
 };
