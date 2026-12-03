@@ -1360,7 +1360,7 @@ const findTeamMembers = async (teamId) => {
  * Gets a currency exchange rate.
  * @param {string} source - Source currency code.
  * @param {string} target - Target currency code.
- * @param {string} [exchangeRateDate] - Optional exchange rate date in ISO format (YYYY-MM-DD). Defaults to today if not provided.
+ * @param {string} [exchangeRateDate] - Optional exchange rate date in ISO format (YYYY-MM-DD).
  * @returns {Promise<object | { status: number, data: string }>} Exchange rate payload or error object.
  */
 const getCurrencyExchangeRate = async (source, target, exchangeRateDate) => {
