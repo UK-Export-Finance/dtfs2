@@ -932,37 +932,135 @@ describe('API is protected against SSRF attacks', () => {
 
   describe('getCurrencyExchangeRate', () => {
     const mockResponse = 'Mock exchange rate';
+    const validSource = CURRENCY.GBP;
+    const validTarget = 'USD';
+
     beforeAll(() => {
       mockAxios.reset();
       const url = /^.*\/currency-exchange-rate\/.*\/.*$/;
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
-      const validCurrencyCode = 'USD';
+    it('Returns an error when a url traversal is supplied in source currency', async () => {
       const expectedResponse = { status: 400, data: 'Invalid currency provided' };
 
-      const response = await api.getCurrencyExchangeRate(urlTraversal, validCurrencyCode);
+      const response = await api.getCurrencyExchangeRate(urlTraversal, validTarget);
 
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
-      const validCurrencyCode = 'USD';
+    it('Returns an error when a local IP is supplied in target currency', async () => {
       const expectedResponse = { status: 400, data: 'Invalid currency provided' };
 
-      const response = await api.getCurrencyExchangeRate(validCurrencyCode, localIp);
+      const response = await api.getCurrencyExchangeRate(validSource, localIp);
 
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the currencies are valid', async () => {
-      const validCurrencyCodeUSD = 'USD';
-      const validCurrencyCodeGBP = CURRENCY.GBP;
-
-      const response = await api.getCurrencyExchangeRate(validCurrencyCodeGBP, validCurrencyCodeUSD);
+    it('Makes an axios request when the currencies are valid without date', async () => {
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget);
 
       expect(response).toEqual(mockResponse);
+    });
+
+    it('Constructs correct undated URL for valid currencies', async () => {
+      let capturedUrl = '';
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*$/).reply((config) => {
+        capturedUrl = config.url;
+        return [200, mockResponse];
+      });
+
+      await api.getCurrencyExchangeRate(validSource, validTarget);
+
+      expect(capturedUrl).toContain(`/currency-exchange-rate/${validSource}/${validTarget}`);
+      expect(capturedUrl).not.toMatch(/\/[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+    });
+
+    it('Returns an error when date format is invalid without calling axios', async () => {
+      const invalidDate = 'not-a-date';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, invalidDate);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('Returns an error when date is path traversal without calling axios', async () => {
+      const traversalDate = '../../../etc/passwd';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, traversalDate);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('Constructs correct dated URL with valid date', async () => {
+      const validDate = '2026-12-01';
+      let capturedUrl = '';
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*\/.*$/).reply((config) => {
+        capturedUrl = config.url;
+        return [200, mockResponse];
+      });
+
+      await api.getCurrencyExchangeRate(validSource, validTarget, validDate);
+
+      expect(capturedUrl).toContain(`/currency-exchange-rate/${validSource}/${validTarget}/${validDate}`);
+    });
+
+    it('Returns an error when date is URL-encoded traversal without calling axios', async () => {
+      const urlEncodedTraversal = '%2e%2e%2f%2e%2e%2f%2e%2e%2f';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, urlEncodedTraversal);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('Returns an error when date is path with leading slash without calling axios', async () => {
+      const pathWithSlash = '/v1/healthcheck';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, pathWithSlash);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
     });
   });
 
