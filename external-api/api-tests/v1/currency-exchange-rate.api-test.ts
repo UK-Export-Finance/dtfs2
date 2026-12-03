@@ -9,15 +9,21 @@ const { get } = api(app);
 
 const { GBP, USD, EUR, JPY } = CURRENCY;
 
-const mockExchangeRate = {
-  bidPrice: 1,
-  askPrice: 1,
-  lastPrice: 1,
-  midPrice: 1,
+const commonMockExchangeRateFields = {
   createdAt: '2026-12-01T17:33:54',
   lastUpdated: '2026-12-01T17:34:20.777',
   effectiveFrom: '2026-12-01T00:00:00',
   effectiveTo: '9999-12-31T00:00:00',
+};
+
+// Distinct midPrice values per currency for proper test coverage
+const currencyMidPrices = {
+  [GBP]: 1,
+  [USD]: 1.2517,
+  [EUR]: 1.1467,
+  [JPY]: 168.212,
+  CAD: 1.68755,
+  RON: 5.6507,
 };
 
 const mockResponses = {
@@ -25,11 +31,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#${GBP}#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: GBP,
         currencyPair: `${GBP}-${GBP} X-RATE`,
+        bidPrice: currencyMidPrices[GBP],
+        askPrice: currencyMidPrices[GBP],
+        lastPrice: currencyMidPrices[GBP],
+        midPrice: currencyMidPrices[GBP],
       },
     ],
   },
@@ -37,11 +47,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#${USD}#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: USD,
         currencyPair: `${GBP}-${USD} X-RATE`,
+        bidPrice: 1.2516,
+        askPrice: 1.2518,
+        lastPrice: 1.2517,
+        midPrice: currencyMidPrices[USD],
       },
     ],
   },
@@ -49,11 +63,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#${EUR}#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: EUR,
         currencyPair: `${GBP}-${EUR} X-RATE`,
+        bidPrice: 1.1466,
+        askPrice: 1.1468,
+        lastPrice: 1.1467,
+        midPrice: currencyMidPrices[EUR],
       },
     ],
   },
@@ -61,11 +79,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#${JPY}#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: JPY,
         currencyPair: `${GBP}-${JPY} X-RATE`,
+        bidPrice: 168.2,
+        askPrice: 168.224,
+        lastPrice: 168.212,
+        midPrice: currencyMidPrices[JPY],
       },
     ],
   },
@@ -73,11 +95,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#CAD#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: 'CAD',
         currencyPair: `${GBP}-CAD X-RATE`,
+        bidPrice: 1.6874,
+        askPrice: 1.6877,
+        lastPrice: 1.6876,
+        midPrice: currencyMidPrices.CAD,
       },
     ],
   },
@@ -85,11 +111,15 @@ const mockResponses = {
     status: HttpStatusCode.Ok,
     data: [
       {
-        ...mockExchangeRate,
+        ...commonMockExchangeRateFields,
         id: `${GBP}#RON#20261201`,
         sourceCurrencyId: GBP,
         targetCurrencyId: 'RON',
         currencyPair: `${GBP}-RON X-RATE`,
+        bidPrice: 5.6453,
+        askPrice: 5.6561,
+        lastPrice: 5.6507,
+        midPrice: currencyMidPrices.RON,
       },
     ],
   },
@@ -280,6 +310,78 @@ describe('/currency-exchange-rate', () => {
 
         const inverted = Number((1 / mockResponses.RON.data[0].midPrice).toFixed(2));
         expect(body.exchangeRate).toEqual(inverted);
+      });
+    });
+
+    describe('Date parameter', () => {
+      it(`should forward valid exchangeRateDate to APIM MDM`, async () => {
+        // Arrange
+        const testDate = '2026-12-01';
+        let capturedUrl = '';
+
+        // Create a spy on the mock to capture the URL
+        axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
+          capturedUrl = config.url || '';
+          // Extract source and target from query params
+          const sourceMatch = capturedUrl.match(/[?&]source=(\w+)/i);
+          const targetMatch = capturedUrl.match(/[?&]target=(\w+)/i);
+
+          if (!sourceMatch || !targetMatch) {
+            return [404, { error: 'Invalid parameters' }];
+          }
+
+          const source = sourceMatch[1].toUpperCase();
+          const target = targetMatch[1].toUpperCase();
+
+          if (source === GBP && target === USD) {
+            return [HttpStatusCode.Ok, mockResponses[USD].data];
+          }
+
+          return [404, { error: 'Unknown currency pair' }];
+        });
+
+        // Act
+        const { status, body } = await get(`/currency-exchange-rate/${GBP}/${USD}/${testDate}`);
+
+        // Assert
+        expect(status).toEqual(HttpStatusCode.Ok);
+        expect(body.exchangeRate).toEqual(mockResponses[USD].data[0].midPrice);
+        expect(capturedUrl).toContain(`exchangeRateDate=${testDate}`);
+      });
+
+      it('should return 400 for invalid date format without calling APIM', async () => {
+        // Arrange
+        const invalidDate = 'not-a-date';
+        let upstreamCallCount = 0;
+
+        axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
+          upstreamCallCount += 1;
+          const url = config.url || '';
+          const sourceMatch = url.match(/[?&]source=(\w+)/i);
+          const targetMatch = url.match(/[?&]target=(\w+)/i);
+
+          if (!sourceMatch || !targetMatch) {
+            return [404, { error: 'Invalid parameters' }];
+          }
+
+          const source = sourceMatch[1].toUpperCase();
+          const target = targetMatch[1].toUpperCase();
+
+          if (source === GBP && target === USD) {
+            return [HttpStatusCode.Ok, mockResponses[USD].data];
+          }
+
+          return [404, { error: 'Unknown currency pair' }];
+        });
+
+        // Act
+        const { status, body } = await get(`/currency-exchange-rate/${GBP}/${USD}/${invalidDate}`);
+
+        // Assert
+        expect(status).toEqual(HttpStatusCode.BadRequest);
+        expect(body).toMatchObject({ data: 'Invalid date provided', status: HttpStatusCode.BadRequest });
+        // Upstream should not be called if date validation fails
+        expect(upstreamCallCount).toEqual(0);
       });
     });
 
