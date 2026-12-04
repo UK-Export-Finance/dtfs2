@@ -1,7 +1,7 @@
 import { RequestHandler } from 'express';
 import { HttpStatusCode } from 'axios';
 import { isPortalFacilityAmendmentsFeatureFlagEnabled } from '@ukef/helpers';
-import { FeatureFlag, isPortal2FAFeatureFlagEnabled } from '@ukef/helpers/is-feature-flag-enabled';
+import { FeatureFlag } from '@ukef/helpers/is-feature-flag-enabled';
 
 /**
  * Creates a middleware function to check if the given feature flag is enabled
@@ -46,5 +46,3 @@ export const generateFrontendFeatureFlagMiddleware =
 export const validatePortalFacilityAmendmentsEnabled = generateBackendFeatureFlagMiddleware('FF_PORTAL_FACILITY_AMENDMENTS_ENABLED', () =>
   isPortalFacilityAmendmentsFeatureFlagEnabled(),
 );
-
-export const validatePortal2FAFeatureFlagIsEnabled = generateFrontendFeatureFlagMiddleware('FF_PORTAL_2FA_ENABLED', () => isPortal2FAFeatureFlagEnabled());

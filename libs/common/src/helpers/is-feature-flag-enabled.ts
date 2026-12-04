@@ -13,7 +13,6 @@ const featureFlagsSchema = z.object({
   CHANGE_STREAM_ENABLED: featureFlagOptions,
   FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: featureFlagOptions,
   FF_TFM_SSO_ENABLED: featureFlagOptions,
-  FF_PORTAL_2FA_ENABLED: featureFlagOptions,
   FF_TFM_APIM_GIFT_INTEGRATION_ENABLED: featureFlagOptions,
 });
 
@@ -29,7 +28,5 @@ export const isChangeStreamEnabled = isFeatureFlagEnabled('CHANGE_STREAM_ENABLED
 export const isPortalFacilityAmendmentsFeatureFlagEnabled = isFeatureFlagEnabled('FF_PORTAL_FACILITY_AMENDMENTS_ENABLED');
 
 export const isTfmSsoFeatureFlagEnabled = isFeatureFlagEnabled('FF_TFM_SSO_ENABLED');
-
-export const isPortal2FAFeatureFlagEnabled = isFeatureFlagEnabled('FF_PORTAL_2FA_ENABLED');
 
 export const isTfmApimGiftIntegrationEnabled = isFeatureFlagEnabled('FF_TFM_APIM_GIFT_INTEGRATION_ENABLED');

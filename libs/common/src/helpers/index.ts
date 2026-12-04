@@ -9,7 +9,6 @@ export {
   isChangeStreamEnabled,
   isTfmSsoFeatureFlagEnabled,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
-  isPortal2FAFeatureFlagEnabled,
   isTfmApimGiftIntegrationEnabled,
 } from './is-feature-flag-enabled';
 export * from './gef-deal-versioning';

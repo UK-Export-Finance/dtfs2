@@ -209,9 +209,6 @@
       "DEAL_API_URL": {
         "value": "{{DEAL_API_URL}}"
       },
-      "FF_PORTAL_2FA_ENABLED": {
-        "value": "{{FF_PORTAL_2FA_ENABLED}}"
-      },
       "FF_PORTAL_FACILITY_AMENDMENTS_ENABLED": {
         "value": "{{FF_PORTAL_FACILITY_AMENDMENTS_ENABLED}}"
       },
