@@ -31,18 +31,22 @@ describe('initialiseCronJobScheduler', () => {
     ['0 8 1 * *', new Date(2026, 0, 1, 7, 59, 59)],
     ['*/10 * * * *', new Date(2026, 0, 1, 0, 9, 59)],
     ['0 0 * * *', new Date(2026, 0, 1, 23, 59, 59)],
-  ])('runs the configured expression %s at the expected time', async (cronExpression, beforeRun) => {
+  ])('should run the configured expression %s at the expected time', async (cronExpression, beforeRun) => {
+    // Arrange
     jest.setSystemTime(beforeRun);
     const task = jest.fn();
     initialiseCronJobScheduler([{ cronExpression, description: 'test job', task }]);
 
+    // Act
     await jest.advanceTimersByTimeAsync(1000);
 
+    // Assert
     expect(task).toHaveBeenCalledTimes(1);
     expect(task).toHaveBeenCalledWith(new Date(beforeRun.getTime() + 1000));
   });
 
-  it('does not replay a missed execution after its matching second', async () => {
+  it('should not replay a missed execution after its matching second', async () => {
+    // Arrange
     jest.spyOn(console, 'warn').mockImplementation();
     const task = jest.fn();
     initialiseCronJobScheduler([{ cronExpression: '* * * * *', description: 'test job', task }]);
@@ -51,11 +55,15 @@ describe('initialiseCronJobScheduler', () => {
     await jest.advanceTimersByTimeAsync(60000);
     expect(task).not.toHaveBeenCalled();
 
+    // Act
     await jest.advanceTimersByTimeAsync(58000);
+
+    // Assert
     expect(task).toHaveBeenCalledTimes(1);
   });
 
-  it('allows a new execution while the previous asynchronous job is still running', async () => {
+  it('should allow a new execution while the previous asynchronous job is still running', async () => {
+    // Arrange
     const finishTasks: (() => void)[] = [];
     const task = jest.fn(
       () =>
@@ -65,13 +73,16 @@ describe('initialiseCronJobScheduler', () => {
     );
     initialiseCronJobScheduler([{ cronExpression: '* * * * * *', description: 'test job', task }]);
 
+    // Act
     await jest.advanceTimersByTimeAsync(2000);
 
+    // Assert
     expect(task).toHaveBeenCalledTimes(2);
     finishTasks.forEach((finishTask) => finishTask());
   });
 
-  it('logs failed asynchronous jobs and leaves the rejection unhandled as before', () => {
+  it('should log failed asynchronous jobs and leave the rejection unhandled as before', () => {
+    // Arrange
     const script = `
       const { initialiseCronJobScheduler } = require('./src/cron-scheduler/scheduler.ts');
       initialiseCronJobScheduler([{
@@ -80,22 +91,29 @@ describe('initialiseCronJobScheduler', () => {
         task: async () => { throw new Error('job failed'); },
       }]);
     `;
+
+    // Act
     const result = spawnSync(process.execPath, ['--unhandled-rejections=strict', '-r', 'ts-node/register/transpile-only', '-e', script], {
       cwd: process.cwd(),
       encoding: 'utf8',
       timeout: 10000,
     });
 
+    // Assert
     expect(result.error).toBeUndefined();
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("An error occurred running job 'test job'");
     expect(result.stderr).toContain('job failed');
   });
 
-  it('logs invalid expressions and does not schedule the job', () => {
+  it('should log invalid expressions and not schedule the job', () => {
+    // Arrange
     const task = jest.fn();
+
+    // Act
     initialiseCronJobScheduler([{ cronExpression: 'invalid', description: 'test job', task }]);
 
+    // Assert
     expect(console.error).toHaveBeenCalledWith("Failed to add scheduled job '%s' due to invalid cron expression: '%s'", 'test job', 'invalid');
     expect(cron.getTasks().size).toBe(0);
     expect(task).not.toHaveBeenCalled();
