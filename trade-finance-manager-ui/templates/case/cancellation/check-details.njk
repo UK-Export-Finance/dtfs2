@@ -101,9 +101,7 @@
         <input type="hidden" name="_csrf" value="{{ csrfToken }}">
         <input type="hidden" name="reason" value="{{ cancellation.reason }}">
         <input type="hidden" name="bankRequestDate" value="{{ cancellation.bankRequestDate }}">
-        {% if dealIsMIA %}
-          <input type="hidden" name="effectiveFrom" value="{{ cancellation.effectiveFrom }}">
-        {% endif %}
+        <input type="hidden" name="effectiveFrom" value="{{ cancellation.effectiveFrom }}">
         <div class="govuk-!-margin-bottom-5">
           {{ govukButton({
             text: "Cancel deal",
