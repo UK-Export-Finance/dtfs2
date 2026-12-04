@@ -5,9 +5,6 @@ description: 'This custom GitHub Actions module deploys from defined source to d
 
 # Define the inputs required for this action.
 inputs:
-  credentials:
-    description: 'Azure subscription and resource group service principal'
-    required: true
   branch:
     description: 'Source Git branch, main if none specified'
     required: false
@@ -61,13 +58,7 @@ runs:
         umask 022
       shell: bash
 
-    # Step 4: Log in to Azure.
-    - name: Azure 🔐
-      uses: azure/login@v3
-      with:
-        creds: ${{ inputs.credentials }}
-
-    # Step 5: Set up Azure CLI defaults.
+    # Step 4 Set up Azure CLI defaults.
     - name: Defaults ✨
       uses: azure/cli@v3
       with:
@@ -76,7 +67,7 @@ runs:
           az configure --defaults location=${{ inputs.region }}
           az configure --defaults group=${{ inputs.group }}
 
-    # Step 6: Set environment variables for ACR and WebApp.
+    # Step 5: Set environment variables for ACR and WebApp.
     - name: CLI 📝
       run: |
         echo ACR=$(az acr show -n $(az resource list --resource-type 'Microsoft.ContainerRegistry/registries' --query '[0].name' -o tsv) --query loginServer -o tsv) >> $GITHUB_ENV
@@ -84,7 +75,7 @@ runs:
         echo WEBAPP=$(az resource list --resource-type 'Microsoft.Web/sites' --query '[?contains(name, `${{ inputs.webapp }}`)].name' -o tsv) >> $GITHUB_ENV
       shell: bash
 
-    # Step 7: Log in to Azure Container Registry.
+    # Step 6: Log in to Azure Container Registry.
     - name: ACR 🔐
       uses: azure/docker-login@v2
       with:
@@ -92,7 +83,7 @@ runs:
         username: ${{ env.ACR_USER }}
         password: ${{ inputs.acr }}
 
-    # Step 8: Build and push Docker images.
+    # Step 7: Build and push Docker images.
     - name: Artefacts 🗃️
       working-directory: .
       run: |
@@ -106,7 +97,7 @@ runs:
         docker push ${{ env.ACR }}/${{ inputs.webapp }}:latest
       shell: bash
 
-    # Step 9: Create and swap deployment slot.
+    # Step 8: Create and swap deployment slot.
     - name: Slot 🔀
       uses: azure/cli@v3
       with:
@@ -125,7 +116,7 @@ runs:
           --name ${{ env.WEBAPP }} \
           --action swap
 
-    # Step 10: Cleanup temporary slot.
+    # Step 9: Cleanup temporary slot.
     - name: Cleanup 🧹
       if: always()
       uses: azure/cli@v3

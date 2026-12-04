@@ -5,9 +5,6 @@ description: 'This custom GitHub Actions module deploys from defined source to d
 
 # Define the inputs required for this action.
 inputs:
-  credentials:
-    description: 'Azure subscription and resource group service principal'
-    required: true
   branch:
     description: 'Source Git branch, main if none specified'
     required: false
@@ -56,12 +53,6 @@ runs:
           # Basic
           az configure --defaults location=${{ inputs.region }}
           az configure --defaults group=${{ inputs.group }}
-
-    # Step 3: Log in to Azure.
-    - name: Azure 🔐
-      uses: azure/login@v3
-      with:
-        creds: ${{ inputs.credentials }}
 
     # Step 4: Set environment variables for ACR and function.
     - name: CLI 📝
