@@ -6,4 +6,5 @@ export const REGEX = {
   PARTY_URN: /^\d{8}$/,
   EXPORTER_NAME: /^[^\"*<>?/\\\\|]+$/,
   SITE_NAME: /^[^,&!@~#$%*:;()+./\\[\]\-]+$/,
+  APIM_CURRENCY_EXCHANGE: /v2\/ods\/currencies\/exchange\?source=\w+&target=\w+/i,
 };

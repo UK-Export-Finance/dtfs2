@@ -2,7 +2,15 @@ const axios = require('axios');
 const { HttpStatusCode } = require('axios');
 const { HEADERS, InvalidDealIdError } = require('@ukef/dtfs2-common');
 const { hasValidUri } = require('./helpers/hasValidUri.helper');
-const { isValidMongoId, isValidPartyUrn, isValidNumericId, isValidCurrencyCode, sanitizeUsername, isValidTeamId } = require('./validation/validateIds');
+const {
+  isValidMongoId,
+  isValidPartyUrn,
+  isValidNumericId,
+  isValidCurrencyCode,
+  sanitizeUsername,
+  isValidTeamId,
+  isValidDate,
+} = require('./validation/validateIds');
 require('dotenv').config({ quiet: true });
 
 const { DTFS_CENTRAL_API_URL, EXTERNAL_API_URL, DTFS_CENTRAL_API_KEY, EXTERNAL_API_KEY, AZURE_ACBS_FUNCTION_URL } = process.env;
@@ -1360,21 +1368,37 @@ const findTeamMembers = async (teamId) => {
  * Gets a currency exchange rate.
  * @param {string} source - Source currency code.
  * @param {string} target - Target currency code.
+ * @param {string} [exchangeRateDate] - Optional exchange rate date in ISO format (YYYY-MM-DD).
  * @returns {Promise<object | { status: number, data: string }>} Exchange rate payload or error object.
  */
-const getCurrencyExchangeRate = async (source, target) => {
+const getCurrencyExchangeRate = async (source, target, exchangeRateDate) => {
   try {
     const sourceIsValid = isValidCurrencyCode(source);
     const targetIsValid = isValidCurrencyCode(target);
 
     if (!sourceIsValid || !targetIsValid) {
       console.error('getCurrencyExchangeRate: Invalid currency provided %s, %s', source, target);
+
       return { status: 400, data: 'Invalid currency provided' };
+    }
+
+    // Validate date format before interpolating into URL (prevents path traversal)
+    if (exchangeRateDate && !isValidDate(exchangeRateDate)) {
+      console.error('getCurrencyExchangeRate: Invalid date format provided %s', exchangeRateDate);
+
+      return { status: 400, data: 'Invalid date format. Date must be in YYYY-MM-DD format' };
+    }
+
+    let url = `${EXTERNAL_API_URL}/currency-exchange-rate/${source}/${target}`;
+
+    // If a date is provided, append it as a path parameter
+    if (exchangeRateDate) {
+      url = `${url}/${exchangeRateDate}`;
     }
 
     const response = await axios({
       method: 'get',
-      url: `${EXTERNAL_API_URL}/currency-exchange-rate/${source}/${target}`,
+      url,
       headers: headers.external,
     });
     return response.data;

@@ -60,10 +60,7 @@ type GetExchangeRateRequest = CustomExpressRequest<{
 export const getExchangeRate = async (req: GetExchangeRateRequest, res: Response) => {
   try {
     const { source, target } = req.params;
-    // This date parameter is only used for data migration
-    // and is not used in production
-    const date = req.params.date ?? false;
-    // TODO: centralised constants
+
     const { GBP } = CURRENCY;
 
     let sourceCurrency = source;
@@ -73,16 +70,21 @@ export const getExchangeRate = async (req: GetExchangeRateRequest, res: Response
 
     if (!isValidCurrency(source)) {
       console.error('Invalid currency provided %s', source);
+
       return res.status(400).send({ status: 400, data: 'Invalid currency provided' });
     }
 
     if (!isValidCurrency(target)) {
       console.error('Invalid currency provided %s', target);
+
       return res.status(400).send({ status: 400, data: 'Invalid currency provided' });
     }
 
+    const date = req.params?.date;
+
     if (date && !isValidDate(date)) {
       console.error('Invalid date provided %s', date);
+
       return res.status(400).send({ status: 400, data: 'Invalid date provided' });
     }
 
@@ -92,10 +94,10 @@ export const getExchangeRate = async (req: GetExchangeRateRequest, res: Response
       targetCurrency = source;
     }
 
-    let url = `${APIM_MDM_URL}v1/currencies/exchange?source=${sourceCurrency}&target=${targetCurrency}`;
+    let url = `${APIM_MDM_URL}v2/ods/currencies/exchange?source=${sourceCurrency}&target=${targetCurrency}`;
 
     if (date) {
-      url = `${url}&exchangeRateDate=${date}`;
+      url += `&exchangeRateDate=${date}`;
     }
 
     const response = await axios({
