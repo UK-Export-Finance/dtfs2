@@ -1,7 +1,7 @@
 const relative = require('../../relativeURL');
 const MOCK_USERS = require('../../../../../e2e-fixtures');
 const { headingCaption } = require('../../../../../gef/cypress/e2e/partials');
-const signInLink = require('../../../../../gef/cypress/e2e/pages/login/sign-in-link');
+const { signInLink } = require('../../../../../gef/cypress/e2e/pages/login/sign-in-link');
 const BssEwcsApplicationDetails = require('../../pages/contract');
 const BssEwcsProblemWithService = require('../../pages/login/sign-in-link');
 
