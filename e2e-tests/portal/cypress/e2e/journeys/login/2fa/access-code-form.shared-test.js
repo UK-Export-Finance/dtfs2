@@ -1,4 +1,4 @@
-const { submitButton } = require('../../../../partials');
+const { submitButton } = require('../../../partials');
 
 /**
  * Resets the user's OTP state and optionally enters credentials to reach the first 2FA page.
