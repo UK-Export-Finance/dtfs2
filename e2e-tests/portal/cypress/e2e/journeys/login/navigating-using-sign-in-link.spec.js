@@ -1,4 +1,4 @@
-const { signInLink, beforeYouStart, signInLinkExpired, checkYourEmail, landingPage } = require('../../pages');
+const { signInLink, beforeYouStart, landingPage } = require('../../pages');
 const relative = require('../../relativeURL');
 const { BANK1_MAKER1, BANK1_MAKER2 } = require('../../../../../e2e-fixtures');
 const { SIGN_IN_TOKENS } = require('../../../fixtures/constants');
@@ -18,10 +18,6 @@ const INVALID_SIGN_IN_TOKEN = {
 };
 const EXPIRED_SIGN_IN_TOKEN = {
   signInTokenFromLink: SIGN_IN_TOKENS.VALID_FORMAT_SIGN_IN_TOKEN_THREE,
-  expiry: Date.now() - thirtyMinutesInMilliseconds,
-};
-const ANOTHER_EXPIRED_SIGN_IN_TOKEN = {
-  signInTokenFromLink: SIGN_IN_TOKENS.VALID_FORMAT_SIGN_IN_TOKEN_FOUR,
   expiry: Date.now() - thirtyMinutesInMilliseconds,
 };
 
@@ -45,38 +41,40 @@ context('navigating using sign in link', () => {
   describe('When the user has entered username and password', () => {
     beforeEach(() => {
       cy.resetPortalUserStatusAndNumberOfSignInLinks(username);
+      cy.resetPortalUserStatusAndNumberOfSignInOTPs(username);
       cy.enterUsernameAndPassword(BANK1_MAKER1);
+      cy.url().should('eq', relative('/login/check-your-email-access-code'));
     });
 
-    it('Opening a previously issued sign in link takes the user to the /login/sign-in-link-expired page to resend link and does not give the user access to protected routes', () => {
+    it('Opening a previously issued sign in link takes the user to the expired page and does not give access to protected routes', () => {
       cy.overridePortalUserSignInTokensByUsername({
         username,
         newSignInTokens: [EXPIRED_SIGN_IN_TOKEN, NOT_EXPIRED_SIGN_IN_TOKEN],
       });
       signInLink.visit({ token: EXPIRED_SIGN_IN_TOKEN.signInTokenFromLink, userId: bank1Maker1Id });
 
-      linkShouldBeExpiredAndAbleToBeResent();
+      linkShouldBeExpired();
 
       checkUserDoesNotHaveAccessToProtectedRoutes();
     });
 
-    it('Opening a previously issued but not expired sign in link takes the user to the /login/sign-in-link-expired page to resend link and does not give the user access to protected routes', () => {
+    it('Opening a previously issued but not expired sign in link takes the user to the expired page and does not give access to protected routes', () => {
       cy.overridePortalUserSignInTokensByUsername({
         username,
         newSignInTokens: [ANOTHER_NOT_EXPIRED_TOKEN, NOT_EXPIRED_SIGN_IN_TOKEN],
       });
       signInLink.visit({ token: ANOTHER_NOT_EXPIRED_TOKEN.signInTokenFromLink, userId: bank1Maker1Id });
 
-      linkShouldBeExpiredAndAbleToBeResent();
+      linkShouldBeExpired();
 
       checkUserDoesNotHaveAccessToProtectedRoutes();
     });
 
-    it('Opening the most recently issued, but expired, sign in link takes the user to the /login/sign-in-link-expired page to resend link and does not give the user access to protected routes', () => {
+    it('Opening the most recently issued but expired sign in link takes the user to the expired page and does not give access to protected routes', () => {
       cy.overridePortalUserSignInTokensByUsername({ username, newSignInTokens: [EXPIRED_SIGN_IN_TOKEN] });
       signInLink.visit({ token: EXPIRED_SIGN_IN_TOKEN.signInTokenFromLink, userId: bank1Maker1Id });
 
-      linkShouldBeExpiredAndAbleToBeResent();
+      linkShouldBeExpired();
 
       checkUserDoesNotHaveAccessToProtectedRoutes();
     });
@@ -118,21 +116,14 @@ context('navigating using sign in link', () => {
     });
 
     it('Opening a valid sign in link when user is blocked takes the user to the user blocked page', () => {
-      checkYourEmail.attemptsRemaining().should('contain', '2 attempts remaining');
-      checkYourEmail.visit();
-      checkYourEmail.sendNewSignInLink();
-
-      checkYourEmail.attemptsRemaining().should('contain', '1 attempt remaining');
-      checkYourEmail.visit();
-      checkYourEmail.sendNewSignInLink();
-
-      landingPage.visit();
-      cy.enterUsernameAndPassword(BANK1_MAKER1);
-      landingPage.accountSuspended().should('exist');
+      cy.task('updatePortalUserByUsername', {
+        username,
+        update: { 'user-status': 'blocked' },
+      });
 
       cy.overridePortalUserSignInTokensByUsername({
         username,
-        newSignInTokens: [ANOTHER_EXPIRED_SIGN_IN_TOKEN, EXPIRED_SIGN_IN_TOKEN, NOT_EXPIRED_SIGN_IN_TOKEN],
+        newSignInTokens: [EXPIRED_SIGN_IN_TOKEN, NOT_EXPIRED_SIGN_IN_TOKEN],
       });
 
       signInLink.visit({ token: NOT_EXPIRED_SIGN_IN_TOKEN.signInTokenFromLink, userId: bank1Maker1Id }, { failOnStatusCode: false });
@@ -190,10 +181,8 @@ context('navigating using sign in link', () => {
     });
   });
 
-  function linkShouldBeExpiredAndAbleToBeResent() {
+  function linkShouldBeExpired() {
     cy.url().should('eq', relative('/login/sign-in-link-expired'));
-    signInLinkExpired.sendNewSignInLink();
-    cy.url().should('eq', relative('/login/check-your-email'));
   }
 
   function checkUserDoesNotHaveAccessToProtectedRoutes() {
