@@ -178,7 +178,6 @@ env:
   DEAL_CANCELLATION_SCHEDULE: ${{ vars.DEAL_CANCELLATION_SCHEDULE }}
   RECORD_CORRECTION_TRANSIENT_FORM_DATA_DELETE_SCHEDULE: ${{ vars.RECORD_CORRECTION_TRANSIENT_FORM_DATA_DELETE_SCHEDULE }}
   UKEF_GEF_REPORTING_EMAIL_RECIPIENT: ${{ secrets.UKEF_GEF_REPORTING_EMAIL_RECIPIENT }}
-  FF_TFM_DEAL_CANCELLATION_ENABLED: ${{ vars.FF_TFM_DEAL_CANCELLATION_ENABLED }}
   FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: ${{ vars.FF_PORTAL_FACILITY_AMENDMENTS_ENABLED }}
   FF_TFM_SSO_ENABLED: ${{ vars.FF_TFM_SSO_ENABLED }}
   FF_PORTAL_2FA_ENABLED: ${{ vars.FF_PORTAL_2FA_ENABLED }}
@@ -651,7 +650,6 @@ jobs:
     needs: [setup]
     env:
       # Various feature flags
-      FF_TFM_DEAL_CANCELLATION_ENABLED: 'true'
       FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: 'true'
       FF_TFM_SSO_ENABLED: 'true'
       FF_SALESFORCE_CUSTOMER_CREATION_ENABLED: 'true'
@@ -740,7 +738,6 @@ jobs:
             'homepage/**/*.spec.js',
             'admin/**/*.spec.js',
             'checker/**/*.spec.js',
-            'dashboard/dashboard-deals/deal-cancellation-disabled/*.spec.js',
             'dashboard/dashboard-deals/filter-by/*.spec.js',
             'dashboard/dashboard-deals/filters/*.spec.js',
             'dashboard/dashboard-deals/sort/*.spec.js',
@@ -986,7 +983,7 @@ jobs:
           [
             'case/activities/*.spec.js',
             'case/ain/*.spec.js',
-            'case/deal-cancellation-disabled/*.spec.js',
+            'case/deal-cancellation/*.spec.js',
             'case/documents/*.spec.js',
             'case/gef/*.spec.js',
             'case/mia/*.spec.js',
@@ -1291,7 +1288,6 @@ jobs:
     needs: [setup]
     env:
       # Various feature flags
-      FF_TFM_DEAL_CANCELLATION_ENABLED: 'true'
       FF_PORTAL_FACILITY_AMENDMENTS_ENABLED: 'true'
       FF_TFM_SSO_ENABLED: 'false'
       FF_SALESFORCE_CUSTOMER_CREATION_ENABLED: 'true'
@@ -1315,7 +1311,6 @@ jobs:
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/filter-by/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/filters/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/sort/*.spec.js',
-            './portal/cypress/e2e/journeys/dashboard/dashboard-deals/deal-cancellation-enabled/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-facilities/filter-by/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-facilities/filters/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-facilities/sort/*.spec.js',
@@ -1364,7 +1359,7 @@ jobs:
             './gef/cypress/e2e/amendments/portal-amendments-enabled/**/*.spec.js',
             './tfm/cypress/e2e/journeys/case/activities/*.spec.js',
             './tfm/cypress/e2e/journeys/case/ain/*.spec.js',
-            './tfm/cypress/e2e/journeys/case/deal-cancellation-enabled/*.spec.js',
+            './tfm/cypress/e2e/journeys/case/deal-cancellation/*.spec.js',
             './tfm/cypress/e2e/journeys/case/documents/*.spec.js',
             './tfm/cypress/e2e/journeys/case/gef/*.spec.js',
             './tfm/cypress/e2e/journeys/case/mia/*.spec.js',
