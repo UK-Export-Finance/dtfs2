@@ -11,8 +11,8 @@
     ]
   },
   "maker": {
-    "firstname": "Hugo",
-    "surname": "Drax",
+    "firstName": "Hugo",
+    "lastName": "Drax",
     "email": "maker1@ukexportfinance.gov.uk",
     "__typename": "Maker"
   },

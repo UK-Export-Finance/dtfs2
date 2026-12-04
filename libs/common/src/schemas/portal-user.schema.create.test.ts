@@ -14,11 +14,11 @@ describe('PORTAL_USER', () => {
           type: 'string',
         },
         {
-          parameterPath: 'firstname',
+          parameterPath: 'firstName',
           type: 'string',
         },
         {
-          parameterPath: 'surname',
+          parameterPath: 'lastName',
           type: 'string',
         },
         {
@@ -72,8 +72,8 @@ describe('PORTAL_USER', () => {
 function aValidPayload() {
   return {
     username: 'maker-1',
-    firstname: 'Mister',
-    surname: 'One',
+    firstName: 'Mister',
+    lastName: 'One',
     email: 'one@ukexportfinance.gov.uk',
     timezone: 'Europe/London',
     roles: ['maker'],

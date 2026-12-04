@@ -4,10 +4,10 @@ const bssEmailVariables = require('./bss-email-variables');
 const commonEmailVars = (deal) => {
   const { ukefDealId, bankInternalRefName, maker, exporter } = deal;
 
-  const { firstname, surname } = maker;
+  const { firstName, lastName } = maker;
 
   const base = {
-    recipientName: `${firstname} ${surname}`,
+    recipientName: `${firstName} ${lastName}`,
     exporterName: exporter.companyName,
     bankReferenceNumber: bankInternalRefName,
     ukefDealId,

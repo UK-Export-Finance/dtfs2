@@ -4,11 +4,11 @@
  * @param {object} change the changes to make
  * @returns {Array} either an empty array or an array containing an error object
  */
-const firstnameMustNotBeEmpty = (user, change) => {
-  if (!change.firstname) {
+const firstNameMustNotBeEmpty = (user, change) => {
+  if (!change.firstName) {
     return [
       {
-        firstname: {
+        firstName: {
           order: '1',
           text: 'First name is required',
         },
@@ -19,4 +19,4 @@ const firstnameMustNotBeEmpty = (user, change) => {
   return [];
 };
 
-module.exports = firstnameMustNotBeEmpty;
+module.exports = firstNameMustNotBeEmpty;

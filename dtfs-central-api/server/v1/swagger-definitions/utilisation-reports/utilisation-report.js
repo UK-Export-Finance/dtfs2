@@ -45,10 +45,10 @@
  *           id:
  *             type: string
  *             example: '9'
- *           firstname:
+ *           firstName:
  *             type: string
  *             example: 'John'
- *           surname:
+ *           lastName:
  *             type: string
  *             example: 'Smith'
  *       bank:

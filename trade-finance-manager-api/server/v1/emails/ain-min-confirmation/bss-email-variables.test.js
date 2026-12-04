@@ -25,8 +25,8 @@ describe('generate AIN/MIN confirmation email variables - BSS', () => {
     const result = bssEmailVariables(mockSubmittedDeal, mockFacilityLists);
 
     const expected = {
-      firstname: mockSubmittedDeal.maker.firstname,
-      surname: mockSubmittedDeal.maker.surname,
+      firstName: mockSubmittedDeal.maker.firstName,
+      lastName: mockSubmittedDeal.maker.lastName,
       exporterName: mockSubmittedDeal.exporter.companyName,
       name: mockSubmittedDeal.name,
       ukefDealId: mockSubmittedDeal.ukefDealId,

@@ -14,8 +14,8 @@ const MOCK_DEAL_NO_UKEF_ID = {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
-      surname: 'Largo',
+      firstName: 'Emilio',
+      lastName: 'Largo',
     },
     submissionDate: '1606900616651',
     submissionCount: 1,

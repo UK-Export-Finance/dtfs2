@@ -22,8 +22,8 @@ const MOCK_DEAL_AIN_SUBMITTED_NON_GBP_CONTRACT_VALUE = {
     ukefDealId: '20010739',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
-      surname: 'Largo',
+      firstName: 'Emilio',
+      lastName: 'Largo',
     },
     submissionDate: '1606900616651',
     submissionCount: 1,

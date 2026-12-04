@@ -78,8 +78,8 @@ const postApplicationSubmission = async (req, res, next) => {
       const commentObj = {
         roles: user.roles,
         userName: user.username,
-        firstname: user.firstname,
-        surname: user.surname,
+        firstName: user.firstName,
+        lastName: user.lastName,
         email: user.email,
         createdAt: Date.now(),
         comment: normalizedComment,

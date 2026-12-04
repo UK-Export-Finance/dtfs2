@@ -38,8 +38,8 @@ describe('controllers/return-to-maker', () => {
 
     getUserDetails.mockResolvedValue({
       username: 'checker',
-      firstname: 'Bob',
-      surname: 'Smith',
+      firstName: 'Bob',
+      lastName: 'Smith',
       email: MOCK_EMAIL,
       roles: 'Checker,',
     });
@@ -118,8 +118,8 @@ describe('controllers/return-to-maker', () => {
               comment: 'Some comments here',
               createdAt: expect.any(Number),
               userName: 'checker',
-              firstname: 'Bob',
-              surname: 'Smith',
+              firstName: 'Bob',
+              lastName: 'Smith',
               email: MOCK_EMAIL,
               roles: 'Checker,',
             },

@@ -5,7 +5,7 @@ const sendTfmEmail = require('../services/send-tfm-email');
 const sendDealDecisionEmail = async (mappedDeal) => {
   const { tfm } = mappedDeal;
   const { bankInternalRefName, ukefDealId, maker, exporter } = mappedDeal;
-  const { firstname: recipientName, email: sendToEmailAddress } = maker;
+  const { firstName: recipientName, email: sendToEmailAddress } = maker;
   const { stage, underwriterManagersDecision } = tfm;
   const { comments } = underwriterManagersDecision;
   const bankId = maker.bank.id;

@@ -88,7 +88,7 @@ describe('/v1/gef/deals/:dealId/all-types-amendments', () => {
         eligibilityCriteria: { version: 1, criteria: [] },
         createdBy: {
           username: maker1.username,
-          name: maker1.firstname,
+          name: maker1.firstName,
           email: maker1.email,
         },
         tfm: {},
