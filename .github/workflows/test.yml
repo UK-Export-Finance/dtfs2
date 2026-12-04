@@ -75,6 +75,7 @@ on:
       - 'README.md'
       - 'reverse-proxy/**'
       - '*.md'
+      - 'infrastructure/**'
 
   push:
     branches:
