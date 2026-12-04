@@ -5,12 +5,10 @@ jest.mock('@ukef/dtfs2-common/payload-verification');
 jest.mock('../../crypto/utils');
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
-  isPortal2FAFeatureFlagEnabled: jest.fn(),
 }));
 
 const { ObjectId } = require('mongodb');
 const { when, resetAllWhenMocks } = require('jest-when');
-const { isPortal2FAFeatureFlagEnabled } = require('@ukef/dtfs2-common');
 const { generateNoUserLoggedInAuditDetails, generatePortalAuditDetails } = require('@ukef/dtfs2-common/change-stream');
 const { generateMockNoUserLoggedInAuditDatabaseRecord } = require('@ukef/dtfs2-common/change-stream/test-helpers');
 const { isVerifiedPayload } = require('@ukef/dtfs2-common/payload-verification');
@@ -133,7 +131,6 @@ describe('user controller', () => {
 
     function givenEverythingElseSucceeds() {
       sendEmail.mockResolvedValue({});
-      isPortal2FAFeatureFlagEnabled.mockReturnValue(false);
       when(db.getCollection)
         .calledWith('users')
         .mockResolvedValue({
@@ -157,7 +154,6 @@ describe('user controller', () => {
         jest.resetAllMocks();
         resetAllWhenMocks();
         sendEmail.mockResolvedValue({});
-        isPortal2FAFeatureFlagEnabled.mockReturnValue(false);
         mockFindOneAndUpdate = jest.fn().mockResolvedValue(BLOCKED_DATABASE_USER);
         db.getCollection.mockResolvedValue({
           findOne: jest.fn().mockImplementation(async (id, findOneCallback) => await findOneCallback(null, BLOCKED_DATABASE_USER)),
@@ -195,42 +191,7 @@ describe('user controller', () => {
         );
       });
 
-      describe('when the portal 2FA feature flag is disabled', () => {
-        beforeEach(() => {
-          isPortal2FAFeatureFlagEnabled.mockReturnValue(false);
-        });
-
-        it('should unset signInLinkSendDate, signInLinkSendCount, and blockedStatusReason', async () => {
-          // Arrange
-          isVerifiedPayload.mockReturnValue(true);
-
-          // Act
-          await new Promise((resolve) => {
-            update(TEST_DATABASE_USER._id, reactivationUpdate, generatePortalAuditDetails(new ObjectId()), resolve);
-          });
-
-          // Assert
-          const expected = [
-            expect.anything(),
-            expect.objectContaining({
-              $unset: {
-                signInLinkSendDate: '',
-                signInLinkSendCount: '',
-                blockedStatusReason: '',
-              },
-            }),
-            expect.anything(),
-          ];
-
-          expect(mockFindOneAndUpdate).toHaveBeenCalledWith(...expected);
-        });
-      });
-
-      describe('when the portal 2FA feature flag is enabled', () => {
-        beforeEach(() => {
-          isPortal2FAFeatureFlagEnabled.mockReturnValue(true);
-        });
-
+      describe('when resetting OTP data', () => {
         it('should unset signInOTPSendDate, signInOTPSendCount, and blockedStatusReason', async () => {
           // Arrange
           isVerifiedPayload.mockReturnValue(true);

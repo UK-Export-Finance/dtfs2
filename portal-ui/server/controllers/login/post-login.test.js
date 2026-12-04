@@ -1,5 +1,4 @@
 import { HttpStatusCode } from 'axios';
-import * as dtfsCommon from '@ukef/dtfs2-common';
 import { ACCESS_CODE_PAGES } from '@ukef/dtfs2-common';
 import { MOCK_EMAIL } from '@ukef/dtfs2-common/test-helpers';
 import { validationErrorHandler } from '@ukef/portal-ui/server/helpers';
@@ -122,11 +121,7 @@ describe('postLogin', () => {
     });
   });
 
-  describe('2FA feature flag enabled', () => {
-    beforeEach(() => {
-      jest.spyOn(dtfsCommon, 'isPortal2FAFeatureFlagEnabled').mockReturnValue(true);
-    });
-
+  describe('2FA login', () => {
     describe('when api login in successful', () => {
       describe('when OTP sending is successful', () => {
         beforeEach(() => {
