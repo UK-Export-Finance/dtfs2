@@ -43,7 +43,7 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@eslint/js": "9.39.4",
+        "@eslint/js": "10.0.1",
         "@types/jsonwebtoken": "^9.0.10",
         "@typescript-eslint/eslint-plugin": "8.74.0",
         "@typescript-eslint/parser": "8.74.0",
@@ -54,7 +54,7 @@
         "eslint-plugin-jest": "29.16.6",
         "eslint-plugin-no-relative-import-paths": "1.6.1",
         "eslint-plugin-prettier": "5.5.5",
-        "globals": "17.13.0",
+        "globals": "17.15.0",
         "typescript-eslint": "8.74.0"
     },
     "engines": {
