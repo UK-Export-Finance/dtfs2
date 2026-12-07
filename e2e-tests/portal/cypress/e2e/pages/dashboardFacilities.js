@@ -83,7 +83,7 @@ const page = {
         typeLoan: () => cy.get('[data-cy="main-container-selected-filter-Loan'),
         typeIssued: () => cy.get('[data-cy="main-container-selected-filter-Issued'),
         typeUnissued: () => cy.get('[data-cy="main-container-selected-filter-Unissued'),
-        typeRiskExpired: () => cy.get('[data-cy="main-container-selected-filter-Risk-expired'),
+        typeRiskExpired: () => cy.get('[data-cy="main-container-selected-filter-Risk-expired"]'),
       },
     },
   },
