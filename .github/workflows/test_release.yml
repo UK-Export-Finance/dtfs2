@@ -19,10 +19,49 @@ permissions:
   id-token: write
 
 jobs:
-  validate:
-    # Keep validation on a GitHub-hosted Ubuntu runner.
-    runs-on: ubuntu-latest
+ deploy:
+    name: Test Staging WebApp Deployment
+
+    environment: ${{ inputs.environment }}
+
+    runs-on: [self-hosted, DTFS, deployment]
+
     steps:
-      - name: Confirm workflow configuration
-        # Report the selected target without performing a deployment.
-        run: echo "Test release workflow is ready for ${{ inputs.environment }}."
+      - name: Repository
+        uses: actions/checkout@v7
+
+      - name: Azure Login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Retrieve ACR Password
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ACR_PASSWORD=$(az keyvault secret show \
+            --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+            --name "ACR-PASSWORD" \
+            --query value \
+            --output tsv)
+
+          if [[ -z "$ACR_PASSWORD" ]]; then
+            echo "::error::ACR-PASSWORD was not returned from Key Vault"
+            exit 1
+          fi
+
+          echo "::add-mask::$ACR_PASSWORD"
+          echo "ACR_PASSWORD=$ACR_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Deploy Portal UI
+        uses: ./.github/actions/webapp
+        with:
+          branch: ${{ github.ref_name }}
+          sha: ${{ github.sha }}
+          region: ${{ vars.REGION }}
+          group: ${{ vars.RESOURCE_GROUP }}
+          acr: ${{ env.ACR_PASSWORD }}
+          webapp: portal-ui
