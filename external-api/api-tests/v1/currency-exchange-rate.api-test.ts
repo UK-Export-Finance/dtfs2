@@ -172,7 +172,7 @@ axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
   }
 
   // X -> GBP, controller inverts to GBP -> X, so return X data
-  return [HttpStatusCode.Ok, getMockResponse(source).data];
+  return [HttpStatusCode.BadRequest, { error: 'Source currency must be GBP' }];
 });
 
 describe('/currency-exchange-rate', () => {

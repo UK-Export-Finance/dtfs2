@@ -385,6 +385,62 @@ describe('validateIds', () => {
       expect(result).toEqual(false);
     });
 
+    it('should return false for date without leading zeros (single digit month)', () => {
+      // Arrange & Act
+      const result = isValidDate('2026-1-01');
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for date without leading zeros (single digit day)', () => {
+      // Arrange & Act
+      const result = isValidDate('2026-01-1');
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for date with slash delimiters (slash instead of dash)', () => {
+      // Arrange & Act
+      const result = isValidDate('2026/01/01');
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for date with dot delimiters (dot instead of dash)', () => {
+      // Arrange & Act
+      const result = isValidDate('2026.01.01');
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for integer input (not a string)', () => {
+      // Arrange & Act
+      const result = isValidDate(20261201);
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for array input', () => {
+      // Arrange & Act
+      const result = isValidDate(['2026-01-01']);
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
+    it('should return false for object input', () => {
+      // Arrange & Act
+      const result = isValidDate({ date: '2026-01-01' });
+
+      // Assert
+      expect(result).toEqual(false);
+    });
+
     it('should return true for valid date (YYYY-MM-DD)', () => {
       // Arrange & Act
       const result = isValidDate('2026-12-01');

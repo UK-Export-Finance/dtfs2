@@ -73,7 +73,7 @@ const isValidTeamId = (teamId) => TEAM_IDS.includes(teamId);
  * @param {string} date - the value to validate (should be in YYYY-MM-DD format)
  * @returns {boolean} - true if valid ISO 8601 date, false if not
  */
-const isValidDate = (date) => (date ? validator.isDate(date, { format: 'YYYY-MM-DD' }) : false);
+const isValidDate = (date) => typeof date === 'string' && validator.isDate(date, { format: 'YYYY-MM-DD', strictMode: true, delimiters: ['-'] });
 
 module.exports = {
   isValidMongoId,
