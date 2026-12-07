@@ -1,12 +1,23 @@
-# Manually triggered workflow for verifying that the test release deployment
-# configuration is ready in the selected environment.
+# Test Release Deployment
+# ************************
+#
+# Manually triggered workflow for validating DTFS2 Staging deployment.
+#
+# Stages:
+# 1. Validate MSSQL connectivity
+# 2. Deploy all WebApps
+# 3. Deploy Azure Functions
+#
+# Database migrations are intentionally excluded.
+
 name: Test Release Deployment
+
+run-name: 🚀 Test DTFS2 Staging Deployment - ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
     inputs:
       environment:
-        # Select the environment where this test deployment is targeted.
         description: 'Target deployment environment'
         required: true
         type: choice
@@ -14,19 +25,135 @@ on:
           - staging
 
 permissions:
-  # Read repository contents and request an OIDC token for deployment access.
   contents: read
   id-token: write
 
+concurrency:
+  group: dtfs2-staging-deployment
+  cancel-in-progress: false
+
+env:
+  PRODUCT: dtfs
+  ENVIRONMENT: ${{ inputs.environment }}
+
 jobs:
- deploy:
-    name: Test Staging WebApp Deployment
+
+  # ============================================
+  # 1. MSSQL Connectivity Test
+  # ============================================
+
+  database:
+    name: MSSQL Connectivity Test
 
     environment: ${{ inputs.environment }}
 
     runs-on: [self-hosted, DTFS, deployment]
 
     steps:
+
+      - name: Repository
+        uses: actions/checkout@v7
+
+      - name: Azure Login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify MSSQL Connectivity
+        shell: bash
+        env:
+          KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
+        run: |
+          set -euo pipefail
+
+          echo "Retrieving SQL configuration from Key Vault..."
+
+          get_secret() {
+            az keyvault secret show \
+              --vault-name "$KEY_VAULT_NAME" \
+              --name "$1" \
+              --query value \
+              --output tsv
+          }
+
+          SQL_DB_HOST=$(get_secret "SQL-DB-HOST")
+          SQL_DB_PORT=$(get_secret "SQL-DB-PORT")
+          SQL_DB_USERNAME=$(get_secret "SQL-DB-USERNAME")
+          SQL_DB_PASSWORD=$(get_secret "SQL-DB-PASSWORD")
+          SQL_DB_NAME=$(get_secret "SQL-DB-NAME")
+
+          for name in \
+            SQL_DB_HOST \
+            SQL_DB_PORT \
+            SQL_DB_USERNAME \
+            SQL_DB_PASSWORD \
+            SQL_DB_NAME
+          do
+            value="${!name}"
+
+            if [[ -z "$value" ]]; then
+              echo "::error::$name is empty"
+              exit 1
+            fi
+
+            echo "::add-mask::$value"
+          done
+
+          echo "SQL configuration retrieved successfully."
+
+          if ! command -v sqlcmd >/dev/null 2>&1; then
+            echo "::error::sqlcmd is not installed on the deployment runner."
+            exit 1
+          fi
+
+          echo "Testing MSSQL connectivity..."
+
+          export SQLCMDPASSWORD="$SQL_DB_PASSWORD"
+
+          sqlcmd \
+            -S "tcp:${SQL_DB_HOST},${SQL_DB_PORT}" \
+            -U "$SQL_DB_USERNAME" \
+            -d "$SQL_DB_NAME" \
+            -Q "SELECT 1 AS ConnectivityTest;" \
+            -b \
+            -l 15
+
+          unset SQLCMDPASSWORD
+
+          echo "MSSQL connectivity successful."
+
+
+  # ============================================
+  # 2. Deploy All WebApps
+  # ============================================
+
+  webapp:
+    name: Deploy WebApp - ${{ matrix.webapp }}
+
+    needs: [database]
+
+    environment: ${{ inputs.environment }}
+
+    runs-on: [self-hosted, DTFS, deployment]
+
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+
+      matrix:
+        webapp:
+          - portal-ui
+          - gef-ui
+          - trade-finance-manager-ui
+          - portal-api
+          - dtfs-central-api
+          - external-api
+          - trade-finance-manager-api
+
+    steps:
+
       - name: Repository
         uses: actions/checkout@v7
 
@@ -39,11 +166,13 @@ jobs:
 
       - name: Retrieve ACR Password
         shell: bash
+        env:
+          KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
         run: |
           set -euo pipefail
 
           ACR_PASSWORD=$(az keyvault secret show \
-            --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+            --vault-name "$KEY_VAULT_NAME" \
             --name "ACR-PASSWORD" \
             --query value \
             --output tsv)
@@ -54,14 +183,93 @@ jobs:
           fi
 
           echo "::add-mask::$ACR_PASSWORD"
+
           echo "ACR_PASSWORD=$ACR_PASSWORD" >> "$GITHUB_ENV"
 
-      - name: Deploy Portal UI
+          echo "ACR password retrieved successfully."
+
+      - name: Prepare Deployment SHA
+        id: deployment
+        shell: bash
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:12}"
+
+          echo "slot_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy WebApp
         uses: ./.github/actions/webapp
         with:
           branch: ${{ github.ref_name }}
-          sha: ${{ github.sha }}
+          sha: ${{ steps.deployment.outputs.slot_sha }}
           region: ${{ vars.REGION }}
           group: ${{ vars.RESOURCE_GROUP }}
           acr: ${{ env.ACR_PASSWORD }}
-          webapp: portal-ui
+          webapp: ${{ matrix.webapp }}
+
+
+  # ============================================
+  # 3. Deploy Azure Functions
+  # ============================================
+
+  functions:
+    name: Deploy Azure Function - ACBS
+
+    needs: [database, webapp]
+
+    environment: ${{ inputs.environment }}
+
+    runs-on: [self-hosted, DTFS, deployment]
+
+    steps:
+
+      - name: Repository
+        uses: actions/checkout@v7
+
+      - name: Azure Login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Retrieve ACR Password
+        shell: bash
+        env:
+          KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
+        run: |
+          set -euo pipefail
+
+          ACR_PASSWORD=$(az keyvault secret show \
+            --vault-name "$KEY_VAULT_NAME" \
+            --name "ACR-PASSWORD" \
+            --query value \
+            --output tsv)
+
+          if [[ -z "$ACR_PASSWORD" ]]; then
+            echo "::error::ACR-PASSWORD was not returned from Key Vault"
+            exit 1
+          fi
+
+          echo "::add-mask::$ACR_PASSWORD"
+
+          echo "ACR_PASSWORD=$ACR_PASSWORD" >> "$GITHUB_ENV"
+
+          echo "ACR password retrieved successfully."
+
+      - name: Prepare Deployment SHA
+        id: deployment
+        shell: bash
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:12}"
+
+          echo "slot_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy ACBS Function
+        uses: ./.github/actions/functions
+        with:
+          branch: ${{ github.ref_name }}
+          sha: ${{ steps.deployment.outputs.slot_sha }}
+          region: ${{ vars.REGION }}
+          group: ${{ vars.RESOURCE_GROUP }}
+          acr: ${{ env.ACR_PASSWORD }}
+          functions: acbs
