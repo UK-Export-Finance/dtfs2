@@ -105,17 +105,17 @@ jobs:
           echo "::add-mask::$value"
           echo "$name=$value" >> "$GITHUB_ENV"
           done
-      - name: Deploy ⚡
-        uses: ./.github/actions/mssql
-        with:
-          branch: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || github.event.workflow_run.head_branch }}
-          host: ${{ env.SQL_DB_HOST }}
-          port: ${{ env.SQL_DB_PORT }}
-          username: ${{ env.SQL_DB_USERNAME }}
-          password: ${{ env.SQL_DB_PASSWORD }}
-          database: ${{ env.SQL_DB_NAME }}
-          node: ${{ vars.NODE_VERSION }}
-          log: ${{ vars.SQL_DB_LOGGING_ENABLED }}
+      # - name: Deploy ⚡
+      #   uses: ./.github/actions/mssql
+      #   with:
+      #     branch: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || github.event.workflow_run.head_branch }}
+      #     host: ${{ env.SQL_DB_HOST }}
+      #     port: ${{ env.SQL_DB_PORT }}
+      #     username: ${{ env.SQL_DB_USERNAME }}
+      #     password: ${{ env.SQL_DB_PASSWORD }}
+      #     database: ${{ env.SQL_DB_NAME }}
+      #     node: ${{ vars.NODE_VERSION }}
+      #     log: ${{ vars.SQL_DB_LOGGING_ENABLED }}
 
   # ============================================
   # 2. Deploy All WebApps
