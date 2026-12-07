@@ -34,11 +34,15 @@ Existing local API keys and database settings are still required.
 
 The standalone mock is optional and is not used by the data loader.
 It requires Docker Compose and OpenSSL.
+Set `TFM_SSO_MOCK_URL`, `ENTRA_ID_CLOUD_INSTANCE` and `ENTRA_ID_REDIRECT_URL`
+in the root `.env` (see `.env.sample`). The cloud instance must match the mock's
+Docker network alias and TLS certificate hostname. Readiness checks use the
+ports published by Docker Compose.
 Run `npm run start-sso-mock`, open <http://localhost:5003> and select a mock
 account. No Microsoft account, password or real tenant is needed in this mode.
 This manually started mock stays running.
 
-The Compose override enables SSO only for TFM and supplies dummy Entra settings.
+The Compose override enables SSO only for TFM and supplies dummy Entra credentials.
 Startup generates a self-signed TLS certificate under the git-ignored
 `secrets/sso-mock` directory and trusts it only inside the TFM API container.
 It does not disable TLS verification or change your hosts file.

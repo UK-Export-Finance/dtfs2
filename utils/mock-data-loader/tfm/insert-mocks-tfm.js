@@ -13,11 +13,11 @@ const { createMockSsoTfmUsers } = require('../database/user-repository');
  * @returns {Promise<void>} Resolves after all teams and users have been created.
  */
 const insertMocks = async (token, { useSso = false } = {}) => {
-  console.info('Teams');
+  console.info('Inserting Teams');
   const createTeams = Object.values(MOCKS.TEAMS).map((team) => api.createTeam(team));
   await Promise.all(createTeams);
 
-  console.info('Users');
+  console.info('Inserting Users');
 
   if (useSso) {
     await createMockSsoTfmUsers(

@@ -26,16 +26,26 @@ const PRIV_KEY = Buffer.from(process.env.JWT_SIGNING_KEY ?? '', 'base64').toStri
  * @throws If validation or insertion fails, or the write is not acknowledged.
  */
 export const createMockSsoTfmUsers = async (users: EntraIdUser[]): Promise<void> => {
-  const usersToInsert = users.map((user) => ({
-    ...ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(user),
-    status: USER_STATUS.ACTIVE,
-    auditRecord: generateAuditDatabaseRecordFromAuditDetails(generateSystemAuditDetails()),
-  }));
-  const collection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.TFM_USERS);
-  const result = await collection.insertMany(usersToInsert);
+  try {
+    const usersToInsert = users.map((user) => ({
+      ...ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(user),
+      status: USER_STATUS.ACTIVE,
+      auditRecord: generateAuditDatabaseRecordFromAuditDetails(generateSystemAuditDetails()),
+    }));
 
-  if (!result.acknowledged) {
-    throw new DocumentNotCreatedError();
+    const collection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.TFM_USERS);
+
+    const result = await collection.insertMany(usersToInsert);
+
+    if (!result.acknowledged) {
+      console.error('Failed to insert mock SSO TFM users: write not acknowledged.');
+      throw new DocumentNotCreatedError();
+    }
+
+    console.info('\n\r✅ Successfully inserted mock SSO TFM users.\n\r');
+  } catch (error) {
+    console.error('Error creating mock SSO TFM users: %o', error);
+    throw new Error('Failed to create mock SSO TFM users', { cause: error });
   }
 };
 

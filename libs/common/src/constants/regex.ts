@@ -1,6 +1,18 @@
 export const CURRENCY_NUMBER_REGEX = /^\d+(\.\d{1,2})?$/;
 
 /**
+ * Regular expression for formatting a 32-character hexadecimal string as a GUID.
+ * Captures groups of 8-4-4-4-12 characters for replacement with hyphens.
+ */
+export const GUID_FORMAT_REGEX = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
+
+/**
+ * Regular expression for matching HTML special characters that need to be escaped.
+ * Matches &, <, >, ", and ' characters.
+ */
+export const HTML_SPECIAL_CHARACTERS_REGEX = /[&<>"']/g;
+
+/**
  * Regular expression for validating currency numbers with optional thousands separators.
  * Matches numbers with optional commas as thousand separators and up to 2 decimal places.
  * Examples: "1234", "1,234", "1,234.56"

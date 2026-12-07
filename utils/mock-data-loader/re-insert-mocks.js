@@ -17,7 +17,6 @@ const { setupDeletionAuditLogsCollection, deleteDeletionAuditLogsCollection } = 
 
 dotenv.config({ quiet: true });
 
-// is TFM SSO enabled
 const isTfmSsoEnabled = isTfmSsoFeatureFlagEnabled();
 const isAuditLogEnabled = isChangeStreamEnabled();
 const endToEnd = process.argv.includes('--e2e');

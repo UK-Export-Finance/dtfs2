@@ -1,4 +1,5 @@
 const { createHash } = require('node:crypto');
+const { GUID_FORMAT_REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * Shared synthetic SSO accounts for seeding and the local Entra mock.
@@ -32,11 +33,7 @@ const TEST_USERS = Object.fromEntries(
   accounts.map(([username, givenName, familyName, roles]) => [
     username,
     {
-      id: createHash('sha256')
-        .update(username)
-        .digest('hex')
-        .slice(0, 32)
-        .replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5'),
+      id: createHash('sha256').update(username).digest('hex').slice(0, 32).replace(GUID_FORMAT_REGEX, '$1-$2-$3-$4-$5'),
       givenName,
       familyName,
       email: `${username.toLowerCase()}@ukexportfinance.gov.uk`,

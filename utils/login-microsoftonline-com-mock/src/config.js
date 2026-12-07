@@ -1,5 +1,10 @@
 const { generateKeyPairSync } = require('node:crypto');
 const path = require('node:path');
+const dotenv = require('dotenv');
+
+dotenv.config();
+
+const { TFM_SSO_MOCK_URL, ENTRA_ID_REDIRECT_URL, ENTRA_ID_CLOUD_INSTANCE } = process.env;
 
 /**
  * Local mock identities, endpoints and certificate location. The tenant/client
@@ -8,10 +13,10 @@ const path = require('node:path');
 const tenantId = '00000000-0000-4000-8000-000000000001';
 const clientId = '00000000-0000-4000-8000-000000000002';
 
-const cloudInstance = 'https://login.microsoftonline.com';
+const cloudInstance = ENTRA_ID_CLOUD_INSTANCE;
 // browser URL for the local SSO mock web interface
-const browserUrl = 'http://localhost:3011';
-const redirectUri = 'http://localhost:5003/auth/sso-redirect';
+const browserUrl = TFM_SSO_MOCK_URL;
+const redirectUri = ENTRA_ID_REDIRECT_URL;
 
 const certificateDirectory = path.resolve(__dirname, '../../..', 'secrets/sso-mock');
 // Token signing keys are shared by handlers in this process and replaced on restart.

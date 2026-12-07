@@ -5,6 +5,9 @@ services:
       dockerfile: utils/login-microsoftonline-com-mock/dev.Dockerfile
     environment:
       NODE_ENV: development
+      TFM_SSO_MOCK_URL: ${TFM_SSO_MOCK_URL}
+      ENTRA_ID_CLOUD_INSTANCE: ${ENTRA_ID_CLOUD_INSTANCE}
+      ENTRA_ID_REDIRECT_URL: ${ENTRA_ID_REDIRECT_URL}
     ports:
       - '127.0.0.1:3011:3011'
     volumes:
@@ -28,9 +31,9 @@ services:
       FF_TFM_SSO_ENABLED: 'true'
       ENTRA_ID_CLIENT_ID: 00000000-0000-4000-8000-000000000002
       ENTRA_ID_TENANT_ID: 00000000-0000-4000-8000-000000000001
-      ENTRA_ID_CLOUD_INSTANCE: https://login.microsoftonline.com
+      ENTRA_ID_CLOUD_INSTANCE: ${ENTRA_ID_CLOUD_INSTANCE}
       ENTRA_ID_CLIENT_SECRET: local-mock-secret
-      ENTRA_ID_REDIRECT_URL: http://localhost:5003/auth/sso-redirect
+      ENTRA_ID_REDIRECT_URL: ${ENTRA_ID_REDIRECT_URL}
       # Trust the mock certificate only in this container; retain TLS verification.
       NODE_EXTRA_CA_CERTS: /app/secrets/sso-mock/tls.crt
     volumes:
