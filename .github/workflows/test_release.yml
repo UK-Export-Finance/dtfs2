@@ -1,0 +1,28 @@
+# Manually triggered workflow for verifying that the test release deployment
+# configuration is ready in the selected environment.
+name: Test Release Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        # Select the environment where this test deployment is targeted.
+        description: 'Target deployment environment'
+        required: true
+        type: choice
+        options:
+          - staging
+
+permissions:
+  # Read repository contents and request an OIDC token for deployment access.
+  contents: read
+  id-token: write
+
+jobs:
+  validate:
+    # Keep validation on a GitHub-hosted Ubuntu runner.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm workflow configuration
+        # Report the selected target without performing a deployment.
+        run: echo "Test release workflow is ready for ${{ inputs.environment }}."
