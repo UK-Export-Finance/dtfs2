@@ -175,7 +175,7 @@ context('Dashboard Facilities filters - filter by facility stage with deal cance
       filters.showHideButton().click();
 
       shouldRenderAppliedFilterInMainContainerSelectedFilters(
-        dashboardFacilities.filters.mainContainer.selectedFilters.typeriskExpired(),
+        dashboardFacilities.filters.mainContainer.selectedFilters.typeRiskExpired(),
         FACILITY_STATUS.RISK_EXPIRED,
       );
     });
