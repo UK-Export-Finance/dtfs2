@@ -59,10 +59,10 @@ export const replaceAllSpecialCharacters = (value: string, replace: string = '',
   }
 
   // 2. Convert accented characters to non-accented characters
-  const nonAccentedCharacters = name.normalize('NFD').replace(REGEX.ACCENTED_CHARACTERS_REGEX, '');
+  const nonAccentedCharacters = name.normalize('NFD').replace(REGEX.ACCENTED_CHARACTERS, '');
 
   // 3. Removes all special characters
-  const noSpecialCharacters = nonAccentedCharacters.replace(REGEX.NON_ALPHANUMERIC_REGEX, replace);
+  const noSpecialCharacters = nonAccentedCharacters.replace(REGEX.NON_ALPHANUMERIC, replace);
 
   // 4. Removes and returns all consecutive replacement characters
   const sanitisedName = noSpecialCharacters.replace(noConsecutiveRegEx, '');
@@ -91,11 +91,11 @@ export const formatForSharePoint = (value: string, replace: string = '_', fileEx
   }
 
   // 1. Replaces '&' with 'and'
-  const noAmperstand = value.replace(REGEX.AMPERSAND_REGEX, 'and');
+  const noAmperstand = value.replace(REGEX.AMPERSAND, 'and');
 
   // 2. Remove reserved SharePoint and Windows filenames
   // Reference: https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa
-  const noReservedNames = noAmperstand.replace(REGEX.SHAREPOINT_RESERVED_NAMES_REGEX, '');
+  const noReservedNames = noAmperstand.replace(REGEX.SHAREPOINT_RESERVED_NAMES, '');
 
   // 3. Replace special characters with replacement vaue and trim excess characters.
   return replaceAllSpecialCharacters(noReservedNames, replace, fileExtension);

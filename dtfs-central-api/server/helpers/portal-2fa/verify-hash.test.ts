@@ -7,7 +7,7 @@ describe('verifyHash', () => {
   const otpCode = '123456';
   const otpHash = generateHash(otpCode, otpSalt).toString(HEX_STRING_TYPE);
   const maliciousUserId = 'user123\n!@#$';
-  const sanitisedUserId = maliciousUserId.replace(REGEX.NEW_LINE_AND_PUNCTUATION_REGEX, '');
+  const sanitisedUserId = maliciousUserId.replace(REGEX.NEW_LINE_AND_PUNCTUATION, '');
 
   beforeEach(() => {
     jest.spyOn(console, 'info').mockImplementation(() => {});

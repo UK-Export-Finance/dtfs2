@@ -26,7 +26,7 @@ export const format = (input: string | object): string | object => {
   }
 
   if (isString) {
-    return input.replace(REGEX.MARKDOWN_LINK_REGEX, "<a href='$2' class='govuk-link'>$1</a>");
+    return input.replace(REGEX.MARKDOWN_LINK, "<a href='$2' class='govuk-link'>$1</a>");
   }
 
   if (isArray) {

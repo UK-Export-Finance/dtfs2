@@ -14,7 +14,7 @@ export const sendSignInOtpEmail = async (user: PortalUser, securityCode: string)
   const { _id, email, firstname, surname } = user;
 
   // Sanitise the user ID by removing all non-alphanumeric, dash, and underscore characters to prevent log injection attacks
-  const sanitisedId = String(_id).replace(REGEX.NEW_LINE_AND_PUNCTUATION_REGEX, '');
+  const sanitisedId = String(_id).replace(REGEX.NEW_LINE_AND_PUNCTUATION, '');
 
   console.info('Sending sign-in OTP email to user %s', sanitisedId);
 

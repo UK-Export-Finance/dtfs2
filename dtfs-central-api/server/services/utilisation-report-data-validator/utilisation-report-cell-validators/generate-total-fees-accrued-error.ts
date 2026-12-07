@@ -24,7 +24,7 @@ export const generateTotalFeesAccruedError: UtilisationReportCellValidationError
     return generateError('Total fees accrued for the period must have an entry');
   }
 
-  if (!REGEX.CURRENCY_NUMBER_REGEX.test(value)) {
+  if (!REGEX.CURRENCY_NUMBER.test(value)) {
     return generateError('Total fees accrued for the period must be a number with a maximum of two decimal places');
   }
 

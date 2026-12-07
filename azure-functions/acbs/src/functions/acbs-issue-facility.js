@@ -12,6 +12,7 @@ const CONSTANTS = require('../../constants');
 
 df.app.orchestration('acbs-issue-facility', function* issueFacility(context) {
   const payload = context.df.input;
+  const facilityId = payload?.facilityIdentifier;
 
   try {
     const { facilityIdentifier, facility, deal } = payload;
@@ -81,8 +82,9 @@ df.app.orchestration('acbs-issue-facility', function* issueFacility(context) {
         if (Array.isArray(acbsFacilityFeeInput)) {
           facilityFee = [];
 
-          for (let i = 0; i < acbsFacilityFeeInput.length; i++) {
-            const input = acbsFacilityFeeInput[i];
+          for (let index = 0; index < acbsFacilityFeeInput.length; index++) {
+            const input = acbsFacilityFeeInput[index];
+
             facilityFee.push(
               yield context.df.callActivityWithRetry('create-facility-fee', retryOptions, {
                 facilityIdentifier,
@@ -108,7 +110,7 @@ df.app.orchestration('acbs-issue-facility', function* issueFacility(context) {
 
     throw new Error('Invalid argument set provided');
   } catch (error) {
-    console.error('Error processing facility issuance %o', error);
-    throw new Error(`Error processing facility issuance ${error}`);
+    console.error('Error processing facility issuance for facility %s: %o', facilityId, error);
+    throw new Error(`Error processing facility issuance for facility ${facilityId}: ${error}`);
   }
 });

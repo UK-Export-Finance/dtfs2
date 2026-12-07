@@ -31,7 +31,7 @@ export const createAndEmailSignInOTP = async (req: CustomExpressRequest<{ reqBod
     }
 
     const userId = user._id.toString();
-    const sanitisedUserId = userId.replace(REGEX.NEW_LINE_AND_PUNCTUATION_REGEX, '');
+    const sanitisedUserId = userId.replace(REGEX.NEW_LINE_AND_PUNCTUATION, '');
 
     console.info('Creating and emailing sign in OTP for user %s', sanitisedUserId);
 
@@ -86,7 +86,7 @@ export const createAndEmailSignInOTP = async (req: CustomExpressRequest<{ reqBod
 
     return res.status(HttpStatusCode.Created).send({ signInOTPSendCount });
   } catch (error) {
-    const sanitisedUserId = req.body.user?._id ? String(req.body.user._id).replace(REGEX.NEW_LINE_AND_PUNCTUATION_REGEX, '') : 'unknown';
+    const sanitisedUserId = req.body.user?._id ? String(req.body.user._id).replace(REGEX.NEW_LINE_AND_PUNCTUATION, '') : 'unknown';
 
     console.error('Failed to create and email sign in OTP for user %s: %o', sanitisedUserId, error);
 

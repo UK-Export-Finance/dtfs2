@@ -11,7 +11,7 @@ export const getOneIndexedMonth = (date: Date): OneIndexedMonth => date.getMonth
 /**
  * Checks whether the provided value is an ISO month string in format 'yyyy-MM'
  * */
-export const isValidIsoMonth = (value: unknown): value is IsoMonthStamp => isString(value) && REGEX.ISO_MONTH_REGEX.test(value) && isValid(parseISO(value));
+export const isValidIsoMonth = (value: unknown): value is IsoMonthStamp => isString(value) && REGEX.ISO_MONTH.test(value) && isValid(parseISO(value));
 
 export const toIsoMonthStamp = (date: Date): IsoMonthStamp => format(date, 'yyyy-MM');
 
@@ -31,4 +31,4 @@ export const getDateFromMonthAndYear = (monthAndYear: MonthAndYear): Date => new
 /**
  * Checks whether the provided value is an ISO year string in format 'yyyy'
  * */
-export const isValidIsoYear = (value: unknown): value is IsoYearStamp => isString(value) && REGEX.ISO_YEAR_REGEX.test(value) && isValid(parseISO(value));
+export const isValidIsoYear = (value: unknown): value is IsoYearStamp => isString(value) && REGEX.ISO_YEAR.test(value) && isValid(parseISO(value));

@@ -19,7 +19,7 @@ export const generateFacilityUtilisationError: UtilisationReportCellValidationEr
     };
   }
 
-  if (!REGEX.CURRENCY_NUMBER_REGEX.test(facilityUtilisationCellData.value)) {
+  if (!REGEX.CURRENCY_NUMBER.test(facilityUtilisationCellData.value)) {
     return {
       errorMessage: 'Facility utilisation must be a number with a maximum of two decimal places',
       column: facilityUtilisationCellData?.column,

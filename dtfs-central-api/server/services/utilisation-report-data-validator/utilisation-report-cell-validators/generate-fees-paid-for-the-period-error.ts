@@ -19,7 +19,7 @@ export const generateFeesPaidForThePeriodError: UtilisationReportCellValidationE
     };
   }
 
-  if (!REGEX.CURRENCY_NUMBER_REGEX.test(feesPaidForThePeriodCellData.value)) {
+  if (!REGEX.CURRENCY_NUMBER.test(feesPaidForThePeriodCellData.value)) {
     return {
       errorMessage: 'Fees paid to UKEF for the period must be a number with a maximum of two decimal places',
       column: feesPaidForThePeriodCellData?.column,
