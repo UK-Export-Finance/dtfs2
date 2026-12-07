@@ -61,69 +61,61 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Verify MSSQL Connectivity
+      - name: Get secrets from Key Vault
         shell: bash
-        env:
-          KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
         run: |
-          set -euo pipefail
+          SQL_DB_HOST=$(az keyvault secret show \
+          --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+          --name "SQL-DB-HOST" \
+          --query value \
+          -o tsv)
 
-          echo "Retrieving SQL configuration from Key Vault..."
+          SQL_DB_PORT=$(az keyvault secret show \
+          --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+          --name "SQL-DB-PORT" \
+          --query value \
+          -o tsv)
 
-          get_secret() {
-            az keyvault secret show \
-              --vault-name "$KEY_VAULT_NAME" \
-              --name "$1" \
-              --query value \
-              --output tsv
-          }
+          SQL_DB_USERNAME=$(az keyvault secret show \
+          --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+          --name "SQL-DB-USERNAME" \
+          --query value \
+          -o tsv)
 
-          SQL_DB_HOST=$(get_secret "SQL-DB-HOST")
-          SQL_DB_PORT=$(get_secret "SQL-DB-PORT")
-          SQL_DB_USERNAME=$(get_secret "SQL-DB-USERNAME")
-          SQL_DB_PASSWORD=$(get_secret "SQL-DB-PASSWORD")
-          SQL_DB_NAME=$(get_secret "SQL-DB-NAME")
+          SQL_DB_PASSWORD=$(az keyvault secret show \
+          --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+          --name "SQL-DB-PASSWORD" \
+          --query value \
+          -o tsv)
 
-          for name in \
-            SQL_DB_HOST \
-            SQL_DB_PORT \
-            SQL_DB_USERNAME \
-            SQL_DB_PASSWORD \
-            SQL_DB_NAME
-          do
-            value="${!name}"
+          SQL_DB_NAME=$(az keyvault secret show \
+          --vault-name "${{ vars.KEY_VAULT_NAME }}" \
+          --name "SQL-DB-NAME" \
+          --query value \
+          -o tsv)
 
-            if [[ -z "$value" ]]; then
-              echo "::error::$name is empty"
-              exit 1
-            fi
+          for name in SQL_DB_HOST SQL_DB_PORT SQL_DB_USERNAME SQL_DB_PASSWORD SQL_DB_NAME; do
+          value="${!name}"
 
-            echo "::add-mask::$value"
-          done
-
-          echo "SQL configuration retrieved successfully."
-
-          if ! command -v sqlcmd >/dev/null 2>&1; then
-            echo "::error::sqlcmd is not installed on the deployment runner."
-            exit 1
+          if [[ -z "$value" ]]; then
+          echo "::error::$name is empty"
+          exit 1
           fi
 
-          echo "Testing MSSQL connectivity..."
-
-          export SQLCMDPASSWORD="$SQL_DB_PASSWORD"
-
-          sqlcmd \
-            -S "tcp:${SQL_DB_HOST},${SQL_DB_PORT}" \
-            -U "$SQL_DB_USERNAME" \
-            -d "$SQL_DB_NAME" \
-            -Q "SELECT 1 AS ConnectivityTest;" \
-            -b \
-            -l 15
-
-          unset SQLCMDPASSWORD
-
-          echo "MSSQL connectivity successful."
-
+          echo "::add-mask::$value"
+          echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Deploy ⚡
+        uses: ./.github/actions/mssql
+        with:
+          branch: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || github.event.workflow_run.head_branch }}
+          host: ${{ env.SQL_DB_HOST }}
+          port: ${{ env.SQL_DB_PORT }}
+          username: ${{ env.SQL_DB_USERNAME }}
+          password: ${{ env.SQL_DB_PASSWORD }}
+          database: ${{ env.SQL_DB_NAME }}
+          node: ${{ vars.NODE_VERSION }}
+          log: ${{ vars.SQL_DB_LOGGING_ENABLED }}
 
   # ============================================
   # 2. Deploy All WebApps
