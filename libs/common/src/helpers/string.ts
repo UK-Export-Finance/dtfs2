@@ -46,7 +46,7 @@ export const replaceAllSpecialCharacters = (value: string, replace: string = '',
   let extension: string = '';
   let hasExtension: boolean = false;
 
-  const noConsecutiveRegEx = new RegExp(`(^${replace}+|${replace}+$)`, 'g');
+  const noConsecutiveRegEx = REGEX.TRIM_REPLACEMENT(replace);
 
   // 1. Preserve file extension
   if (fileExtension) {

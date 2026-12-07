@@ -8,7 +8,7 @@ import { REGEX } from '@ukef/constants/regex';
  * @returns {boolean} - Returns true if the email belongs to the UKEF domain, otherwise false.
  */
 export const isUkefEmail = (email: string): boolean => {
-  const domain = new RegExp(REGEX.UKEF_EMAIL_PATTERN(UKEF.DOMAIN));
+  const domain = REGEX.UKEF_EMAIL_DOMAIN(UKEF.DOMAIN);
   const match = email.trim().match(domain);
 
   return Boolean(match?.length);

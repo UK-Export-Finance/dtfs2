@@ -1,4 +1,5 @@
 import { CurrencyInterface } from '@ukef/interfaces';
+import { REGEX } from '@ukef/constants/regex';
 
 // GEF Currencies
 export const CURRENCY = {
@@ -380,7 +381,7 @@ export const CURRENCY_REGEX_GROUP = `(?<currency>${Object.values(CURRENCY).join(
  * Does not match:
  * - `AED` (not a GEF currency)
  */
-export const CURRENCY_REGEX = new RegExp(CURRENCY_REGEX_GROUP);
+export const CURRENCY_REGEX = REGEX.CURRENCY(CURRENCY_REGEX_GROUP);
 
 /**
  * Named capture group pattern matching one of the BSS/EWCS currency codes (see {@link ALL_CURRENCIES}).
@@ -404,4 +405,4 @@ export const ALL_CURRENCIES_REGEX_GROUP = `(?<currency>${Object.values(ALL_CURRE
  * Does not match:
  * - `XXX` (not a recognised currency code)
  */
-export const ALL_CURRENCIES_REGEX = new RegExp(ALL_CURRENCIES_REGEX_GROUP);
+export const ALL_CURRENCIES_REGEX = REGEX.CURRENCY(ALL_CURRENCIES_REGEX_GROUP);

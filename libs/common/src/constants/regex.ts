@@ -49,6 +49,48 @@ export const REGEX = {
   ISO_YEAR: /^\d{4}$/,
 
   /**
+   * One or more digits, used with a length check for date years.
+   *
+   * Examples: `2024` matches; `20a4` does not.
+   */
+  DATE_YEAR_DIGITS: /^\d+$/,
+
+  /**
+   * Date month from 1 to 12, optionally prefixed with a zero.
+   *
+   * Examples: `1` and `09` match; `00` and `13` do not.
+   */
+  DATE_MONTH: /^([1-9]|1[012]|0[1-9])$/,
+
+  /**
+   * Date day from 1 to 31, optionally prefixed with a zero.
+   *
+   * Examples: `1` and `31` match; `00` and `32` do not.
+   */
+  DATE_DAY: /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/,
+
+  /**
+   * Eight-character UK company registration number with a two-character prefix.
+   *
+   * Examples: `12345678` and `SC123456` match; `123` does not.
+   */
+  COMPANY_REGISTRATION_NUMBER: /^(([A-Z]{2}|[A-Z]\d{1}|\d{2})(\d{6}|\d{5}[A-Z]))$/,
+
+  /**
+   * MongoDB ObjectId represented by 24 hexadecimal characters.
+   *
+   * Examples: `507f1f77bcf86cd799439011` matches; `not-an-id` does not.
+   */
+  MONGO_ID: /^[0-9a-fA-F]{24}$/,
+
+  /**
+   * HTML-encoded ampersands to decode in sanitised text.
+   *
+   * Example: `A &amp; B` becomes `A & B`.
+   */
+  HTML_ENCODED_AMPERSAND: /&amp;/g,
+
+  /**
    * ISO Basic Timezone Offset format for normalization.
    *
    * Converts basic ISO format (±HHMM) to extended format (±HH:MM).
@@ -64,9 +106,9 @@ export const REGEX = {
   /**
    * Currency Number with optional decimal places.
    *
-   * Format: Integer with optional decimal part (0-2 places)
+   * Format: Integer with optional decimal part (1-2 places)
    * - Integer part: one or more digits
-   * - Decimal part: optional dot followed by 0-2 digits
+   * - Decimal part: optional dot followed by 1-2 digits
    *
    * Examples:
    * - `1000` ✓
@@ -76,7 +118,7 @@ export const REGEX = {
    * - `50.123` ✗ (3 decimal places)
    * - `abc` ✗ (non-numeric)
    */
-  CURRENCY_NUMBER: /^\d+(\.\d{0,2})?$/,
+  CURRENCY_NUMBER: /^\d+(\.\d{1,2})?$/,
 
   /**
    * Log Injection Prevention - Sanitise user IDs.
@@ -96,17 +138,17 @@ export const REGEX = {
   /**
    * Markdown Link format for conversion to HTML.
    *
-   * Format: [text](url) with optional nested content
-   * - Captures group 1: link text
-   * - Captures group 2: URL path
+   * Format: [text](url)
+   * - Captures group 1: non-empty link text without closing brackets
+   * - Captures group 2: non-empty URL without closing parentheses
    *
    * Examples:
    * - `[Click here](/path/file.pdf)` → groups: 1="Click here", 2="/path/file.pdf" ✓
-   * - `[Multiple [nested] brackets](/url)` → groups: 1="Multiple [nested", 2="/url" (greedy)
+   * - `[note] then [download](/file)` → groups: 1="download", 2="/file" ✓
    * - `[link]` ✗ (missing parentheses)
    * - `(url)` ✗ (missing brackets)
    */
-  MARKDOWN_LINK: /\[(.*?)\]\((.*?)\)/g,
+  MARKDOWN_LINK: /\[([^\]]+)\]\(([^)]+)\)/g,
 
   /**
    * HTML Tag removal.
@@ -139,18 +181,16 @@ export const REGEX = {
   ACCENTED_CHARACTERS: /[\u0300-\u036f]/g,
 
   /**
-   * Non-Alphanumeric character replacement (preserves spaces).
+   * Replaces consecutive non-alphanumeric characters, including spaces.
    *
-   * Removes: underscores, hyphens, special characters, punctuation
-   * Preserves: alphanumerics (case-insensitive), spaces
+   * Preserves ASCII letters and digits; replaces each consecutive run once.
    *
    * Examples:
-   * - `test_name-123` with replace=' ' → `test name 123` ✓
-   * - `test!@#` with replace=' ' → `test   ` ✓
-   * - `Test_NAME` with replace=' ' → `Test NAME` ✓
-   * - `test 123` → `test 123` ✓ (spaces preserved)
+   * - `test_name-123` with replace=' ' → `test name 123`
+   * - `test!@#` with replace=' ' → `test `
+   * - `test 123` with replace='_' → `test_123`
    */
-  NON_ALPHANUMERIC: /[^a-z0-9 ]/gi,
+   NON_ALPHANUMERIC: /[^a-zA-Z0-9]+/g,
 
   /**
    * Ampersand character replacement.
@@ -182,7 +222,7 @@ export const REGEX = {
    * - `COM5` → match ✓
    * - `myfile.txt` → no match ✓
    */
-  SHAREPOINT_RESERVED_NAMES: /(^_vti_|^\.lock$|^desktop\.ini$|^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])$)/gi,
+  SHAREPOINT_RESERVED_NAMES: /(^_vti_.*|\.lock|CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|desktop\.ini)/gi,
 
   /**
    * Monetary Value with optional thousands separators.
@@ -202,6 +242,26 @@ export const REGEX = {
   MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS: /^(\d{1,3}(,\d{3})*|\d+)(\.\d{1,2})?$/,
 
   /**
+   * Compiles a currency capture group for matching currency codes.
+   *
+   * For example, `(?<currency>GBP|USD)` matches `GBP` with currency group `GBP`.
+   *
+   * @param group - Currency capture group pattern.
+   * @returns Compiled currency pattern.
+   */
+  CURRENCY: (group: string): RegExp => new RegExp(group),
+
+  /**
+   * Matches leading and trailing runs of the replacement pattern.
+   *
+   * For example, a space pattern removes leading and trailing spaces from ` name `.
+   *
+   * @param replacement - Replacement pattern used when sanitising a string.
+   * @returns Global regex for trimming the replacement pattern.
+   */
+  TRIM_REPLACEMENT: (replacement: string): RegExp => new RegExp(`(^${replacement}+|${replacement}+$)`, 'g'),
+
+  /**
    * UKEF Email domain pattern function.
    *
    * Returns regex pattern to match emails in a specific domain.
@@ -217,4 +277,14 @@ export const REGEX = {
    * @returns Regex pattern string for domain validation
    */
   UKEF_EMAIL_PATTERN: (domain: string): string => `@${domain}$`,
+
+  /**
+   * Compiles the domain pattern for UKEF email validation.
+   *
+   * For example, `@ukexportfinance.gov.uk` matches the end of a UKEF email.
+   *
+   * @param domain - Email domain to validate.
+   * @returns Compiled domain pattern.
+   */
+  UKEF_EMAIL_DOMAIN: (domain: string): RegExp => new RegExp(REGEX.UKEF_EMAIL_PATTERN(domain)),
 };
