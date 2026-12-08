@@ -1,4 +1,4 @@
-import { CURRENCY, CustomExpressRequest, getMonetaryValueAsNumber, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CURRENCY, CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { FacilityValueViewModel } from '../../../types/view-models/amendments/facility-value-view-model';
@@ -45,8 +45,7 @@ export const postFacilityValue = async (req: PostFacilityValueRequest, res: Resp
       return res.redirect('/not-found');
     }
 
-    const facilityValueNumerical = getMonetaryValueAsNumber(facilityValue);
-    const validationErrorOrValue = validateFacilityValue(facilityValueNumerical);
+    const validationErrorOrValue = validateFacilityValue(facilityValue.replaceAll(',', ''));
     const canMakerCancelAmendment = amendment.status === PORTAL_AMENDMENT_STATUS.DRAFT;
 
     if ('errors' in validationErrorOrValue) {
