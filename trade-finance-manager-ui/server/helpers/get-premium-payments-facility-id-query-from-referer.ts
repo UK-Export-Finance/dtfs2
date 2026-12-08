@@ -10,7 +10,7 @@ export const getPremiumPaymentsFacilityIdQueryFromReferer = (referer?: string): 
     return undefined;
   }
 
-  const captureGroups = REGEX.PREMIUM_PAYMENTS_FACILITY_ID_QUERY_REGEX.exec(referer)?.groups;
+  const captureGroups = REGEX.PREMIUM_PAYMENTS_FACILITY_ID_QUERY.exec(referer)?.groups;
   if (!captureGroups) {
     return undefined;
   }

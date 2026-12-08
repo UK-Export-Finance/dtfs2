@@ -1,14 +1,12 @@
-import { KEYING_SHEET_ROW_STATUS, KeyingSheetRowStatus, REGEX } from '@ukef/dtfs2-common';
+import { KeyingSheetRowStatus, REGEX } from '@ukef/dtfs2-common';
 import { KeyingSheetCheckboxId } from '../../../types/keying-sheet-checkbox-id';
 
-const KEYING_SHEET_ROW_CHECKBOX_ID_REGEX = REGEX.createKeyingSheetRowCheckboxIdRegex(Object.values(KEYING_SHEET_ROW_STATUS));
-
 const getKeyingSheetCheckboxIdsFromObjectKeys = (object: object): KeyingSheetCheckboxId[] =>
-  Object.keys(object).filter((key) => KEYING_SHEET_ROW_CHECKBOX_ID_REGEX.test(key)) as KeyingSheetCheckboxId[];
+  Object.keys(object).filter((key) => REGEX.KEYING_SHEET_ROW_CHECKBOX_ID.test(key)) as KeyingSheetCheckboxId[];
 
 const getFeeRecordIdsAndStatusesFromKeyingSheetCheckboxIds = (checkboxIds: KeyingSheetCheckboxId[]): { id: number; status: KeyingSheetRowStatus }[] =>
   checkboxIds.map((checkboxId) => {
-    const { id, status } = KEYING_SHEET_ROW_CHECKBOX_ID_REGEX.exec(checkboxId)!.groups!;
+    const { id, status } = REGEX.KEYING_SHEET_ROW_CHECKBOX_ID.exec(checkboxId)!.groups!;
     return { id: Number(id), status: status as KeyingSheetRowStatus };
   });
 
