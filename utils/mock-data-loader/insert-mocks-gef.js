@@ -6,12 +6,12 @@ const MOCKS = require('./gef');
 const { mongoDbClient } = require('../drivers/db-client');
 
 const insertMocks = async (token, e2e) => {
-  console.info('GEF MCs');
+  console.info('Inserting GEF MCs');
   for (const item of MOCKS.MANDATORY_CRITERIA_VERSIONED) {
     await api.createMandatoryCriteriaVersioned(item, token);
   }
 
-  console.info('GEF ECs');
+  console.info('Inserting GEF ECs');
   for (const item of MOCKS.ELIGIBILITY_CRITERIA) {
     await api.createEligibilityCriteria(item, token);
   }
@@ -19,11 +19,11 @@ const insertMocks = async (token, e2e) => {
   /**
    * Inserts mock entries into the eligibilityCriteriaAmendments collection
    */
-  console.info('GEF amendments ECs');
+  console.info('Inserting GEF amendments ECs');
   const eligibilityCriteriaAmendmentsCollection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.ELIGIBILITY_CRITERIA_AMENDMENTS);
   await eligibilityCriteriaAmendmentsCollection.insertMany(MOCKS.ELIGIBILITY_CRITERIA_AMENDMENTS);
 
-  console.info('GEF deals');
+  console.info('Inserting GEF deals');
 
   const allUsers = await portalApi.listUsers(token);
   const makerUserId = allUsers.find((user) => user.username === BANK1_MAKER1.username)._id;
@@ -47,7 +47,7 @@ const insertMocks = async (token, e2e) => {
 
     const gefDeals = await api.listDeals(token);
 
-    console.info('GEF facilities');
+    console.info('Inserting GEF facilities');
     for (const [index, item] of MOCKS.FACILITIES.entries()) {
       for (const subitem of item) {
         subitem.dealId = gefDeals[index]._id;

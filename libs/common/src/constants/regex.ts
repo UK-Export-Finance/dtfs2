@@ -323,4 +323,16 @@ export const REGEX = {
    * @returns Compiled domain pattern.
    */
   UKEF_EMAIL_DOMAIN: (domain: string): RegExp => new RegExp(REGEX.UKEF_EMAIL_PATTERN(domain)),
+
+  /**
+   * Regular expression for formatting a 32-character hexadecimal string as a GUID.
+   * Captures groups of 8-4-4-4-12 characters for replacement with hyphens.
+   */
+  GUID_FORMAT_REGEX: /(.{8})(.{4})(.{4})(.{4})(.{12})/,
+
+  /**
+   * Regular expression for matching HTML special characters that need to be escaped.
+   * Matches &, <, >, ", and ' characters.
+   */
+  HTML_SPECIAL_CHARACTERS_REGEX: /[&<>"']/g,
 };

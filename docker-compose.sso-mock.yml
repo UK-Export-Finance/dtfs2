@@ -1,0 +1,44 @@
+services:
+  login-microsoftonline-com-mock:
+    build:
+      context: .
+      dockerfile: utils/login-microsoftonline-com-mock/dev.Dockerfile
+    environment:
+      NODE_ENV: development
+      TFM_SSO_MOCK_URL: ${TFM_SSO_MOCK_URL}
+      ENTRA_ID_CLOUD_INSTANCE: ${ENTRA_ID_CLOUD_INSTANCE}
+      ENTRA_ID_REDIRECT_URL: ${ENTRA_ID_REDIRECT_URL}
+    ports:
+      - '127.0.0.1:3011:3011'
+    volumes:
+      - ./secrets/sso-mock:/app/secrets/sso-mock:ro
+    networks:
+      default:
+        # Route MSAL's HTTPS Microsoft requests to the mock inside this network.
+        aliases:
+          - login.microsoftonline.com
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:3011/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  trade-finance-manager-api:
+    depends_on:
+      login-microsoftonline-com-mock:
+        condition: service_healthy
+    environment:
+      FF_TFM_SSO_ENABLED: 'true'
+      ENTRA_ID_CLIENT_ID: 00000000-0000-4000-8000-000000000002
+      ENTRA_ID_TENANT_ID: 00000000-0000-4000-8000-000000000001
+      ENTRA_ID_CLOUD_INSTANCE: ${ENTRA_ID_CLOUD_INSTANCE}
+      ENTRA_ID_CLIENT_SECRET: local-mock-secret
+      ENTRA_ID_REDIRECT_URL: ${ENTRA_ID_REDIRECT_URL}
+      # Trust the mock certificate only in this container; retain TLS verification.
+      NODE_EXTRA_CA_CERTS: /app/secrets/sso-mock/tls.crt
+    volumes:
+      - ./secrets/sso-mock/tls.crt:/app/secrets/sso-mock/tls.crt:ro
+
+  trade-finance-manager-ui:
+    environment:
+      FF_TFM_SSO_ENABLED: 'true'
