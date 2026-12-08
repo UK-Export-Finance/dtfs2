@@ -1,4 +1,4 @@
-import { UnixTimestamp, UnixTimestampString } from '@ukef/dtfs2-common';
+import { REGEX, UnixTimestamp, UnixTimestampString } from '@ukef/dtfs2-common';
 
 const isTimestampStoredInSeconds = (timestamp: UnixTimestampString): boolean => timestamp.length === 10;
 
@@ -22,7 +22,7 @@ export const convertTimestampToDate = (timestamp: string | number | Date): Date 
 
   const timestampAsString = timestamp.toString();
 
-  if (!/^\d+$/.test(timestampAsString)) {
+  if (!REGEX.DATE_YEAR_DIGITS.test(timestampAsString)) {
     throw new Error(`Expected timestamp to be either a date object, number or string of digits (received '${timestamp}')`);
   }
 
