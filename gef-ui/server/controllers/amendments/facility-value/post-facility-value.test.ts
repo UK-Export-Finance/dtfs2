@@ -154,7 +154,6 @@ describe('postFacilityValue', () => {
   it('should render the page with validation errors if facilityValue is empty', async () => {
     // Arrange
     const facilityValue = '';
-    const facilityValueNumerical = dtfsCommon.getMonetaryValueAsNumber(facilityValue);
     const { req, res } = getHttpMocks(facilityValue);
 
     // Act
@@ -167,7 +166,7 @@ describe('postFacilityValue', () => {
       cancelUrl: getAmendmentsUrl({ dealId, facilityId, amendmentId, page: PORTAL_AMENDMENT_PAGES.CANCEL }),
       previousPage,
       currencySymbol: getCurrencySymbol(MOCK_ISSUED_FACILITY.details.currency!.id),
-      errors: validationErrorHandler((validateFacilityValue(facilityValueNumerical) as { errors: ValidationError[] }).errors),
+      errors: validationErrorHandler({ errRef: 'facilityValue', errMsg: 'Enter a new facility value' }),
       facilityValue,
       canMakerCancelAmendment,
     };
@@ -175,6 +174,32 @@ describe('postFacilityValue', () => {
     expect(res._getStatusCode()).toEqual(HttpStatusCode.Ok);
     expect(res._getRenderView()).toEqual('partials/amendments/facility-value.njk');
     expect(res._getRenderData()).toEqual(expectedRenderData);
+  });
+
+  it.each(['1000.000', '123.', '1e3', '.999'])('should reject a malformed facility value: %s', async (facilityValue) => {
+    // Arrange
+    const { req, res } = getHttpMocks(facilityValue);
+
+    // Act
+    await postFacilityValue(req, res);
+
+    // Assert
+    expect(res._getRenderView()).toEqual('partials/amendments/facility-value.njk');
+    expect(res._getRenderData().errors).toEqual(validationErrorHandler({ errRef: 'facilityValue', errMsg: 'Enter a new facility value' }));
+    expect(updateAmendmentMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['.99', '.1'])('should report a value below 1 when the leading zero is omitted: %s', async (facilityValue) => {
+    // Arrange
+    const { req, res } = getHttpMocks(facilityValue);
+
+    // Act
+    await postFacilityValue(req, res);
+
+    // Asser
+    expect(res._getRenderView()).toEqual('partials/amendments/facility-value.njk');
+    expect(res._getRenderData().errors).toEqual(validationErrorHandler({ errRef: 'facilityValue', errMsg: 'Enter a valid facility value' }));
+    expect(updateAmendmentMock).not.toHaveBeenCalled();
   });
 
   it('should render the page with validation errors if facilityValue is invalid', async () => {
