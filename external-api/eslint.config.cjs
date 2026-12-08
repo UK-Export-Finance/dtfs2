@@ -246,7 +246,7 @@ module.exports = defineConfig([
           message: 'Regular expressions must be defined in libs/common/src/constants/regex.',
         },
         {
-          selector: 'NewExpression[callee.name="RegExp"]',
+          selector: ':matches(NewExpression, CallExpression)[callee.name="RegExp"]',
           message: 'Regular expressions must be defined in libs/common/src/constants/regex.',
         },
       ],

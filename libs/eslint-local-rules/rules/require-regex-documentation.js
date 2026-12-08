@@ -27,18 +27,18 @@ module.exports = {
 
       // RegExp constructor: new RegExp(...)
       if (
-        initNode.type === 'NewExpression' &&
+        (initNode.type === 'NewExpression' || initNode.type === 'CallExpression') &&
         initNode.callee.type === 'Identifier' &&
         initNode.callee.name === 'RegExp'
       ) {
         return true;
       }
 
-      // Arrow function returning RegExp: () => new RegExp(...)
+      // Arrow function returning a regex literal or calling RegExp with or without new
       if (
         initNode.type === 'ArrowFunctionExpression' &&
         initNode.body &&
-        ((initNode.body.type === 'NewExpression' &&
+        (((initNode.body.type === 'NewExpression' || initNode.body.type === 'CallExpression') &&
           initNode.body.callee.type === 'Identifier' &&
           initNode.body.callee.name === 'RegExp') ||
           (initNode.body.type === 'Literal' && initNode.body.regex))
@@ -60,10 +60,7 @@ module.exports = {
 
       const exportNode = varDeclaration.parent;
 
-      return exportNode?.type === 'ExportNamedDeclaration' ||
-        exportNode?.type === 'ExportDefaultDeclaration'
-        ? exportNode
-        : varDeclaration;
+      return exportNode?.type === 'ExportNamedDeclaration' || exportNode?.type === 'ExportDefaultDeclaration' ? exportNode : varDeclaration;
     }
 
     /**
@@ -73,10 +70,7 @@ module.exports = {
       if (!commentParent) return false;
 
       const comments = sourceCode.getCommentsBefore(commentParent);
-      return comments.some(
-        (comment) =>
-          comment.type === 'Block' && comment.value.startsWith('*'),
-      );
+      return comments.some((comment) => comment.type === 'Block' && comment.value.startsWith('*'));
     }
 
     return {
