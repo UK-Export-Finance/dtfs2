@@ -176,13 +176,29 @@ describe('postFacilityValue', () => {
     expect(res._getRenderData()).toEqual(expectedRenderData);
   });
 
-  it.each(['1000.000', '123.', '1e3'])('should reject a malformed facility value: %s', async (facilityValue) => {
+  it.each(['1000.000', '123.', '1e3', '.999'])('should reject a malformed facility value: %s', async (facilityValue) => {
+    // Arrange
     const { req, res } = getHttpMocks(facilityValue);
 
+    // Act
     await postFacilityValue(req, res);
 
+    // Assert
     expect(res._getRenderView()).toEqual('partials/amendments/facility-value.njk');
     expect(res._getRenderData().errors).toEqual(validationErrorHandler({ errRef: 'facilityValue', errMsg: 'Enter a new facility value' }));
+    expect(updateAmendmentMock).not.toHaveBeenCalled();
+  });
+
+  it.each(['.99', '.1'])('should report a value below 1 when the leading zero is omitted: %s', async (facilityValue) => {
+    // Arrange
+    const { req, res } = getHttpMocks(facilityValue);
+
+    // Act
+    await postFacilityValue(req, res);
+
+    // Asser
+    expect(res._getRenderView()).toEqual('partials/amendments/facility-value.njk');
+    expect(res._getRenderData().errors).toEqual(validationErrorHandler({ errRef: 'facilityValue', errMsg: 'Enter a valid facility value' }));
     expect(updateAmendmentMock).not.toHaveBeenCalled();
   });
 

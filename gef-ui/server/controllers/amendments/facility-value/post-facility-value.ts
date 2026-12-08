@@ -45,7 +45,9 @@ export const postFacilityValue = async (req: PostFacilityValueRequest, res: Resp
       return res.redirect('/not-found');
     }
 
-    const validationErrorOrValue = validateFacilityValue(facilityValue.replaceAll(',', ''));
+    const valueWithoutCommas = facilityValue.replaceAll(',', '');
+    const valueForValidation = valueWithoutCommas.startsWith('.') ? `0${valueWithoutCommas}` : valueWithoutCommas;
+    const validationErrorOrValue = validateFacilityValue(valueForValidation);
     const canMakerCancelAmendment = amendment.status === PORTAL_AMENDMENT_STATUS.DRAFT;
 
     if ('errors' in validationErrorOrValue) {
