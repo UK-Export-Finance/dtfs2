@@ -2,7 +2,7 @@ import { MONGO_DB_COLLECTIONS } from '@ukef/dtfs2-common';
 import { mongoDbClient } from 'drivers/db-client';
 
 export const deleteDeletionAuditLogsCollection = async () => {
-  console.info('Audit logs');
+  console.info('Removing Audit logs');
   const collection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.DELETION_AUDIT_LOGS);
 
   try {
