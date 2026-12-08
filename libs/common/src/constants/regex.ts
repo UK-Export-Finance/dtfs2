@@ -64,11 +64,32 @@ export const REGEX = {
   EXACT_DIGITS: (digits: number): RegExp => new RegExp(`^[0-9]{${digits}}$`),
 
   /**
-   * One or more digits, used with a length check for date years.
+   * One or more digits, including for date years and numeric identifiers.
    *
    * Examples: `2024` matches; `20a4` does not.
    */
   DATE_YEAR_DIGITS: /^\d+$/,
+
+  /**
+   * Matches a complete UKEF facility ID of 8 to 10 digits.
+   *
+   * Examples: `12345678` matches; `1234567` does not.
+   */
+  UKEF_FACILITY_ID: /^\d{8,10}$/,
+
+  /**
+   * Matches an exchange rate with an optional fractional part.
+   *
+   * Examples: `1` and `1.25` match; `1.` does not.
+   */
+  EXCHANGE_RATE: /^\d+(\.\d+)?$/,
+
+  /**
+   * Matches a partial UKEF facility ID of 4 to 10 digits.
+   *
+   * Examples: `1234` matches; `123` does not.
+   */
+  UKEF_PARTIAL_FACILITY_ID: /^\d{4,10}$/,
 
   /**
    * Date month from 1 to 12, optionally prefixed with a zero.

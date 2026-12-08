@@ -73,25 +73,6 @@ module.exports = defineConfig([
     },
   },
 
-  // Restrict usage of regular expressions outside of libs/gift-common/src/constants
-  {
-    files: ['**/src/**/*.ts'],
-    ignores: ['libs/common/src/constants/regex/**/*.ts', 'dist/**', '**/dist/**'],
-    rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'Literal[regex]',
-          message: 'Regular expressions must be defined in libs/gift-common/src/constants/regex.',
-        },
-        {
-          selector: 'NewExpression[callee.name="RegExp"]',
-          message: 'Regular expressions must be defined in libs/gift-common/src/constants/regex.',
-        },
-      ],
-    },
-  },
-
   // Global overrides
   {
     languageOptions: {
@@ -242,6 +223,24 @@ module.exports = defineConfig([
       'import-x/no-useless-path-segments': 'off',
 
       'local-rules/require-regex-documentation': 'error',
+    },
+  },
+
+  // Restrict regular expressions to the shared constants.
+  {
+    files: ['**/*.{js,ts}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[regex]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+        {
+          selector: 'NewExpression[callee.name="RegExp"]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+      ],
     },
   },
 
