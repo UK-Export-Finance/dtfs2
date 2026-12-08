@@ -2,13 +2,6 @@
 
 This section contains utility scripts and data for various purposes.
 
-## Data Migration :arrows_counterclockwise:
-
-The `data-migration` directory contains scripts designed to facilitate the
-migration of data from Portal V1 to Portal V2. For detailed instructions and
-usage, please refer to the [data-migration/README.md](data-migration/README.md)
-file.
-
 ## Data seeding
 
 The project uses two different databases, a Mongo db and an MSSQL Server db.

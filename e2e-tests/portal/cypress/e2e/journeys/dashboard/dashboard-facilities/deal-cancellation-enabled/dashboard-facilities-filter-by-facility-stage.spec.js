@@ -1,4 +1,4 @@
-const { FACILITY_STATUS, FACILITY_STAGE } = require('@ukef/dtfs2-common');
+const { FACILITY_STAGE } = require('@ukef/dtfs2-common');
 const relative = require('../../../../relativeURL');
 const MOCK_USERS = require('../../../../../../../e2e-fixtures');
 const CONSTANTS = require('../../../../../fixtures/constants');
@@ -16,7 +16,7 @@ const {
   shouldRenderCheckedCheckbox,
   shouldRenderAppliedFilterInPanelSelectedFilters,
   shouldRenderAppliedFilterInMainContainerSelectedFilters,
-} = require('../_actions-and-assertions');
+} = require('../actions-and-assertions');
 
 const { BANK1_MAKER1, ADMIN } = MOCK_USERS;
 
@@ -88,9 +88,7 @@ context('Dashboard Facilities filters - filter by facility stage with deal cance
         CONSTANTS.FACILITY.FACILITY_STAGE.ISSUED,
       );
 
-      const expectedFacilities = ALL_FACILITIES.filter(
-        (facility) => facility.hasBeenIssued === true && facility.facilityStage !== FACILITY_STATUS.RISK_EXPIRED,
-      );
+      const expectedFacilities = ALL_FACILITIES.filter((facility) => facility.hasBeenIssued === true && facility.facilityStage !== FACILITY_STAGE.RISK_EXPIRED);
 
       dashboardFacilities.rows().should('have.length', expectedFacilities.length);
 
@@ -139,7 +137,7 @@ context('Dashboard Facilities filters - filter by facility stage with deal cance
       );
 
       const expectedFacilities = ALL_FACILITIES.filter(
-        (facility) => facility.hasBeenIssued === false && facility.facilityStage !== FACILITY_STATUS.RISK_EXPIRED,
+        (facility) => facility.hasBeenIssued === false && facility.facilityStage !== FACILITY_STAGE.RISK_EXPIRED,
       );
 
       dashboardFacilities.rows().should('have.length', expectedFacilities.length);
@@ -168,15 +166,15 @@ context('Dashboard Facilities filters - filter by facility stage with deal cance
     it('should render the applied filter in the `applied filters` section', () => {
       filters.showHideButton().click();
 
-      shouldRenderAppliedFilterInPanelSelectedFilters("Bank's facility stage", FACILITY_STATUS.RISK_EXPIRED);
+      shouldRenderAppliedFilterInPanelSelectedFilters("Bank's facility stage", FACILITY_STAGE.RISK_EXPIRED);
     });
 
     it('should render the applied filter in the `main container selected filters` section', () => {
       filters.showHideButton().click();
 
       shouldRenderAppliedFilterInMainContainerSelectedFilters(
-        dashboardFacilities.filters.mainContainer.selectedFilters.typeriskExpired(),
-        FACILITY_STATUS.RISK_EXPIRED,
+        dashboardFacilities.filters.mainContainer.selectedFilters.typeRiskExpired(),
+        FACILITY_STAGE.RISK_EXPIRED,
       );
     });
 
@@ -185,10 +183,10 @@ context('Dashboard Facilities filters - filter by facility stage with deal cance
 
       shouldRenderAppliedFilterInMainContainerSelectedFilters(
         dashboardFacilities.filters.mainContainer.selectedFilters.typeRiskExpired(),
-        FACILITY_STATUS.RISK_EXPIRED,
+        FACILITY_STAGE.RISK_EXPIRED,
       );
 
-      const expectedFacilities = ALL_FACILITIES.filter((facility) => facility.facilityStage === FACILITY_STATUS.RISK_EXPIRED);
+      const expectedFacilities = ALL_FACILITIES.filter((facility) => facility.facilityStage === FACILITY_STAGE.RISK_EXPIRED);
 
       dashboardFacilities.rows().should('have.length', expectedFacilities.length);
 
