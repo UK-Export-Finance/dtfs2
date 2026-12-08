@@ -6,14 +6,14 @@
 {% extends "index.njk" %}
 
 {% block pageTitle -%}
-  Cancellation - Reason for cancelling
+  {{ pageTitle }}
 {%- endblock %}
 
 {% set headingHtml %}
 <h1 class="govuk-label-wrapper">
-  <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">Cancel deal {{ ukefDealId }}</span>
+  <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">{{ dealAction }} {{ ukefDealId }}</span>
   <label class="govuk-label govuk-label--l" for="reason-for-cancelling">
-    Reason for cancelling deal (optional)
+    {{ reasonHeading }}
   </label>
 </h1>
 {% endset %}

@@ -23,7 +23,10 @@ const cancelDeals = async (deals: TfmDealWithCancellation[]) => {
 const getDealsWithPastPendingCancellations = async (): Promise<TfmDealWithCancellation[]> => {
   const dealsPendingCancellation = await TfmDealCancellationRepo.findPendingDealCancellations();
 
-  return dealsPendingCancellation.filter((deals) => deals.tfm.cancellation.effectiveFrom < endOfDay(now()).valueOf());
+  return dealsPendingCancellation.filter((deal) => {
+    const effectiveFrom = deal.tfm.cancellation.effectiveFrom;
+    return effectiveFrom !== undefined && effectiveFrom < endOfDay(now()).valueOf();
+  });
 };
 
 /**

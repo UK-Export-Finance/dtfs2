@@ -1,6 +1,7 @@
 import {
   DEAL_SUBMISSION_TYPE,
   DealSubmissionType,
+  isDealMIA,
   TEAM_IDS,
   TFM_DEAL_CANCELLATION_STATUS,
   TfmDealCancellationStatus,

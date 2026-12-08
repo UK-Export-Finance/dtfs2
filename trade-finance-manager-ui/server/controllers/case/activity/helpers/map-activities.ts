@@ -23,10 +23,11 @@ export const mapActivities = (activities?: TfmActivity[]) => {
 
     switch (activity.type) {
       case ACTIVITY_TYPES.CANCELLATION:
+      case ACTIVITY_TYPES.ABANDONMENT:
         return {
           type: activity.type,
           label: {
-            text: 'Deal cancelled',
+            text: activity.type === ACTIVITY_TYPES.CANCELLATION ? 'Deal cancelled' : 'Deal abandoned',
           },
           bankRequestDate: activity.bankRequestDate,
           effectiveFrom: activity.effectiveFrom,

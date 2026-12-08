@@ -5,7 +5,7 @@
 {% extends "index.njk" %}
 
 {% block pageTitle -%}
-  Check details before cancelling deal
+  {{ pageTitle }}
 {%- endblock %}
 
 {% set optionsWithHTML = [] %}
@@ -23,7 +23,7 @@
 {% endset %}
 {% set reasonForCancelling =
   [
-    { text: 'Reason for cancelling deal', attributes: { "data-cy": "reason-heading" }, classes: rowTextClasses },
+    { text: reasonHeading, attributes: { "data-cy": "reason-heading" }, classes: rowTextClasses },
     { text: cancellation.reason | dashIfEmpty, attributes: { "data-cy": "reason-response" }, classes: rowTextClasses },
     { html: reasonForCancellingUrl, classes: rowLinkClasses }
   ]
@@ -47,6 +47,7 @@
 %}
 {% set optionsWithHTML = (optionsWithHTML.push(bankRequestDate), optionsWithHTML) %}
 
+{% if not isDealMIA %}
 {% set effectiveFromDateUrl %}
 <a
     class="govuk-link"
@@ -63,11 +64,12 @@
     ]
 %}
 {% set optionsWithHTML = (optionsWithHTML.push(effectiveFromDate), optionsWithHTML) %}
+{% endif %}
 
 {% block sub_content %}
   {{ govukBackLink({
       text: "Back",
-      href: "/case/" + dealId + "/cancellation/effective-from-date",
+      href: previousPage,
       attributes: {
         'data-cy': 'back-link'
       }
@@ -77,9 +79,9 @@
     <div class="govuk-grid-column-one-half">
 
       <h1 class="govuk-label-wrapper">
-        <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">Cancel deal {{ ukefDealId }}</span>
+        <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">{{ dealAction }} {{ ukefDealId }}</span>
         <label class="govuk-label govuk-label--l" for="check-details">
-          Check details before cancelling deal
+          {{ pageTitle }}
         </label>
       </h1>
 
@@ -91,7 +93,7 @@
 
       <div class="govuk-!-margin-bottom-9">
         {{ govukWarningText({
-        text: "When you cancel the deal it cannot be undone",
+        text: warningText,
         iconFallbackText: "Warning",
         attributes: { 'data-cy': 'warning' }
       }) }}
@@ -101,10 +103,12 @@
         <input type="hidden" name="_csrf" value="{{ csrfToken }}">
         <input type="hidden" name="reason" value="{{ cancellation.reason }}">
         <input type="hidden" name="bankRequestDate" value="{{ cancellation.bankRequestDate }}">
-        <input type="hidden" name="effectiveFrom" value="{{ cancellation.effectiveFrom }}">
+        {% if not isDealMIA %}
+          <input type="hidden" name="effectiveFrom" value="{{ cancellation.effectiveFrom }}">
+        {% endif %}
         <div class="govuk-!-margin-bottom-5">
           {{ govukButton({
-            text: "Cancel deal",
+            text: dealAction,
             classes: "govuk-button--warning",
             attributes: { 'data-cy': 'delete-button' }
           }) }}

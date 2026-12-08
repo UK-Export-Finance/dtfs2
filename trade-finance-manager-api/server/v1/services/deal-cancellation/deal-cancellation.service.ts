@@ -26,7 +26,7 @@ export class DealCancellationService {
   public static async sendDealCancellationEmail(ukefDealId: string, dealCancellation: TfmDealCancellation, facilityIds: string[]): Promise<void> {
     console.info(`Sending deal cancellation email for ${ukefDealId}`);
 
-    const effectiveFromDate = toDate(dealCancellation.effectiveFrom);
+    const effectiveFromDate = dealCancellation.effectiveFrom ? toDate(dealCancellation.effectiveFrom) : undefined;
     const endOfToday = endOfDay(new Date());
 
     const { email: pimEmail } = await api.findOneTeam(TEAMS.PIM.id);
@@ -35,9 +35,9 @@ export class DealCancellationService {
       throw Error('Failed to send deal cancellation email to PIM');
     }
 
-    const emailTemplateId = isAfter(effectiveFromDate, endOfToday) ? CANCEL_DEAL_FUTURE_DATE : CANCEL_DEAL_PAST_DATE;
+    const emailTemplateId = effectiveFromDate && isAfter(effectiveFromDate, endOfToday) ? CANCEL_DEAL_FUTURE_DATE : CANCEL_DEAL_PAST_DATE;
 
-    const formattedEffectiveFromDate = format(dealCancellation.effectiveFrom, D_MMMM_YYYY);
+    const formattedEffectiveFromDate = dealCancellation.effectiveFrom ? format(dealCancellation.effectiveFrom, D_MMMM_YYYY) : '-';
     const formattedBankRequestDate = format(dealCancellation.bankRequestDate, D_MMMM_YYYY);
     const cancelReason = dealCancellation.reason || '-';
 

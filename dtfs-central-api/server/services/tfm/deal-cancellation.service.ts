@@ -37,10 +37,10 @@ export class DealCancellationService {
   ): Promise<TfmDealCancellationResponse> {
     console.info('Submitting deal cancellation for deal ID %s', dealId);
 
-    const effectiveFrom = toDate(cancellation.effectiveFrom);
+    const effectiveFrom = cancellation.effectiveFrom ? toDate(cancellation.effectiveFrom) : undefined;
     const endOfToday = endOfDay(new Date());
 
-    const cancellationIsInFuture = isAfter(effectiveFrom, endOfToday);
+    const cancellationIsInFuture = effectiveFrom && isAfter(effectiveFrom, endOfToday);
 
     const user = await TfmUsersRepo.findOneUserById(auditDetails.id);
 
@@ -55,7 +55,7 @@ export class DealCancellationService {
     };
 
     const activity: TfmActivity = {
-      type: ACTIVITY_TYPES.CANCELLATION,
+      type: effectiveFrom ? ACTIVITY_TYPES.CANCELLATION : ACTIVITY_TYPES.ABANDONMENT,
       timestamp: getUnixTime(new Date()),
       author,
       ...cancellation,
@@ -101,7 +101,7 @@ export class DealCancellationService {
 
     await PortalDealService.updateStatus({
       dealId,
-      newStatus: DEAL_STATUS.CANCELLED,
+      newStatus: effectiveFrom === undefined ? DEAL_STATUS.ABANDONED : DEAL_STATUS.CANCELLED,
       auditDetails,
       dealType,
     });
@@ -140,7 +140,7 @@ export class DealCancellationService {
       dealSnapshot: { dealType },
     } = cancelledDeal;
 
-    const effectiveFrom = toDate(cancellation.effectiveFrom);
+    const effectiveFrom = cancellation.effectiveFrom ? toDate(cancellation.effectiveFrom) : undefined;
 
     await PortalDealService.updateStatus({
       dealId,

@@ -41,7 +41,7 @@ export class TfmDealCancellationRepo {
     const dealCollection = await this.getDealCollection();
     const matchingDeal = await dealCollection.findOne({
       _id: { $eq: new ObjectId(dealId) },
-      'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN] },
+      'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
     });
 
     if (!matchingDeal) {
@@ -93,7 +93,7 @@ export class TfmDealCancellationRepo {
       {
         _id: { $eq: new ObjectId(dealId) },
         'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
-        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN] },
+        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
       },
       flatten({
         'tfm.cancellation': update,
@@ -124,7 +124,7 @@ export class TfmDealCancellationRepo {
       {
         _id: { $eq: new ObjectId(dealId) },
         'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
-        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN] },
+        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
       },
       { $unset: { 'tfm.cancellation': '' }, $set: { auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails) } },
     );
@@ -161,9 +161,18 @@ export class TfmDealCancellationRepo {
 
     const dealCollection = await this.getDealCollection();
 
+    const existingDeal = await dealCollection.findOne({ _id: new ObjectId(dealId) });
+
+    if (!existingDeal) {
+      throw new DealNotFoundError(dealId.toString());
+    }
+
+    const submissionType = existingDeal.dealSnapshot.submissionType;
+    const isMia = submissionType === DEAL_SUBMISSION_TYPE.MIA;
+
     const update: UpdateFilter<WithoutId<TfmDeal>> = {
       $set: {
-        'tfm.stage': TFM_DEAL_STAGE.CANCELLED,
+        'tfm.stage': isMia ? TFM_DEAL_STAGE.ABANDONED : TFM_DEAL_STAGE.CANCELLED,
         'tfm.cancellation.status': TFM_DEAL_CANCELLATION_STATUS.COMPLETED,
         auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails),
       },
@@ -178,8 +187,8 @@ export class TfmDealCancellationRepo {
     const { value: deal } = await dealCollection.findOneAndUpdate(
       {
         _id: { $eq: new ObjectId(dealId) },
-        'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
-        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN] },
+        'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
+        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
         'tfm.cancellation.reason': { $eq: cancellation.reason },
         'tfm.cancellation.bankRequestDate': { $eq: cancellation.bankRequestDate },
         'tfm.cancellation.effectiveFrom': { $eq: cancellation.effectiveFrom },

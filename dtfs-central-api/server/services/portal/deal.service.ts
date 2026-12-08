@@ -178,12 +178,12 @@ export class PortalDealService {
     dealType: DealType;
     author: ActivityAuthor;
     auditDetails: AuditDetails;
-    effectiveFrom: Date;
+    effectiveFrom: Date | undefined;
   }): Promise<void> {
     if (dealType === DEAL_TYPE.GEF) {
       const newActivity = {
-        label: PORTAL_ACTIVITY_LABEL.DEAL_CANCELLED,
-        text: `Date effective from: ${getLongDateFormat(effectiveFrom)}`,
+        label: effectiveFrom === undefined ? PORTAL_ACTIVITY_LABEL.DEAL_ABANDONED : PORTAL_ACTIVITY_LABEL.DEAL_CANCELLED,
+        text: `Date effective from: ${effectiveFrom === undefined ? '-' : getLongDateFormat(effectiveFrom)}`,
         timestamp: getUnixTime(new Date()),
         author: {
           _id: author._id,

@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { EffectiveFromDateViewModel } from '@tfm-ui/types/view-models';
-import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
+import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
 import api from '@tfm-ui/api';
 import { validateEffectiveFromDate } from './validation/validate-effective-from-date';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';
@@ -34,10 +34,6 @@ export const getEffectiveFromDate = async (req: GetEffectiveFromDateRequest, res
 
     if (!deal || 'status' in deal) {
       return res.redirect('/not-found');
-    }
-
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
     }
 
     const cancellation = await api.getDealCancellation(_id, userToken);
@@ -86,10 +82,6 @@ export const postEffectiveFromDate = async (req: PostEffectiveFromDateRequest, r
 
     if (!deal || 'status' in deal) {
       return res.redirect('/not-found');
-    }
-
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
     }
 
     const { errors: validationErrors, effectiveFromDate } = validateEffectiveFromDate({ day, month, year });

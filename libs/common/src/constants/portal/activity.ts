@@ -5,6 +5,7 @@ export const PORTAL_ACTIVITY_LABEL = {
   FACILITY_CHANGED_ISSUED: 'Bank facility stage changed',
   DEAL_CANCELLATION_SCHEDULED: 'Deal scheduled for cancellation',
   DEAL_CANCELLED: 'Deal cancelled',
+  DEAL_ABANDONED: 'Deal abandoned',
 } as const;
 
 export const PORTAL_ACTIVITY_TYPE = {

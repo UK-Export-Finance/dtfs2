@@ -7,6 +7,9 @@ export type ReasonForCancellingErrorsViewModel = {
 };
 
 export type ReasonForCancellingViewModel = BaseCancellationViewModel & {
+  dealAction: string;
+  pageTitle: string;
+  reasonHeading: string;
   errors?: ReasonForCancellingErrorsViewModel;
   reasonForCancelling?: string;
 };

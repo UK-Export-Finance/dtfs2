@@ -1,11 +1,10 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isDealMIA } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { CancelCancellationViewModel } from '@tfm-ui/types/view-models';
 import api from '@tfm-ui/api';
-import { canSubmissionTypeBeCancelled } from '@tfm-ui/controllers/helpers';
-import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
+import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
 import { getPreviousPageUrl } from './helpers/get-previous-page-url';
 
 export type GetCancelCancellationRequest = CustomExpressRequest<{ params: { _id: string } }>;
@@ -28,17 +27,23 @@ export const getCancelCancellation = async (req: GetCancelCancellationRequest, r
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
-    }
-
     const cancellation = await api.getDealCancellation(_id, userToken);
 
     if (!isDealCancellationInDraft(cancellation.status)) {
       return res.redirect(`/case/${_id}/deal`);
     }
 
+    let dealAction = 'Cancel deal';
+    let pageTitle = 'Cancellation - Reason for cancelling';
+
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      dealAction = 'Abandon deal';
+      pageTitle = 'Abandonment - Reason for abandoning';
+    }
+
     const cancelCancellationViewModel: CancelCancellationViewModel = {
+      dealAction,
+      pageTitle,
       activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
       user,
       ukefDealId: deal.dealSnapshot.details.ukefDealId,
@@ -70,10 +75,6 @@ export const postCancelCancellation = async (req: PostCancelCancellationRequest,
 
     if (!deal || 'status' in deal) {
       return res.redirect('/not-found');
-    }
-
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
     }
 
     await api.deleteDealCancellation(_id, userToken);
