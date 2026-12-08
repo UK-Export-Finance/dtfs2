@@ -74,6 +74,14 @@ module.exports = {
     }
 
     return {
+      Property(node) {
+        if (isRegexAssignment(node.value) && !hasJsDoc(node)) {
+          context.report({
+            node,
+            messageId: 'missingRegexDoc',
+          });
+        }
+      },
       VariableDeclarator(node) {
         // Check if this is a regex assignment
         if (!isRegexAssignment(node.init)) {

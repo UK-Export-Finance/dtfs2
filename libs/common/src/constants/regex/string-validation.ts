@@ -27,7 +27,7 @@ export const CURRENCY_NUMBER_REGEX = /^\d+(\.\d{1,2})?$/;
  * - `12,34` (incorrect thousands grouping)
  * - `1234,` (trailing comma with no digits)
  */
-export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS_REGEX = /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/;
+export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS = /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/;
 
 /**
  * Matches a UKEF ID consisting of exactly 10 digits.

@@ -7,6 +7,7 @@ const typescriptEslint = require('@typescript-eslint/eslint-plugin');
 const importX = require('eslint-plugin-import-x');
 const noRelativeImportPaths = require('eslint-plugin-no-relative-import-paths');
 const checkFile = require('eslint-plugin-check-file');
+const localRules = require('@ukef/eslint-local-rules');
 const prettierConfig = require('eslint-config-prettier');
 const prettierPlugin = require('eslint-plugin-prettier');
 
@@ -92,6 +93,7 @@ module.exports = defineConfig([
       'import-x': importX,
       'no-relative-import-paths': noRelativeImportPaths,
       'check-file': checkFile,
+      'local-rules': localRules,
     },
 
     rules: {
@@ -116,7 +118,6 @@ module.exports = defineConfig([
         },
       ],
       'max-classes-per-file': 'off',
-      'no-restricted-syntax': 'off',
       'no-await-in-loop': 'off',
       'no-new': 'off',
       'no-void': 'off',
@@ -211,6 +212,8 @@ module.exports = defineConfig([
       'import-x/consistent-type-specifier-style': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
+
+      'local-rules/require-regex-documentation': 'error',
     },
   },
 
@@ -251,6 +254,26 @@ module.exports = defineConfig([
 
     rules: {
       '@typescript-eslint/consistent-type-definitions': 'off',
+    },
+  },
+
+  // Restrict usage of regular expressions outside of src/constants/regex/
+  // Inline regexes must be centralized for maintainability
+  {
+    files: ['**/src/**/*.ts'],
+    ignores: ['src/constants/regex/**', 'src/module-aliases.test.ts', 'dist/**', '**/dist/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[regex]',
+          message: 'Regular expressions must be defined in src/constants/regex/.',
+        },
+        {
+          selector: 'NewExpression[callee.name="RegExp"]',
+          message: 'Regular expressions must be defined in src/constants/regex/.',
+        },
+      ],
     },
   },
 

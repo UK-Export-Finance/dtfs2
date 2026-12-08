@@ -50,7 +50,7 @@ export const isPaymentReferenceOverMaxCharacterCount = (paymentReference: string
  * otherwise.
  */
 const isMonetaryValueOptionallyWithThousandsSeparators = (value: string) => {
-  return REGEX.MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS_REGEX.test(value);
+  return REGEX.MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS.test(value);
 };
 
 /**

@@ -9,6 +9,6 @@ import { IsoDateTimeStamp } from '@ukef/types';
  */
 export const ISO_DATE_TIME_STAMP_TO_DATE_SCHEMA = zod
   .string()
-  .transform((value) => value.replace(REGEX.ISO_BASIC_TIMEZONE_OFFSET_REGEX, '$1:$2'))
+  .transform((value) => value.replace(REGEX.ISO_BASIC_TIMEZONE_OFFSET, '$1:$2'))
   .pipe(zod.iso.datetime({ offset: true }))
   .transform((isoTimestamp: IsoDateTimeStamp) => parseISO(isoTimestamp));

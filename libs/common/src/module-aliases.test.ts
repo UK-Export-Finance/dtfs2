@@ -4,6 +4,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import { CURRENCY } from '@ukef/constants';
 import { getUnixTimestampSeconds } from '@ukef/helpers/date';
+import { REGEX } from '@ukef/dtfs2-common';
 
 const {
   moduleNameMapper,
@@ -11,6 +12,11 @@ const {
 }: { moduleNameMapper: Record<string, string>; webpackAliases: Record<string, string> } = require('./module-aliases.cjs');
 
 describe('common source aliases', () => {
+  it('should export regex constants from the public package', () => {
+    expect(REGEX.ISO_MONTH.test('2024-01')).toEqual(true);
+    expect(REGEX.ISO_MONTH.test('2024-1')).toEqual(false);
+  });
+
   it('should load root and nested aliases in Jest', () => {
     //Assert
     expect(CURRENCY.GBP).toEqual('GBP');
