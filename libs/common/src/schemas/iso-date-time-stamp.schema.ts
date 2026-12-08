@@ -6,5 +6,3 @@ import { REGEX } from '@ukef/constants/regex';
  * The following regex complies with what getNowAsUtcISOString returns
  */
 export const ISO_DATE_TIME_STAMP_SCHEMA = zod.string().regex(REGEX.ISO_DATE_TIME_STAMP);
-
-

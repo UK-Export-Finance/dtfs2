@@ -28,6 +28,8 @@ describe('common source aliases', () => {
   ])('should not remap the public package import %s', (specifier, target) => {
     for (const pattern of Object.keys(moduleNameMapper)) {
       // Assert
+      // Jest's mapper provides the regex pattern dynamically.
+      // eslint-disable-next-line no-restricted-syntax
       expect(new RegExp(pattern).test(specifier)).toEqual(false);
     }
 

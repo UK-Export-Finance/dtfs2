@@ -1,5 +1,3 @@
-/* eslint-disable no-useless-escape */
-
 /**
  * Regular expressions used throughout the application
  */
@@ -190,7 +188,7 @@ export const REGEX = {
    * - `test!@#` with replace=' ' → `test `
    * - `test 123` with replace='_' → `test_123`
    */
-   NON_ALPHANUMERIC: /[^a-zA-Z0-9]+/g,
+  NON_ALPHANUMERIC: /[^a-zA-Z0-9]+/g,
 
   /**
    * Ampersand character replacement.
