@@ -1,4 +1,4 @@
-const { HTML_SPECIAL_CHARACTERS_REGEX } = require('@ukef/dtfs2-common');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * Escapes characters that could be interpreted as HTML markup or attribute
@@ -8,6 +8,6 @@ const { HTML_SPECIAL_CHARACTERS_REGEX } = require('@ukef/dtfs2-common');
  * @returns {string} Text with HTML-sensitive characters replaced by entities.
  */
 const escapeHtml = (value) =>
-  value.replace(HTML_SPECIAL_CHARACTERS_REGEX, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  value.replace(REGEX.HTML_SPECIAL_CHARACTERS_REGEX, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
 module.exports = { escapeHtml };

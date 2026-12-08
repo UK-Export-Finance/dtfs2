@@ -27,6 +27,8 @@ const PRIV_KEY = Buffer.from(process.env.JWT_SIGNING_KEY ?? '', 'base64').toStri
  */
 export const createMockSsoTfmUsers = async (users: EntraIdUser[]): Promise<void> => {
   try {
+    console.info('Creating mock SSO TFM users');
+
     const usersToInsert = users.map((user) => ({
       ...ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(user),
       status: USER_STATUS.ACTIVE,
