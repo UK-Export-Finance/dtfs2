@@ -35,3 +35,10 @@ export const ISO_YEAR_REGEX = /^\d{4}$/;
  * - `2024-01-15T14:30:45.123+00:00` (missing space before the UTC offset)
  */
 export const ISO_DATE_TIME_STAMP_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3} \+\d{2}:\d{2}$/;
+
+/**
+ * Matches a basic timezone offset at the end of a timestamp, such as `+0530` or `-0230`.
+ * Captures the signed hours and minutes separately for conversion to extended form.
+ * Does not match an extended offset such as `+05:30`.
+ */
+export const ISO_BASIC_TIMEZONE_OFFSET_REGEX = /([+-]\d{2})(\d{2})$/;

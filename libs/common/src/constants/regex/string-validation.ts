@@ -42,6 +42,44 @@ export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS_REGEX = /^(\d+|\d
 export const UKEF_ID_REGEX = /^[0-9]{10}$/;
 
 /**
+ * Matches a UK postcode without spaces, such as `SW1A2HQ`.
+ * Does not match a postcode containing a space, such as `SW1A 2HQ`.
+ */
+export const POSTCODE_REGEX = /^[A-Za-z]{1,2}[0-9Rr][0-9A-Za-z]?[0-9][ABD-HJLNP-UW-Zabd-hjlnp-uw-z]{2}$/;
+
+/**
+ * Matches a Companies House number, such as `12345678` or `AB123456`.
+ * Does not match `123`.
+ */
+export const COMPANIES_HOUSE_NUMBER_REGEX = /^(([A-Z]{2}|[A-Z]\d{1}|\d{2})(\d{5,6}|\d{4,5}[A-Z]))$/;
+
+/**
+ * Matches a five-digit industry ID, such as `12345`.
+ * Does not match `1234`.
+ */
+export const INDUSTRY_ID_REGEX = /^\d{5}$/;
+
+/**
+ * Matches an eight-digit party URN, such as `12345678`.
+ * Does not match `1234567`.
+ */
+export const PARTY_URN_REGEX = /^\d{8}$/;
+
+/**
+ * Matches an exporter name without prohibited characters, such as `Example Ltd`.
+ * Does not match `Example*Ltd`.
+ */
+// eslint-disable-next-line no-useless-escape
+export const EXPORTER_NAME_REGEX = /^[^\"*<>?/\\\\|]+$/;
+
+/**
+ * Matches a site name without prohibited characters, such as `Example Site`.
+ * Does not match `Example, Site`.
+ */
+// eslint-disable-next-line no-useless-escape
+export const SITE_NAME_REGEX = /^[^,&!@~#$%*:;()+./\\[\]\-]+$/;
+
+/**
  * Factory function that builds a regex pattern string matching an email address
  * ending with the given domain.
  *
