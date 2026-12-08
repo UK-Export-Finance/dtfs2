@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/UK-Export-Finance/dtfs2/compare/v4.0.0...v4.0.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **DTFS2-8801:** fix amendment request date rejected at 12-2am and seeing dashboard after logout ([#5178](https://github.com/UK-Export-Finance/dtfs2/issues/5178)) ([141bef6](https://github.com/UK-Export-Finance/dtfs2/commit/141bef6155926e1eca6942c63ea409af20d8a46a))
+
 ## [4.0.0](https://github.com/UK-Export-Finance/dtfs2/compare/v3.2.0...v4.0.0) (2026-11-20)
 
 ### Features
