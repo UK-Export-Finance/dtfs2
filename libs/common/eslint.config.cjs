@@ -261,7 +261,7 @@ module.exports = defineConfig([
   // Inline regexes must be centralized for maintainability
   {
     files: ['**/src/**/*.ts'],
-    ignores: ['src/constants/regex.ts', 'dist/**', '**/dist/**'],
+    ignores: ['src/constants/regex.ts', 'src/module-aliases.test.ts', 'dist/**', '**/dist/**'],
     rules: {
       'no-restricted-syntax': [
         'error',

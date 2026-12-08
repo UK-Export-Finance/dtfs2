@@ -25,4 +25,3 @@ export const EPOCH = {
     ONE_DAY: 86400000,
   },
 };
-

@@ -47,6 +47,23 @@ export const REGEX = {
   ISO_YEAR: /^\d{4}$/,
 
   /**
+   * Matches a space, slash or hyphen separating date search components.
+   *
+   * Examples: `06/07/2023`, `06-07-2023` and `06 07 2023` can be split on these separators.
+   */
+  DATE_SEARCH_SEPARATOR: /[ /-]/,
+
+  /**
+   * Matches exactly the specified number of ASCII digits.
+   *
+   * Examples: `007` matches with 3 digits; `07` does not.
+   *
+   * @param digits - Number of digits to match.
+   * @returns Compiled digit pattern.
+   */
+  EXACT_DIGITS: (digits: number): RegExp => new RegExp(`^[0-9]{${digits}}$`),
+
+  /**
    * One or more digits, used with a length check for date years.
    *
    * Examples: `2024` matches; `20a4` does not.
