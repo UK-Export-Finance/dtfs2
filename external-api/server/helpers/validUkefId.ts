@@ -12,7 +12,7 @@ export const validUkefId = (ukefId: string) => {
     return false;
   }
 
-  if (!REGEX.UKEF_ID_REGEX.test(ukefId)) {
+  if (!REGEX.UKEF_ID.test(ukefId)) {
     return false;
   }
 

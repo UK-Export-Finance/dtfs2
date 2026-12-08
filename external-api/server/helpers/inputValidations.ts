@@ -24,7 +24,7 @@ export const isValidCurrency = (currencyCode: string): boolean => (currencyCode 
  * @param postcode - the value to validate
  * @returns Boolean - true if valid, false if not
  */
-export const isValidPostcode = (postcode: string): boolean => isValidInput(REGEX.POSTCODE_REGEX, postcode);
+export const isValidPostcode = (postcode: string): boolean => isValidInput(REGEX.POSTCODE, postcode);
 
 /**
   Validates if a value is a valid industry id using a predefined regex
@@ -32,7 +32,7 @@ export const isValidPostcode = (postcode: string): boolean => isValidInput(REGEX
  * @param industryId - the value to validate
  * @returns Boolean - true if valid, false if not
  */
-export const isValidIndustryId = (industryId: string): boolean => isValidInput(REGEX.INDUSTRY_ID_REGEX, industryId);
+export const isValidIndustryId = (industryId: string): boolean => isValidInput(REGEX.INDUSTRY_ID, industryId);
 
 /**
   Validates if a value is a valid date of the form 'YYYY-MM-DD'
@@ -48,7 +48,7 @@ export const isValidDate = (date: string): boolean => (date ? validator.isDate(d
  * @param partyUrn - the value to validate as a number
  * @returns Boolean - true if valid, false if not
  */
-export const isValidPartyUrn = (partyUrn: string): boolean => isValidInput(REGEX.PARTY_URN_REGEX, partyUrn);
+export const isValidPartyUrn = (partyUrn: string): boolean => isValidInput(REGEX.PARTY_URN, partyUrn);
 
 /**
   Validates if a value is a valid exporter name using a predefined regex
@@ -56,7 +56,7 @@ export const isValidPartyUrn = (partyUrn: string): boolean => isValidInput(REGEX
  * @param exporterName - the value to validate as a number
  * @returns Boolean - true if valid, false if not
  */
-export const isValidExporterName = (exporterName: string): boolean => isValidInput(REGEX.EXPORTER_NAME_REGEX, exporterName);
+export const isValidExporterName = (exporterName: string): boolean => isValidInput(REGEX.EXPORTER_NAME, exporterName);
 
 /**
   Validates if a value is a valid exporter name using a predefined regex
@@ -64,4 +64,4 @@ export const isValidExporterName = (exporterName: string): boolean => isValidInp
  * @param siteName - the value to validate as a number
  * @returns Boolean - true if valid, false if not
  */
-export const isValidSiteId = (siteName: string): boolean => isValidInput(REGEX.SITE_NAME_REGEX, siteName);
+export const isValidSiteId = (siteName: string): boolean => isValidInput(REGEX.SITE_NAME, siteName);

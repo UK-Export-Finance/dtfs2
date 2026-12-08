@@ -8,7 +8,7 @@
  * Does not match:
  * - `GOV.UK (https://gov.uk)` (missing square brackets)
  */
-export const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\(([^)]+)\)/g;
+export const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 
 /**
  * Matches every HTML entity `&amp;` in a string.
@@ -20,7 +20,7 @@ export const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\(([^)]+)\)/g;
  * Does not match:
  * - `A&B` (already a literal ampersand)
  */
-export const HTML_AMPERSAND_ENTITY_REGEX = /&amp;/g;
+export const HTML_ENCODED_AMPERSAND = /&amp;/g;
 
 /**
  * Matches any HTML opening or closing tag.
@@ -32,4 +32,4 @@ export const HTML_AMPERSAND_ENTITY_REGEX = /&amp;/g;
  * Does not match:
  * - `Hello World` (no tags present)
  */
-export const HTML_TAG_REGEX = /<[^>]*>/g;
+export const HTML_TAG = /<[^>]*>/g;

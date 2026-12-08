@@ -20,7 +20,7 @@ export const COMMA_SEPARATED_IDS_REGEX_GROUP = `(?<commaSeparatedIds>(\\d+,?)+)`
  * Does not match:
  * - `` (empty string, requires at least one digit)
  */
-export const COMMA_SEPARATED_IDS_REGEX = new RegExp(COMMA_SEPARATED_IDS_REGEX_GROUP);
+export const COMMA_SEPARATED_IDS = new RegExp(COMMA_SEPARATED_IDS_REGEX_GROUP);
 
 /**
  * Factory function that builds a regex matching one of the given status values
@@ -51,7 +51,7 @@ export const createFeeRecordStatusRegex = (statusValues: string[]): RegExp => {
  * Does not match:
  * - `feeRecordId-` (no digits present)
  */
-export const EDIT_PAYMENTS_TABLE_CHECKBOX_ID_REGEX = /feeRecordId-(?<id>\d+)/;
+export const EDIT_PAYMENTS_TABLE_CHECKBOX_ID = /feeRecordId-(?<id>\d+)/;
 
 /**
  * Matches a `premiumPaymentsFacilityId` query parameter and captures its value.
@@ -63,7 +63,7 @@ export const EDIT_PAYMENTS_TABLE_CHECKBOX_ID_REGEX = /feeRecordId-(?<id>\d+)/;
  * Does not match:
  * - `premiumPaymentsFacilityId=123` (fewer than 4 digits)
  */
-export const PREMIUM_PAYMENTS_FACILITY_ID_QUERY_REGEX = /premiumPaymentsFacilityId=(?<premiumPaymentsFacilityId>\d{4,10})/;
+export const PREMIUM_PAYMENTS_FACILITY_ID_QUERY = /premiumPaymentsFacilityId=(?<premiumPaymentsFacilityId>\d{4,10})/;
 
 /**
  * Factory function that builds a regex matching a keying sheet row checkbox ID,
@@ -102,3 +102,10 @@ export const createKeyingSheetRowCheckboxIdRegex = (statusValues: string[]): Reg
  */
 export const createPremiumPaymentsTableCheckboxIdRegex = (commaSeparatedIdsGroup: string, currencyRegexGroup: string, feeRecordStatusGroup: string): RegExp =>
   new RegExp(`feeRecordIds-${commaSeparatedIdsGroup}-reportedPaymentsCurrency-${currencyRegexGroup}-status-${feeRecordStatusGroup}$`);
+
+/**
+ * Compiles a currency capture group, such as `(?<currency>GBP|USD)`.
+ * @param group - Currency capture group pattern.
+ * @returns A regex matching the currency group.
+ */
+export const CURRENCY = (group: string): RegExp => new RegExp(group);

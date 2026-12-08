@@ -9,7 +9,7 @@
  * Does not match:
  * - Letters, digits, hyphens, or underscores
  */
-export const NEW_LINE_AND_PUNCTUATION_REGEX = /[^a-zA-Z0-9_-]/g;
+export const NEW_LINE_AND_PUNCTUATION = /[^a-zA-Z0-9_-]/g;
 
 /**
  * Matches every ampersand (`&`) character in a string.
@@ -21,7 +21,7 @@ export const NEW_LINE_AND_PUNCTUATION_REGEX = /[^a-zA-Z0-9_-]/g;
  * Does not match:
  * - `AandB` (no ampersand present)
  */
-export const AMPERSAND_REGEX = /&/g;
+export const AMPERSAND = /&/g;
 
 /**
  * Matches every comma (`,`) character in a string.
@@ -33,7 +33,7 @@ export const AMPERSAND_REGEX = /&/g;
  * Does not match:
  * - `1234` (no comma present)
  */
-export const COMMA_SEPARATOR_REGEX = /,/g;
+export const COMMA_SEPARATOR = /,/g;
 
 /**
  * Matches every carriage return + line feed (`\r\n`) sequence in a string.
@@ -45,7 +45,7 @@ export const COMMA_SEPARATOR_REGEX = /,/g;
  * Does not match:
  * - `line1\nline2` (already uses `\n` only)
  */
-export const CRLF_TO_LF_REGEX = /\r\n/g;
+export const CRLF_TO_LF = /\r\n/g;
 
 /**
  * Matches SharePoint/Windows reserved filenames and patterns.
@@ -60,7 +60,7 @@ export const CRLF_TO_LF_REGEX = /\r\n/g;
  * Does not match:
  * - `report.docx` (not a reserved name)
  */
-export const SHAREPOINT_RESERVED_NAMES_REGEX = /(^_vti_.*|\.lock|CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|desktop\.ini)/gi;
+export const SHAREPOINT_RESERVED_NAMES = /(^_vti_.*|\.lock|CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|desktop\.ini)/gi;
 
 /**
  * Matches one or more consecutive characters that are not alphanumeric.
@@ -72,7 +72,7 @@ export const SHAREPOINT_RESERVED_NAMES_REGEX = /(^_vti_.*|\.lock|CON|PRN|AUX|NUL
  * Does not match:
  * - `abc123def` (no special characters present)
  */
-export const NON_ALPHANUMERIC_REGEX = /[^a-zA-Z0-9]+/g;
+export const NON_ALPHANUMERIC = /[^a-zA-Z0-9]+/g;
 
 /**
  * Matches Unicode combining diacritical marks (U+0300 to U+036F).
@@ -84,7 +84,7 @@ export const NON_ALPHANUMERIC_REGEX = /[^a-zA-Z0-9]+/g;
  * Does not match:
  * - Base Latin characters without combining marks
  */
-export const ACCENTED_CHARACTERS_REGEX = /[\u0300-\u036f]/g;
+export const ACCENTED_CHARACTERS = /[\u0300-\u036f]/g;
 
 /**
  * Matches every percentage sign (`%`) character in a string.
@@ -95,4 +95,11 @@ export const ACCENTED_CHARACTERS_REGEX = /[\u0300-\u036f]/g;
  * Does not match:
  * - `100` (no percentage sign present)
  */
-export const PERCENTAGE_SIGN_REGEX = /%/g;
+export const PERCENTAGE_SIGN = /%/g;
+
+/**
+ * Matches leading and trailing runs of the replacement pattern, such as spaces around ` name `.
+ * @param replacement - Pattern to trim from both ends.
+ * @returns A global regex for trimming the replacement pattern.
+ */
+export const TRIM_REPLACEMENT = (replacement: string): RegExp => new RegExp(`(^${replacement}+|${replacement}+$)`, 'g');

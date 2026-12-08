@@ -9,7 +9,7 @@
  * - `2024-1` (month not zero-padded)
  * - `24-01` (year not 4 digits)
  */
-export const ISO_MONTH_REGEX = /^\d{4}-\d{2}$/;
+export const ISO_MONTH = /^\d{4}-\d{2}$/;
 
 /**
  * Matches an ISO year string in the format `yyyy`.
@@ -21,7 +21,7 @@ export const ISO_MONTH_REGEX = /^\d{4}-\d{2}$/;
  * - `24` (fewer than 4 digits)
  * - `20245` (more than 4 digits)
  */
-export const ISO_YEAR_REGEX = /^\d{4}$/;
+export const ISO_YEAR = /^\d{4}$/;
 
 /**
  * Matches an ISO datetime stamp in the format `yyyy-MM-ddTHH:mm:ss.sss +HH:mm`.
@@ -30,11 +30,12 @@ export const ISO_YEAR_REGEX = /^\d{4}$/;
  *
  * Examples:
  * - `2024-01-15T14:30:45.123 +00:00` (space before the UTC offset)
+ * - `2024-01-15T14:30:45.123 -05:00` (negative UTC offset)
  *
  * Does not match:
  * - `2024-01-15T14:30:45.123+00:00` (missing space before the UTC offset)
  */
-export const ISO_DATE_TIME_STAMP_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3} \+\d{2}:\d{2}$/;
+export const ISO_DATE_TIME_STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3} [+-]\d{2}:\d{2}$/;
 
 /**
  * Matches a basic timezone offset at the end of a timestamp, such as `+0530` or `-0230`.
@@ -42,3 +43,23 @@ export const ISO_DATE_TIME_STAMP_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.
  * Does not match an extended offset such as `+05:30`.
  */
 export const ISO_BASIC_TIMEZONE_OFFSET = /([+-]\d{2})(\d{2})$/;
+
+/**
+ * Matches a space, slash or hyphen separating date search components, as in `06/07/2023`.
+ */
+export const DATE_SEARCH_SEPARATOR = /[ /-]/;
+
+/**
+ * Matches one or more digits, such as `2024`, but not `20a4`.
+ */
+export const DATE_YEAR_DIGITS = /^\d+$/;
+
+/**
+ * Matches months from 1 to 12 with an optional leading zero, but not `00` or `13`.
+ */
+export const DATE_MONTH = /^([1-9]|1[012]|0[1-9])$/;
+
+/**
+ * Matches days from 1 to 31 with an optional leading zero, but not `00` or `32`.
+ */
+export const DATE_DAY = /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/;
