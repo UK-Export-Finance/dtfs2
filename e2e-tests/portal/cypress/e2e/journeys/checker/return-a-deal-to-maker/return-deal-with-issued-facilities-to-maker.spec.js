@@ -24,8 +24,8 @@ context('A checker selects to return a deal (with some issued facilities) to mak
       const { mockFacilities } = dealWithSomeIssuedFacilitiesReadyForReview;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;
@@ -50,28 +50,28 @@ context('A checker selects to return a deal (with some issued facilities) to mak
     pages.contract.visit(deal);
 
     // expect Unissued Bonds (that need to 'Issue Facility') to have correct status
-    const unissuedBond = dealFacilities.bonds.find((b) => b.facilityStage === 'Unissued');
+    const unissuedBond = dealFacilities.bonds.find((bond) => bond.facilityStage === 'Unissued');
     const unissuedBondId = unissuedBond._id;
     const unissuedBondRow = pages.contract.bondTransactionsTable.row(unissuedBondId);
 
     cy.assertText(unissuedBondRow.bondStatus(), 'Ready for check');
 
     // expect Issued Bonds (that do not need to 'Issue Facility') to have correct status
-    const issuedBond = dealFacilities.bonds.find((b) => b.facilityStage === 'Issued');
+    const issuedBond = dealFacilities.bonds.find((bond) => bond.facilityStage === 'Issued');
     const issuedBondId = issuedBond._id;
     const issuedBondRow = pages.contract.bondTransactionsTable.row(issuedBondId);
 
     cy.assertText(issuedBondRow.bondStatus(), 'Completed');
 
     // expect Conditional Loans (that need to 'Issue Facility') to have correct status
-    const conditionalLoan = dealFacilities.loans.find((l) => l.facilityStage === 'Conditional');
+    const conditionalLoan = dealFacilities.loans.find((loan) => loan.facilityStage === 'Conditional');
     const conditionalLoanId = conditionalLoan._id;
     const conditionalLoanRow = pages.contract.loansTransactionsTable.row(conditionalLoanId);
 
     cy.assertText(conditionalLoanRow.loanStatus(), 'Ready for check');
 
     // expect Unconditional Loans (that do not need to 'Issue Facility') to have correct status
-    const unconditionalLoan = dealFacilities.loans.find((l) => l.facilityStage === 'Unconditional');
+    const unconditionalLoan = dealFacilities.loans.find((loan) => loan.facilityStage === 'Unconditional');
     const unconditionalLoanId = unconditionalLoan._id;
     const unconditionalLoanRow = pages.contract.loansTransactionsTable.row(unconditionalLoanId);
 

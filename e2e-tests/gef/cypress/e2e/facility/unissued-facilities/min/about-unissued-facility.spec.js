@@ -22,8 +22,8 @@ const unissuedFacilitiesArray = [unissuedCashFacility, unissuedContingentFacilit
 context('Unissued Facilities MIN - about unissued facility page', () => {
   before(() => {
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         cy.apiCreateApplication(BANK1_MAKER1, token).then(({ body }) => {
