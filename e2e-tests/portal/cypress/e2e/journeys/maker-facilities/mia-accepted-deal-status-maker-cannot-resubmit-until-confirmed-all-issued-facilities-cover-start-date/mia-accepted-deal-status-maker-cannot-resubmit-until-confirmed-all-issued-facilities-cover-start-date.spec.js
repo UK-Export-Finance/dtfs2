@@ -72,7 +72,7 @@ context('Given a deal that has `Accepted` status with Issued, Unissued, Uncondit
     );
 
     const fourthIssuedSubmittedBond = dealFacilities.bonds.find(
-      (bond) => bond.facilityStage === 'Issued' && bond.status === 'Submitted' && bond._id !== secondIssuedSubmittedBondId,
+      (bond) => bond.facilityStage === 'Issued' && bond.status === 'Submitted' && bond._id !== secondIssuedSubmittedBond._id,
     );
 
     const secondIssuedSubmittedBondId = secondIssuedSubmittedBond._id;
