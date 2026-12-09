@@ -262,7 +262,7 @@ module.exports = defineConfig([
   // Restrict regular expressions to the shared constants.
   {
     files: ['server/**/*.{js,ts}', '**/src/**/*.ts'],
-    ignores: ['libs/common/src/constants/regex.ts'],
+    ignores: ['libs/common/src/constants/regex/**'],
     rules: {
       'no-restricted-syntax': [
         'error',
