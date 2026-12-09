@@ -23,6 +23,7 @@ describe('validateIds', () => {
   });
 
   describe('isValidRegex', () => {
+    /** Matches zero or more digits for the generic regex validator tests. */
     const regex = /^[0-9]*$/;
 
     it('should return false if input does not match regex', () => {

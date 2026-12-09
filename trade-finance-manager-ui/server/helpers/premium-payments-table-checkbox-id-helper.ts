@@ -1,8 +1,10 @@
-import { Currency, FeeRecordStatus, REGEX } from '@ukef/dtfs2-common';
+import { CURRENCY_REGEX, CURRENCY_REGEX_GROUP, Currency, FeeRecordStatus, REGEX } from '@ukef/dtfs2-common';
 import { PremiumPaymentsTableCheckboxId } from '@tfm-ui/types/premium-payments-table-checkbox-id';
 
+const premiumPaymentsCheckboxPattern = REGEX.PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID(CURRENCY_REGEX_GROUP);
+
 export const getPremiumPaymentsCheckboxIdsFromObjectKeys = (object: object): PremiumPaymentsTableCheckboxId[] =>
-  Object.keys(object).filter((key) => REGEX.PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID.test(key)) as PremiumPaymentsTableCheckboxId[];
+  Object.keys(object).filter((key) => premiumPaymentsCheckboxPattern.test(key)) as PremiumPaymentsTableCheckboxId[];
 
 export const getFeeRecordStatusFromPremiumPaymentsCheckboxId = (checkboxId: PremiumPaymentsTableCheckboxId): FeeRecordStatus => {
   const { status } = REGEX.FEE_RECORD_STATUS_WITHIN_CHECKBOX_ID.exec(checkboxId)!.groups!;
@@ -10,7 +12,7 @@ export const getFeeRecordStatusFromPremiumPaymentsCheckboxId = (checkboxId: Prem
 };
 
 export const getFeeRecordPaymentCurrencyFromPremiumPaymentsCheckboxId = (checkboxId: PremiumPaymentsTableCheckboxId): Currency => {
-  const { currency } = REGEX.CURRENCY.exec(checkboxId)!.groups!;
+  const { currency } = CURRENCY_REGEX.exec(checkboxId)!.groups!;
   return currency as Currency;
 };
 

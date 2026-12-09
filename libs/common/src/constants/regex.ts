@@ -1,13 +1,49 @@
-import { CURRENCY_REGEX, CURRENCY_REGEX_GROUP } from './currency';
 import { FEE_RECORD_STATUS } from './fee-record-status';
 import { KEYING_SHEET_ROW_STATUS } from './keying-sheet-row-status';
 
-export const CURRENCY_NUMBER_REGEX = /^\d+(\.\d{1,2})?$/;
+const COMMA_SEPARATED_IDS_GROUP = `(?<commaSeparatedIds>(\\d+,?)+)`;
+const FEE_RECORD_STATUS_GROUP = `(?<status>${Object.values(FEE_RECORD_STATUS).join('|')})`;
+const KEYING_SHEET_ROW_STATUS_GROUP = `(?<status>${Object.values(KEYING_SHEET_ROW_STATUS).join('|')})`;
 
 /**
- * Regular expressions used throughout the application
+ * Regular expressions used throughout the application.
  */
 export const REGEX = {
+  /**
+   * Captures comma-separated fee record IDs, such as `1,27,314`.
+   */
+  COMMA_SEPARATED_IDS: new RegExp(COMMA_SEPARATED_IDS_GROUP),
+
+  /**
+   * Captures the complete fee record status at the end of a checkbox ID.
+   * For example, `status-TO_DO_AMENDED` captures `TO_DO_AMENDED`.
+   */
+  FEE_RECORD_STATUS_WITHIN_CHECKBOX_ID: new RegExp(`status-${FEE_RECORD_STATUS_GROUP}$`),
+
+  /**
+   * Matches a premium payments checkbox ID and captures its IDs, currency and status.
+   * For example, `feeRecordIds-1,2-reportedPaymentsCurrency-GBP-status-TO_DO`.
+   * @param currencyGroup - Named currency capture group.
+   * @returns A regex matching the complete checkbox ID.
+   */
+  PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID: (currencyGroup: string): RegExp =>
+    new RegExp(`feeRecordIds-${COMMA_SEPARATED_IDS_GROUP}-reportedPaymentsCurrency-${currencyGroup}-status-${FEE_RECORD_STATUS_GROUP}$`),
+
+  /**
+   * Captures a fee record ID in an edit payments checkbox ID, such as `feeRecordId-7`.
+   */
+  EDIT_PAYMENTS_TABLE_CHECKBOX_ID: /feeRecordId-(?<id>\d+)/,
+
+  /**
+   * Captures a four- to ten-digit premium payments facility ID in a query string.
+   */
+  PREMIUM_PAYMENTS_FACILITY_ID_QUERY: /premiumPaymentsFacilityId=(?<premiumPaymentsFacilityId>\d{4,10})/,
+
+  /**
+   * Captures the fee record ID and status in a keying sheet checkbox ID.
+   */
+  KEYING_SHEET_ROW_CHECKBOX_ID: new RegExp(`feeRecordId-(?<id>\\d+,?)-status-${KEYING_SHEET_ROW_STATUS_GROUP}`),
+
   /**
    * ISO Date-Time Stamp with timezone offset.
    *
@@ -24,53 +60,6 @@ export const REGEX = {
    */
   ISO_DATE_TIME_STAMP: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3} [+-]\d{2}:\d{2}$/,
 
-/**
- * Regular expression for validating a string,
- * that contains only alphanumeric characters, hyphens, and underscores.
- * Examples: "abc123", "abc-123", "abc_123"
- */
-export const NEW_LINE_AND_PUNCTUATION_REGEX = /[^a-zA-Z0-9_-]/g;
-
-const COMMA_SEPARATED_IDS_GROUP = `(?<commaSeparatedIds>(\\d+,?)+)`;
-const FEE_RECORD_STATUS_GROUP = `(?<status>${Object.values(FEE_RECORD_STATUS).join('|')})`;
-const KEYING_SHEET_ROW_STATUS_GROUP = `(?<status>${Object.values(KEYING_SHEET_ROW_STATUS).join('|')})`;
-
-export const REGEX = {
-  CURRENCY: CURRENCY_REGEX,
-
-  /**
-   * Captures comma-separated fee record IDs, such as `1,27,314`.
-   */
-  COMMA_SEPARATED_IDS: new RegExp(COMMA_SEPARATED_IDS_GROUP),
-
-  /**
-   * Captures the complete fee record status at the end of a checkbox ID.
-   * For example, `status-TO_DO_AMENDED` captures `TO_DO_AMENDED`.
-   */
-  FEE_RECORD_STATUS_WITHIN_CHECKBOX_ID: new RegExp(`status-${FEE_RECORD_STATUS_GROUP}$`),
-
-  /**
-   * Matches a premium payments checkbox ID and captures its IDs, currency and status.
-   * For example, `feeRecordIds-1,2-reportedPaymentsCurrency-GBP-status-TO_DO`.
-   */
-  PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID: new RegExp(
-    `feeRecordIds-${COMMA_SEPARATED_IDS_GROUP}-reportedPaymentsCurrency-${CURRENCY_REGEX_GROUP}-status-${FEE_RECORD_STATUS_GROUP}$`,
-  ),
-
-  /**
-   * Captures a fee record ID in an edit payments checkbox ID, such as `feeRecordId-7`.
-   */
-  EDIT_PAYMENTS_TABLE_CHECKBOX_ID: /feeRecordId-(?<id>\d+)/,
-
-  /**
-   * Captures a four- to ten-digit premium payments facility ID in a query string.
-   */
-  PREMIUM_PAYMENTS_FACILITY_ID_QUERY: /premiumPaymentsFacilityId=(?<premiumPaymentsFacilityId>\d{4,10})/,
-
-  /**
-   * Captures the fee record ID and status in a keying sheet checkbox ID.
-   */
-  KEYING_SHEET_ROW_CHECKBOX_ID: new RegExp(`feeRecordId-(?<id>\\d+,?)-status-${KEYING_SHEET_ROW_STATUS_GROUP}`),
   /**
    * ISO Month format.
    *
@@ -115,6 +104,46 @@ export const REGEX = {
    * @returns Compiled digit pattern.
    */
   EXACT_DIGITS: (digits: number): RegExp => new RegExp(`^[0-9]{${digits}}$`),
+
+  /**
+   * Matches a password containing an ASCII lowercase letter.
+   */
+  PASSWORD_LOWERCASE: /[a-z]+/,
+
+  /**
+   * Matches a password containing an ASCII uppercase letter.
+   */
+  PASSWORD_UPPERCASE: /[A-Z]+/,
+
+  /**
+   * Matches a password containing a digit.
+   */
+  PASSWORD_DIGIT: /[\d]+/,
+
+  /**
+   * Matches a password containing a character other than an ASCII letter or digit.
+   */
+  PASSWORD_SPECIAL_CHARACTER: /[^a-zA-Z0-9]+/,
+
+  /**
+   * Matches a number with up to six decimal places, including an empty string or a decimal point.
+   */
+  CONVERSION_RATE_UP_TO_SIX_DECIMALS: /^[0-9]*(\.{0,1}[0-9]{0,6})$/,
+
+  /**
+   * Matches an exactly ten-digit UKEF ID.
+   */
+  UKEF_ID: /^\d{10}$/,
+
+  /**
+   * Matches an exactly eight-digit party URN.
+   */
+  PARTY_URN: /^\d{8}$/,
+
+  /**
+   * Matches a date in `dd MMM yyyy` format, such as `01 Jan 2024`.
+   */
+  DAY_MONTH_NAME_YEAR: /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/,
 
   /**
    * One or more digits, including for date years and numeric identifiers.
@@ -381,11 +410,15 @@ export const REGEX = {
    * Regular expression for formatting a 32-character hexadecimal string as a GUID.
    * Captures groups of 8-4-4-4-12 characters for replacement with hyphens.
    */
-  GUID_FORMAT_REGEX: /(.{8})(.{4})(.{4})(.{4})(.{12})/,
+  GUID_FORMAT: /(.{8})(.{4})(.{4})(.{4})(.{12})/,
 
   /**
    * Regular expression for matching HTML special characters that need to be escaped.
    * Matches &, <, >, ", and ' characters.
    */
-  HTML_SPECIAL_CHARACTERS_REGEX: /[&<>"']/g,
+  HTML_SPECIAL_CHARACTERS: /[&<>"']/g,
 };
+
+export const CURRENCY_NUMBER_REGEX = REGEX.CURRENCY_NUMBER;
+export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS_REGEX = REGEX.MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS;
+export const NEW_LINE_AND_PUNCTUATION_REGEX = REGEX.NEW_LINE_AND_PUNCTUATION;
