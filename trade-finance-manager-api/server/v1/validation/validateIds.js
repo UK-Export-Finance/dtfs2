@@ -66,6 +66,15 @@ const sanitizeUsername = (username) => validator.escape(username.toString());
  */
 const isValidTeamId = (teamId) => TEAM_IDS.includes(teamId);
 
+/**
+  Validates if a value is a valid ISO 8601 date string in YYYY-MM-DD format.
+  Prevents path traversal attacks by strictly validating date format before URL interpolation.
+
+ * @param {string} date - the value to validate (should be in YYYY-MM-DD format)
+ * @returns {boolean} - true if valid ISO 8601 date, false if not
+ */
+const isValidDate = (date) => typeof date === 'string' && validator.isDate(date, { format: 'YYYY-MM-DD', strictMode: true, delimiters: ['-'] });
+
 module.exports = {
   isValidMongoId,
   isValidUkefNumericId,
@@ -74,4 +83,5 @@ module.exports = {
   isValidCurrencyCode,
   sanitizeUsername,
   isValidTeamId,
+  isValidDate,
 };
