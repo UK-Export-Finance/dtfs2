@@ -26,15 +26,21 @@ module.exports = {
       }
 
       // RegExp constructor: new RegExp(...)
-      if (initNode.type === 'NewExpression' && initNode.callee.type === 'Identifier' && initNode.callee.name === 'RegExp') {
+      if (
+        (initNode.type === 'NewExpression' || initNode.type === 'CallExpression') &&
+        initNode.callee.type === 'Identifier' &&
+        initNode.callee.name === 'RegExp'
+      ) {
         return true;
       }
 
-      // Arrow function returning RegExp: () => new RegExp(...)
+      // Arrow function returning a regex literal or calling RegExp with or without new
       if (
         initNode.type === 'ArrowFunctionExpression' &&
         initNode.body &&
-        ((initNode.body.type === 'NewExpression' && initNode.body.callee.type === 'Identifier' && initNode.body.callee.name === 'RegExp') ||
+        (((initNode.body.type === 'NewExpression' || initNode.body.type === 'CallExpression') &&
+          initNode.body.callee.type === 'Identifier' &&
+          initNode.body.callee.name === 'RegExp') ||
           (initNode.body.type === 'Literal' && initNode.body.regex))
       ) {
         return true;

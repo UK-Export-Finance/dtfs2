@@ -1,5 +1,5 @@
 import validator from 'validator';
-import { REGEX } from '@ukef/external-api/server/constants/regex.constants';
+import { REGEX } from '@ukef/dtfs2-common';
 
 /**
   Helper function to validate a given value against a given regex
