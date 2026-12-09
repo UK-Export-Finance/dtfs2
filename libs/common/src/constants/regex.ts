@@ -157,6 +157,94 @@ export const REGEX = {
   CURRENCY_NUMBER: /^\d+(\.\d{1,2})?$/,
 
   /**
+   * Matches an Excel cell address and captures its column and row.
+   *
+   * Examples: `AB12` matches with groups `AB` and `12`; `12AB` does not.
+   */
+  CELL_ADDRESS: /^([A-Z]+)(\d+)$/,
+
+  /**
+   * Matches an allowed file extension at the end of a filename.
+   *
+   * Examples: `.pdf` matches when `pdf` is allowed; `.PDF` does not.
+   *
+   * @param formats - Allowed file extensions.
+   * @returns Case-sensitive extension pattern.
+   */
+  FILE_EXTENSION: (formats: string[]): RegExp => new RegExp(`\\.(${formats.join('|')})$`),
+
+  /**
+   * Matches a nonempty filename followed by an allowed extension.
+   *
+   * Examples: `file.pdf` matches when `pdf` is allowed; `.pdf` does not.
+   *
+   * @param formats - Allowed file extensions.
+   * @returns Case-sensitive filename pattern.
+   */
+  FILE_NAME: (formats: string[]): RegExp => new RegExp(`.+\\.(${formats.join('|')})$`),
+
+  /**
+   * Matches a report period in a filename, ignoring case.
+   *
+   * Examples: `(January|Jan|01)[-_]2024` matches `jan-2024`.
+   *
+   * @param month - Pattern for the report month.
+   * @param separator - Pattern separating month and year.
+   * @param year - Report year.
+   * @returns Case-insensitive report-period pattern.
+   */
+  REPORT_PERIOD_IN_FILENAME: (month: string, separator: string, year: string): RegExp => new RegExp([month, year].join(separator), 'i'),
+
+  /**
+   * Matches a leading single digit and hyphen in a report period.
+   *
+   * Examples: `3-2024` matches `3-`; `12-2024` does not.
+   */
+  REPORT_PERIOD_SINGLE_DIGIT_MONTH: /^(\d{1}-)/,
+
+  /**
+   * Matches a whitespace character or forward slash.
+   *
+   * Examples: `a/b c` becomes `a-b-c` when replaced with a hyphen.
+   */
+  WHITESPACE_OR_SLASH: /[\s/]/g,
+
+  /**
+   * Matches a Windows, Unix or classic Mac line ending.
+   *
+   * Examples: `a\r\nb\nc` becomes `a b c` when replaced with a space.
+   */
+  LINE_ENDING: /\r\n|\r|\n/g,
+
+  /**
+   * Matches individual whitespace characters.
+   *
+   * Examples: `a\tb\nc` becomes `a b c` when replaced with a space.
+   */
+  WHITESPACE: /\s/g,
+
+  /**
+   * Matches consecutive characters outside printable ASCII.
+   *
+   * Examples: `a\u0001\u0002b` matches the two control characters as one run.
+   */
+  NON_PRINTABLE_ASCII: /[^ -~]+/g,
+
+  /**
+   * Matches a comma immediately followed by three digits, capturing the digits.
+   *
+   * Examples: `1,234` becomes `1234` when replaced with `$1`; `1,23` is unchanged.
+   */
+  COMMA_BEFORE_THREE_DIGITS: /,(\d{3})/g,
+
+  /**
+   * Matches digits before groups of three digits and a decimal point.
+   *
+   * Examples: `1234.56` becomes `1,234.56` when replaced with `$&,`.
+   */
+  THOUSANDS_SEPARATOR_POSITION: /\d(?=(\d{3})+\.)/g,
+
+  /**
    * Log Injection Prevention - Sanitise user IDs.
    *
    * Removes all non-word characters except hyphens and underscores.

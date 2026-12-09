@@ -1,5 +1,5 @@
 const validator = require('validator');
-const { REGEX } = require('../constants');
+const { REGEX } = require('@ukef/dtfs2-common');
 const { FILE_UPLOAD } = require('../constants/file-upload');
 
 /**
@@ -56,7 +56,7 @@ const isValidDocumentType = (value) => FILE_UPLOAD.DOCUMENT_TYPES.includes(value
  * @param {string} value
  * @returns {boolean}
  */
-const isValidFileName = (value) => REGEX.FILE_NAME_REGEX.test(value);
+const isValidFileName = (value) => REGEX.FILE_NAME(FILE_UPLOAD.ALLOWED_FORMATS).test(value);
 
 /**
  * isValidBankId
@@ -64,7 +64,7 @@ const isValidFileName = (value) => REGEX.FILE_NAME_REGEX.test(value);
  * @param {string} bankId
  * @returns {boolean} asserts if regex is matched
  */
-const isValidBankId = (bankId) => isValidRegex(REGEX.NUMERIC_ID, bankId);
+const isValidBankId = (bankId) => isValidRegex(REGEX.DATE_YEAR_DIGITS, bankId);
 
 /**
  * isValidSqlId
@@ -72,7 +72,7 @@ const isValidBankId = (bankId) => isValidRegex(REGEX.NUMERIC_ID, bankId);
  * @param {string} id
  * @returns {boolean} asserts if regex is matched
  */
-const isValidSqlId = (id) => isValidRegex(REGEX.NUMERIC_ID, id);
+const isValidSqlId = (id) => isValidRegex(REGEX.DATE_YEAR_DIGITS, id);
 
 module.exports = {
   isValidMongoId,
