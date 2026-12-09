@@ -1,5 +1,5 @@
 const { isMongoId } = require('validator');
-const { REGEX } = require('../../../constants');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * Validate the ID of a utilisation report
@@ -25,7 +25,7 @@ const validateMonth = (month, propertyName = 'Month') => {
     return `${propertyName} is required`;
   }
 
-  if (!REGEX.INTEGER_REGEX.test(month) || month < 1 || month > 12) {
+  if (!REGEX.DATE_YEAR_DIGITS.test(month) || month < 1 || month > 12) {
     return `${propertyName} must be between 1 and 12`;
   }
 
@@ -43,7 +43,7 @@ const validateYear = (year, propertyName = 'Year') => {
     return `${propertyName} is required`;
   }
 
-  if (!REGEX.INTEGER_REGEX.test(year) || year < 2020 || year > 2100) {
+  if (!REGEX.DATE_YEAR_DIGITS.test(year) || year < 2020 || year > 2100) {
     return `${propertyName} must be between 2020 and 2100`;
   }
 

@@ -10,37 +10,82 @@ const KEYING_SHEET_ROW_STATUS_GROUP = `(?<status>${Object.values(KEYING_SHEET_RO
  */
 export const REGEX = {
   /**
-   * Captures comma-separated fee record IDs, such as `1,27,314`.
+   * Comma-separated fee record IDs.
+   *
+   * Captures one or more digits with optional commas in the `commaSeparatedIds` group.
+   * The pattern is not anchored and can match part of a string.
+   *
+   * Examples:
+   * - `1,27,314` → group `1,27,314` ✓
+   * - `7,` → group `7,` ✓
+   * - `abc` → no match ✗
    */
   COMMA_SEPARATED_IDS: new RegExp(COMMA_SEPARATED_IDS_GROUP),
 
   /**
-   * Captures the complete fee record status at the end of a checkbox ID.
-   * For example, `status-TO_DO_AMENDED` captures `TO_DO_AMENDED`.
+   * Fee record status in a checkbox ID.
+   *
+   * Captures a known status in the `status` group after `status-`, anchored at the end.
+   *
+   * Examples:
+   * - `status-TO_DO` → group `TO_DO` ✓
+   * - `status-TO_DO_AMENDED` → group `TO_DO_AMENDED` ✓
+   * - `status-TO_DO_EXTRA` → no match ✗
    */
   FEE_RECORD_STATUS_WITHIN_CHECKBOX_ID: new RegExp(`status-${FEE_RECORD_STATUS_GROUP}$`),
 
   /**
-   * Matches a premium payments checkbox ID and captures its IDs, currency and status.
-   * For example, `feeRecordIds-1,2-reportedPaymentsCurrency-GBP-status-TO_DO`.
+   * Premium payments checkbox ID.
+   *
+   * Matches fee record IDs, a currency and a known status, anchored at the end.
+   * Captures the IDs, currency and status in named groups; the pattern is not anchored at the start.
+   * The examples use a currency group matching `GBP`.
+   *
+   * Examples:
+   * - `feeRecordIds-1,2-reportedPaymentsCurrency-GBP-status-TO_DO` → match ✓
+   * - `feeRecordIds-1-reportedPaymentsCurrency-GBP-status-UNKNOWN` → no match ✗
+   *
    * @param currencyGroup - Named currency capture group.
-   * @returns A regex matching the complete checkbox ID.
+   * @returns A regex matching the checkbox ID at the end of a string.
    */
   PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID: (currencyGroup: string): RegExp =>
     new RegExp(`feeRecordIds-${COMMA_SEPARATED_IDS_GROUP}-reportedPaymentsCurrency-${currencyGroup}-status-${FEE_RECORD_STATUS_GROUP}$`),
 
   /**
-   * Captures a fee record ID in an edit payments checkbox ID, such as `feeRecordId-7`.
+   * Edit payments checkbox ID.
+   *
+   * Captures one or more digits after `feeRecordId-` in the `id` group.
+   * The pattern is not anchored and can match part of a string.
+   *
+   * Examples:
+   * - `feeRecordId-7` → group `7` ✓
+   * - `feeRecordId-123` → group `123` ✓
+   * - `feeRecordId-abc` → no match ✗
    */
   EDIT_PAYMENTS_TABLE_CHECKBOX_ID: /feeRecordId-(?<id>\d+)/,
 
   /**
-   * Captures a four- to ten-digit premium payments facility ID in a query string.
+   * Premium payments facility ID query parameter.
+   *
+   * Captures four to ten digits in the `premiumPaymentsFacilityId` group.
+   * The pattern is not anchored; a longer digit sequence matches its first ten digits.
+   *
+   * Examples:
+   * - `premiumPaymentsFacilityId=1234` → group `1234` ✓
+   * - `premiumPaymentsFacilityId=123` → no match ✗
    */
   PREMIUM_PAYMENTS_FACILITY_ID_QUERY: /premiumPaymentsFacilityId=(?<premiumPaymentsFacilityId>\d{4,10})/,
 
   /**
-   * Captures the fee record ID and status in a keying sheet checkbox ID.
+   * Keying sheet checkbox ID.
+   *
+   * Captures one or more digits, optionally followed by a comma, in the `id` group and a known
+   * status in the `status` group. The pattern is not anchored.
+   *
+   * Examples:
+   * - `feeRecordId-7-status-DONE` → groups `7` and `DONE` ✓
+   * - `feeRecordId-12-status-DONE` → groups `12` and `DONE` ✓
+   * - `feeRecordId-7-status-UNKNOWN` → no match ✗
    */
   KEYING_SHEET_ROW_CHECKBOX_ID: new RegExp(`feeRecordId-(?<id>\\d+,?)-status-${KEYING_SHEET_ROW_STATUS_GROUP}`),
 
@@ -51,6 +96,7 @@ export const REGEX = {
    * - Date part: 4-digit year, 2-digit month, 2-digit day
    * - Time part: 2-digit hour, minute, second, 3-digit millisecond
    * - Timezone: Plus or minus sign followed by HH:MM offset
+   * - Checks the format only, not the ranges of date, time or offset components
    *
    * Examples:
    * - `2024-05-17T15:35:32.496 +00:00` ✓
@@ -65,6 +111,7 @@ export const REGEX = {
    *
    * Format: yyyy-MM
    * - 4-digit year followed by 2-digit month
+   * - Checks the format only, not whether the month is in range
    *
    * Examples:
    * - `2024-05` ✓
@@ -89,16 +136,28 @@ export const REGEX = {
   ISO_YEAR: /^\d{4}$/,
 
   /**
-   * Matches a space, slash or hyphen separating date search components.
+   * Date search separator.
    *
-   * Examples: `06/07/2023`, `06-07-2023` and `06 07 2023` can be split on these separators.
+   * Matches one space, slash or hyphen used between date search components.
+   *
+   * Examples:
+   * - `/` → match ✓
+   * - `-` → match ✓
+   * - ` ` → match ✓
+   * - `:` → no match ✗
    */
   DATE_SEARCH_SEPARATOR: /[ /-]/,
 
   /**
-   * Matches exactly the specified number of ASCII digits.
+   * Exact digit count.
    *
-   * Examples: `007` matches with 3 digits; `07` does not.
+   * Matches exactly the specified number of ASCII digits, anchored at both ends.
+   * The examples use 3 digits.
+   *
+   * Examples:
+   * - `007` → match ✓
+   * - `07` → no match ✗
+   * - `00a` → no match ✗
    *
    * @param digits - Number of digits to match.
    * @returns Compiled digit pattern.
@@ -106,105 +165,202 @@ export const REGEX = {
   EXACT_DIGITS: (digits: number): RegExp => new RegExp(`^[0-9]{${digits}}$`),
 
   /**
-   * Matches a password containing an ASCII lowercase letter.
+   * Lowercase password character.
+   *
+   * Matches one or more consecutive ASCII lowercase letters anywhere in a password.
+   *
+   * Examples:
+   * - `Pass123!` → match ✓
+   * - `PASS123!` → no match ✗
    */
   PASSWORD_LOWERCASE: /[a-z]+/,
 
   /**
-   * Matches a password containing an ASCII uppercase letter.
+   * Uppercase password character.
+   *
+   * Matches one or more consecutive ASCII uppercase letters anywhere in a password.
+   *
+   * Examples:
+   * - `Pass123!` → match ✓
+   * - `pass123!` → no match ✗
    */
   PASSWORD_UPPERCASE: /[A-Z]+/,
 
   /**
-   * Matches a password containing a digit.
+   * Numeric password character.
+   *
+   * Matches one or more consecutive digits anywhere in a password.
+   *
+   * Examples:
+   * - `Pass123!` → match ✓
+   * - `Password!` → no match ✗
    */
   PASSWORD_DIGIT: /[\d]+/,
 
   /**
-   * Matches a password containing a character other than an ASCII letter or digit.
+   * Special password character.
+   *
+   * Matches one or more characters other than ASCII letters or digits anywhere in a password.
+   *
+   * Examples:
+   * - `Pass123!` → match ✓
+   * - `Pass123` → no match ✗
+   * - `é` → match ✓ (not an ASCII letter)
    */
   PASSWORD_SPECIAL_CHARACTER: /[^a-zA-Z0-9]+/,
 
   /**
-   * Matches a number with up to six decimal places, including an empty string or a decimal point.
+   * Conversion rate with up to six decimal places.
+   *
+   * Matches zero or more digits and an optional decimal point with up to six digits.
+   * The empty string and a standalone decimal point also match.
+   *
+   * Examples:
+   * - `12.345678` → match ✓
+   * - `.` → match ✓
+   * - `12.3456789` → no match ✗
+   * - `-1` → no match ✗
    */
   CONVERSION_RATE_UP_TO_SIX_DECIMALS: /^[0-9]*(\.{0,1}[0-9]{0,6})$/,
 
   /**
-   * Matches an exactly ten-digit UKEF ID.
+   * UKEF ID.
+   *
+   * Matches exactly ten digits, anchored at both ends.
+   *
+   * Examples:
+   * - `1234567890` → match ✓
+   * - `123456789` → no match ✗
    */
   UKEF_ID: /^\d{10}$/,
 
   /**
-   * Matches an exactly eight-digit party URN.
+   * Party URN.
+   *
+   * Matches exactly eight digits, anchored at both ends.
+   *
+   * Examples:
+   * - `12345678` → match ✓
+   * - `1234567` → no match ✗
    */
   PARTY_URN: /^\d{8}$/,
 
   /**
-   * Matches a date in `dd MMM yyyy` format, such as `01 Jan 2024`.
+   * Date with an abbreviated English month.
+   *
+   * Matches the `dd MMM yyyy` format; it does not validate the calendar date.
+   *
+   * Examples:
+   * - `01 Jan 2024` → match ✓
+   * - `1 Jan 2024` → no match ✗
+   * - `01 January 2024` → no match ✗
    */
   DAY_MONTH_NAME_YEAR: /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/,
 
   /**
-   * One or more digits, including for date years and numeric identifiers.
+   * Date year digits.
    *
-   * Examples: `2024` matches; `20a4` does not.
+   * Matches one or more digits, including for date years and numeric identifiers.
+   *
+   * Examples:
+   * - `2024` → match ✓
+   * - `20a4` → no match ✗
    */
   DATE_YEAR_DIGITS: /^\d+$/,
 
   /**
+   * Complete UKEF facility ID.
+   *
    * Matches a complete UKEF facility ID of 8 to 10 digits.
    *
-   * Examples: `12345678` matches; `1234567` does not.
+   * Examples:
+   * - `12345678` → match ✓
+   * - `1234567` → no match ✗
    */
   UKEF_FACILITY_ID: /^\d{8,10}$/,
 
   /**
-   * Matches an exchange rate with an optional fractional part.
+   * Exchange rate.
    *
-   * Examples: `1` and `1.25` match; `1.` does not.
+   * Matches digits with an optional decimal point followed by one or more digits.
+   *
+   * Examples:
+   * - `1` → match ✓
+   * - `1.25` → match ✓
+   * - `1.` → no match ✗
    */
   EXCHANGE_RATE: /^\d+(\.\d+)?$/,
 
   /**
+   * Partial UKEF facility ID.
+   *
    * Matches a partial UKEF facility ID of 4 to 10 digits.
    *
-   * Examples: `1234` matches; `123` does not.
+   * Examples:
+   * - `1234` → match ✓
+   * - `123` → no match ✗
    */
   UKEF_PARTIAL_FACILITY_ID: /^\d{4,10}$/,
 
   /**
-   * Date month from 1 to 12, optionally prefixed with a zero.
+   * Date month.
    *
-   * Examples: `1` and `09` match; `00` and `13` do not.
+   * Matches a month from 1 to 12, optionally prefixed with a zero.
+   *
+   * Examples:
+   * - `1` → match ✓
+   * - `09` → match ✓
+   * - `00` → no match ✗
+   * - `13` → no match ✗
    */
   DATE_MONTH: /^([1-9]|1[012]|0[1-9])$/,
 
   /**
-   * Date day from 1 to 31, optionally prefixed with a zero.
+   * Date day.
    *
-   * Examples: `1` and `31` match; `00` and `32` do not.
+   * Matches a day from 1 to 31, optionally prefixed with a zero.
+   *
+   * Examples:
+   * - `1` → match ✓
+   * - `31` → match ✓
+   * - `00` → no match ✗
+   * - `32` → no match ✗
    */
   DATE_DAY: /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/,
 
   /**
-   * Eight-character UK company registration number with a two-character prefix.
+   * UK company registration number.
    *
-   * Examples: `12345678` and `SC123456` match; `123` does not.
+   * Matches an eight-character number with a two-character prefix of two letters,
+   * a letter and digit, or two digits, followed by six digits or five digits and a letter.
+   * Letters must be uppercase.
+   *
+   * Examples:
+   * - `12345678` → match ✓
+   * - `SC123456` → match ✓
+   * - `123` → no match ✗
    */
   COMPANY_REGISTRATION_NUMBER: /^(([A-Z]{2}|[A-Z]\d{1}|\d{2})(\d{6}|\d{5}[A-Z]))$/,
 
   /**
-   * MongoDB ObjectId represented by 24 hexadecimal characters.
+   * MongoDB ObjectId.
    *
-   * Examples: `507f1f77bcf86cd799439011` matches; `not-an-id` does not.
+   * Matches an ObjectId represented by 24 hexadecimal characters, in either case.
+   *
+   * Examples:
+   * - `507f1f77bcf86cd799439011` → match ✓
+   * - `not-an-id` → no match ✗
    */
   MONGO_ID: /^[0-9a-fA-F]{24}$/,
 
   /**
-   * HTML-encoded ampersands to decode in sanitised text.
+   * HTML-encoded ampersand.
    *
-   * Example: `A &amp; B` becomes `A & B`.
+   * Matches every `&amp;` in sanitised text for decoding.
+   *
+   * Examples:
+   * - `A &amp; B` → match `&amp;` ✓
+   * - `A & B` → no match ✗
    */
   HTML_ENCODED_AMPERSAND: /&amp;/g,
 
@@ -250,6 +406,7 @@ export const REGEX = {
    * - `user-123_test` → `user-123_test` ✓
    * - `user123\n!@#$` → `user123` ✓ (removes all non-word)
    * - `user 123` → `user123` ✓ (removes spaces)
+   * - `user-123_test` → no match
    */
   NEW_LINE_AND_PUNCTUATION: /[^\w-]/g,
 
@@ -299,14 +456,16 @@ export const REGEX = {
   ACCENTED_CHARACTERS: /[\u0300-\u036f]/g,
 
   /**
-   * Replaces consecutive non-alphanumeric characters, including spaces.
+   * Non-alphanumeric characters.
    *
-   * Preserves ASCII letters and digits; replaces each consecutive run once.
+   * Matches consecutive runs of characters other than ASCII letters and digits,
+   * including spaces, for replacement.
    *
    * Examples:
    * - `test_name-123` with replace=' ' → `test name 123`
    * - `test!@#` with replace=' ' → `test `
    * - `test 123` with replace='_' → `test_123`
+   * - `test123` → no match
    */
   NON_ALPHANUMERIC: /[^a-zA-Z0-9]+/g,
 
@@ -320,18 +479,19 @@ export const REGEX = {
    * - `A & B` → `A and B` ✓
    * - `Supplier&Partner` → `SupplierandPartner` ✓
    * - `double && sign` → `double andand sign` ✓
+   * - `Supplier` → no match ✗
    */
   AMPERSAND: /&/g,
 
   /**
    * SharePoint Reserved Filenames and forbidden patterns.
    *
-   * Matches reserved Windows/SharePoint names that cannot be used as filenames:
+   * Matches reserved Windows/SharePoint names and forbidden substrings:
    * - Virtual directories: `_vti_cnf`, `_vti_txt`
    * - Lock files: `.lock`
    * - Hidden system: `desktop.ini`
    * - Reserved DOS names: `CON`, `PRN`, `AUX`, `NUL`, `COM0-9`, `LPT0-9`
-   * Case-insensitive matching.
+   * Matching is case-insensitive and only `_vti_` is anchored to the start.
    *
    * Examples:
    * - `_vti_cnf` → match ✓
@@ -360,9 +520,14 @@ export const REGEX = {
   MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS: /^(\d{1,3}(,\d{3})*|\d+)(\.\d{1,2})?$/,
 
   /**
-   * Compiles a currency capture group for matching currency codes.
+   * Currency capture group.
    *
-   * For example, `(?<currency>GBP|USD)` matches `GBP` with currency group `GBP`.
+   * Compiles the supplied pattern for matching currency codes.
+   * The examples use `(?<currency>GBP|USD)`.
+   *
+   * Examples:
+   * - `GBP` → group `GBP` ✓
+   * - `JPY` → no match ✗
    *
    * @param group - Currency capture group pattern.
    * @returns Compiled currency pattern.
@@ -370,9 +535,15 @@ export const REGEX = {
   CURRENCY: (group: string): RegExp => new RegExp(group),
 
   /**
-   * Matches leading and trailing runs of the replacement pattern.
+   * Leading and trailing replacement pattern.
    *
-   * For example, a space pattern removes leading and trailing spaces from ` name `.
+   * Matches leading and trailing runs of the supplied replacement pattern globally.
+   * The replacement is interpolated as regex syntax rather than escaped.
+   * The examples use a space as the replacement pattern.
+   *
+   * Examples:
+   * - ` name ` → matches the leading and trailing spaces ✓
+   * - `name` → no match ✗
    *
    * @param replacement - Replacement pattern used when sanitising a string.
    * @returns Global regex for trimming the replacement pattern.
@@ -382,14 +553,14 @@ export const REGEX = {
   /**
    * UKEF Email domain pattern function.
    *
-   * Returns regex pattern to match emails in a specific domain.
-   * Pattern matches: `@domain$`
+   * Returns a regex pattern to match emails in a specific domain: `@domain$`.
+   * The domain is interpolated as regex syntax rather than escaped.
+   * The examples use the domain `ukexportfinance.gov.uk`.
    *
    * Examples:
-   * - Pattern for 'ukexportfinance.gov.uk':
-   *   - `maker1@ukexportfinance.gov.uk` ✓
-   *   - `admin@other.gov.uk` ✗
-   *   - `maker1@ukef.gov.uk` ✗ (wrong domain)
+   * - `maker1@ukexportfinance.gov.uk` → match ✓
+   * - `admin@other.gov.uk` → no match ✗
+   * - `maker1@ukef.gov.uk` → no match ✗
    *
    * @param domain - Email domain to validate (e.g., 'ukexportfinance.gov.uk')
    * @returns Regex pattern string for domain validation
@@ -397,9 +568,15 @@ export const REGEX = {
   UKEF_EMAIL_PATTERN: (domain: string): string => `@${domain}$`,
 
   /**
-   * Compiles the domain pattern for UKEF email validation.
+   * UKEF email domain.
    *
-   * For example, `@ukexportfinance.gov.uk` matches the end of a UKEF email.
+   * Compiles the domain pattern for UKEF email validation, matching at the end of a string.
+   * The domain is interpolated as regex syntax rather than escaped.
+   * The examples use the domain `ukexportfinance.gov.uk`.
+   *
+   * Examples:
+   * - `maker@ukexportfinance.gov.uk` → match ✓
+   * - `maker@other.gov.uk` → no match ✗
    *
    * @param domain - Email domain to validate.
    * @returns Compiled domain pattern.
@@ -407,18 +584,27 @@ export const REGEX = {
   UKEF_EMAIL_DOMAIN: (domain: string): RegExp => new RegExp(REGEX.UKEF_EMAIL_PATTERN(domain)),
 
   /**
-   * Regular expression for formatting a 32-character hexadecimal string as a GUID.
+   * GUID formatting.
+   *
    * Captures groups of 8-4-4-4-12 characters for replacement with hyphens.
+   * The pattern is not anchored and does not check for hexadecimal characters.
+   *
+   * Examples:
+   * - `0123456789abcdef0123456789abcdef` → match ✓
+   * - `zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz` → match ✓
+   * - `1234` → no match ✗
    */
   GUID_FORMAT: /(.{8})(.{4})(.{4})(.{4})(.{12})/,
 
   /**
-   * Regular expression for matching HTML special characters that need to be escaped.
-   * Matches &, <, >, ", and ' characters.
+   * HTML special characters.
+   *
+   * Matches every `&`, `<`, `>`, `"` and `'` character for escaping.
+   *
+   * Examples:
+   * - `A & B` → match `&` ✓
+   * - `<div>` → matches `<` and `>` ✓
+   * - `plain text` → no match ✗
    */
   HTML_SPECIAL_CHARACTERS: /[&<>"']/g,
 };
-
-export const CURRENCY_NUMBER_REGEX = REGEX.CURRENCY_NUMBER;
-export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS_REGEX = REGEX.MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS;
-export const NEW_LINE_AND_PUNCTUATION_REGEX = REGEX.NEW_LINE_AND_PUNCTUATION;
