@@ -1302,6 +1302,7 @@ jobs:
       FF_SALESFORCE_CUSTOMER_CREATION_ENABLED: 'true'
       FF_PORTAL_2FA_ENABLED: 'true'
       FF_TFM_APIM_GIFT_INTEGRATION_ENABLED: 'false'
+      TFM_SSO_MOCK_URL: ${{ vars.TFM_SSO_MOCK_URL }}
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest
@@ -1484,6 +1485,7 @@ jobs:
           command: npm run start-sso-mock
           env: |
             FF_TFM_SSO_ENABLED=true
+            TFM_SSO_MOCK_URL=${{ vars.TFM_SSO_MOCK_URL }}
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: SQL
@@ -1510,6 +1512,7 @@ jobs:
             SQL_DB_HOST=${{ secrets.SQL_DB_HOST_LOCAL }}
             GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
             MOCK_E2E_NUMBER_GENERATOR=${{ vars.MOCK_E2E_NUMBER_GENERATOR }}
+            TFM_SSO_MOCK_URL=${{ vars.TFM_SSO_MOCK_URL }}
             TZ=${{ vars.TIMEZONE_LONDON }}
           retries: ${{ vars.RETRY_LIMIT }}
 
