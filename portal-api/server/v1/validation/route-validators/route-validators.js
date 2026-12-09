@@ -1,14 +1,14 @@
 const { param } = require('express-validator');
 const { ObjectId } = require('mongodb');
 const { HttpStatusCode } = require('axios');
-const { API_ERROR_CODE, isProduction } = require('@ukef/dtfs2-common');
+const { API_ERROR_CODE, isProduction, REGEX } = require('@ukef/dtfs2-common');
 
 const bankIdValidation = param('bankId')
   .exists()
   .withMessage('No bank id was provided')
   .isString()
   .withMessage('The bank id provided should be a string of numbers')
-  .matches(/^\d+$/)
+  .matches(REGEX.DATE_YEAR_DIGITS)
   .withMessage('The bank id provided should be a string of numbers');
 
 /**

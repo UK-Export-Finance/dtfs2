@@ -1,4 +1,4 @@
-const regexAtLeastOneSpecialCharacter = /[^a-zA-Z0-9]+/;
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * Validates that if the password is present it contains at least one special character
@@ -7,7 +7,7 @@ const regexAtLeastOneSpecialCharacter = /[^a-zA-Z0-9]+/;
  * @returns {Array} either an empty array or an array containing an error object
  */
 const passwordAtLeastOneSpecialCharacter = (user, change) => {
-  if (change && change.password && !change.password.match(regexAtLeastOneSpecialCharacter)) {
+  if (change && change.password && !change.password.match(REGEX.PASSWORD_SPECIAL_CHARACTER)) {
     return [
       {
         password: {

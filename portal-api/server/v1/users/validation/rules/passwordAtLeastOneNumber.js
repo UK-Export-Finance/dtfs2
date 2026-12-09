@@ -1,4 +1,4 @@
-const regexAtLeastOneNumber = /[\d]+/;
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * Validates that if the password is present it contains at least one numeric character
@@ -7,7 +7,7 @@ const regexAtLeastOneNumber = /[\d]+/;
  * @returns {Array} either an empty array or an array containing an error object
  */
 const passwordAtLeastOneNumber = (user, change) => {
-  if (change && change.password && !change.password.match(regexAtLeastOneNumber)) {
+  if (change && change.password && !change.password.match(REGEX.PASSWORD_DIGIT)) {
     return [
       {
         password: {

@@ -24,7 +24,7 @@ type MapFacilityAmountParams = {
  */
 export const mapFacilityAmount = ({ facilityAmount, coverPercentage }: MapFacilityAmountParams): number | null => {
   if (coverPercentage) {
-    const facilityAmountNumber = Number(String(facilityAmount).replace(/,/g, ''));
+    const facilityAmountNumber = Number(String(facilityAmount).replaceAll(',', ''));
 
     const amount = roundTo2Decimals(facilityAmountNumber * (coverPercentage / 100));
 
