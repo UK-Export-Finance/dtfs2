@@ -9,7 +9,7 @@
  * Does not match:
  * - Letters, digits, hyphens, or underscores
  */
-export const NEW_LINE_AND_PUNCTUATION = /[^a-zA-Z0-9_-]/g;
+export const NEW_LINE_AND_PUNCTUATION = /[^\w-]/g;
 
 /**
  * Matches every ampersand (`&`) character in a string.
@@ -125,4 +125,30 @@ export const TRIM_REPLACEMENT = (replacement: string): RegExp => new RegExp(`(^$
  * Does not match:
  * - `1234` (fewer than 32 characters)
  */
-export const GUID_FORMAT_REGEX = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
+export const GUID_FORMAT = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
+
+/**
+ * Comma before three digits.
+ *
+ * Matches a comma followed by three digits, captured for replacement.
+ *
+ * Examples:
+ * - `1,234` → group `234` ✓
+ * - `1,23` → no match ✗
+ */
+export const COMMA_BEFORE_THREE_DIGITS = /,(\d{3})/g;
+
+/**
+ * Case-insensitive exact pattern.
+ *
+ * Compiles the supplied regex source with start and end anchors and the `i` flag.
+ * Callers must escape user-supplied text before passing it in.
+ *
+ * Examples with source `test\\*`:
+ * - `TEST*` → match ✓
+ * - `test123` → no match ✗
+ *
+ * @param pattern - Regex source to match exactly.
+ * @returns A case-insensitive regex.
+ */
+export const CASE_INSENSITIVE_EXACT_PATTERN = (pattern: string): RegExp => new RegExp(`^${pattern}$`, 'i');

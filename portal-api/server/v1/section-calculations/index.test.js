@@ -23,7 +23,7 @@ describe('section-calculations', () => {
       const coveredPercentage = '40';
       const result = calculateUkefExposure(value, coveredPercentage);
 
-      const facilityValueWithoutCommas = value.replace(/,/g, '');
+      const facilityValueWithoutCommas = value.replaceAll(',', '');
       const calculation = facilityValueWithoutCommas * (coveredPercentage / 100);
 
       const expected = formattedNumber(calculation, 2);

@@ -33,7 +33,7 @@ export const HTML_ENCODED_AMPERSAND = /&amp;/g;
  * Does not match:
  * - `plain text`
  */
-export const HTML_SPECIAL_CHARACTERS_REGEX = /[&<>"']/g;
+export const HTML_SPECIAL_CHARACTERS = /[&<>"']/g;
 
 /**
  * Matches any HTML opening or closing tag.
@@ -46,3 +46,14 @@ export const HTML_SPECIAL_CHARACTERS_REGEX = /[&<>"']/g;
  * - `Hello World` (no tags present)
  */
 export const HTML_TAG = /<[^>]*>/g;
+
+/**
+ * HTTP localhost URL prefix.
+ *
+ * Matches `http://localhost:` followed by zero or more digits, anywhere in a string.
+ *
+ * Examples:
+ * - `http://localhost:7071/path` → match `http://localhost:7071` ✓
+ * - `https://localhost:7071` → no match ✗
+ */
+export const HTTP_LOCALHOST_URL_PREFIX = /http:\/\/localhost:[\d]*/;

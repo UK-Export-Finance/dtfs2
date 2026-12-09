@@ -1,4 +1,5 @@
 const sanitizeHtml = require('sanitize-html');
+const { REGEX } = require('@ukef/dtfs2-common');
 const CONSTANTS = require('../../../../constants');
 const { ERROR } = require('../../enums');
 
@@ -29,7 +30,7 @@ const validateNameFieldValue = (fieldName, fieldValue) => {
     };
   }
 
-  if (/[^A-Za-z0-9 .,:;'-]/.test(fieldValue)) {
+  if (REGEX.INVALID_APPLICATION_REFERENCE_CHARACTER.test(fieldValue)) {
     return {
       status: 422,
       errCode: ERROR.FIELD_INVALID_CHARACTERS,

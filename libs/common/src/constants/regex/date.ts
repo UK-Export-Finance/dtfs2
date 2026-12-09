@@ -63,3 +63,15 @@ export const DATE_MONTH = /^([1-9]|1[012]|0[1-9])$/;
  * Matches days from 1 to 31 with an optional leading zero, but not `00` or `32`.
  */
 export const DATE_DAY = /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/;
+
+/**
+ * Date with an abbreviated English month.
+ *
+ * Matches the `dd MMM yyyy` format; it does not validate the calendar date.
+ *
+ * Examples:
+ * - `01 Jan 2024` → match ✓
+ * - `1 Jan 2024` → no match ✗
+ * - `01 January 2024` → no match ✗
+ */
+export const DAY_MONTH_NAME_YEAR = /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/;

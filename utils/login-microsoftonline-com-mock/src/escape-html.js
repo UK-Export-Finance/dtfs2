@@ -8,6 +8,6 @@ const { REGEX } = require('@ukef/dtfs2-common');
  * @returns {string} Text with HTML-sensitive characters replaced by entities.
  */
 const escapeHtml = (value) =>
-  value.replace(REGEX.HTML_SPECIAL_CHARACTERS_REGEX, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  value.replace(REGEX.HTML_SPECIAL_CHARACTERS, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
 module.exports = { escapeHtml };

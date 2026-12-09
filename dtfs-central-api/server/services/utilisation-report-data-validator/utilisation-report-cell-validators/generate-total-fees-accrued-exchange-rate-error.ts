@@ -1,6 +1,5 @@
-import { UTILISATION_REPORT_HEADERS } from '@ukef/dtfs2-common';
+import { REGEX, UTILISATION_REPORT_HEADERS } from '@ukef/dtfs2-common';
 import { CSV } from '../../../constants/csv';
-import { REGEX } from '../../../constants';
 import { UtilisationReportRowValidationErrorGenerator } from './types/validation-error-generator';
 
 /**
@@ -38,7 +37,7 @@ export const generateTotalFeesAccruedExchangeRateError: UtilisationReportRowVali
     };
   }
 
-  if (!REGEX.EXCHANGE_RATE_REGEX.test(totalFeesAccruedExchangeRateValue)) {
+  if (!REGEX.EXCHANGE_RATE.test(totalFeesAccruedExchangeRateValue)) {
     return {
       errorMessage: 'Accrual exchange rate must be a number',
       column: csvDataRow[UTILISATION_REPORT_HEADERS.TOTAL_FEES_ACCRUED_EXCHANGE_RATE]?.column,

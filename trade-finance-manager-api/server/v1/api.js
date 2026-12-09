@@ -1,6 +1,6 @@
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { HEADERS, InvalidDealIdError } = require('@ukef/dtfs2-common');
+const { HEADERS, InvalidDealIdError, REGEX } = require('@ukef/dtfs2-common');
 const { hasValidUri } = require('./helpers/hasValidUri.helper');
 const { isValidMongoId, isValidPartyUrn, isValidNumericId, isValidCurrencyCode, sanitizeUsername, isValidTeamId } = require('./validation/validateIds');
 require('dotenv').config({ quiet: true });
@@ -1528,7 +1528,7 @@ const amendACBSfacility = async (amendments, facility, deal) => {
  * @returns {Promise<object | { status: number, data: string }>} API response payload or error object.
  */
 const getFunctionsAPI = async (url = '') => {
-  const modifiedUrl = url ? url.replace(/http:\/\/localhost:[\d]*/, AZURE_ACBS_FUNCTION_URL) : AZURE_ACBS_FUNCTION_URL;
+  const modifiedUrl = url ? url.replace(REGEX.HTTP_LOCALHOST_URL_PREFIX, AZURE_ACBS_FUNCTION_URL) : AZURE_ACBS_FUNCTION_URL;
 
   try {
     const response = await axios({
