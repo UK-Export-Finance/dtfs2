@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isDealMIA } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
@@ -34,6 +34,11 @@ export const getEffectiveFromDate = async (req: GetEffectiveFromDateRequest, res
 
     if (!deal || 'status' in deal) {
       return res.redirect('/not-found');
+    }
+
+    // MIA deals are abandoned without an effective from date
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      return res.redirect(`/case/${_id}/deal`);
     }
 
     const cancellation = await api.getDealCancellation(_id, userToken);
@@ -82,6 +87,10 @@ export const postEffectiveFromDate = async (req: PostEffectiveFromDateRequest, r
 
     if (!deal || 'status' in deal) {
       return res.redirect('/not-found');
+    }
+
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      return res.redirect(`/case/${_id}/deal`);
     }
 
     const { errors: validationErrors, effectiveFromDate } = validateEffectiveFromDate({ day, month, year });

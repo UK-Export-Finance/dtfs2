@@ -8,7 +8,9 @@
   {% set effectiveDate = params.text %}
   {% set previousStatus = params.previousStatus %}
 
-  {% if params.scheduledCancellation %}
+  {% if params.abandoned %}
+    {% set newStatus = "Abandoned" %}
+  {% elif params.scheduledCancellation %}
     {% set newStatus = "Pending cancellation" %}
   {% else %}
     {% set newStatus = "Cancelled" %}
