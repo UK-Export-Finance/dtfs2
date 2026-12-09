@@ -10,7 +10,7 @@ const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
  * @returns {void}
  */
 export const login = (opts) => {
-  if (TFM_SSO_FF) {
+  if (TFM_SSO_FF === 'true') {
     const { user } = opts;
 
     const email = getSsoEmail(user);
