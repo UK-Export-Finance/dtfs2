@@ -1,3 +1,5 @@
+import { REGEX } from '@ukef/dtfs2-common';
+
 /**
  * Validates whether the given value is a number or not with the provided number of digits.
  * This function does not validate decimal numbers.
@@ -11,8 +13,7 @@ export const isNumber = (value: unknown, digits = 1): boolean => {
   const valueIsStringOrNumber = typeof value === 'string' || typeof value === 'number';
 
   if (valueIsStringOrNumber) {
-    const regex = new RegExp(`^[0-9]{${digits}}$`);
-    return regex.test(value.toString());
+    return REGEX.EXACT_DIGITS(digits).test(value.toString());
   }
 
   return false;
