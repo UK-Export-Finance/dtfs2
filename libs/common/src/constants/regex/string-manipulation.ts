@@ -98,8 +98,31 @@ export const ACCENTED_CHARACTERS = /[\u0300-\u036f]/g;
 export const PERCENTAGE_SIGN = /%/g;
 
 /**
- * Matches leading and trailing runs of the replacement pattern, such as spaces around ` name `.
- * @param replacement - Pattern to trim from both ends.
+ * Matches leading and trailing runs of a replacement pattern.
+ * The replacement is interpolated as regex syntax and is not escaped.
+ * The quantifier applies to the last regex atom in the replacement.
+ * The examples use a space as the replacement pattern.
+ *
+ * Examples:
+ * - ` name ` → `name` (removing leading and trailing spaces)
+ *
+ * Does not match:
+ * - `name` (no leading or trailing spaces)
+ *
+ * @param replacement - Regex pattern to trim from both ends.
  * @returns A global regex for trimming the replacement pattern.
  */
 export const TRIM_REPLACEMENT = (replacement: string): RegExp => new RegExp(`(^${replacement}+|${replacement}+$)`, 'g');
+
+/**
+ * Captures 32 characters in groups of 8-4-4-4-12 for GUID formatting.
+ * Used with hexadecimal hashes and the replacement `$1-$2-$3-$4-$5`.
+ * The pattern is not anchored and does not check whether characters are hexadecimal.
+ *
+ * Examples:
+ * - `0123456789abcdef0123456789abcdef` → `01234567-89ab-cdef-0123-456789abcdef`
+ *
+ * Does not match:
+ * - `1234` (fewer than 32 characters)
+ */
+export const GUID_FORMAT_REGEX = /(.{8})(.{4})(.{4})(.{4})(.{12})/;

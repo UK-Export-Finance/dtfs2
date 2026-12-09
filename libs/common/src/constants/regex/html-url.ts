@@ -23,6 +23,19 @@ export const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 export const HTML_ENCODED_AMPERSAND = /&amp;/g;
 
 /**
+ * Matches HTML-sensitive characters that need escaping in text or quoted attributes.
+ *
+ * Examples:
+ * - `A & B` → match `&`
+ * - `<div>` → matches `<` and `>`
+ * - `"quoted"` → matches both `"` characters
+ *
+ * Does not match:
+ * - `plain text`
+ */
+export const HTML_SPECIAL_CHARACTERS_REGEX = /[&<>"']/g;
+
+/**
  * Matches any HTML opening or closing tag.
  * Used to strip HTML markup from a string, leaving only the text content.
  *
