@@ -1,5 +1,5 @@
 import { Currency, FeeRecordStatus, REGEX } from '@ukef/dtfs2-common';
-import { PremiumPaymentsTableCheckboxId } from '../types/premium-payments-table-checkbox-id';
+import { PremiumPaymentsTableCheckboxId } from '@tfm-ui/types/premium-payments-table-checkbox-id';
 
 export const getPremiumPaymentsCheckboxIdsFromObjectKeys = (object: object): PremiumPaymentsTableCheckboxId[] =>
   Object.keys(object).filter((key) => REGEX.PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID.test(key)) as PremiumPaymentsTableCheckboxId[];

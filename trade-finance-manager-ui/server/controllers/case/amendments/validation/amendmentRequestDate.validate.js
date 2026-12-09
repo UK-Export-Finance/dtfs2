@@ -1,4 +1,4 @@
-const { isAfter, isBefore, set, getUnixTime } = require('date-fns');
+const { isAfter, isBefore, set, getUnixTime, startOfDay } = require('date-fns');
 const { validationErrorHandler } = require('../../../../helpers/validationErrorHandler.helper');
 const amendmentYearValidation = require('./amendmentYearValidation.validate');
 
@@ -34,14 +34,17 @@ const amendmentRequestDateValidation = (body, facility) => {
   } else if (amendmentRequestIsPartiallyComplete) {
     let msg = 'Amendment request date must include a ';
     const dateFieldsInError = [];
+
     if (!amendmentRequestDateDay) {
       msg += 'day ';
       dateFieldsInError.push('amendmentRequestDate-day');
     }
+
     if (!amendmentRequestDateMonth) {
       msg += !amendmentRequestDateDay ? ' and month ' : 'month ';
       dateFieldsInError.push('amendmentRequestDate-month');
     }
+
     if (!amendmentRequestDateYear) {
       msg += !amendmentRequestDateDay || !amendmentRequestDateMonth ? 'and year' : 'year';
       dateFieldsInError.push('amendmentRequestDate-year');
@@ -53,15 +56,19 @@ const amendmentRequestDateValidation = (body, facility) => {
       subFieldErrorRefs: dateFieldsInError,
     });
   } else if (amendmentRequestIsFullyComplete) {
-    // set to midnight to stop mismatch if date in past so set to midnight
-    const submissionDate = new Date(Number(facility.facilitySnapshot.dates.inclusionNoticeReceived)).setHours(2, 2, 2, 2);
-    const today = new Date();
-    let requestDateSet = set(new Date(), {
-      year: amendmentRequestDateYear,
-      month: amendmentRequestDateMonth - 1,
-      date: amendmentRequestDateDay,
-    });
-    requestDateSet = requestDateSet.setHours(2, 2, 2, 2);
+    // Compare calendar days so today's date is valid at any time of day.
+    const submissionDate = startOfDay(new Date(Number(facility.facilitySnapshot.dates.inclusionNoticeReceived)));
+
+    const today = startOfDay(new Date());
+
+    const requestDateSet = startOfDay(
+      set(today, {
+        year: amendmentRequestDateYear,
+        month: amendmentRequestDateMonth - 1,
+        date: amendmentRequestDateDay,
+      }),
+    );
+
     let yearCorrectFormat = true;
 
     // if year in wrong format

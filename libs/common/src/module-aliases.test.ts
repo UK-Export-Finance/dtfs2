@@ -4,6 +4,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import { CURRENCY } from '@ukef/constants';
 import { getUnixTimestampSeconds } from '@ukef/helpers/date';
+import { REGEX } from '@ukef/dtfs2-common';
 
 const {
   moduleNameMapper,
@@ -11,6 +12,11 @@ const {
 }: { moduleNameMapper: Record<string, string>; webpackAliases: Record<string, string> } = require('./module-aliases.cjs');
 
 describe('common source aliases', () => {
+  it('should export regex constants from the public package', () => {
+    expect(REGEX.ISO_MONTH.test('2024-01')).toEqual(true);
+    expect(REGEX.ISO_MONTH.test('2024-1')).toEqual(false);
+  });
+
   it('should load root and nested aliases in Jest', () => {
     //Assert
     expect(CURRENCY.GBP).toEqual('GBP');
@@ -59,9 +65,13 @@ describe('common source aliases', () => {
       const { createRequire } = require('node:module');
       const requireCommon = createRequire(${JSON.stringify(path.join(__dirname, '../package.json'))});
       const common = requireCommon('@ukef/dtfs2-common');
+      const shared = requireCommon('./src/index.shared');
       const { CURRENCY } = requireCommon('@ukef/constants');
       const { getUnixTimestampSeconds } = requireCommon('@ukef/helpers/date');
       assert.equal(typeof common.asString, 'function');
+      assert.equal(typeof common.initialiseCronJobScheduler, 'function');
+      assert.equal('initialiseCronJobScheduler' in shared, false);
+      assert.deepEqual(Object.keys(shared).sort(), Object.keys(common).filter((key) => key !== 'initialiseCronJobScheduler').sort());
       assert.equal(CURRENCY.GBP, 'GBP');
       assert.equal(getUnixTimestampSeconds(new Date(0)), 0);
       assert.throws(() => requireCommon('@ukef/not-a-common-module'), { code: 'MODULE_NOT_FOUND' });
