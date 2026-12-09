@@ -607,4 +607,129 @@ export const REGEX = {
    * - `plain text` → no match ✗
    */
   HTML_SPECIAL_CHARACTERS: /[&<>"']/g,
+
+  /**
+   * UK postcode format.
+   *
+   * Matches the accepted outward and inward postcode characters, with an optional space.
+   *
+   * Examples:
+   * - `SW1A 1AA` → match ✓
+   * - `not a postcode` → no match ✗
+   */
+  UK_POSTCODE: /^[A-Za-z]{1,2}[0-9Rr][0-9A-Za-z]?\s?[0-9][ABD-HJLNP-UW-Zabd-hjlnp-uw-z]{2}$/,
+
+  /**
+   * Industry sector ID.
+   *
+   * Matches one to eight digits.
+   *
+   * Examples:
+   * - `12345678` → match ✓
+   * - `123456789` → no match ✗
+   */
+  INDUSTRY_SECTOR_ID: /^[0-9]{1,8}$/,
+
+  /**
+   * Country code.
+   *
+   * Matches exactly three uppercase ASCII letters.
+   *
+   * Examples:
+   * - `GBR` → match ✓
+   * - `gb` → no match ✗
+   */
+  COUNTRY_CODE: /^[A-Z]{3}$/,
+
+  /**
+   * Fileshare final path component.
+   *
+   * Matches the final slash and path component, including an optional trailing slash.
+   *
+   * Examples:
+   * - `folder/child/` → match `/child/` ✓
+   * - `folder` → no match ✗
+   */
+  FILESHARE_FINAL_PATH_COMPONENT: /(\/[^/]*)\/?$/,
+
+  /**
+   * Filename extension segments.
+   *
+   * Matches each dot followed by one or more characters other than a dot or slash.
+   *
+   * Examples:
+   * - `file.tar.gz` → matches `.tar` and `.gz` ✓
+   * - `filename` → no match ✗
+   */
+  FILENAME_EXTENSION_SEGMENTS: /\.[^/.]+/g,
+
+  /**
+   * Filename extension suffix.
+   *
+   * Matches the final dot followed by one or more characters other than a dot or slash.
+   *
+   * Examples:
+   * - `file.tar.gz` → match `.gz` ✓
+   * - `filename` → no match ✗
+   */
+  FILENAME_EXTENSION_SUFFIX: /\.[^/.]+$/,
+
+  /**
+   * Uploaded file extension.
+   *
+   * Matches the final dot and any following non-dot characters, including an empty extension.
+   *
+   * Examples:
+   * - `file.pdf` → match `.pdf` ✓
+   * - `filename` → no match ✗
+   */
+  UPLOAD_FILE_EXTENSION: /\.[^.]*$/g,
+
+  /**
+   * Comma before three digits.
+   *
+   * Matches a comma followed by three digits, captured for replacement.
+   *
+   * Examples:
+   * - `1,234` → group `234` ✓
+   * - `1,23` → no match ✗
+   */
+  COMMA_BEFORE_THREE_DIGITS: /,(\d{3})/g,
+
+  /**
+   * Invalid application reference characters.
+   *
+   * Matches characters other than ASCII letters, digits, spaces and `. , : ; ' -`.
+   *
+   * Examples:
+   * - `Reference/1` → match `/` ✓
+   * - `Reference-1` → no match ✗
+   */
+  INVALID_APPLICATION_REFERENCE_CHARACTER: /[^A-Za-z0-9 .,:;'-]/,
+
+  /**
+   * HTTP localhost URL prefix.
+   *
+   * Matches `http://localhost:` followed by zero or more digits, anywhere in a string.
+   *
+   * Examples:
+   * - `http://localhost:7071/path` → match `http://localhost:7071` ✓
+   * - `https://localhost:7071` → no match ✗
+   */
+  HTTP_LOCALHOST_URL_PREFIX: /http:\/\/localhost:[\d]*/,
+
+  /**
+   * Case-insensitive exact pattern.
+   *
+   * Compiles the supplied regex source with start and end anchors and the `i` flag.
+   * Callers must escape user-supplied text before passing it in.
+   *
+   * Examples with source `test\\*`:
+   * - `TEST*` → match ✓
+   * - `test123` → no match ✗
+   *
+   * @param pattern - Regex source to match exactly.
+   * @returns A case-insensitive regex.
+   */
+  CASE_INSENSITIVE_EXACT_PATTERN: (pattern: string): RegExp => new RegExp(`^${pattern}$`, 'i'),
 };

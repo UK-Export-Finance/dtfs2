@@ -73,25 +73,6 @@ module.exports = defineConfig([
     },
   },
 
-  // Restrict usage of regular expressions outside of libs/gift-common/src/constants
-  {
-    files: ['**/src/**/*.ts'],
-    ignores: ['libs/common/src/constants/regex/**/*.ts', 'dist/**', '**/dist/**'],
-    rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'Literal[regex]',
-          message: 'Regular expressions must be defined in libs/gift-common/src/constants/regex.',
-        },
-        {
-          selector: 'NewExpression[callee.name="RegExp"]',
-          message: 'Regular expressions must be defined in libs/gift-common/src/constants/regex.',
-        },
-      ],
-    },
-  },
-
   // Global overrides
   {
     languageOptions: {
@@ -275,6 +256,25 @@ module.exports = defineConfig([
 
     rules: {
       '@typescript-eslint/consistent-type-definitions': 'off',
+    },
+  },
+
+  // Restrict regular expressions to the shared constants.
+  {
+    files: ['server/**/*.{js,ts}', '**/src/**/*.ts'],
+    ignores: ['libs/common/src/constants/regex.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[regex]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+        {
+          selector: 'NewExpression[callee.name="RegExp"]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+      ],
     },
   },
 ]);

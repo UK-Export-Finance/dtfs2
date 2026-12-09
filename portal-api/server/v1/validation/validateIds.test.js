@@ -1,4 +1,4 @@
-const { CURRENCY } = require('@ukef/dtfs2-common');
+const { CURRENCY, REGEX } = require('@ukef/dtfs2-common');
 const { isValidMongoId, isValidRegex, isValidCurrencyCode, isValidMonth, isValidYear } = require('./validateIds');
 
 describe('validateIds', () => {
@@ -23,8 +23,7 @@ describe('validateIds', () => {
   });
 
   describe('isValidRegex', () => {
-    /** Matches zero or more digits for the generic regex validator tests. */
-    const regex = /^[0-9]*$/;
+    const regex = REGEX.DATE_YEAR_DIGITS;
 
     it('should return false if input does not match regex', () => {
       const result = isValidRegex(regex, 'A');
