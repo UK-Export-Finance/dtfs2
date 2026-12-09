@@ -12,8 +12,8 @@ import { UPSERT_TFM_USER_REQUEST_SCHEMA } from './upsert-tfm-user-request.schema
  */
 export const ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA = ENTRA_ID_USER_SCHEMA.transform((entraIdUser) => ({
   azureOid: entraIdUser.oid,
-  email: entraIdUser.verified_primary_email[0],
-  username: entraIdUser.verified_primary_email[0],
+  email: entraIdUser.verified_primary_email[0]?.toLowerCase(),
+  username: entraIdUser.verified_primary_email[0]?.toLowerCase(),
   teams: entraIdUser.roles,
   timezone,
   firstName: entraIdUser.given_name,

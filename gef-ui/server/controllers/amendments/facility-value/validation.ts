@@ -1,4 +1,4 @@
-import { CURRENCY_NUMBER_REGEX } from '@ukef/dtfs2-common';
+import { REGEX } from '@ukef/dtfs2-common';
 import { ErrorsOrValue } from '../../../types/errors-or-value';
 
 const MINIMUM_FACILITY_VALUE = 1;
@@ -14,7 +14,7 @@ const errRef = 'facilityValue';
 export const validateFacilityValue = (value: string | number): ErrorsOrValue<number> => {
   const facilityValue: string = value.toString();
 
-  if (!value || !CURRENCY_NUMBER_REGEX.test(facilityValue)) {
+  if (!REGEX.CURRENCY_NUMBER.test(facilityValue)) {
     return {
       errors: [{ errRef, errMsg: 'Enter a new facility value' }],
     };

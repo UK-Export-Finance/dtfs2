@@ -14,6 +14,7 @@ describe('isUkefEmail', () => {
     'admin@ukexportfinance.co.uk',
     'maker1@ukef.co.uk',
     'maker1@ukef.gov.uk',
+    'maker1@UKEXPORTFINANCE.GOV.UK',
   ];
   const validEmails = [
     'maker1@ukexportfinance.gov.uk',
