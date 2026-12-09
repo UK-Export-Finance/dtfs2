@@ -9,31 +9,32 @@ const MOCKS = require('./bss');
 const { testDeals } = require('./e2e/test-deals');
 
 const insertMocks = async (mockDataLoaderToken, e2e, params) => {
-  console.info('Users');
+  console.info('Inserting Users');
   for (const user of Object.values(MOCK_PORTAL_USERS)) {
     await api.createUser(user, mockDataLoaderToken);
   }
 
-  console.info('Banks');
+  console.info('Inserting Banks');
   for (const bank of MOCK_BANKS) {
     await api.createBank(bank, mockDataLoaderToken);
   }
 
-  console.info('Portal bank list');
+  console.info('Inserting Portal bank list');
   const portalBankListCollection = await db.getCollection(MONGO_DB_COLLECTIONS.PORTAL_BANK_LIST);
   await portalBankListCollection.deleteMany({});
   await portalBankListCollection.createIndex({ name: 1 }, { unique: true });
   await portalBankListCollection.createIndex({ order: 1 }, { unique: true });
+
   if (MOCK_PORTAL_BANK_LIST.length > 0) {
     await portalBankListCollection.insertMany(MOCK_PORTAL_BANK_LIST);
   }
 
-  console.info('BSS MCs');
+  console.info('Inserting BSS MCs');
   for (const mandatoryCriteria of MOCKS.MANDATORY_CRITERIA) {
     await api.createMandatoryCriteria(mandatoryCriteria, mockDataLoaderToken);
   }
 
-  console.info('BSS ECs');
+  console.info('Inserting BSS ECs');
   for (const eligibilityCriteria of MOCKS.ELIGIBILITY_CRITERIA) {
     await api.createEligibilityCriteria(eligibilityCriteria, mockDataLoaderToken);
   }
@@ -43,13 +44,14 @@ const insertMocks = async (mockDataLoaderToken, e2e, params) => {
 
   let insertDeals = MOCKS.DEALS;
   let insertFacilities = MOCKS.FACILITIES;
+
   if (e2e) {
     const { deals, facilities } = testDeals(params);
     insertDeals = deals.BSS;
     insertFacilities = facilities.BSS;
   }
 
-  console.info('BSS deals');
+  console.info('Inserting BSS deals');
   const insertedDeals = [];
   for (const deal of insertDeals) {
     const { _id } = await api.createDeal(deal, makerToken);
@@ -58,7 +60,7 @@ const insertMocks = async (mockDataLoaderToken, e2e, params) => {
     insertedDeals.push(createdDeal);
 
     if (e2e) {
-      console.info('BSS facilities');
+      console.info('Inserting BSS facilities');
       for (const facility of deal.mockFacilities) {
         const facilityToInsert = {
           ...facility,
@@ -71,7 +73,7 @@ const insertMocks = async (mockDataLoaderToken, e2e, params) => {
   }
 
   if (!e2e) {
-    console.info('BSS facilities');
+    console.info('Inserting BSS facilities');
     insertFacilities.forEach(async (facility) => {
       const associatedDeal = insertedDeals.find((deal) => deal.mockId === facility.mockDealId);
 

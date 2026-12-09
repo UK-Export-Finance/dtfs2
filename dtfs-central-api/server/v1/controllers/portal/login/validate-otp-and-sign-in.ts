@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { CustomExpressRequest, AuditDetails, issueValid2FAJWT, NEW_LINE_AND_PUNCTUATION_REGEX } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, AuditDetails, issueValid2FAJWT, REGEX } from '@ukef/dtfs2-common';
 import { isUserBlockedOrDisabled } from '../../../../helpers/portal-2fa/is-user-blocked-or-disabled';
 import { validateOtp } from '../../../../helpers/portal-2fa/validate-otp';
 import { getUserById, PortalUsersRepo } from '../../../../repositories/users-repo';
@@ -23,17 +23,15 @@ export const validateOTPAndSignIn = async (
     const { userId, signInOTPCode, auditDetails } = req.body;
 
     // Strip newline and punctuation characters from the logged user ID to prevent log injection.
-    const sanitisedUserId = typeof userId === 'string' ? userId.replace(NEW_LINE_AND_PUNCTUATION_REGEX, '') : 'unknown';
+    const sanitisedUserId = typeof userId === 'string' ? userId.replace(REGEX.NEW_LINE_AND_PUNCTUATION, '') : 'unknown';
 
     console.info('Validating OTP and signing in user %s', sanitisedUserId);
 
     const user = await getUserById(userId);
 
-    // If no user or no sign-in tokens are found, return 404 Not Found
-    if (!user || !user?.signInTokens?.length) {
+    if (!user || !user.signInTokens?.length) {
       console.info('Unable to verify account sign in code - no account exists with the provided ID: %s', sanitisedUserId);
-
-      return res.status(HttpStatusCode.NotFound).send({ message: 'User not found' });
+      return res.status(HttpStatusCode.NotFound).send({ message: 'User not found', notFound: true });
     }
 
     const userIsBlockedOrDisabled = isUserBlockedOrDisabled(user);
@@ -67,7 +65,7 @@ export const validateOTPAndSignIn = async (
 
     return res.status(otpResponse.statusCode).send(otpResponse);
   } catch (error) {
-    const sanitisedUserId = typeof req.body?.userId === 'string' ? req.body.userId.replace(NEW_LINE_AND_PUNCTUATION_REGEX, '') : 'unknown';
+    const sanitisedUserId = typeof req.body?.userId === 'string' ? req.body.userId.replace(REGEX.NEW_LINE_AND_PUNCTUATION, '') : 'unknown';
 
     console.error('Error validating OTP and signing in user %s: %o', sanitisedUserId, error);
 

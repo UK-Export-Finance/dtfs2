@@ -7,6 +7,7 @@ const typescriptEslint = require('@typescript-eslint/eslint-plugin');
 const importX = require('eslint-plugin-import-x');
 const noRelativeImportPaths = require('eslint-plugin-no-relative-import-paths');
 const checkFile = require('eslint-plugin-check-file');
+const localRules = require('@ukef/eslint-local-rules');
 const prettierConfig = require('eslint-config-prettier');
 const prettierPlugin = require('eslint-plugin-prettier');
 
@@ -92,12 +93,16 @@ module.exports = defineConfig([
       'import-x': importX,
       'no-relative-import-paths': noRelativeImportPaths,
       'check-file': checkFile,
+      'local-rules': localRules,
     },
 
     rules: {
       curly: ['error', 'all'],
       'no-underscore-dangle': 'off',
       'class-methods-use-this': 'off',
+
+      // disallow param names with 1 digit, excluding object property names
+      'id-length': ['error', { min: 2, properties: 'never' }],
 
       'no-relative-import-paths/no-relative-import-paths': ['warn', { allowSameFolder: true, rootDir: 'src', prefix: '@ukef' }],
 
@@ -216,6 +221,26 @@ module.exports = defineConfig([
       'import-x/consistent-type-specifier-style': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
+
+      'local-rules/require-regex-documentation': 'error',
+    },
+  },
+
+  // Restrict regular expressions to the shared constants.
+  {
+    files: ['**/*.{js,ts}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[regex]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+        {
+          selector: 'NewExpression[callee.name="RegExp"]',
+          message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
+        },
+      ],
     },
   },
 

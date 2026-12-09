@@ -13,6 +13,13 @@ The majority of schemas are defined in the `libs/common/src/schemas`
 directory. This allows us to use similar schemas in the front and back end when
 needed.
 
+## ISO timestamps with offsets
+
+`ISO_DATE_TIME_STAMP_TO_DATE_SCHEMA` accepts UTC timestamps and timestamps with
+either basic (`+0100`) or extended (`+01:00`) timezone offsets. Zod 4 only
+accepts extended offsets, so the schema normalises a basic offset before
+validation and conversion to a `Date`.
+
 ## Schema tests
 
 ### A note on exporting schema tests in libs/common

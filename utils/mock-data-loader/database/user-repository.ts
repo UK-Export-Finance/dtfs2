@@ -1,9 +1,55 @@
 import crypto from 'crypto';
 import jsonwebtoken from 'jsonwebtoken';
-import { PORTAL_LOGIN_STATUS, TIMEZONE, USER_STATUS, PortalUser, generatePasswordHash } from '@ukef/dtfs2-common';
-import { mongoDbClient } from '../../drivers/db-client';
+import {
+  DocumentNotCreatedError,
+  EntraIdUser,
+  MONGO_DB_COLLECTIONS,
+  PORTAL_LOGIN_STATUS,
+  TIMEZONE,
+  USER_STATUS,
+  PortalUser,
+  generatePasswordHash,
+} from '@ukef/dtfs2-common';
+import { generateAuditDatabaseRecordFromAuditDetails, generateSystemAuditDetails } from '@ukef/dtfs2-common/change-stream';
+import { ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA } from '@ukef/dtfs2-common/schemas';
+import { mongoDbClient } from 'drivers/db-client';
 
 const PRIV_KEY = Buffer.from(process.env.JWT_SIGNING_KEY ?? '', 'base64').toString('ascii');
+
+/**
+ * Seeds SSO-ready TFM users directly, without performing authentication or
+ * starting the Entra mock. Uses the same identity mapping, active status and
+ * system audit records as SSO user creation, but does not create login sessions.
+ * All accounts are validated before the batch is inserted.
+ *
+ * @param users - Mock Entra identities to seed after TFM user cleanup.
+ * @throws If validation or insertion fails, or the write is not acknowledged.
+ */
+export const createMockSsoTfmUsers = async (users: EntraIdUser[]): Promise<void> => {
+  try {
+    console.info('Creating mock SSO TFM users');
+
+    const usersToInsert = users.map((user) => ({
+      ...ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(user),
+      status: USER_STATUS.ACTIVE,
+      auditRecord: generateAuditDatabaseRecordFromAuditDetails(generateSystemAuditDetails()),
+    }));
+
+    const collection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.TFM_USERS);
+
+    const result = await collection.insertMany(usersToInsert);
+
+    if (!result.acknowledged) {
+      console.error('Failed to insert mock SSO TFM users: write not acknowledged.');
+      throw new DocumentNotCreatedError();
+    }
+
+    console.info('\n\r✅ Successfully inserted mock SSO TFM users.\n\r');
+  } catch (error) {
+    console.error('Error creating mock SSO TFM users: %o', error);
+    throw new Error('Failed to create mock SSO TFM users', { cause: error });
+  }
+};
 
 /**
  * Creates a mock user in the database for testing or development purposes.

@@ -2,13 +2,6 @@
 
 This section contains utility scripts and data for various purposes.
 
-## Data Migration :arrows_counterclockwise:
-
-The `data-migration` directory contains scripts designed to facilitate the
-migration of data from Portal V1 to Portal V2. For detailed instructions and
-usage, please refer to the [data-migration/README.md](data-migration/README.md)
-file.
-
 ## Data seeding
 
 The project uses two different databases, a Mongo db and an MSSQL Server db.
@@ -54,6 +47,14 @@ You can run mock data loader directly using
 ```shell
 npm run load
 ```
+
+`npm run load` checks `FF_TFM_SSO_ENABLED` in the loader's environment
+(`utils/.env`). When `true`, it seeds SSO-ready TFM users directly into MongoDB
+using the shared SSO user schema, alongside the normal TFM teams.
+It does not start the SSO mock, build containers or restart services.
+When `false`, it uses the existing non-SSO loading flow.
+Both flows replace existing local mock data.
+See the [local SSO mock setup](./login-microsoftonline-com-mock/README.md).
 
 ## SQL DB Seeder
 

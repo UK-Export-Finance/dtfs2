@@ -1,7 +1,7 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
 import { ObjectId } from 'mongodb';
-import { AuditDetails, issueValid2FAJWT, NEW_LINE_AND_PUNCTUATION_REGEX } from '@ukef/dtfs2-common';
+import { AuditDetails, issueValid2FAJWT, REGEX } from '@ukef/dtfs2-common';
 import { generatePortalAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import { validateOTPAndSignIn } from './validate-otp-and-sign-in';
 import { isUserBlockedOrDisabled } from '../../../../helpers/portal-2fa/is-user-blocked-or-disabled';
@@ -66,12 +66,12 @@ describe('validateOTPAndSignIn', () => {
     jest.resetAllMocks();
   });
 
-  describe('when getUserById rejects because the user does not exist', () => {
+  describe('when getUserById returns null because the user does not exist', () => {
     beforeEach(() => {
-      jest.mocked(getUserById).mockRejectedValue(new Error(`Failed to find user with id ${userId}`));
+      jest.mocked(getUserById).mockResolvedValue(null);
     });
 
-    it(`should respond with ${HttpStatusCode.InternalServerError} and the not found error message`, async () => {
+    it(`should respond with ${HttpStatusCode.NotFound} and a not found message`, async () => {
       // Arrange
       const res = getMockResponse();
 
@@ -79,8 +79,8 @@ describe('validateOTPAndSignIn', () => {
       await invokeController({ userId, signInOTPCode, auditDetails }, res);
 
       // Assert
-      expect(res.status).toHaveBeenNthCalledWith(1, HttpStatusCode.InternalServerError);
-      expect(res.send).toHaveBeenNthCalledWith(1, { message: `Failed to find user with id ${userId}` });
+      expect(res.status).toHaveBeenNthCalledWith(1, HttpStatusCode.NotFound);
+      expect(res.send).toHaveBeenNthCalledWith(1, { message: 'User not found', notFound: true });
     });
   });
 
@@ -250,7 +250,7 @@ describe('validateOTPAndSignIn', () => {
     it('should sanitise the logged userId', async () => {
       // Arrange
       const maliciousUserId = `${userId}\n\r!@#$%^&*()`;
-      const sanitisedUserId = maliciousUserId.replace(NEW_LINE_AND_PUNCTUATION_REGEX, '');
+      const sanitisedUserId = maliciousUserId.replace(REGEX.NEW_LINE_AND_PUNCTUATION, '');
       jest.mocked(getUserById).mockResolvedValue({ ...signedInUser, signInTokens: [] });
 
       const res = getMockResponse();
