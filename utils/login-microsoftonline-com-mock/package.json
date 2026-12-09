@@ -12,7 +12,8 @@
     "prettier": "prettier --no-error-on-unmatched-pattern --check \"**/*.{ts,js}\" --ignore-path ../../.prettierignore",
     "prettier:fix": "prettier --write \"**/*.{ts,js}\" --ignore-path ../../.prettierignore",
     "setup": "node src/setup.js",
-    "start": "ts-node --transpile-only src/server.js"
+    "start": "ts-node --transpile-only src/server.js",
+    "unit-test": "node -r ts-node/register/transpile-only --test src/*.test.js"
   },
   "dependencies": {
     "@ukef/dtfs2-common": "1.0.0",
