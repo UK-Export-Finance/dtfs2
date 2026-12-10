@@ -9,6 +9,7 @@ const noRelativeImportPaths = require('eslint-plugin-no-relative-import-paths');
 const checkFile = require('eslint-plugin-check-file');
 const prettierConfig = require('eslint-config-prettier');
 const prettierPlugin = require('eslint-plugin-prettier');
+const localRules = require('@ukef/eslint-local-rules');
 
 const { rules: prettierConfigRules } = prettierConfig;
 
@@ -92,6 +93,7 @@ module.exports = defineConfig([
       'import-x': importX,
       'no-relative-import-paths': noRelativeImportPaths,
       'check-file': checkFile,
+      'local-rules': localRules,
     },
 
     rules: {
@@ -227,6 +229,7 @@ module.exports = defineConfig([
       'import-x/consistent-type-specifier-style': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
+      'local-rules/require-regex-documentation': 'error',
     },
   },
 

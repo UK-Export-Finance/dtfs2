@@ -26,7 +26,9 @@ const createWebpackPreprocessor = () => {
 
   webpackOptions.resolve.extensions.push('.ts', '.tsx');
   webpackOptions.module.rules.push({
+    /** Match TypeScript and TSX files for ts-loader. */
     test: /\.tsx?$/,
+    /** Exclude dependencies from TypeScript processing. */
     exclude: /node_modules/,
     use: {
       loader: require.resolve('ts-loader'),
