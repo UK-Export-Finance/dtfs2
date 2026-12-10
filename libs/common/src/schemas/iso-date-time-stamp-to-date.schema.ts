@@ -1,6 +1,6 @@
 import zod from 'zod';
 import { parseISO } from 'date-fns';
-import { REGEX } from '@ukef/constants/regex';
+import { REGEX } from '@ukef/constants';
 import { IsoDateTimeStamp } from '@ukef/types';
 
 /**

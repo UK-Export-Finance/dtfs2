@@ -4,7 +4,7 @@ const isEmptyString = (str) => !str || (isString(str) && !str.trim().length);
 
 const hasValue = (str) => Boolean(str) && !isEmptyString(str);
 
-const stripCommas = (str) => (hasValue(str) ? str.toString().replace(/,/g, '') : str);
+const stripCommas = (str) => (hasValue(str) ? str.toString().replaceAll(',', '') : str);
 
 const capitalizeFirstLetter = (str) => (hasValue(str) ? str.toString().charAt(0).toUpperCase() + str.toString().slice(1) : str);
 

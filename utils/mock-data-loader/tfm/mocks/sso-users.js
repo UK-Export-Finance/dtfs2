@@ -33,7 +33,7 @@ const TEST_USERS = Object.fromEntries(
   accounts.map(([username, givenName, familyName, roles]) => [
     username,
     {
-      id: createHash('sha256').update(username).digest('hex').slice(0, 32).replace(REGEX.GUID_FORMAT_REGEX, '$1-$2-$3-$4-$5'),
+      id: createHash('sha256').update(username).digest('hex').slice(0, 32).replace(REGEX.GUID_FORMAT, '$1-$2-$3-$4-$5'),
       givenName,
       familyName,
       email: `${username.toLowerCase()}@ukexportfinance.gov.uk`,
