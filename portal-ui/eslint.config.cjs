@@ -283,7 +283,7 @@ module.exports = defineConfig([
           message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
         },
         {
-          selector: 'NewExpression[callee.name="RegExp"], CallExpression[callee.name="RegExp"]'
+          selector: 'NewExpression[callee.name="RegExp"], CallExpression[callee.name="RegExp"]',
           message: 'Regular expressions must be defined in libs/common/src/constants/regex.ts.',
         },
       ],
