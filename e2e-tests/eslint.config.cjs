@@ -272,6 +272,12 @@ module.exports = defineConfig([
       'cypress/no-async-tests': 'error',
       'cypress/no-pause': 'error',
       'cypress/unsafe-to-chain-command': 'warn',
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[regex]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'NewExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'CallExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+      ],
     },
   },
 ]);

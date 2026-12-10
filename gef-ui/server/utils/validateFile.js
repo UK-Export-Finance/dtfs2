@@ -1,4 +1,5 @@
 const filesize = require('filesize');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 const DEFAULT_MAX_SIZE = 10; // 10mb
 const DEFAULT_UNITS = ['KiB', 'B', 'kbit'];
@@ -16,7 +17,7 @@ const validateFile = ({ originalname, size } = {}, maxSize = DEFAULT_MAX_SIZE, a
     return [false, 'Invalid file'];
   }
 
-  if (!originalname.match(new RegExp(`\\.(${allowedFormats.join('|')})$`))) {
+  if (!originalname.match(REGEX.FILE_EXTENSION(allowedFormats))) {
     return [
       false,
       `${originalname} must be a ${allowedFormats.slice(0, -1).join(', ').toUpperCase()} or ${allowedFormats[allowedFormats.length - 1].toUpperCase()}`,

@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * function to validate interest percentage
@@ -26,7 +27,7 @@ const interestPercentageValidation = (interestPercentage) => {
 const validateFacilityValue = ({ interestPercentage, coverPercentage }, saveAndReturn = false) => {
   const facilityValueErrors = [];
   // Regex tests to see if value between 1 and 80
-  const oneToEightyRegex = /^(?:[1-9]|[1-7][0-9]|80)$/;
+  const oneToEightyRegex = REGEX.COVER_PERCENTAGE_ONE_TO_EIGHTY;
 
   const coverPercentageError = {
     errRef: 'coverPercentage',

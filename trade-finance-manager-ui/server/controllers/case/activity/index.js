@@ -1,5 +1,5 @@
 const { getUnixTime } = require('date-fns');
-const { ACTIVITY_TYPES, FLASH_TYPES } = require('@ukef/dtfs2-common');
+const { ACTIVITY_TYPES, FLASH_TYPES, REGEX } = require('@ukef/dtfs2-common');
 const api = require('../../../api');
 const { generateValidationErrors } = require('../../../helpers/validation');
 const { getAmendmentsInProgressSubmittedFromPim } = require('../../helpers/amendments.helper');
@@ -168,7 +168,7 @@ const postComment = async (req, res) => {
   try {
     // Converts Windows-style line endings (\r\n) to Unix-style (\n)
     // This is necessary because MAX_COMMENT_LENGTH counts \n as 1 character
-    const normalizedComment = comment ? comment.replace(/\r\n/g, '\n') : '';
+    const normalizedComment = comment ? comment.replace(REGEX.CRLF_TO_LF, '\n') : '';
 
     if (normalizedComment.length > MAX_COMMENT_LENGTH) {
       const errorsCount = 0;

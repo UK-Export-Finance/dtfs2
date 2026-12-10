@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { contract, contractReadyForReview, contractComments, defaults } = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -229,7 +230,7 @@ context('A maker selects to submit a contract for review from the view-contract 
         .successMessageListItem()
         .invoke('text')
         .then((text) => {
-          expect(text.trim()).to.match(/Supply Contract submitted for review./);
+          expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED_FOR_REVIEW);
         });
 
       // visit the deal and confirm the updates have been made

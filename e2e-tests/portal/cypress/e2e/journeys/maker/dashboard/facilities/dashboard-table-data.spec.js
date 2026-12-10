@@ -1,4 +1,5 @@
 const { format } = require('date-fns');
+const { REGEX } = require('@ukef/dtfs2-common');
 const { MOCK_DEALS, MOCK_FACILITIES } = require('../fixtures');
 const relative = require('../../../../relativeURL');
 const { dashboardFacilities } = require('../../../../pages');
@@ -11,10 +12,7 @@ const { BSS_DEAL, GEF_DEAL, BSS_DEAL_BANK_2_MAKER_2 } = MOCK_DEALS;
 
 const { CASH_FACILITY, BOND_FACILITY } = MOCK_FACILITIES;
 
-const formatCurrencyValue = (value) =>
-  parseFloat(value)
-    .toFixed(2)
-    .replace(/\d(?=(\d{3})+\.)/g, '$&,');
+const formatCurrencyValue = (value) => parseFloat(value).toFixed(2).replace(REGEX.THOUSANDS_SEPARATOR_POSITION, '$&,');
 
 const hasBeenIssuedText = (hasBeenIssued) => {
   if (hasBeenIssued) {

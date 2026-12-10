@@ -1,3 +1,3 @@
-const replaceWhiteSpaceWithDash = (str) => str.replace(/ /g, '-');
+const replaceWhiteSpaceWithDash = (str) => str.replaceAll(' ', '-');
 
 module.exports = replaceWhiteSpaceWithDash;

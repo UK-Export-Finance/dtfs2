@@ -152,3 +152,12 @@ export const COMMA_BEFORE_THREE_DIGITS = /,(\d{3})/g;
  * @returns A case-insensitive regex.
  */
 export const CASE_INSENSITIVE_EXACT_PATTERN = (pattern: string): RegExp => new RegExp(`^${pattern}$`, 'i');
+
+/**
+ * Matches digits before groups of three digits and a decimal point.
+ *
+ * Examples:
+ * - `1234.56` → matches `1` ✓
+ * - `123.45` → no match ✗
+ */
+export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;

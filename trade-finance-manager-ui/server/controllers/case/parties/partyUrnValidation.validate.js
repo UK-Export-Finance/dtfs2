@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const { REGEX } = require('@ukef/dtfs2-common');
 const { validationErrorHandler } = require('../../../helpers/validationErrorHandler.helper');
 const { constructErrRef } = require('./helpers');
 
@@ -54,7 +55,7 @@ const validatePartyURN = (partyUrnParams) => {
   }
 
   // URNvalue is string so checks length and is only numbers
-  const urnSchema = Joi.string().min(3).pattern(/^\d+$/).required();
+  const urnSchema = Joi.string().min(3).pattern(REGEX.DATE_YEAR_DIGITS).required();
   const urnValidation = urnSchema.validate(urnValue);
 
   if (urnValidation.error) {

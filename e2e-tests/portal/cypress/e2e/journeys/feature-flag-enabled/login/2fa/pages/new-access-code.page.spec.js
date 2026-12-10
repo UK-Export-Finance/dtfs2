@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const relative = require('../../../../../relativeURL');
 const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
 
@@ -48,10 +49,7 @@ context('2FA Page - New access code', () => {
     });
 
     it('should render contact us section', () => {
-      newAccessCode
-        .contactUsEmail()
-        .should('have.attr', 'href')
-        .and('match', /^mailto:/);
+      newAccessCode.contactUsEmail().should('have.attr', 'href').and('match', REGEX.MAILTO_PREFIX);
 
       cy.assertText(newAccessCode.contactUsTimeframe(), 'Monday to Friday, 9am to 5pm (excluding public holidays)');
     });

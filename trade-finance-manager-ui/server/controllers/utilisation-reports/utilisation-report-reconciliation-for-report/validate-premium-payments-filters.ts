@@ -1,6 +1,5 @@
-import { isNonEmptyString } from '@ukef/dtfs2-common';
+import { isNonEmptyString, REGEX } from '@ukef/dtfs2-common';
 import { ErrorSummaryViewModel } from '@tfm-ui/types/view-models';
-import { REGEX } from '@tfm-ui/constants';
 
 /**
  * Selector for the premium payments facility ID filter input element
@@ -22,14 +21,14 @@ export const validateFacilityIdQuery = (originalUrl: string, facilityIdQuery?: s
       };
     }
 
-    if (!REGEX.INT.test(facilityIdQuery)) {
+    if (!REGEX.SIGNED_INTEGER.test(facilityIdQuery)) {
       return {
         text: 'Facility ID must be a number',
         href: FACILITY_ID_INPUT_ID,
       };
     }
 
-    if (!REGEX.PARTIAL_FACILITY_ID.test(facilityIdQuery)) {
+    if (!REGEX.UKEF_PARTIAL_FACILITY_ID.test(facilityIdQuery)) {
       return {
         text: 'Facility ID must be between 4 and 10 characters',
         href: FACILITY_ID_INPUT_ID,

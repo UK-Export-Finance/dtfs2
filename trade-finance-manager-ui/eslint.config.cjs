@@ -266,4 +266,17 @@ module.exports = defineConfig([
       },
     },
   },
+
+  {
+    files: ['server/**/*.{js,ts}', 'scripts/**/*.{js,ts}'],
+    ignores: ['**/*.test.{js,ts}', '**/*.spec.{js,ts}', '**/*.api-test.{js,ts}', '**/__tests__/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[regex]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'NewExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'CallExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+      ],
+    },
+  },
 ]);

@@ -1,4 +1,5 @@
 import { MOCK_DEAL_AIN, oneMonth, tomorrow } from '@ukef/dtfs2-common/test-helpers';
+import { REGEX } from '@ukef/dtfs2-common';
 import relative from '../../../relativeURL';
 import facilityPage from '../../../pages/facilityPage';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
@@ -35,11 +36,7 @@ context('Amendments all facilities table - should show amendment value and cover
     cy.visit(relative('/facilities'));
     cy.url().should('eq', relative('/facilities/0'));
 
-    facilitiesPage.facilitiesTable
-      .row(facilityId)
-      .facilityLinkText()
-      .invoke('text')
-      .should('match', /^\d{8,10}$/);
+    facilitiesPage.facilitiesTable.row(facilityId).facilityLinkText().invoke('text').should('match', REGEX.UKEF_FACILITY_ID);
 
     facilitiesPage.facilitiesTable.row(facilityId).value().contains('GBP 12,345');
     facilitiesPage.facilitiesTable.row(facilityId).coverEndDate().contains(oneMonth.dd_MMM_yyyy);
@@ -135,11 +132,7 @@ context('Amendments all facilities table - should show amendment value and cover
     cy.visit(relative('/facilities'));
     cy.url().should('eq', relative('/facilities/0'));
 
-    facilitiesPage.facilitiesTable
-      .row(facilityId)
-      .facilityLinkText()
-      .invoke('text')
-      .should('match', /^\d{8,10}$/);
+    facilitiesPage.facilitiesTable.row(facilityId).facilityLinkText().invoke('text').should('match', REGEX.UKEF_FACILITY_ID);
     facilitiesPage.facilitiesTable.row(facilityId).value().contains('GBP 123');
     facilitiesPage.facilitiesTable.row(facilityId).coverEndDate().contains(tomorrow.dd_MMM_yyyy);
   });

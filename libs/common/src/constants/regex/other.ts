@@ -201,3 +201,69 @@ export const FILENAME_EXTENSION_SUFFIX = /\.[^/.]+$/;
  * - `filename` → no match ✗
  */
 export const UPLOAD_FILE_EXTENSION = /\.[^.]*$/g;
+
+/**
+ * Matches an allowed filename extension at the end of a string, case-sensitively.
+ *
+ * Examples when `pdf` is allowed:
+ * - `file.pdf` → match ✓
+ * - `file.PDF` → no match ✗
+ *
+ * @param formats - Allowed file extension patterns.
+ * @returns A regex matching the allowed extension.
+ */
+export const FILE_EXTENSION = (formats: string[]): RegExp => new RegExp(`\\.(${formats.join('|')})$`);
+
+/**
+ * Matches payment IDs in a payment group radio ID, captured in `commaSeparatedIds`.
+ *
+ * Examples:
+ * - `paymentIds-1,2` → match `1,2` ✓
+ * - `paymentIds-abc` → no match ✗
+ */
+export const PAYMENT_GROUP_RADIO_ID = /paymentIds-(?<commaSeparatedIds>(\d+,?)+)/;
+
+/**
+ * Matches an amendment heading data attribute followed by one or more digits.
+ *
+ * Examples:
+ * - `amendment--heading-12` → match ✓
+ * - `amendment--heading-x` → no match ✗
+ */
+export const AMENDMENT_HEADING_DATA_CY = /^amendment--heading-\d+$/;
+
+/**
+ * Matches a supply contract submission message followed by any non-line-terminator character.
+ *
+ * Examples:
+ * - `Supply Contract submitted to UKEF.` → match ✓
+ * - `Supply Contract submitted to UKEF` → no match ✗
+ */
+export const SUPPLY_CONTRACT_SUBMITTED = /Supply Contract submitted to UKEF./;
+
+/**
+ * Matches a supply contract return message followed by any non-line-terminator character.
+ *
+ * Examples:
+ * - `Supply Contract returned to maker.` → match ✓
+ * - `Supply Contract returned to maker` → no match ✗
+ */
+export const SUPPLY_CONTRACT_RETURNED = /Supply Contract returned to maker./;
+
+/**
+ * Matches a supply contract abandonment message followed by any non-line-terminator character.
+ *
+ * Examples:
+ * - `Supply Contract abandoned.` → match ✓
+ * - `Supply Contract abandoned` → no match ✗
+ */
+export const SUPPLY_CONTRACT_ABANDONED = /Supply Contract abandoned./;
+
+/**
+ * Matches a supply contract review message followed by any non-line-terminator character.
+ *
+ * Examples:
+ * - `Supply Contract submitted for review.` → match ✓
+ * - `Supply Contract submitted for review` → no match ✗
+ */
+export const SUPPLY_CONTRACT_SUBMITTED_FOR_REVIEW = /Supply Contract submitted for review./;
