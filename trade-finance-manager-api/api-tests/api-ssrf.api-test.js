@@ -1,3 +1,4 @@
+/* eslint-disable local-rules/require-regex-documentation -- URL patterns are specific to Axios mocks in these tests. */
 import { CURRENCY, InvalidDealIdError } from '@ukef/dtfs2-common';
 
 const { ObjectId } = require('mongodb');

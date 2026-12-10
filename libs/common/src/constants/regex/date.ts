@@ -82,3 +82,15 @@ export const REPORT_PERIOD_IN_FILENAME = (month: string, separator: string, year
  * Examples: `3-2024` matches `3-`; `12-2024` does not.
  */
 export const REPORT_PERIOD_SINGLE_DIGIT_MONTH = /^(\d{1}-)/;
+
+/**
+ * Date with an abbreviated English month.
+ *
+ * Matches the `dd MMM yyyy` format; it does not validate the calendar date.
+ *
+ * Examples:
+ * - `01 Jan 2024` → match ✓
+ * - `1 Jan 2024` → no match ✗
+ * - `01 January 2024` → no match ✗
+ */
+export const DAY_MONTH_NAME_YEAR = /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/;
