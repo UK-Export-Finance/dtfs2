@@ -22,7 +22,7 @@ exports.calculateUkefExposure = (value, coveredPercentage) => {
   if (canCalculate) {
     let ukefExposure;
 
-    facilityValue = facilityValue.replace(/,/g, '');
+    facilityValue = facilityValue.replaceAll(',', '');
     const calculation = facilityValue * (coveredPercentage / 100);
     const totalDecimals = decimalsCount(calculation);
 

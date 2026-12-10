@@ -257,21 +257,21 @@ module.exports = defineConfig([
     },
   },
 
-  // Restrict usage of regular expressions outside of src/constants/regex.ts
+  // Restrict usage of regular expressions outside of src/constants/regex/
   // Inline regexes must be centralized for maintainability
   {
     files: ['**/src/**/*.ts'],
-    ignores: ['src/constants/regex.ts', 'src/module-aliases.test.ts', 'dist/**', '**/dist/**'],
+    ignores: ['src/constants/regex/**', 'src/module-aliases.test.ts', 'dist/**', '**/dist/**'],
     rules: {
       'no-restricted-syntax': [
         'error',
         {
           selector: 'Literal[regex]',
-          message: 'Regular expressions must be defined in src/constants/regex.ts.',
+          message: 'Regular expressions must be defined in src/constants/regex/.',
         },
         {
           selector: 'NewExpression[callee.name="RegExp"]',
-          message: 'Regular expressions must be defined in src/constants/regex.ts.',
+          message: 'Regular expressions must be defined in src/constants/regex/.',
         },
       ],
     },

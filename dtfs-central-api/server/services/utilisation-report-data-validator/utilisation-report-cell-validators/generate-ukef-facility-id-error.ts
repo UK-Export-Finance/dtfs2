@@ -1,5 +1,4 @@
-import { UtilisationReportCsvCellData, UtilisationReportDataValidationError } from '@ukef/dtfs2-common';
-import { REGEX } from '../../../constants';
+import { REGEX, UtilisationReportCsvCellData, UtilisationReportDataValidationError } from '@ukef/dtfs2-common';
 
 /**
  * Generate and return an error for the facility id cell if value is invalid
@@ -21,7 +20,7 @@ export const generateUkefFacilityIdError = (
     };
   }
 
-  if (!REGEX.UKEF_FACILITY_ID_REGEX.test(facilityIdCellData.value)) {
+  if (!REGEX.UKEF_FACILITY_ID.test(facilityIdCellData.value)) {
     return {
       errorMessage: 'UKEF facility ID must be an 8 to 10 digit number',
       column: facilityIdCellData?.column,

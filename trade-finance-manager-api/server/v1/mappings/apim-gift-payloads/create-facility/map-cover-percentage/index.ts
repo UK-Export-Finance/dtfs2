@@ -23,7 +23,7 @@ export const toNumber = (value: string | number | null | undefined): number | nu
     return null;
   }
 
-  const parsedValue = Number(String(value).replace(/,/g, '').replace('%', ''));
+  const parsedValue = Number(String(value).replaceAll(',', '').replace('%', ''));
 
   if (!Number.isNaN(parsedValue)) {
     return parsedValue;
