@@ -1,5 +1,5 @@
 import { KeyingSheetRowStatus, REGEX } from '@ukef/dtfs2-common';
-import { KeyingSheetCheckboxId } from '../../../types/keying-sheet-checkbox-id';
+import { KeyingSheetCheckboxId } from '@tfm-ui/types/keying-sheet-checkbox-id';
 
 const getKeyingSheetCheckboxIdsFromObjectKeys = (object: object): KeyingSheetCheckboxId[] =>
   Object.keys(object).filter((key) => REGEX.KEYING_SHEET_ROW_CHECKBOX_ID.test(key)) as KeyingSheetCheckboxId[];

@@ -4,9 +4,6 @@ import * as other from './other';
 import * as stringManipulation from './string-manipulation';
 import * as stringValidation from './string-validation';
 
-export { NEW_LINE_AND_PUNCTUATION } from './string-manipulation';
-export { CURRENCY_NUMBER } from './string-validation';
-
 /**
  * Centralised regex pattern constants.
  * All regex patterns are collected here for maintainability and reusability.

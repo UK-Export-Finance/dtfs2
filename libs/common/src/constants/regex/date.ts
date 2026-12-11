@@ -94,3 +94,13 @@ export const REPORT_PERIOD_SINGLE_DIGIT_MONTH = /^(\d{1}-)/;
  * - `01 January 2024` → no match ✗
  */
 export const DAY_MONTH_NAME_YEAR = /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/;
+
+/**
+ * Matches a dashboard date with one or two digits, three word characters and four digits.
+ * The pattern is not anchored, so it can match within a longer string.
+ *
+ * Examples:
+ * - `2 Jan 2024` → match ✓
+ * - `2 January 2024` → no match ✗
+ */
+export const DASHBOARD_SHORT_DATE = /\d?\d \w\w\w \d\d\d\d/;

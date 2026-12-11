@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { contract, contractDelete, defaults } = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -89,7 +90,7 @@ context('A maker selects to abandon a contract from the view-contract page', () 
       .successMessageListItem()
       .invoke('text')
       .then((text) => {
-        expect(text.trim()).to.match(/Supply Contract abandoned./);
+        expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_ABANDONED);
       });
 
     // visit the deal and confirm the updates have been made

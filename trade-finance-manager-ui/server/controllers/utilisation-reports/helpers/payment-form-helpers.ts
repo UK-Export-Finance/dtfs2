@@ -1,4 +1,4 @@
-import { Currency } from '@ukef/dtfs2-common';
+import { Currency, REGEX } from '@ukef/dtfs2-common';
 import { PremiumPaymentsTableCheckboxId } from '@tfm-ui/types/premium-payments-table-checkbox-id';
 import { AddPaymentFormValues } from '@tfm-ui/types/add-payment-form-values';
 import { EditPaymentFormValues } from '@tfm-ui/types/edit-payment-form-values';
@@ -82,7 +82,7 @@ export type AddToAnExistingPaymentFormRequestBody = {
 };
 
 const getPaymentIdsFromPaymentGroupRadioId = (radioId: AddToAnExistingPaymentRadioId): number[] => {
-  const { commaSeparatedIds } = /paymentIds-(?<commaSeparatedIds>(\d+,?)+)/.exec(radioId)!.groups!;
+  const { commaSeparatedIds } = REGEX.PAYMENT_GROUP_RADIO_ID.exec(radioId)!.groups!;
 
   return commaSeparatedIds.split(',').map((id) => parseInt(id, 10));
 };

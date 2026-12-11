@@ -167,13 +167,6 @@ export const NON_PRINTABLE_ASCII = /[^ -~]+/g;
 export const COMMA_BEFORE_THREE_DIGITS = /,(\d{3})/g;
 
 /**
- * Matches digits before groups of three digits and a decimal point.
- *
- * Examples: `1234.56` becomes `1,234.56` when replaced with `$&,`.
- */
-export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;
-
-/**
  * Case-insensitive exact pattern.
  *
  * Compiles the supplied regex source with start and end anchors and the `i` flag.
@@ -187,3 +180,12 @@ export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;
  * @returns A case-insensitive regex.
  */
 export const CASE_INSENSITIVE_EXACT_PATTERN = (pattern: string): RegExp => new RegExp(`^${pattern}$`, 'i');
+
+/**
+ * Matches digits before groups of three digits and a decimal point.
+ *
+ * Examples:
+ * - `1234.56` → matches `1` ✓
+ * - `123.45` → no match ✗
+ */
+export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;

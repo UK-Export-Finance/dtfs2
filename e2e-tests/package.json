@@ -43,6 +43,7 @@
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
     "@ukef/dtfs2-common": "1.0.0",
+    "@ukef/eslint-local-rules": "1.0.0",
     "bson": "^6.10.4",
     "chance": "^1.1.13",
     "cypress": "^16.4.0",

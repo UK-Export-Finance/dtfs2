@@ -10,6 +10,7 @@ const checkFile = require('eslint-plugin-check-file');
 const prettierConfig = require('eslint-config-prettier');
 const prettierPlugin = require('eslint-plugin-prettier');
 const cypressPlugin = require('eslint-plugin-cypress');
+const localRules = require('@ukef/eslint-local-rules');
 
 const { rules: prettierConfigRules } = prettierConfig;
 
@@ -93,6 +94,7 @@ module.exports = defineConfig([
       'import-x': importX,
       'no-relative-import-paths': noRelativeImportPaths,
       'check-file': checkFile,
+      'local-rules': localRules,
     },
 
     rules: {
@@ -227,6 +229,7 @@ module.exports = defineConfig([
       'import-x/consistent-type-specifier-style': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
+      'local-rules/require-regex-documentation': 'error',
     },
   },
 
@@ -275,6 +278,12 @@ module.exports = defineConfig([
       'cypress/no-async-tests': 'error',
       'cypress/no-pause': 'error',
       'cypress/unsafe-to-chain-command': 'warn',
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[regex]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'NewExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'CallExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+      ],
     },
   },
 ]);

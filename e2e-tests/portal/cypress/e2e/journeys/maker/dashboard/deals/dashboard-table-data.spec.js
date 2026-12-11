@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const relative = require('../../../../relativeURL');
 const { dashboardDeals } = require('../../../../pages');
 // MOCK_USERS
@@ -9,7 +10,7 @@ const { BANK1_MAKER1, BANK1_MAKER2, BANK2_MAKER2, ADMIN } = MOCK_USERS;
 
 const { BSS_DEAL, GEF_DEAL, GEF_DEAL_MAKER_2, GEF_DEAL_BANK_2_MAKER_2 } = MOCK_DEALS;
 
-const regexDateTime = /\d?\d \w\w\w \d\d\d\d/;
+const regexDateTime = REGEX.DASHBOARD_SHORT_DATE;
 
 context('View dashboard deals as a maker', () => {
   let ALL_BANK1_DEALS;
