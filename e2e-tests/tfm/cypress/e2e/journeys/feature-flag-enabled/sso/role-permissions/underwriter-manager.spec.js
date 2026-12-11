@@ -44,7 +44,7 @@ describe('SSO underwriter manager permissions', () => {
   });
 
   beforeEach(() => {
-    cy.login({ user: USERS.UNDERWRITER_MANAGER_1 });
+    cy.login(USERS.UNDERWRITER_MANAGER_1);
   });
 
   it('should allow an underwriter manager to assign an underwriter, edit risk and add a decision', () => {

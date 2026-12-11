@@ -63,7 +63,7 @@ describe('SSO PDC permissions', () => {
 
   describe('PDC permissions', () => {
     it('should deny a non-PDC user access to utilisation reports', () => {
-      cy.login({ user: USERS.PIM_USER_1 });
+      cy.login(USERS.PIM_USER_1);
 
       cy.url().should('eq', relative('/deals/0'));
 
@@ -75,7 +75,7 @@ describe('SSO PDC permissions', () => {
     });
 
     it('should allow PDC_READ to view reports but deny a direct reconciliation request', () => {
-      cy.login({ user: USERS.PDC_READ });
+      cy.login(USERS.PDC_READ);
 
       cy.url().should('eq', relative('/utilisation-reports'));
 
@@ -100,7 +100,7 @@ describe('SSO PDC permissions', () => {
     });
 
     it('should allow PDC_RECONCILE through the reconciliation route guard', () => {
-      cy.login({ user: USERS.PDC_RECONCILE });
+      cy.login(USERS.PDC_RECONCILE);
 
       cy.url().should('eq', relative('/utilisation-reports'));
 
@@ -132,7 +132,7 @@ describe('SSO PDC permissions', () => {
     });
 
     it('should combine permissions for a multi-role user and use the non-PDC landing page', () => {
-      cy.login({ user: USERS.PIM_PDC_RECONCILE });
+      cy.login(USERS.PIM_PDC_RECONCILE);
 
       cy.url().should('eq', relative('/deals/0'));
 
@@ -167,7 +167,7 @@ describe('SSO PDC permissions', () => {
 
     [USERS.PDC_READ, USERS.PDC_RECONCILE].forEach((user) => {
       it(`should not allow ${user.username} to cancel or amend an eligible deal`, () => {
-        cy.login({ user });
+        cy.login(user);
 
         cy.visit(relative(`/case/${ainDealId}/deal`));
 
@@ -181,7 +181,7 @@ describe('SSO PDC permissions', () => {
       });
 
       it(`should not allow ${user.username} to edit parties`, () => {
-        cy.login({ user });
+        cy.login(user);
 
         cy.visit(relative(`/case/${ainDealId}/parties`));
 
@@ -194,7 +194,7 @@ describe('SSO PDC permissions', () => {
       });
 
       it(`should not allow ${user.username} to edit underwriting or risk on a deal awaiting a decision`, () => {
-        cy.login({ user });
+        cy.login(user);
 
         cy.visit(relative(`/case/${miaDealId}/underwriting`));
 
@@ -210,7 +210,7 @@ describe('SSO PDC permissions', () => {
     });
 
     it('should allow a PIM and PDC reconcile user to cancel and amend an eligible deal', () => {
-      cy.login({ user: USERS.PIM_PDC_RECONCILE });
+      cy.login(USERS.PIM_PDC_RECONCILE);
 
       cy.visit(relative(`/case/${ainDealId}/deal`));
 

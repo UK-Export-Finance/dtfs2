@@ -44,7 +44,7 @@ describe('SSO risk manager permissions', () => {
   });
 
   beforeEach(() => {
-    cy.login({ user: USERS.RISK_MANAGER_1 });
+    cy.login(USERS.RISK_MANAGER_1);
   });
 
   it('should allow a risk manager to edit risk but not assign an underwriter or add a decision', () => {

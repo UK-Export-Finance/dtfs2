@@ -31,7 +31,7 @@ describe('SSO amendment decision permissions', () => {
       cy.submitDeal(dealId, dealType, USERS.PIM_USER_1);
     });
 
-    cy.login({ user: USERS.PIM_USER_1 });
+    cy.login(USERS.PIM_USER_1);
 
     cy.then(() => {
       cy.visit(relative(`/case/${dealId}/facility/${dealFacilities[0]._id}`));
@@ -70,7 +70,7 @@ describe('SSO amendment decision permissions', () => {
 
   roles.forEach(({ user, canAssign, canDecide }) => {
     it(`should show the correct amendment review actions for ${user.username} before the UKEF decision`, () => {
-      cy.login({ user });
+      cy.login(user);
 
       cy.visit(relative(`/case/${dealId}/underwriting`));
 
@@ -83,7 +83,7 @@ describe('SSO amendment decision permissions', () => {
   });
 
   it('should submit an underwriter manager decision', () => {
-    cy.login({ user: USERS.UNDERWRITER_MANAGER_1 });
+    cy.login(USERS.UNDERWRITER_MANAGER_1);
 
     cy.visit(relative(`/case/${dealId}/underwriting`));
 
@@ -105,7 +105,7 @@ describe('SSO amendment decision permissions', () => {
 
   roles.forEach(({ user, canAddBankDecision }) => {
     it(`should show the correct bank decision action for ${user.username} after the UKEF decision`, () => {
-      cy.login({ user });
+      cy.login(user);
 
       cy.visit(relative(`/case/${dealId}/underwriting`));
 

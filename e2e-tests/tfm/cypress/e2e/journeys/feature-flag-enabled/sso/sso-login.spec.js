@@ -6,7 +6,7 @@ describe('SSO login with the feature flag enabled', () => {
     cy.intercept('POST', '**/auth/sso-redirect').as('ssoRedirect');
     cy.intercept('POST', '**/auth/sso-redirect/form').as('ssoRedirectForm');
 
-    cy.login({ user: USERS.PIM_USER_1 });
+    cy.login(USERS.PIM_USER_1);
 
     cy.wait('@ssoRedirect').its('response.statusCode').should('equal', 200);
     cy.wait('@ssoRedirectForm').its('response.statusCode').should('equal', 302);

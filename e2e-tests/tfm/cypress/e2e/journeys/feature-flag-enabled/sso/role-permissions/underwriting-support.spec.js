@@ -44,13 +44,13 @@ describe('SSO underwriting support permissions', () => {
   });
 
   beforeEach(() => {
-    cy.login({ user: USERS.UNDERWRITING_SUPPORT_1 });
+    cy.login(USERS.UNDERWRITING_SUPPORT_1);
   });
 
   it('should allow underwriting support to access its task after the preceding tasks are complete', () => {
     cy.signOut();
 
-    cy.login({ user: USERS.BUSINESS_SUPPORT_USER_1 });
+    cy.login(USERS.BUSINESS_SUPPORT_USER_1);
 
     cy.visit(relative(`/case/${dealId}/tasks`));
 
@@ -69,7 +69,7 @@ describe('SSO underwriting support permissions', () => {
 
     cy.signOut();
 
-    cy.login({ user: USERS.UNDERWRITING_SUPPORT_1 });
+    cy.login(USERS.UNDERWRITING_SUPPORT_1);
 
     cy.visit(relative(`/case/${dealId}/tasks`));
 

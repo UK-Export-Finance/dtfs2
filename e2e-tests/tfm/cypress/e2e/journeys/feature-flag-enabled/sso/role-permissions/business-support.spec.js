@@ -44,7 +44,7 @@ describe('SSO business support permissions', () => {
   });
 
   beforeEach(() => {
-    cy.login({ user: USERS.BUSINESS_SUPPORT_USER_1 });
+    cy.login(USERS.BUSINESS_SUPPORT_USER_1);
   });
 
   it('should allow business support users to edit party details', () => {

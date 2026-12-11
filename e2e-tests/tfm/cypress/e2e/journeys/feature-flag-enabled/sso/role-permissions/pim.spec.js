@@ -44,7 +44,7 @@ describe('SSO PIM permissions', () => {
   });
 
   beforeEach(() => {
-    cy.login({ user: USERS.PIM_USER_1 });
+    cy.login(USERS.PIM_USER_1);
   });
 
   it('should allow a PIM user to access cancellation and amendment actions', () => {

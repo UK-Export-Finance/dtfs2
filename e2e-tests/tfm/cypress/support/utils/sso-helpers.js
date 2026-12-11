@@ -10,7 +10,7 @@ const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
  * @param {{ username: string }} user - Seeded user.
  * @returns {string} Mock SSO email address.
  */
-export const getSsoEmail = (user) => `${user.username.toLowerCase()}@ukexportfinance.gov.uk`;
+export const getSsoEmail = (username) => `${username.toLowerCase()}@ukexportfinance.gov.uk`;
 
 /**
  * Checks that an unauthenticated request to a protected path redirects to mock SSO.

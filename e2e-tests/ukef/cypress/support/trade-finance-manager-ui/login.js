@@ -1,10 +1,29 @@
+const { getSsoEmail } = require('../utils/sso-helpers');
 const { tfmPages } = require('../../../../tfm/cypress/e2e/pages');
 
+const TFM_SSO_FF = Cypress.expose('FF_TFM_SSO_ENABLED');
+const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
+
 module.exports = (opts) => {
-  const { username, password } = opts;
+  if (TFM_SSO_FF === 'true') {
+    const { username } = opts;
 
-  cy.keyboardInput(tfmPages.landingPage.email(), username);
-  cy.keyboardInput(tfmPages.landingPage.password(), password);
+    const email = getSsoEmail(username);
 
-  cy.clickSubmitButton();
+    // Establish TFM as Cypress's primary origin before its redirect to the mock.
+    cy.visit('/cookies');
+
+    cy.visit('/');
+
+    cy.origin(TFM_SSO_MOCK_URL, { args: { email } }, ({ email: accountEmail }) => {
+      cy.contains('a', new RegExp(`^\\s*${Cypress._.escapeRegExp(accountEmail)} \\(`)).click();
+    });
+  } else {
+    const { username, password } = opts;
+
+    cy.keyboardInput(tfmPages.landingPage.email(), username);
+    cy.keyboardInput(tfmPages.landingPage.password(), password);
+
+    cy.clickSubmitButton();
+  }
 };

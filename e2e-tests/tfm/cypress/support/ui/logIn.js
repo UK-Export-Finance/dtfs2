@@ -11,9 +11,9 @@ const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
  */
 export const login = (opts) => {
   if (TFM_SSO_FF === 'true') {
-    const { user } = opts;
+    const { username } = opts;
 
-    const email = getSsoEmail(user);
+    const email = getSsoEmail(username);
 
     // Establish TFM as Cypress's primary origin before its redirect to the mock.
     cy.visit('/cookies');
