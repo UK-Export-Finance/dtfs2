@@ -67,7 +67,7 @@ describe('DealCancellationService', () => {
   });
 
   describe('processPendingCancellation', () => {
-    const cancellation: TfmDealCancellation = {
+    const cancellation: TfmDealCancellation & { effectiveFrom: number } = {
       reason: 'a reason',
       bankRequestDate: 0,
       effectiveFrom: 0,

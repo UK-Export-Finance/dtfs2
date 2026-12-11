@@ -36,4 +36,27 @@ describe(page, () => {
   it('should render timeline', () => {
     wrapper.expectElement('[data-cy="activities-timeline"]').toExist();
   });
+
+  it('should render an abandonment activity with the cancellation activity details', () => {
+    // Arrange
+    const abandonmentWrapper = render({
+      ...params,
+      activities: [
+        {
+          type: 'ABANDONMENT',
+          label: { text: 'Deal abandoned' },
+          datetime: { timestamp: new Date(), type: 'datetime' },
+          byline: { text: 'Ronald Stevenson' },
+          bankRequestDate: new Date(2026, 11, 1, 12).valueOf(),
+          reason: '',
+        },
+      ],
+    });
+
+    // Assert
+    abandonmentWrapper.expectText('[data-cy="activities-timeline"]').toContain('Deal abandoned');
+    abandonmentWrapper.expectText('[data-cy="deal-stage"]').toContain('Abandoned');
+    abandonmentWrapper.expectText('[data-cy="bank-request-date"]').toRead('Bank request date: 1 December 2026');
+    abandonmentWrapper.expectText('[data-cy="date-effective-from"]').toRead('Date effective from: -');
+  });
 });

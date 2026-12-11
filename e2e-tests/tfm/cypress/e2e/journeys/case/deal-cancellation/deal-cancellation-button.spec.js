@@ -83,8 +83,8 @@ context('Deal cancellation button', () => {
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
-      it('should not display the deal cancellation button', () => {
-        pages.caseDealPage.cancelDealButton().should('not.exist');
+      it('should display the abandon deal button', () => {
+        cy.assertText(pages.caseDealPage.cancelDealButton(), 'Abandon deal');
       });
     });
 
@@ -221,8 +221,8 @@ context('Deal cancellation button', () => {
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
-      it('should not display the deal cancellation button', () => {
-        pages.caseDealPage.cancelDealButton().should('not.exist');
+      it('should display the abandon deal button', () => {
+        cy.assertText(pages.caseDealPage.cancelDealButton(), 'Abandon deal');
       });
     });
 

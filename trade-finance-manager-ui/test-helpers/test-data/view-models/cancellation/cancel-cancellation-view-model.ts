@@ -3,6 +3,8 @@ import { CancelCancellationViewModel } from '../../../../server/types/view-model
 import { aTfmSessionUser } from '../../tfm-session-user';
 
 export const aCancelCancellationViewModel = (): CancelCancellationViewModel => ({
+  dealAction: 'Cancel deal',
+  pageTitle: 'Cancellation - Reason for cancelling',
   user: aTfmSessionUser(),
   activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
   ukefDealId: 'testUkefId',

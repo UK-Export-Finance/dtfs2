@@ -100,6 +100,41 @@ describe('mapActivities', () => {
     expect(result).toEqual(expected);
   });
 
+  it('maps an abandonment activity with the abandoned label and no effectiveFrom', () => {
+    // Arrange
+    const abandonment: TfmActivity = {
+      type: ACTIVITY_TYPES.ABANDONMENT,
+      timestamp: getUnixTime(now),
+      author: cancellation.author,
+      bankRequestDate: now.valueOf(),
+      reason: 'This deal needed to be abandoned',
+    };
+
+    // Act
+    const result = mapActivities([abandonment]);
+
+    // Assert
+    const expected = [
+      {
+        type: ACTIVITY_TYPES.ABANDONMENT,
+        label: {
+          text: 'Deal abandoned',
+        },
+        datetime: {
+          timestamp: nowZeroMilliseconds,
+          type: 'datetime',
+        },
+        byline: {
+          text: `${cancellation.author.firstName} ${cancellation.author.lastName}`,
+        },
+        bankRequestDate: abandonment.bankRequestDate,
+        effectiveFrom: undefined,
+        reason: abandonment.reason,
+      },
+    ];
+    expect(result).toEqual(expected);
+  });
+
   it('returns empty array if activities is undefined', () => {
     // Act
     const result = mapActivities();

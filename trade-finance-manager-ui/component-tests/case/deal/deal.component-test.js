@@ -198,6 +198,7 @@ describe(`${page} cancel deal button`, () => {
     beforeEach(() => {
       params.showDealCancelButton = true;
       params.hasDraftCancellation = false;
+      params.dealCancelButtonText = 'Cancel deal';
       params.dealId = dealId;
       wrapper = render(params);
     });
@@ -218,6 +219,7 @@ describe(`${page} cancel deal button`, () => {
     beforeEach(() => {
       params.showDealCancelButton = true;
       params.hasDraftCancellation = true;
+      params.dealCancelButtonText = 'Continue with deal cancellation';
       params.dealId = dealId;
       wrapper = render(params);
     });

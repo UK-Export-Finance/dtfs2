@@ -2,6 +2,7 @@ import './click-events';
 import './trade-finance-manager-api';
 import './ui';
 import { submitDealCancellation } from './trade-finance-manager-ui/submit-deal-cancellation';
+import { submitDealAbandonment } from './trade-finance-manager-ui/submit-deal-abandonment';
 import { saveSession } from './utils/saveSession';
 import { keyboardInput } from './utils/keyboardInput';
 import { completeDateFormFields } from './trade-finance-manager-ui/completeDateFormFields';
@@ -58,6 +59,7 @@ Cypress.Commands.add('deleteTfmDeals', require('./central-api/deleteTfmDeals'));
 Cypress.Commands.add('updateTFMDeal', require('./central-api/updateTFMDeal'));
 
 Cypress.Commands.add('submitDealCancellation', submitDealCancellation);
+Cypress.Commands.add('submitDealAbandonment', submitDealAbandonment);
 Cypress.Commands.add('listAllDeals', require('./portal-api/listAllDeals'));
 
 Cypress.Commands.add('loadData', loadData);

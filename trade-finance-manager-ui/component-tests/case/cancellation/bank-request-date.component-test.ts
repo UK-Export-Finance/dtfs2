@@ -117,4 +117,20 @@ describe(page, () => {
     wrapper.expectElement('[data-cy="bank-request-date-inline-error"]').toExist();
     wrapper.expectText('[data-cy="bank-request-date-inline-error"]').toContain(inlineErrorText);
   });
+
+  it('should render the abandonment wording for an MIA deal', () => {
+    // Arrange
+    const bankRequestDateViewModel: BankRequestDateViewModel = {
+      ...aBankRequestDateViewModel(),
+      dealAction: 'Abandon deal',
+      pageTitle: 'Abandonment - Bank request date',
+    };
+
+    // Act
+    const wrapper = render(bankRequestDateViewModel);
+
+    // Assert
+    wrapper.expectPageTitle().toRead('Abandonment - Bank request date');
+    wrapper.expectText('.govuk-caption-l').toRead(`Abandon deal ${bankRequestDateViewModel.ukefDealId}`);
+  });
 });

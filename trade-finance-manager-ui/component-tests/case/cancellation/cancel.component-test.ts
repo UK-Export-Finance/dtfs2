@@ -39,4 +39,20 @@ describe(page, () => {
     wrapper.expectElement('[data-cy="back-link"]').toExist();
     wrapper.expectLink('[data-cy="back-link"]').toLinkTo(previousPage, 'Back');
   });
+
+  it('should render the abandonment wording for an MIA deal', () => {
+    // Arrange
+    const cancelCancellationViewModel: CancelCancellationViewModel = {
+      ...aCancelCancellationViewModel(),
+      dealAction: 'Abandon deal',
+      pageTitle: 'Abandonment - Reason for abandoning',
+    };
+
+    // Act
+    const wrapper = render(cancelCancellationViewModel);
+
+    // Assert
+    wrapper.expectPageTitle().toRead('Abandonment - Reason for abandoning');
+    wrapper.expectText('.govuk-caption-l').toRead(`Abandon deal ${cancelCancellationViewModel.ukefDealId}`);
+  });
 });
