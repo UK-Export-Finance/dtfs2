@@ -23,7 +23,7 @@ context('Issue Loan Form - Submit issued loan with inserted element on page', ()
 
       const { mockFacilities } = dealWithNotStartedFacilityStatuses;
 
-      const loans = mockFacilities.filter((f) => f.type === FACILITY.FACILITY_TYPE.LOAN);
+      const loans = mockFacilities.filter((facility) => facility.type === FACILITY.FACILITY_TYPE.LOAN);
 
       cy.createFacilities(dealId, loans, BANK1_MAKER1).then((createdFacilities) => {
         dealFacilities.loans = createdFacilities;

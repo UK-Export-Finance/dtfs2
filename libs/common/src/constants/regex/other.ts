@@ -159,6 +159,33 @@ export const createPremiumPaymentsTableCheckboxIdRegex = (commaSeparatedIdsGroup
 export const CURRENCY = (group: string): RegExp => new RegExp(group);
 
 /**
+ * Matches an Excel cell address and captures its column and row.
+ *
+ * Examples: `AB12` matches with groups `AB` and `12`; `12AB` does not.
+ */
+export const CELL_ADDRESS = /^([A-Z]+)(\d+)$/;
+
+/**
+ * Matches an allowed file extension at the end of a filename.
+ *
+ * Examples: `.pdf` matches when `pdf` is allowed; `.PDF` does not.
+ *
+ * @param formats - Allowed file extensions.
+ * @returns Case-sensitive extension pattern.
+ */
+export const FILE_EXTENSION = (formats: string[]): RegExp => new RegExp(`\\.(${formats.join('|')})$`);
+
+/**
+ * Matches a nonempty filename followed by an allowed extension.
+ *
+ * Examples: `file.pdf` matches when `pdf` is allowed; `.pdf` does not.
+ *
+ * @param formats - Allowed file extensions.
+ * @returns Case-sensitive filename pattern.
+ */
+export const FILE_NAME = (formats: string[]): RegExp => new RegExp(`.+\\.(${formats.join('|')})$`);
+
+/**
  * Fileshare final path component.
  *
  * Matches the final slash and path component, including an optional trailing slash.
@@ -201,18 +228,6 @@ export const FILENAME_EXTENSION_SUFFIX = /\.[^/.]+$/;
  * - `filename` → no match ✗
  */
 export const UPLOAD_FILE_EXTENSION = /\.[^.]*$/g;
-
-/**
- * Matches an allowed filename extension at the end of a string, case-sensitively.
- *
- * Examples when `pdf` is allowed:
- * - `file.pdf` → match ✓
- * - `file.PDF` → no match ✗
- *
- * @param formats - Allowed file extension patterns.
- * @returns A regex matching the allowed extension.
- */
-export const FILE_EXTENSION = (formats: string[]): RegExp => new RegExp(`\\.(${formats.join('|')})$`);
 
 /**
  * Matches payment IDs in a payment group radio ID, captured in `commaSeparatedIds`.

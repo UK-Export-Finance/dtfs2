@@ -63,7 +63,7 @@ context('Correction sent page', () => {
         const { id } = user.bank;
 
         cy.task(NODE_TASKS.GET_ALL_BANKS).then((banks) => {
-          const bank = banks.find((b) => b.id === id);
+          const bank = banks.find((bank) => bank.id === id);
 
           bank.paymentOfficerTeam.emails.forEach((email) => {
             correctionSent.emailList().should('contain', email);

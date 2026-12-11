@@ -29,8 +29,8 @@ context(
           const { mockFacilities } = dealAllAcknowledged;
 
           cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-            const bonds = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
-            const loans = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
+            const bonds = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
+            const loans = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
 
             dealFacilities.bonds = bonds;
             dealFacilities.loans = loans;
@@ -89,8 +89,8 @@ context(
           mockFacilities[2].status = CONSTANTS.DEALS.DEAL_STATUS.READY_FOR_APPROVAL;
 
           cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-            const bonds = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
-            const loans = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
+            const bonds = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
+            const loans = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
 
             dealFacilities.bonds = bonds;
             dealFacilities.loans = loans;

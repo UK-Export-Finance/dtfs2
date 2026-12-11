@@ -65,6 +65,25 @@ export const DATE_MONTH = /^([1-9]|1[012]|0[1-9])$/;
 export const DATE_DAY = /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/;
 
 /**
+ * Matches a report period in a filename, ignoring case.
+ *
+ * Examples: `(January|Jan|01)[-_]2024` matches `jan-2024`.
+ *
+ * @param month - Pattern for the report month.
+ * @param separator - Pattern separating month and year.
+ * @param year - Report year.
+ * @returns Case-insensitive report-period pattern.
+ */
+export const REPORT_PERIOD_IN_FILENAME = (month: string, separator: string, year: string): RegExp => new RegExp([month, year].join(separator), 'i');
+
+/**
+ * Matches a leading single digit and hyphen in a report period.
+ *
+ * Examples: `3-2024` matches `3-`; `12-2024` does not.
+ */
+export const REPORT_PERIOD_SINGLE_DIGIT_MONTH = /^(\d{1}-)/;
+
+/**
  * Date with an abbreviated English month.
  *
  * Matches the `dd MMM yyyy` format; it does not validate the calendar date.

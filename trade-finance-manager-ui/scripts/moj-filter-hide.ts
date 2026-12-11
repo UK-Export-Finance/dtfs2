@@ -1,19 +1,19 @@
 // Required as the MOJ component expects elements with jQuery functions (e.g., `addClass` and `removeClass`).
 // document.querySelector returns a standard DOM Element without these methods, so we use jQuery to provide them.
 // See: https://api.jquery.com/removeClass/ and https://developer.mozilla.org/en-US/docs/Web/API/Element
-import $ from 'jquery';
+import jQuery from 'jquery';
 
 type FilterToggleButtonOptions = {
   bigModeMediaQuery: string;
   startHidden: boolean;
   toggleButton: {
-    container: ReturnType<typeof $>;
+    container: ReturnType<typeof jQuery>;
     showText: string;
     hideText: string;
     classes: string;
   };
   filter: {
-    container: ReturnType<typeof $>;
+    container: ReturnType<typeof jQuery>;
   };
 };
 
@@ -77,13 +77,13 @@ const initialiseFilterToggleButton = (): void => {
     bigModeMediaQuery: '(min-width: 48.063em)',
     startHidden,
     toggleButton: {
-      container: $(toggleButtonContainerSelector),
+      container: jQuery(toggleButtonContainerSelector),
       showText: 'Show filters',
       hideText: 'Hide filters',
       classes: 'govuk-button--secondary',
     },
     filter: {
-      container: $(filterSelector),
+      container: jQuery(filterSelector),
     },
   });
 };

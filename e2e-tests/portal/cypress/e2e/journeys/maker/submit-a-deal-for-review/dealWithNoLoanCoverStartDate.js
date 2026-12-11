@@ -3,7 +3,7 @@ const dealReadyToSubmitForReview = require('./dealReadyToSubmitForReview');
 
 const dealWithNoCoverStartDate = { ...dealReadyToSubmitForReview };
 
-const loan = dealWithNoCoverStartDate.mockFacilities.find((f) => f.type === 'Loan');
+const loan = dealWithNoCoverStartDate.mockFacilities.find((facility) => facility.type === 'Loan');
 
 loan['coverEndDate-day'] = oneMonth.dayLong;
 loan['coverEndDate-month'] = oneMonth.monthLong;

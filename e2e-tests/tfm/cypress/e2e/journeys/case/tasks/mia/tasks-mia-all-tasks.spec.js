@@ -205,7 +205,7 @@ context('Case tasks - MIA deal - all tasks', () => {
     const group4Tasks = new Array(MIA_TASKS_STRUCTURE[4].totalGroupTasks);
 
     // Complete all tasks in 'Set up deal' group
-    cy.wrap(group1Tasks).each((_, index) => {
+    cy.wrap(group1Tasks).each((unusedParam, index) => {
       const taskId = index + 1;
 
       if (taskId === 3) {
@@ -251,7 +251,7 @@ context('Case tasks - MIA deal - all tasks', () => {
     });
 
     // Complete all tasks in 'Adverse history check' group
-    cy.wrap(group2Tasks).each((_, index) => {
+    cy.wrap(group2Tasks).each((unusedParam, index) => {
       cy.login(UNDERWRITER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
       partials.caseSubNavigation.tasksLink().click();
@@ -267,7 +267,7 @@ context('Case tasks - MIA deal - all tasks', () => {
     // Because the 'Complete an adverse history check' task in 'Adverse history check' group has been completed,
     // All tasks in Underwriting Group are should be unlocked and editable
     const underwritingunderwritingGroupId = 3;
-    cy.wrap(group3Tasks).each((_, index) => {
+    cy.wrap(group3Tasks).each((unusedParam, index) => {
       const taskId = index + 1;
 
       assertTaskStatusAndLink(underwritingunderwritingGroupId, taskId, 'To do');
@@ -293,7 +293,7 @@ context('Case tasks - MIA deal - all tasks', () => {
     pages.tasksPage.filterRadioAllTasks().click();
 
     // Complete all tasks in 'Approvals' group
-    cy.wrap(group4Tasks).each((_, index) => {
+    cy.wrap(group4Tasks).each((unusedParam, index) => {
       const taskId = index + 1;
 
       if (taskId === 3) {

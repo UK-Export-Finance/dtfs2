@@ -1,4 +1,4 @@
-import { isEqualMonthAndYear, OneIndexedMonth, ReportPeriod } from '@ukef/dtfs2-common';
+import { isEqualMonthAndYear, OneIndexedMonth, REGEX, ReportPeriod } from '@ukef/dtfs2-common';
 import { MONTH_NAMES, FILE_UPLOAD } from '@ukef/portal-ui/server/constants';
 
 /**
@@ -45,8 +45,7 @@ const getMonthRegexString = (oneIndexedMonth: OneIndexedMonth): string => {
 const getFilenameReportPeriodRegex = (dueReportPeriod: ReportPeriod): RegExp => {
   const endMonthRegexString = getMonthRegexString(dueReportPeriod.end.month);
   const endYear = dueReportPeriod.end.year.toString();
-  const regexString = [endMonthRegexString, endYear].join(FILE_UPLOAD.FILENAME_SEPARATOR_GROUP);
-  return new RegExp(regexString, 'i');
+  return REGEX.REPORT_PERIOD_IN_FILENAME(endMonthRegexString, FILE_UPLOAD.FILENAME_SEPARATOR_GROUP, endYear);
 };
 
 /**
@@ -74,9 +73,8 @@ const isReportPeriodInFilename = (dueReportPeriod: ReportPeriod, filename: strin
 const getExampleFilenameReportPeriod = (dueReportPeriod: ReportPeriod): string => {
   const exampleFilename = `${dueReportPeriod.end.month}-${dueReportPeriod.end.year}`;
 
-  const singleDigitMonthRegex = /^(\d{1}-)/;
   const replacePattern = '0$1';
-  return exampleFilename.replace(singleDigitMonthRegex, replacePattern);
+  return exampleFilename.replace(REGEX.REPORT_PERIOD_SINGLE_DIGIT_MONTH, replacePattern);
 };
 
 /**
@@ -97,12 +95,12 @@ export const validateFilenameFormat = (filename: string, dueReportPeriod: Report
 
   const isMonthlyReportPeriod = isEqualMonthAndYear(dueReportPeriod.start, dueReportPeriod.end);
 
-  if (isMonthlyReportPeriod && !/monthly/i.test(filename)) {
+  if (isMonthlyReportPeriod && !filename.toLowerCase().includes('monthly')) {
     const filenameError = "The selected file must contain the word 'monthly'";
     return { filenameError };
   }
 
-  if (!isMonthlyReportPeriod && !/quarterly/i.test(filename)) {
+  if (!isMonthlyReportPeriod && !filename.toLowerCase().includes('quarterly')) {
     const filenameError = "The selected file must contain the word 'quarterly'";
     return { filenameError };
   }

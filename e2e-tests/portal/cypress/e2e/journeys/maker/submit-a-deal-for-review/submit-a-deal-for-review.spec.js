@@ -81,8 +81,8 @@ context('A maker selects to submit a contract for review from the view-contract 
       const { mockFacilities } = dealReadyToSubmitForReview;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.dealReadyToSubmitForReview.bonds = bonds;
         dealFacilities.dealReadyToSubmitForReview.loans = loans;
@@ -97,8 +97,8 @@ context('A maker selects to submit a contract for review from the view-contract 
 
       const { mockFacilities } = dealWithNoBondCoverStartDate;
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.dealWithNoBondCoverStartDate.bonds = bonds;
         dealFacilities.dealWithNoBondCoverStartDate.loans = loans;
@@ -113,8 +113,8 @@ context('A maker selects to submit a contract for review from the view-contract 
 
       const { mockFacilities } = dealWithNoLoanCoverStartDate;
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.dealWithNoLoanCoverStartDate.bonds = bonds;
         dealFacilities.dealWithNoLoanCoverStartDate.loans = loans;

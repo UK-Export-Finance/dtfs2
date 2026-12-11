@@ -23,8 +23,8 @@ context('Given a deal that has `Accepted` status with Issued, Unissued, Uncondit
       const { mockFacilities } = MIADealWithAcceptedStatusIssuedFacilitiesCoverStartDateInPast;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;
@@ -49,12 +49,12 @@ context('Given a deal that has `Accepted` status with Issued, Unissued, Uncondit
 
     pages.contract.visit(deal);
 
-    const issuedSubmittedBond = dealFacilities.bonds.find((b) => b.facilityStage === 'Issued' && b.status === 'Submitted');
+    const issuedSubmittedBond = dealFacilities.bonds.find((bond) => bond.facilityStage === 'Issued' && bond.status === 'Submitted');
 
     const issuedSubmittedBondId = issuedSubmittedBond._id;
     const issuedSubmittedBondRow = pages.contract.bondTransactionsTable.row(issuedSubmittedBondId);
 
-    const unconditionalSubmittedLoan = dealFacilities.loans.find((l) => l.facilityStage === 'Unconditional' && l.status === 'Submitted');
+    const unconditionalSubmittedLoan = dealFacilities.loans.find((loan) => loan.facilityStage === 'Unconditional' && loan.status === 'Submitted');
 
     const unconditionalSubmittedLoanId = unconditionalSubmittedLoan._id;
     const unconditionalSubmittedLoanRow = pages.contract.loansTransactionsTable.row(unconditionalSubmittedLoanId);

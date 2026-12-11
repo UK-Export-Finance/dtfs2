@@ -20,8 +20,8 @@ context('Clone GEF (MIN) deal', () => {
   before(() => {
     cy.loadData();
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         cy.apiCreateApplication(BANK1_MAKER1, token).then(({ body }) => {
