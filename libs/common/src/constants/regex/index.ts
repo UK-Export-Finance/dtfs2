@@ -4,8 +4,8 @@ import * as other from './other';
 import * as stringManipulation from './string-manipulation';
 import * as stringValidation from './string-validation';
 
-export { NEW_LINE_AND_PUNCTUATION as NEW_LINE_AND_PUNCTUATION_REGEX } from './string-manipulation';
-export { CURRENCY_NUMBER as CURRENCY_NUMBER_REGEX } from './string-validation';
+export { NEW_LINE_AND_PUNCTUATION } from './string-manipulation';
+export { CURRENCY_NUMBER } from './string-validation';
 
 /**
  * Centralised regex pattern constants.

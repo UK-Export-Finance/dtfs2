@@ -1,5 +1,12 @@
+const { createHash } = require('crypto');
+const { readFileSync } = require('fs');
+const path = require('path');
 const pageRenderer = require('../../pageRenderer');
 const deal = require('../../fixtures/deal-fully-completed');
+
+const ukefExposureIntegrity = `sha512-${createHash('sha512')
+  .update(readFileSync(path.join(__dirname, '../../../public/js/ukefexposure.js')))
+  .digest('base64')}`;
 
 const loan = 'loan/loan-financial-details.njk';
 let render = pageRenderer(loan);
@@ -20,9 +27,7 @@ describe(loan, () => {
     });
 
     it('should have the correct integrity value', () => {
-      wrapper
-        .expectElement('script[src="/assets/js/ukefexposure.js"]')
-        .toHaveAttribute('integrity', 'sha512-rHiYy4n8cUsmcSva/oPau250cuqaSCv2cj6cZGKRwCfecIFSyVzBPGwTxHe0EcxDS5ZEFrO2cO9AYLwGmpimqg==');
+      wrapper.expectElement('script[src="/assets/js/ukefexposure.js"]').toHaveAttribute('integrity', ukefExposureIntegrity);
     });
   });
 });
@@ -46,9 +51,7 @@ describe(bond, () => {
     });
 
     it('should have the correct integrity value', () => {
-      wrapper
-        .expectElement('script[src="/assets/js/ukefexposure.js"]')
-        .toHaveAttribute('integrity', 'sha512-rHiYy4n8cUsmcSva/oPau250cuqaSCv2cj6cZGKRwCfecIFSyVzBPGwTxHe0EcxDS5ZEFrO2cO9AYLwGmpimqg==');
+      wrapper.expectElement('script[src="/assets/js/ukefexposure.js"]').toHaveAttribute('integrity', ukefExposureIntegrity);
     });
   });
 });
