@@ -118,7 +118,7 @@ describe('generatePortalAmendmentEligibilityRows', () => {
 
         const result = generatePortalAmendmentEligibilityRows([amendmentWithRef1, amendmentWithRef2, amendmentWithRef3]);
 
-        expect(result.map((a) => a.referenceNumber)).toEqual(['0041739690-003', '0041739690-002', '0041739690-001']);
+        expect(result.map((amendment) => amendment.referenceNumber)).toEqual(['0041739690-003', '0041739690-002', '0041739690-001']);
       });
 
       it('should sort portal amendments putting those with referenceNumber first, then by version when referenceNumber is missing', () => {
@@ -143,7 +143,7 @@ describe('generatePortalAmendmentEligibilityRows', () => {
         const result = generatePortalAmendmentEligibilityRows([amendmentWithRef, completedTFMAmendmentVersion1(), completedTFMAmendmentVersion2()]);
 
         expect(result[0].referenceNumber).toEqual('0041739690-001');
-        expect(result.slice(1).map((a) => a.version)).toEqual([2, 1]);
+        expect(result.slice(1).map((amendment) => amendment.version)).toEqual([2, 1]);
       });
     });
   });

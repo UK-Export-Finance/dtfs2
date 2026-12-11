@@ -45,8 +45,8 @@ context('Review UKEF decision MIA -> confirm coverStartDate and issue unissued f
 
       cy.clearSessionCookies();
       cy.apiLogin(BANK1_MAKER1)
-        .then((t) => {
-          token = t;
+        .then((tokenFromApi) => {
+          token = tokenFromApi;
         })
         .then(() => {
           cy.apiSetApplicationStatus(dealId, token, CONSTANTS.DEAL_STATUS.UKEF_APPROVED_WITH_CONDITIONS);

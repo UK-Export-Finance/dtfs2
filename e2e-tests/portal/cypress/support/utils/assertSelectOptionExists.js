@@ -5,7 +5,7 @@
  * @param {string} optionText - the text of the option to check for
  */
 export const assertSelectOptionExists = (selectElement, optionText) => {
-  const eachOption = selectElement.find('option').filter((_, option) => option.innerText.trim() === optionText);
+  const eachOption = selectElement.find('option').filter((unusedParam, option) => option.innerText.trim() === optionText);
 
   cy.assertText(eachOption, optionText);
 };

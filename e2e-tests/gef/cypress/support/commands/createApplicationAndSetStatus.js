@@ -15,8 +15,8 @@ import { BANK1_MAKER1 } from '../../../../e2e-fixtures/portal-users.fixture';
 let token;
 export const createApplicationAndSetStatus = (mockDeal, mockCashFacility, mockContingentFacility, dealStatus) => {
   cy.apiLogin(BANK1_MAKER1)
-    .then((t) => {
-      token = t;
+    .then((tokenFromApi) => {
+      token = tokenFromApi;
     })
     .then(() => {
       // creates application and inserts facilities and changes status
