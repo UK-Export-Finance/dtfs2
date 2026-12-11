@@ -71,6 +71,22 @@ by specifying the path to the test file:
 npx cypress run --spec "cypress/e2e/**/my-test.spec.js"
 ```
 
+### TFM SSO journeys
+
+Start the local services and data, then run `npm run start-sso-mock` from the
+repository root. From `e2e-tests`, run:
+
+```shell
+npx cypress run --project=tfm --spec "tfm/cypress/e2e/journeys/feature-flag-enabled/sso/**/*.spec.js"
+```
+
+Use an isolated local database: the report fixtures delete existing utilisation
+reports, and the provisioning test temporarily changes the seeded PDC_READ
+account's email and username. Do not run these tests concurrently against the
+same database. If a run is interrupted, restore the original account and remove
+the test-created account before running again.
+The PIM role-permissions test also requires `FF_TFM_DEAL_CANCELLATION_ENABLED=true`.
+
 ## Gotchas
 
 If you haven't run migrations then any tests depending on the SQL database will

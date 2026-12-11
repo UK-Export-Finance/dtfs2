@@ -19,7 +19,7 @@ module.exports.submitDeal = (dealId, dealType, token) =>
       body: { dealId, dealType, checker: BANK1_CHECKER1_WITH_MOCK_ID },
       headers: {
         ...headers,
-        Authorization: token,
+        ...(token ? { Authorization: token } : {}),
       },
     })
     .then((resp) => {
