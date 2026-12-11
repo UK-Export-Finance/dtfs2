@@ -35,7 +35,7 @@
     "cypress-plugin-tab": "2.0.0",
     "date-fns": "4.4.0",
     "dotenv": "^17.4.2",
-    "mongodb": "4.17.2",
+    "mongodb": "7.9.0",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
@@ -58,7 +58,7 @@
     "eslint-plugin-no-relative-import-paths": "1.6.1",
     "eslint-plugin-prettier": "5.5.5",
     "globals": "17.14.0",
-    "mongodb": "^4.17.2",
+    "mongodb": "^7.9.0",
     "ts-loader": "^9.6.2",
     "typescript-eslint": "8.74.0"
   },
