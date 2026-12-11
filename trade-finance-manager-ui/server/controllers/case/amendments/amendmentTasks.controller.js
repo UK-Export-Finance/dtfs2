@@ -16,7 +16,7 @@ const getAmendmentTask = async (req, res) => {
     const { user, userToken } = req.session;
 
     let { data: amendment } = await api.getAmendmentsByDealId(dealId, userToken);
-    [amendment] = amendment.filter((a) => a.amendmentId === amendmentId && a.facilityId === facilityId);
+    [amendment] = amendment.filter((amend) => amend.amendmentId === amendmentId && amend.facilityId === facilityId);
     const task = getTask(Number(groupId), taskId, amendment.tasks);
 
     if (!task) {

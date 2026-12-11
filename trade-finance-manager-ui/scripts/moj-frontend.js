@@ -1,8 +1,8 @@
-import $ from 'jquery';
+import jQuery from 'jquery';
 import MOJFrontend, { initAll } from '@ministryofjustice/frontend';
 
 const init = () => {
-  window.$ = $;
+  window.$ = jQuery;
 
   initAll();
 

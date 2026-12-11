@@ -1,7 +1,7 @@
 const MOCK_MIA_TASKS = require('../../../../fixtures/tasks-MIA');
 const { tfmPages } = require('../../../pages');
 
-const getGroup = (groupId) => MOCK_MIA_TASKS.find((g) => g.id === groupId);
+const getGroup = (groupId) => MOCK_MIA_TASKS.find(({ id }) => id === groupId);
 
 const MIA_TASKS_STRUCTURE = {
   1: {

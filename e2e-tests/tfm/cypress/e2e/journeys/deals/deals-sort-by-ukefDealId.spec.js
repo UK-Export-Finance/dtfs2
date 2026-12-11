@@ -24,9 +24,9 @@ context('User can view and sort deals by ukefDealId', () => {
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
         ALL_SUBMITTED_DEALS = submittedDeals;
 
-        ALL_SUBMITTED_DEALS_SORTED_IN_ASCENDING_ORDER = ALL_SUBMITTED_DEALS.sort((a, b) => {
-          const dealAUkefId = a.dealSnapshot.details.ukefDealId;
-          const dealBUkefId = b.dealSnapshot.details.ukefDealId;
+        ALL_SUBMITTED_DEALS_SORTED_IN_ASCENDING_ORDER = ALL_SUBMITTED_DEALS.sort((dealA, dealB) => {
+          const dealAUkefId = dealA.dealSnapshot.details.ukefDealId;
+          const dealBUkefId = dealB.dealSnapshot.details.ukefDealId;
 
           return Number(dealAUkefId) - Number(dealBUkefId);
         });

@@ -22,9 +22,9 @@ context('User can view and sort deals by exporter', () => {
 
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
         // sort by ascending order
-        ALL_SUBMITTED_DEALS = submittedDeals.sort((a, b) => {
-          const dealASupplier = a.dealSnapshot.submissionDetails['supplier-name'];
-          const dealBSupplier = b.dealSnapshot.submissionDetails['supplier-name'];
+        ALL_SUBMITTED_DEALS = submittedDeals.sort((dealA, dealB) => {
+          const dealASupplier = dealA.dealSnapshot.submissionDetails['supplier-name'];
+          const dealBSupplier = dealB.dealSnapshot.submissionDetails['supplier-name'];
 
           return dealASupplier.localeCompare(dealBSupplier);
         });

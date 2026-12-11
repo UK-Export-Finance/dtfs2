@@ -14,7 +14,7 @@ import manualApprovalNeeded from '../../../gef/cypress/e2e/pages/amendments/manu
 const ELIGIBILITY_CRITERIA_COUNT = 7;
 const NEW_FACILITY_VALUE = '20000';
 
-const MOCK_ELIGIBILITY_TEST_CASES = Array.from({ length: ELIGIBILITY_CRITERIA_COUNT }, (_, index) => ({
+const MOCK_ELIGIBILITY_TEST_CASES = Array.from({ length: ELIGIBILITY_CRITERIA_COUNT }, (unusedParam, index) => ({
   description: 'eligibility',
   page: 'eligibility',
   nextPage: 'manual-approval-needed',

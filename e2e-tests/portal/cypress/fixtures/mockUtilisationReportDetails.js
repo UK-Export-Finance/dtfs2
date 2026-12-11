@@ -129,7 +129,7 @@ const ewcsTfmFacilityForReport = {
  * TFM facilities matching the specific UKEF facility IDs (0010000001 to 0010000067) defined in
  * long-utilisation-report-February_2024_quarterly.xlsx
  */
-const tfmFacilitiesForLongReport = Array.from({ length: 67 }, (_, index) => ({
+const tfmFacilitiesForLongReport = Array.from({ length: 67 }, (unusedParam, index) => ({
   facilitySnapshot: {
     ...tfmFacilityForReport.facilitySnapshot,
     ukefFacilityId: String(10000001 + index).padStart(10, '0'),

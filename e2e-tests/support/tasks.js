@@ -361,10 +361,11 @@ module.exports = {
     const insertManyTfmDeals = async (numberOfDealsToInsert, dealObjectIds = []) => {
       const deals = await getTfmDealsCollection();
       const dealsToInsert = [];
-      for (let i = 0; i < numberOfDealsToInsert; i += 1) {
-        const ukefDealId = `00${String(i + 1).padStart(8, '0')}`;
-        const companyName = i % 2 === 0 ? 'Company 1' : 'Company 2';
-        const dealObjectId = dealObjectIds[i];
+      for (let index = 0; index < numberOfDealsToInsert; index += 1) {
+        const ukefDealId = `00${String(index + 1).padStart(8, '0')}`;
+        const companyName = index % 2 === 0 ? 'Company 1' : 'Company 2';
+        const dealObjectId = dealObjectIds[index];
+
         dealsToInsert.push(createTfmDealToInsertIntoDb(ukefDealId, companyName, dealObjectId));
       }
       return deals.insertMany(dealsToInsert);
@@ -403,9 +404,10 @@ module.exports = {
 
       const facilities = await getTfmFacilitiesCollection();
       const facilitiesToInsert = [];
-      for (let i = 0; i < numberOfFacilitiesToInsert; i += 1) {
-        const ukefFacilityId = `00${String(i + 1).padStart(8, '0')}`;
-        const dealObjectId = dealObjectIds[i % 2];
+
+      for (let index = 0; index < numberOfFacilitiesToInsert; index += 1) {
+        const ukefFacilityId = `00${String(index + 1).padStart(8, '0')}`;
+        const dealObjectId = dealObjectIds[index % 2];
         facilitiesToInsert.push(createTfmFacilityToInsertIntoDb(ukefFacilityId, dealObjectId));
       }
       return facilities.insertMany(facilitiesToInsert);
