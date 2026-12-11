@@ -233,6 +233,13 @@ module.exports = defineConfig([
     },
   },
 
+  {
+    files: ['**/webpack.common.config.js'],
+    rules: {
+      'local-rules/require-regex-documentation': 'off',
+    },
+  },
+
   // JavaScript files: re-disable typed rules that "Global overrides" re-enables for all files.
   // Must stay last so it wins over "Global overrides" for the same rule/file combination.
   {

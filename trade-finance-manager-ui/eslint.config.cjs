@@ -222,6 +222,13 @@ module.exports = defineConfig([
     },
   },
 
+  {
+    files: ['**/webpack.common.config.js'],
+    rules: {
+      'local-rules/require-regex-documentation': 'off',
+    },
+  },
+
   // DTFS tfm-ui exception
   // Why: Server-side code in the 'server' directory uses absolute imports with the '@tfm-ui' prefix, so relative import paths are discouraged.
   {
