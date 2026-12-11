@@ -30,34 +30,34 @@
     <input type="hidden" name="_csrf" value="{{ csrfToken }}">
 
     {{ govukInput({
-    attributes: {"data-cy": "firstname"},
+    attributes: {"data-cy": "firstName"},
     label: {
       text: "First name",
       classes: "govuk-label--s"
     },
     classes: "govuk-!-width-one-third",
-    id: "firstname",
-    name: "firstname",
-    value: displayedUser.firstname,
-    errorMessage: validationErrors.errorList.firstname and {
-      text: validationErrors.errorList.firstname.text,
-      attributes: { "data-cy": "firstname-error-message" }
+    id: "firstName",
+    name: "firstName",
+    value: displayedUser.firstName,
+    errorMessage: validationErrors.errorList.firstName and {
+      text: validationErrors.errorList.firstName.text,
+      attributes: { "data-cy": "firstName-error-message" }
     }
   }) }}
 
   {{ govukInput({
-    attributes: {"data-cy": "surname"},
+    attributes: {"data-cy": "lastName"},
     label: {
-      text: "Surname",
+      text: "Last name",
       classes: "govuk-label--s"
     },
     classes: "govuk-!-width-one-third",
-    id: "surname",
-    name: "surname",
-    value: displayedUser.surname,
-    errorMessage: validationErrors.errorList.surname and {
-      text: validationErrors.errorList.surname.text,
-      attributes: { "data-cy": "surname-error-message" }
+    id: "lastName",
+    name: "lastName",
+    value: displayedUser.lastName,
+    errorMessage: validationErrors.errorList.lastName and {
+      text: validationErrors.errorList.lastName.text,
+      attributes: { "data-cy": "lastName-error-message" }
     }
   }) }}
 

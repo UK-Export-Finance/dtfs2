@@ -16,8 +16,8 @@ describe(page, () => {
         emails: ['xxx@yyy.com'],
       },
       maker: {
-        firstname: 'John',
-        surname: 'Doe',
+        firstName: 'John',
+        lastName: 'Doe',
         email: 'john.doe@exporter.com',
       },
       facilities: [],

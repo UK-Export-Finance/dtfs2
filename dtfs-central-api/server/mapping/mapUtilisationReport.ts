@@ -57,8 +57,8 @@ export const mapUtilisationReportEntityToGetUtilisationReportResponse = async (
     azureFileInfo: mapAzureFileInfoEntityToAzureFileInfo(reportEntity.azureFileInfo),
     uploadedByUser: {
       id: uploadedByUser._id.toString(),
-      firstname: uploadedByUser.firstname,
-      surname: uploadedByUser.surname,
+      firstName: uploadedByUser.firstName,
+      lastName: uploadedByUser.lastName,
     },
   };
   return responseWithUploadDetails;

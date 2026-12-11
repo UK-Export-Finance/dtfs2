@@ -98,11 +98,11 @@ const sendMiaAcknowledgement = async (deal) => {
 const generateBssDealAinMinConfirmationEmailVariables = (deal, facilityLists) => {
   const { ukefDealId, bankInternalRefName, submissionType, maker, exporter } = deal;
 
-  const { firstname, surname } = maker;
+  const { firstName, lastName } = maker;
 
   return {
-    firstname,
-    surname,
+    firstName,
+    lastName,
     exporterName: exporter.companyName,
     bankReferenceNumber: bankInternalRefName,
     ukefDealId,

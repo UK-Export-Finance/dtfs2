@@ -4,8 +4,8 @@ import { MOCK_EMAIL } from '@ukef/dtfs2-common/test-helpers';
 export const MOCK_PORTAL_SESSION_USER: PortalSessionUser = {
   _id: '65954cc526d3899694cafff2',
   username: 'PAYMENT_REPORT_OFFICER',
-  firstname: 'PAYMENT',
-  surname: 'REPORT OFFICER',
+  firstName: 'PAYMENT',
+  lastName: 'REPORT OFFICER',
   email: MOCK_EMAIL,
   roles: ['payment-report-officer'],
   bank: {

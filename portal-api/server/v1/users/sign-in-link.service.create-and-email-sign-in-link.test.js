@@ -183,8 +183,8 @@ describe('SignInLinkService', () => {
                 await service.createAndEmailSignInLink(user);
 
                 expect(sendEmail).toHaveBeenCalledWith(EMAIL_TEMPLATE_IDS.SIGN_IN_LINK, user.email, {
-                  firstName: user.firstname,
-                  lastName: user.surname,
+                  firstName: user.firstName,
+                  lastName: user.lastName,
                   signInLink,
                   signInLinkDuration: '30 minutes',
                 });
@@ -196,8 +196,8 @@ describe('SignInLinkService', () => {
                 await service.createAndEmailSignInLink(user);
 
                 expect(sendEmail).toHaveBeenCalledWith(EMAIL_TEMPLATE_IDS.SIGN_IN_LINK, user.email, {
-                  firstName: user.firstname,
-                  lastName: user.surname,
+                  firstName: user.firstName,
+                  lastName: user.lastName,
                   signInLink,
                   signInLinkDuration: '1 minute',
                 });

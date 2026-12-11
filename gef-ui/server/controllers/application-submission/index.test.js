@@ -92,8 +92,8 @@ describe('controllers/application-submission', () => {
             {
               roles: [MAKER],
               userName: 'maker',
-              firstname: 'Bob',
-              surname: 'Smith',
+              firstName: 'Bob',
+              lastName: 'Smith',
               email: MOCK_EMAIL,
               createdAt: expect.any(Number),
               comment: mockRequest.body.comment,

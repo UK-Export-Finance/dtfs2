@@ -163,7 +163,7 @@ describe('/v1/gef/facilities/:facilityId/amendments/:amendmentId/submit-amendmen
           eligibilityCriteria: { version: 1, criteria: [] },
           createdBy: {
             username: checker1.username,
-            name: checker1.firstname,
+            name: checker1.firstName,
             email: checker1.email,
           },
           tfm: {},

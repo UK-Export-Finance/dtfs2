@@ -196,14 +196,14 @@ describe('getUtilisationReports', () => {
 
       const mockUploadedByUser: UploadedByUserDetails = {
         id: '5ce819935e539c343f141ece',
-        firstname: 'Test',
-        surname: 'User',
+        firstName: 'Test',
+        lastName: 'User',
       };
 
       const mockGetUserByIdResponse = {
         _id: new ObjectId(mockUploadedByUser.id),
-        firstname: mockUploadedByUser.firstname,
-        surname: mockUploadedByUser.surname,
+        firstName: mockUploadedByUser.firstName,
+        lastName: mockUploadedByUser.lastName,
       } as PortalUser;
 
       jest.mocked(getUserById).mockResolvedValue(mockGetUserByIdResponse);

@@ -26,8 +26,8 @@ type CustomResponse = {
 describe(`GET ${BASE_URL}`, () => {
   const portalUser = {
     _id: new ObjectId(),
-    firstname: 'Test',
-    surname: 'User',
+    firstName: 'Test',
+    lastName: 'User',
   } as PortalUser;
   const portalUserId = portalUser._id.toString();
 

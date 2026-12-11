@@ -3,7 +3,7 @@ const firstNameMustNotBeEmpty = require('./firstName-must-not-be-empty');
 describe('firstNameMustNotBeEmpty', () => {
   const firstNameMustNotBeEmptyError = [
     {
-      firstname: {
+      firstName: {
         order: '1',
         text: 'First name is required',
       },
@@ -12,7 +12,7 @@ describe('firstNameMustNotBeEmpty', () => {
 
   const inputs = ['', ' ', [], {}];
 
-  describe('firstname validation', () => {
+  describe('firstName validation', () => {
     test.each(inputs)('should return an error when first name is an %s', (input) => {
       const errors = firstNameMustNotBeEmpty(undefined, input);
       expect(errors).toStrictEqual(firstNameMustNotBeEmptyError);
@@ -21,8 +21,8 @@ describe('firstNameMustNotBeEmpty', () => {
 
   describe('when a first name is provided', () => {
     it('should not return an error', () => {
-      const firstnameChange = { firstname: 'John' };
-      const errors = firstNameMustNotBeEmpty(undefined, firstnameChange);
+      const firstNameChange = { firstName: 'John' };
+      const errors = firstNameMustNotBeEmpty(undefined, firstNameChange);
       expect(errors).toStrictEqual([]);
     });
   });
