@@ -57,3 +57,12 @@ export const HTML_TAG = /<[^>]*>/g;
  * - `https://localhost:7071` → no match ✗
  */
 export const HTTP_LOCALHOST_URL_PREFIX = /http:\/\/localhost:[\d]*/;
+
+/**
+ * Matches a mailto URL prefix at the start of a string.
+ *
+ * Examples:
+ * - `mailto:help@example.com` → match ✓
+ * - `https://example.com` → no match ✗
+ */
+export const MAILTO_PREFIX = /^mailto:/;

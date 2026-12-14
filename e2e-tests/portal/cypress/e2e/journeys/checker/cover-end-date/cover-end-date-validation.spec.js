@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const pages = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -63,7 +64,7 @@ context(
           .successMessageListItem()
           .invoke('text')
           .then((text) => {
-            expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+            expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
           });
       });
     });

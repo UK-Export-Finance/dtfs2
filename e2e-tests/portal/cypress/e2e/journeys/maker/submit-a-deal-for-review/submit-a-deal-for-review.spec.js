@@ -229,7 +229,7 @@ context('A maker selects to submit a contract for review from the view-contract 
         .successMessageListItem()
         .invoke('text')
         .then((text) => {
-          expect(text.trim()).to.match(/Supply Contract submitted for review./);
+          expect(text.trim()).to.include('Supply Contract submitted for review.');
         });
 
       // visit the deal and confirm the updates have been made

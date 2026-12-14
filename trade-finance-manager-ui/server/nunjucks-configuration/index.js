@@ -2,7 +2,7 @@ const dotenv = require('dotenv');
 const path = require('path');
 const nunjucks = require('nunjucks');
 let mojFilters = require('@ministryofjustice/frontend/moj/filters/all')();
-const { replaceNewLinesWithBrTags, isTfmSsoFeatureFlagEnabled } = require('@ukef/dtfs2-common');
+const { replaceNewLinesWithBrTags, isTfmSsoFeatureFlagEnabled, REGEX } = require('@ukef/dtfs2-common');
 const { localiseTimestamp } = require('./filter-localiseTimestamp');
 const { formatDateString } = require('./filter-formatDateString');
 const { formatIsoDateString } = require('./filter-formatIsoDateString');
@@ -61,7 +61,7 @@ const configureNunjucks = (opts) => {
   nunjucksEnvironment.addFilter('sentence', sentenceCase);
   nunjucksEnvironment.addFilter('userIsInTeam', (user, teamIdList) => userIsInTeam(user, teamIdList));
   nunjucksEnvironment.addFilter('userIsOnlyInTeams', (user, teamIdList) => userIsOnlyInTeams(user, teamIdList));
-  nunjucksEnvironment.addFilter('removeCommasAndFloat', (value) => parseFloat(value.replace(/,/g, '')));
+  nunjucksEnvironment.addFilter('removeCommasAndFloat', (value) => parseFloat(value.replace(REGEX.COMMA_SEPARATOR, '')));
   nunjucksEnvironment.addFilter('formatPageTitle', (title, hasErrors) => (hasErrors ? `Error - ${title}` : title));
 
   mojFilters = Object.assign(mojFilters);

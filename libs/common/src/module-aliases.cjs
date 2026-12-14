@@ -32,7 +32,7 @@ module.exports = {
   baseUrl: __dirname,
   paths: { '@ukef/*': ['*'] },
   moduleNameMapper: {
-    '^@ukef/(?!dtfs2-common(?:/|$))(.+)$': path.join(__dirname, '$1'),
+    '^@ukef/(?!(?:dtfs2-common|eslint-local-rules)(?:/|$))(.+)$': path.join(__dirname, '$1'),
   },
   webpackAliases: Object.fromEntries(sourceDirectories.map((directory) => [`@ukef/${directory}`, path.join(__dirname, directory)])),
 };
