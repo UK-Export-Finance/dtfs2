@@ -104,7 +104,7 @@ context('User can view and filter multiple deals', () => {
     const searchString = aUkefDealId;
 
     const bssDealsWithUkefDealId = ALL_SUBMITTED_DEALS.filter(
-      (d) => d.dealSnapshot.details?.ukefDealId === searchString || d.dealSnapshot.ukefDealId === searchString,
+      (deal) => deal.dealSnapshot.details?.ukefDealId === searchString || deal.dealSnapshot.ukefDealId === searchString,
     );
 
     const expectedLength = bssDealsWithUkefDealId.length;
@@ -207,7 +207,7 @@ context('User can view and filter multiple deals', () => {
       const { dealSnapshot } = deal;
 
       if (dealSnapshot.mockFacilities) {
-        if (dealSnapshot.mockFacilities.find((f) => f.type === FACILITY_TYPE.BOND)) {
+        if (dealSnapshot.mockFacilities.find((facility) => facility.type === FACILITY_TYPE.BOND)) {
           return deal;
         }
       }

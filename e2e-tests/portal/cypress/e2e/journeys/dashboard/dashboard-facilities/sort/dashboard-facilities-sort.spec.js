@@ -93,7 +93,7 @@ context('Dashboard facilities - sort', () => {
 
   it('should sort exporter alphabetically ascending if exporter button is clicked on facility page', () => {
     // sorts array alphabetically
-    exporterNames.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    exporterNames.sort((nameA, nameB) => nameA.toLowerCase().localeCompare(nameB.toLowerCase()));
     cy.login(BANK1_MAKER1);
     dashboardFacilities.visit();
 
@@ -112,7 +112,7 @@ context('Dashboard facilities - sort', () => {
 
   it('should sort alphabetically descending if exporter is clicked twice', () => {
     // sorts array and then reverses so in reverse order
-    exporterNames.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).reverse();
+    exporterNames.sort((nameA, nameB) => nameA.toLowerCase().localeCompare(nameB.toLowerCase())).reverse();
     cy.login(BANK1_MAKER1);
     dashboardFacilities.visit();
 
