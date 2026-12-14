@@ -5,9 +5,8 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-      - chore/DTFS2-31469/add-acr-job-new-dtfs-staging
+  schedule:
+    - cron: '0 23 * * *'
 
 env:
   APPLICATION: ${{ vars.APPLICATION }}
