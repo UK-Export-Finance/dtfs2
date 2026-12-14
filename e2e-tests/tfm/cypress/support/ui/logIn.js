@@ -16,6 +16,9 @@ export const login = (opts) => {
 
     const email = getSsoEmail(username);
 
+    // End any existing session so the requested user reaches the SSO picker.
+    cy.request({ url: '/logout', followRedirect: false });
+
     // Establish TFM as Cypress's primary origin before its redirect to the mock.
     cy.visit('/cookies');
 

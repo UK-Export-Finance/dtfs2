@@ -15,4 +15,18 @@ describe('SSO login with the feature flag enabled', () => {
 
     cy.checkUsernameText(USERS.PIM_USER_1);
   });
+
+  it('should log in again when the same user already has a session', () => {
+    cy.login(USERS.PIM_USER_1);
+    cy.login(USERS.PIM_USER_1);
+
+    cy.checkUsernameText(USERS.PIM_USER_1);
+  });
+
+  it('should switch users when another user already has a session', () => {
+    cy.login(USERS.PIM_USER_1);
+    cy.login(USERS.UNDERWRITER_1);
+
+    cy.checkUsernameText(USERS.UNDERWRITER_1);
+  });
 });

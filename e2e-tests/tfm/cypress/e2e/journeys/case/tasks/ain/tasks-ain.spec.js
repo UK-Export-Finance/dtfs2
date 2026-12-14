@@ -60,7 +60,9 @@ context('Case tasks - AIN deal', () => {
   });
 
   it('should not let wrong user edit a task', () => {
-    cy.login(MOCK_USERS.BUSINESS_SUPPORT_USER_1);
+    cy.login(MOCK_USERS.UNDERWRITER_1);
+    cy.checkUsernameText(MOCK_USERS.UNDERWRITER_1);
+
     cy.visit(relative(`/case/${dealId}/deal`));
     partials.caseSubNavigation.tasksLink().click();
     cy.url().should('eq', relative(`/case/${dealId}/tasks`));
@@ -70,6 +72,7 @@ context('Case tasks - AIN deal', () => {
     //---------------------------------------------------------------
     pages.tasksPage.filterRadioAllTasks().click();
     const firstTask = pages.tasksPage.tasks.row(1, 1);
+    firstTask.title().should('be.visible');
     firstTask.link().should('not.exist');
   });
 
