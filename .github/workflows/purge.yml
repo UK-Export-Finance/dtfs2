@@ -5,8 +5,9 @@ permissions:
   contents: read
 
 on:
-  schedule:
-    - cron: '0 23 * * *'
+  push:
+    branches:
+      - chore/DTFS2-31469/add-acr-job-new-dtfs-staging
 
 env:
   APPLICATION: ${{ vars.APPLICATION }}
@@ -141,6 +142,7 @@ jobs:
         acr:
           - 'crdtfsdev0012lpd66flpami2'
           - 'crdtfs2feature0017xznnnjesthws'
+          - 'crdtfs2staging001bu5sq3f3casjw'
 
     concurrency:
       group: acr-purge-${{ github.workflow }}-${{ github.workflow_ref }}-${{ matrix.acr }}
@@ -159,6 +161,8 @@ jobs:
             echo "SUBSCRIPTION=${{ secrets.DEV1_SUBSCRIPTION }}" >> $GITHUB_ENV
           elif [[ "${{ matrix.acr }}" == "crdtfs2feature0017xznnnjesthws" ]]; then
             echo "SUBSCRIPTION=${{ secrets.FEAT1_SUBSCRIPTION }}" >> $GITHUB_ENV
+          elif [[ "${{ matrix.acr }}" == "crdtfs2staging001bu5sq3f3casjw" ]]; then
+            echo "SUBSCRIPTION=${{ secrets.STAGING1_SUBSCRIPTION }}" >> $GITHUB_ENV
           fi
 
       - name: Resource group 🛠️
@@ -167,6 +171,8 @@ jobs:
             echo "RESOURCE_GROUP=${{ secrets.DEV1_RESOURCE_GROUP }}" >> $GITHUB_ENV
           elif [[ "${{ matrix.acr }}" == "crdtfs2feature0017xznnnjesthws" ]]; then
             echo "RESOURCE_GROUP=${{ secrets.FEAT1_RESOURCE_GROUP }}" >> $GITHUB_ENV
+          elif [[ "${{ matrix.acr }}" == "crdtfs2staging001bu5sq3f3casjw" ]]; then
+            echo "RESOURCE_GROUP=${{ secrets.STAGING1_RESOURCE_GROUP }}" >> $GITHUB_ENV
           fi
       - name: Execute (DEV1) ⚡
         if: matrix.acr == 'crdtfsdev0012lpd66flpami2'
@@ -182,6 +188,15 @@ jobs:
         uses: ./.github/actions/acr
         with:
           credentials: ${{ secrets.AZURE_CREDENTIALS_ACR_PURGE_FEAT1 }}
+          subscription: ${{ env.SUBSCRIPTION }}
+          group: ${{ env.RESOURCE_GROUP }}
+          acr: ${{ matrix.acr }}
+          days: ${{ vars.ACR_PURGE_NONPROD_DAYS }}
+      - name: Execute (STAGING1) ⚡
+        if: matrix.acr == 'crdtfs2staging001bu5sq3f3casjw'
+        uses: ./.github/actions/acr
+        with:
+          credentials: ${{ secrets.AZURE_CREDENTIALS_ACR_PURGE_STAGING1 }}
           subscription: ${{ env.SUBSCRIPTION }}
           group: ${{ env.RESOURCE_GROUP }}
           acr: ${{ matrix.acr }}
