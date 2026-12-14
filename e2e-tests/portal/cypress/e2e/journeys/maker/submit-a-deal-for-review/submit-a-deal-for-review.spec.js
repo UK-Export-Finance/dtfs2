@@ -227,8 +227,6 @@ context('A maker selects to submit a contract for review from the view-contract 
 
       successMessage
         .successMessageListItem()
-        .contents()
-        .first()
         .invoke('text')
         .then((text) => {
           expect(text.trim()).to.equal('Supply Contract submitted for review.');
