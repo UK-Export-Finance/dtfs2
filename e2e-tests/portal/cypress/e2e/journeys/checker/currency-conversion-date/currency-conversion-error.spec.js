@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { contract, contractConfirmSubmission } = require('../../../pages');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 const {
@@ -121,7 +122,7 @@ context('Second submission (has submissionDate) with currency conversion date mo
       .successMessageListItem()
       .invoke('text')
       .then((text) => {
-        expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+        expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
       });
   });
 });

@@ -1,5 +1,4 @@
-import { isNonEmptyString } from '@ukef/dtfs2-common';
-import { REGEX } from '@tfm-ui/constants';
+import { isNonEmptyString, REGEX } from '@ukef/dtfs2-common';
 import { ErrorSummaryViewModel } from '@tfm-ui/types/view-models';
 
 export type FindUtilisationReportByYearValidationErrors = {
@@ -18,7 +17,7 @@ const isBefore2024 = (year: number): boolean => year < 2024;
 const isInTheFuture = (year: number): boolean => year > new Date().getFullYear();
 
 const getYearInputValidationError = (yearQuery: string): { yearError: string | undefined; yearAsString: string } => {
-  if (!isNonEmptyString(yearQuery) || !REGEX.YEAR.test(yearQuery)) {
+  if (!isNonEmptyString(yearQuery) || !REGEX.ISO_YEAR.test(yearQuery)) {
     return { yearError: 'Enter a valid year', yearAsString: '' };
   }
 

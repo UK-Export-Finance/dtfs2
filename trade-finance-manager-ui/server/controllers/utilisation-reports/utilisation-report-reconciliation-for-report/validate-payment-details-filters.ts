@@ -1,5 +1,4 @@
-import { CURRENCY_REGEX, MIN_PAYMENT_REFERENCE_FILTER_CHARACTER_COUNT, PaymentDetailsFilters } from '@ukef/dtfs2-common';
-import { REGEX } from '@tfm-ui/constants';
+import { CURRENCY_REGEX, MIN_PAYMENT_REFERENCE_FILTER_CHARACTER_COUNT, PaymentDetailsFilters, REGEX } from '@ukef/dtfs2-common';
 import { ErrorSummaryViewModel, PaymentDetailsFilterErrorsViewModel } from '@tfm-ui/types/view-models';
 
 /**
@@ -9,7 +8,7 @@ import { ErrorSummaryViewModel, PaymentDetailsFilterErrorsViewModel } from '@tfm
  * @returns True if the facility ID filter is valid, false otherwise.
  */
 export const isFacilityIdFilterValid = (originalUrl: string, facilityIdQuery: string): boolean => {
-  return originalUrl.includes('paymentDetailsFacilityId') && REGEX.INT.test(facilityIdQuery) && REGEX.PARTIAL_FACILITY_ID.test(facilityIdQuery);
+  return originalUrl.includes('paymentDetailsFacilityId') && REGEX.SIGNED_INTEGER.test(facilityIdQuery) && REGEX.UKEF_PARTIAL_FACILITY_ID.test(facilityIdQuery);
 };
 
 /**

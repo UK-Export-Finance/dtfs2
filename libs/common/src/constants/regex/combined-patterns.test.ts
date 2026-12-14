@@ -1,7 +1,7 @@
 import { REGEX } from '.';
 
 describe('combined regex patterns', () => {
-  it('retains filename, spreadsheet and fileshare patterns', () => {
+  it('should retain filename, spreadsheet and fileshare patterns', () => {
     expect(REGEX.CELL_ADDRESS.exec('AB12')?.slice(1)).toEqual(['AB', '12']);
     expect(REGEX.FILE_EXTENSION(['pdf']).test('.pdf')).toBe(true);
     expect(REGEX.FILE_NAME(['pdf']).test('.pdf')).toBe(false);
@@ -12,7 +12,7 @@ describe('combined regex patterns', () => {
     expect('file.pdf'.match(REGEX.UPLOAD_FILE_EXTENSION)?.[0]).toBe('.pdf');
   });
 
-  it('retains string patterns from both branches', () => {
+  it('should retain  string patterns from both branches', () => {
     expect('0123456789abcdef0123456789abcdef'.replace(REGEX.GUID_FORMAT, '$1-$2-$3-$4-$5')).toBe('01234567-89ab-cdef-0123-456789abcdef');
     expect('a/b c'.replace(REGEX.WHITESPACE_OR_SLASH, '-')).toBe('a-b-c');
     expect('a\r\nb\rc\n'.replace(REGEX.LINE_ENDING, ' ')).toBe('a b c ');
@@ -24,7 +24,7 @@ describe('combined regex patterns', () => {
     expect(REGEX.CASE_INSENSITIVE_EXACT_PATTERN('test\\*').test('TEST123')).toBe(false);
   });
 
-  it('retains report period and abbreviated-month date patterns', () => {
+  it('should retain report period and abbreviated-month date patterns', () => {
     expect(REGEX.REPORT_PERIOD_IN_FILENAME('(January|Jan|01)', '[-_]', '2024').test('report_jan-2024.csv')).toBe(true);
     expect('3-2024'.replace(REGEX.REPORT_PERIOD_SINGLE_DIGIT_MONTH, '0$1')).toBe('03-2024');
     expect(REGEX.DAY_MONTH_NAME_YEAR.test('01 Jan 2024')).toBe(true);

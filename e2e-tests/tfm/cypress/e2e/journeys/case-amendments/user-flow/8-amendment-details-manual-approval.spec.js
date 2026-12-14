@@ -1,4 +1,5 @@
 import { MOCK_DEAL_AIN, oneMonth, today, tomorrow } from '@ukef/dtfs2-common/test-helpers';
+import { REGEX } from '@ukef/dtfs2-common';
 import relative from '../../../relativeURL';
 import facilityPage from '../../../pages/facilityPage';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
@@ -18,7 +19,7 @@ context('Amendments - Manual approval journey', () => {
       const headingToUse = matchingHeading || $headings[0];
       const dataCy = headingToUse.getAttribute('data-cy');
 
-      expect(dataCy, 'amendment heading data-cy').to.match(/^amendment--heading-\d+$/);
+      expect(dataCy, 'amendment heading data-cy').to.match(REGEX.AMENDMENT_HEADING_DATA_CY);
 
       return dataCy.replace('amendment--heading-', '');
     });
