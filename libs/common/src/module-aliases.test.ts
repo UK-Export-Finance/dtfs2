@@ -31,7 +31,9 @@ describe('common source aliases', () => {
     ['@ukef/dtfs2-common', 'index.ts'],
     ['@ukef/dtfs2-common/test-helpers', 'test-helpers/index.ts'],
     ['@ukef/dtfs2-common/swagger', 'swagger/index.ts'],
-  ])('should not remap the public package import %s', (specifier, target) => {
+    ['@ukef/eslint-local-rules', '../../eslint-local-rules/index.js'],
+    ['@ukef/eslint-local-rules/rules/require-regex-documentation', '../../eslint-local-rules/rules/require-regex-documentation.js'],
+  ])('should not remap the package import %s', (specifier, target) => {
     for (const pattern of Object.keys(moduleNameMapper)) {
       // Assert
       expect(new RegExp(pattern).test(specifier)).toEqual(false);
@@ -56,6 +58,39 @@ describe('common source aliases', () => {
     const { resolvedModule } = ts.resolveModuleName(specifier, __filename, parsed.options, ts.sys);
 
     expect(resolvedModule?.resolvedFileName).toEqual(require.resolve(specifier));
+  });
+
+  it.each([
+    ['@ukef/constants/regex', '@ukef/constants/currency'],
+    ['@ukef/constants/currency', '@ukef/constants/regex'],
+  ])('should initialise regex and currency modules when %s is loaded first', (first, second) => {
+    const script = `
+      const assert = require('node:assert/strict');
+      const { createRequire } = require('node:module');
+      const requireCommon = createRequire(${JSON.stringify(path.join(__dirname, '../package.json'))});
+      requireCommon('./src/register-paths.cjs');
+      requireCommon(${JSON.stringify(first)});
+      requireCommon(${JSON.stringify(second)});
+      const { REGEX } = requireCommon('@ukef/constants/regex');
+      const { CURRENCY_REGEX, CURRENCY_REGEX_GROUP } = requireCommon('@ukef/constants/currency');
+      assert.equal(CURRENCY_REGEX.exec('GBP').groups.currency, 'GBP');
+      assert.equal(REGEX.PREMIUM_PAYMENTS_TABLE_CHECKBOX_ID(CURRENCY_REGEX_GROUP).test('feeRecordIds-1-reportedPaymentsCurrency-GBP-status-TO_DO'), true);
+    `;
+
+    const result = spawnSync(process.execPath, ['-r', require.resolve('ts-node/register'), '-e', script], {
+      cwd: tmpdir(),
+      encoding: 'utf8',
+      timeout: 30000,
+      env: {
+        ...process.env,
+        TS_NODE_PROJECT: path.join(__dirname, '../tsconfig.json'),
+        TS_NODE_TRANSPILE_ONLY: 'true',
+      },
+    });
+
+    expect(result.error).toBeUndefined();
+    expect(result.stderr).toEqual('');
+    expect(result.status).toEqual(0);
   });
 
   it('should load the public library and internal aliases at runtime from another working directory', () => {

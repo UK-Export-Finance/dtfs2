@@ -9,7 +9,7 @@
  * Does not match:
  * - Letters, digits, hyphens, or underscores
  */
-export const NEW_LINE_AND_PUNCTUATION = /[^a-zA-Z0-9_-]/g;
+export const NEW_LINE_AND_PUNCTUATION = /[^\w-]/g;
 
 /**
  * Matches every ampersand (`&`) character in a string.
@@ -125,4 +125,67 @@ export const TRIM_REPLACEMENT = (replacement: string): RegExp => new RegExp(`(^$
  * Does not match:
  * - `1234` (fewer than 32 characters)
  */
-export const GUID_FORMAT_REGEX = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
+export const GUID_FORMAT = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
+
+/**
+ * Matches a whitespace character or forward slash.
+ *
+ * Examples: `a/b c` becomes `a-b-c` when replaced with a hyphen.
+ */
+export const WHITESPACE_OR_SLASH = /[\s/]/g;
+
+/**
+ * Matches a Windows, Unix or classic Mac line ending.
+ *
+ * Examples: `a\r\nb\nc` becomes `a b c` when replaced with a space.
+ */
+export const LINE_ENDING = /\r\n|\r|\n/g;
+
+/**
+ * Matches individual whitespace characters.
+ *
+ * Examples: `a\tb\nc` becomes `a b c` when replaced with a space.
+ */
+export const WHITESPACE = /\s/g;
+
+/**
+ * Matches consecutive characters outside printable ASCII.
+ *
+ * Examples: `a\u0001\u0002b` matches the two control characters as one run.
+ */
+export const NON_PRINTABLE_ASCII = /[^ -~]+/g;
+
+/**
+ * Comma before three digits.
+ *
+ * Matches a comma followed by three digits, captured for replacement.
+ *
+ * Examples:
+ * - `1,234` → group `234` ✓
+ * - `1,23` → no match ✗
+ */
+export const COMMA_BEFORE_THREE_DIGITS = /,(\d{3})/g;
+
+/**
+ * Case-insensitive exact pattern.
+ *
+ * Compiles the supplied regex source with start and end anchors and the `i` flag.
+ * Callers must escape user-supplied text before passing it in.
+ *
+ * Examples with source `test\\*`:
+ * - `TEST*` → match ✓
+ * - `test123` → no match ✗
+ *
+ * @param pattern - Regex source to match exactly.
+ * @returns A case-insensitive regex.
+ */
+export const CASE_INSENSITIVE_EXACT_PATTERN = (pattern: string): RegExp => new RegExp(`^${pattern}$`, 'i');
+
+/**
+ * Matches digits before groups of three digits and a decimal point.
+ *
+ * Examples:
+ * - `1234.56` → matches `1` ✓
+ * - `123.45` → no match ✗
+ */
+export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;

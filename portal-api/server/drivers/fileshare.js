@@ -1,5 +1,6 @@
 const { ShareServiceClient, StorageSharedKeyCredential } = require('@azure/storage-file-share');
 const fetch = require('node-fetch');
+const { REGEX } = require('@ukef/dtfs2-common');
 const { FILESHARES } = require('../constants');
 
 const { AZURE_WORKFLOW_FILESHARE_CONFIG, AZURE_PORTAL_FILESHARE_CONFIG, AZURE_UTILISATION_REPORTS_FILESHARE_CONFIG } = require('../config/fileshare.config');
@@ -78,7 +79,7 @@ const getDirectory = async (fileshare, folderPaths = '') => {
     }
 
     if (details.errorCode === 'ParentNotFound') {
-      const parentFolder = folderPaths.replace(/(\/[^/]*)\/?$/, ''); // remove last folder from string
+      const parentFolder = folderPaths.replace(REGEX.FILESHARE_FINAL_PATH_COMPONENT, ''); // remove last folder from string
       await getDirectory(fileshare, parentFolder);
       return false;
     }

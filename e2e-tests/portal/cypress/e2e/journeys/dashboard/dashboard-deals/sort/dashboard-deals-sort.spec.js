@@ -81,7 +81,7 @@ context('Dashboard Deals filters - filter by multiple fields with multiple value
 
     it('should sort alphabetically ascending if exporter is clicked ', () => {
       // sorts array alphabetically
-      ALL_DEALS.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+      ALL_DEALS.sort((dealA, dealB) => dealA.toLowerCase().localeCompare(dealB.toLowerCase()));
       cy.login(BANK1_MAKER1);
       dashboardDeals.visit();
       cy.url().should('eq', relative('/dashboard/deals/0'));
@@ -101,7 +101,7 @@ context('Dashboard Deals filters - filter by multiple fields with multiple value
 
     it('should sort alphabetically descending if exporter is clicked twice', () => {
       // sorts array and then reverses so in reverse order
-      ALL_DEALS.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).reverse();
+      ALL_DEALS.sort((dealA, dealB) => dealA.toLowerCase().localeCompare(dealB.toLowerCase())).reverse();
       cy.login(BANK1_MAKER1);
       dashboardDeals.visit();
       cy.url().should('eq', relative('/dashboard/deals/0'));

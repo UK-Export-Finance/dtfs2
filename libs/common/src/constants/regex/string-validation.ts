@@ -27,7 +27,7 @@ export const CURRENCY_NUMBER = /^\d+(\.\d{1,2})?$/;
  * - `12,34` (incorrect thousands grouping)
  * - `1234,` (trailing comma with no digits)
  */
-export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS = /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/;
+export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS = /^(\d{1,3}(,\d{3})*|\d+)(\.\d{1,2})?$/;
 
 /**
  * Matches a UKEF ID consisting of exactly 10 digits.
@@ -39,7 +39,7 @@ export const MONETARY_VALUE_WITH_OPTIONAL_THOUSANDS_SEPARATORS = /^(\d+|\d{1,3}(
  * - `123456789` (fewer than 10 digits)
  * - `12345678901` (more than 10 digits)
  */
-export const UKEF_ID = /^[0-9]{10}$/;
+export const UKEF_ID = /^\d{10}$/;
 
 /**
  * Matches a UK postcode without spaces, such as `SW1A2HQ`.
@@ -133,3 +133,151 @@ export const EXACT_DIGITS = (digits: number): RegExp => new RegExp(`^[0-9]{${dig
  * @returns A regex matching the domain at the end of an address.
  */
 export const UKEF_EMAIL_DOMAIN = (domain: string): RegExp => new RegExp(UKEF_EMAIL_PATTERN(domain));
+
+/**
+ * Lowercase password character.
+ *
+ * Matches one or more consecutive ASCII lowercase letters anywhere in a password.
+ *
+ * Examples:
+ * - `Pass123!` → match ✓
+ * - `PASS123!` → no match ✗
+ */
+export const PASSWORD_LOWERCASE = /[a-z]+/;
+
+/**
+ * Uppercase password character.
+ *
+ * Matches one or more consecutive ASCII uppercase letters anywhere in a password.
+ *
+ * Examples:
+ * - `Pass123!` → match ✓
+ * - `pass123!` → no match ✗
+ */
+export const PASSWORD_UPPERCASE = /[A-Z]+/;
+
+/**
+ * Numeric password character.
+ *
+ * Matches one or more consecutive digits anywhere in a password.
+ *
+ * Examples:
+ * - `Pass123!` → match ✓
+ * - `Password!` → no match ✗
+ */
+export const PASSWORD_DIGIT = /[\d]+/;
+
+/**
+ * Special password character.
+ *
+ * Matches one or more characters other than ASCII letters or digits anywhere in a password.
+ *
+ * Examples:
+ * - `Pass123!` → match ✓
+ * - `Pass123` → no match ✗
+ * - `é` → match ✓ (not an ASCII letter)
+ */
+export const PASSWORD_SPECIAL_CHARACTER = /[^a-zA-Z0-9]+/;
+
+/**
+ * Conversion rate with up to six decimal places.
+ *
+ * Matches zero or more digits and an optional decimal point with up to six digits.
+ * The empty string and a standalone decimal point also match.
+ *
+ * Examples:
+ * - `12.345678` → match ✓
+ * - `.` → match ✓
+ * - `12.3456789` → no match ✗
+ * - `-1` → no match ✗
+ */
+export const CONVERSION_RATE_UP_TO_SIX_DECIMALS = /^[0-9]*(\.{0,1}[0-9]{0,6})$/;
+
+/**
+ * UK postcode format.
+ *
+ * Matches the accepted outward and inward postcode characters, with an optional space.
+ *
+ * Examples:
+ * - `SW1A 1AA` → match ✓
+ * - `not a postcode` → no match ✗
+ */
+export const UK_POSTCODE = /^[A-Za-z]{1,2}[0-9Rr][0-9A-Za-z]?\s?[0-9][ABD-HJLNP-UW-Zabd-hjlnp-uw-z]{2}$/;
+
+/**
+ * Industry sector ID.
+ *
+ * Matches one to eight digits.
+ *
+ * Examples:
+ * - `12345678` → match ✓
+ * - `123456789` → no match ✗
+ */
+export const INDUSTRY_SECTOR_ID = /^[0-9]{1,8}$/;
+
+/**
+ * Country code.
+ *
+ * Matches exactly three uppercase ASCII letters.
+ *
+ * Examples:
+ * - `GBR` → match ✓
+ * - `gb` → no match ✗
+ */
+export const COUNTRY_CODE = /^[A-Z]{3}$/;
+
+/**
+ * Invalid application reference characters.
+ *
+ * Matches characters other than ASCII letters, digits, spaces and `. , : ; ' -`.
+ *
+ * Examples:
+ * - `Reference/1` → match `/` ✓
+ * - `Reference-1` → no match ✗
+ */
+export const INVALID_APPLICATION_REFERENCE_CHARACTER = /[^A-Za-z0-9 .,:;'-]/;
+
+/**
+ * Matches an integer with an optional leading minus.
+ *
+ * Examples:
+ * - `12` and `-12` → match ✓
+ * - `+12` and `1.2` → no match ✗
+ */
+export const SIGNED_INTEGER = /^-?\d+$/;
+
+/**
+ * Matches zero or more ASCII digits, including an empty string.
+ *
+ * Examples:
+ * - `12` and an empty string → match ✓
+ * - `1a` → no match ✗
+ */
+export const OPTIONAL_DIGITS = /^[0-9]*$/;
+
+/**
+ * Matches a single ASCII digit anywhere in a string.
+ *
+ * Examples:
+ * - `a1` → match ✓
+ * - `abc` → no match ✗
+ */
+export const DIGIT = /\d/;
+
+/**
+ * Matches a whole-number cover percentage from 1 to 80, without leading zeroes.
+ *
+ * Examples:
+ * - `1` and `80` → match ✓
+ * - `01` and `81` → no match ✗
+ */
+export const COVER_PERCENTAGE_ONE_TO_EIGHTY = /^(?:[1-9]|[1-7][0-9]|80)$/;
+
+/**
+ * Matches allowed security detail characters, including whitespace and selected punctuation.
+ *
+ * Examples:
+ * - `Security 1, Ltd.` and an empty string → match ✓
+ * - `Security / 1` → no match ✗
+ */
+export const SECURITY_DETAILS = /^[a-zA-Z\s0-9.,\-!']*$/;

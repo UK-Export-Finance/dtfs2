@@ -9,10 +9,12 @@ see
 https://ukef-dtfs.atlassian.net/browse/DTFS2-509
 */
 
+const { REGEX } = require('@ukef/dtfs2-common');
+
 const formatFilenameForSharepoint = (filenameWithExtension) => {
-  const [extension] = filenameWithExtension.match(/\.[^/.]+/g).reverse();
-  const filenameWithoutExtension = filenameWithExtension.replace(/\.[^/.]+$/, '');
-  const sanitisedFilename = filenameWithoutExtension.replace(/[\W_]+/g, '_');
+  const [extension] = filenameWithExtension.match(REGEX.FILENAME_EXTENSION_SEGMENTS).reverse();
+  const filenameWithoutExtension = filenameWithExtension.replace(REGEX.FILENAME_EXTENSION_SUFFIX, '');
+  const sanitisedFilename = filenameWithoutExtension.replace(REGEX.NON_ALPHANUMERIC, '_');
 
   return `${sanitisedFilename}${extension}`;
 };

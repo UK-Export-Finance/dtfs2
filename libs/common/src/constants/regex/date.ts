@@ -63,3 +63,44 @@ export const DATE_MONTH = /^([1-9]|1[012]|0[1-9])$/;
  * Matches days from 1 to 31 with an optional leading zero, but not `00` or `32`.
  */
 export const DATE_DAY = /^(3[01]|[12][0-9]|[1-9]|0[1-9])$/;
+
+/**
+ * Matches a report period in a filename, ignoring case.
+ *
+ * Examples: `(January|Jan|01)[-_]2024` matches `jan-2024`.
+ *
+ * @param month - Pattern for the report month.
+ * @param separator - Pattern separating month and year.
+ * @param year - Report year.
+ * @returns Case-insensitive report-period pattern.
+ */
+export const REPORT_PERIOD_IN_FILENAME = (month: string, separator: string, year: string): RegExp => new RegExp([month, year].join(separator), 'i');
+
+/**
+ * Matches a leading single digit and hyphen in a report period.
+ *
+ * Examples: `3-2024` matches `3-`; `12-2024` does not.
+ */
+export const REPORT_PERIOD_SINGLE_DIGIT_MONTH = /^(\d{1}-)/;
+
+/**
+ * Date with an abbreviated English month.
+ *
+ * Matches the `dd MMM yyyy` format; it does not validate the calendar date.
+ *
+ * Examples:
+ * - `01 Jan 2024` → match ✓
+ * - `1 Jan 2024` → no match ✗
+ * - `01 January 2024` → no match ✗
+ */
+export const DAY_MONTH_NAME_YEAR = /^(\d{2})[ ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ ](\d{4})$/;
+
+/**
+ * Matches a dashboard date with one or two digits, three word characters and four digits.
+ * The pattern is not anchored, so it can match within a longer string.
+ *
+ * Examples:
+ * - `2 Jan 2024` → match ✓
+ * - `2 January 2024` → no match ✗
+ */
+export const DASHBOARD_SHORT_DATE = /\d?\d \w\w\w \d\d\d\d/;

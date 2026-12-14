@@ -20,8 +20,8 @@ context('A maker and checker can submit and re-submit a deal to each other mult
       const { mockFacilities } = dealReadyToSubmitToChecker;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;
@@ -66,11 +66,11 @@ context('A maker and checker can submit and re-submit a deal to each other mult
   };
 
   const assertFacilityTableValuesWithDealStatusInFurtherMakerInputRequired = () => {
-    const unissuedBonds = dealFacilities.bonds.filter((b) => b.facilityStage === 'Unissued');
-    const issuedBonds = dealFacilities.bonds.filter((b) => b.facilityStage === 'Issued');
+    const unissuedBonds = dealFacilities.bonds.filter((bond) => bond.facilityStage === 'Unissued');
+    const issuedBonds = dealFacilities.bonds.filter((bond) => bond.facilityStage === 'Issued');
 
-    const conditionalLoans = dealFacilities.loans.filter((l) => l.facilityStage === 'Conditional');
-    const unconditionalLoans = dealFacilities.loans.filter((l) => l.facilityStage === 'Unconditional');
+    const conditionalLoans = dealFacilities.loans.filter((loan) => loan.facilityStage === 'Conditional');
+    const unconditionalLoans = dealFacilities.loans.filter((loan) => loan.facilityStage === 'Unconditional');
 
     unissuedBonds.forEach((bond) => {
       const bondId = bond._id;
@@ -118,11 +118,11 @@ context('A maker and checker can submit and re-submit a deal to each other mult
   };
 
   const assertFacilityTableValuesWithDealStatusInReadyForChecker = () => {
-    const unissuedBonds = dealFacilities.bonds.filter((b) => b.facilityStage === 'Unissued');
-    const issuedBonds = dealFacilities.bonds.filter((b) => b.facilityStage === 'Issued');
+    const unissuedBonds = dealFacilities.bonds.filter((bond) => bond.facilityStage === 'Unissued');
+    const issuedBonds = dealFacilities.bonds.filter((bond) => bond.facilityStage === 'Issued');
 
-    const conditionalLoans = dealFacilities.loans.filter((l) => l.facilityStage === 'Conditional');
-    const unconditionalLoans = dealFacilities.loans.filter((l) => l.facilityStage === 'Unconditional');
+    const conditionalLoans = dealFacilities.loans.filter((loan) => loan.facilityStage === 'Conditional');
+    const unconditionalLoans = dealFacilities.loans.filter((loan) => loan.facilityStage === 'Unconditional');
 
     unissuedBonds.forEach((bond) => {
       const bondId = bond._id;
