@@ -236,3 +236,48 @@ export const COUNTRY_CODE = /^[A-Z]{3}$/;
  * - `Reference-1` → no match ✗
  */
 export const INVALID_APPLICATION_REFERENCE_CHARACTER = /[^A-Za-z0-9 .,:;'-]/;
+
+/**
+ * Matches an integer with an optional leading minus.
+ *
+ * Examples:
+ * - `12` and `-12` → match ✓
+ * - `+12` and `1.2` → no match ✗
+ */
+export const SIGNED_INTEGER = /^-?\d+$/;
+
+/**
+ * Matches zero or more ASCII digits, including an empty string.
+ *
+ * Examples:
+ * - `12` and an empty string → match ✓
+ * - `1a` → no match ✗
+ */
+export const OPTIONAL_DIGITS = /^[0-9]*$/;
+
+/**
+ * Matches a single ASCII digit anywhere in a string.
+ *
+ * Examples:
+ * - `a1` → match ✓
+ * - `abc` → no match ✗
+ */
+export const DIGIT = /\d/;
+
+/**
+ * Matches a whole-number cover percentage from 1 to 80, without leading zeroes.
+ *
+ * Examples:
+ * - `1` and `80` → match ✓
+ * - `01` and `81` → no match ✗
+ */
+export const COVER_PERCENTAGE_ONE_TO_EIGHTY = /^(?:[1-9]|[1-7][0-9]|80)$/;
+
+/**
+ * Matches allowed security detail characters, including whitespace and selected punctuation.
+ *
+ * Examples:
+ * - `Security 1, Ltd.` and an empty string → match ✓
+ * - `Security / 1` → no match ✗
+ */
+export const SECURITY_DETAILS = /^[a-zA-Z\s0-9.,\-!']*$/;

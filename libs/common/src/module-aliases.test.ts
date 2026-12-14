@@ -31,7 +31,9 @@ describe('common source aliases', () => {
     ['@ukef/dtfs2-common', 'index.ts'],
     ['@ukef/dtfs2-common/test-helpers', 'test-helpers/index.ts'],
     ['@ukef/dtfs2-common/swagger', 'swagger/index.ts'],
-  ])('should not remap the public package import %s', (specifier, target) => {
+    ['@ukef/eslint-local-rules', '../../eslint-local-rules/index.js'],
+    ['@ukef/eslint-local-rules/rules/require-regex-documentation', '../../eslint-local-rules/rules/require-regex-documentation.js'],
+  ])('should not remap the package import %s', (specifier, target) => {
     for (const pattern of Object.keys(moduleNameMapper)) {
       // Assert
       expect(new RegExp(pattern).test(specifier)).toEqual(false);

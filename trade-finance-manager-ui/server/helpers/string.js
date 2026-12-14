@@ -1,4 +1,4 @@
-const { isString } = require('@ukef/dtfs2-common');
+const { isString, REGEX } = require('@ukef/dtfs2-common');
 
 const isEmptyString = (str) => {
   if (!str || (isString(str) && !str.trim().length)) {
@@ -16,7 +16,7 @@ const hasValue = (str) => {
   return false;
 };
 
-const containsNumber = (str) => /\d/.test(str);
+const containsNumber = (str) => REGEX.DIGIT.test(str);
 
 module.exports = {
   isEmptyString,
