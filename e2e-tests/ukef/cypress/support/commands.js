@@ -52,14 +52,12 @@ Cypress.Commands.add('updateGefDeal', require('./portal-api/updateGefDeal'));
 Cypress.Commands.add('login', require('./portal/logIn'));
 Cypress.Commands.add('loginOTP', loginOTP);
 Cypress.Commands.add('tfmLogin', require('./trade-finance-manager-ui/login'));
-Cypress.Commands.add('overridePortalUserSignInTokenWithValidTokenByUsername', require('./portal/overridePortalUserSignInTokenWithValidTokenByUsername'));
 Cypress.Commands.add('overridePortalUserSignInOTPWithValidTokenByUsername', require('./portal/overridePortalUserSignInOTPWithValidTokenByUsername'));
 Cypress.Commands.add('resetPortalUserStatusAndNumberOfSignInOTPs', require('./portal/resetPortalUserStatusAndNumberOfSignInOTPs'));
 Cypress.Commands.add('getUserByUsername', require('./portal/getUserByUsername'));
 
 Cypress.Commands.add('getOneDeal', getOneDeal);
 Cypress.Commands.add('getOneGefDeal', getOneGefDeal);
-Cypress.Commands.add('resetPortalUserStatusAndNumberOfSignInLinks', require('./portal/resetPortalUserStatusAndNumberOfSignInLinks'));
 Cypress.Commands.add('enterUsernameAndPassword', require('./portal/enterUsernameAndPassword'));
 Cypress.Commands.add('completeDateFormFields', completeDateFormFields);
 

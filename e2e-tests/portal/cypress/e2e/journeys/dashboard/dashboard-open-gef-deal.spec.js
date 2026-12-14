@@ -1,9 +1,8 @@
 const relative = require('../../relativeURL');
 const MOCK_USERS = require('../../../../../e2e-fixtures');
 const { headingCaption } = require('../../../../../gef/cypress/e2e/partials');
-const signInLink = require('../../../../../gef/cypress/e2e/pages/login/sign-in-link');
 const BssEwcsApplicationDetails = require('../../pages/contract');
-const BssEwcsProblemWithService = require('../../pages/login/sign-in-link');
+const problemWithService = require('../../pages/problem-with-service');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 
@@ -42,12 +41,12 @@ context('Should get problem with service page when visiting BSS/EWCS with GEF de
 
     it('Visit GEF deal with BSS/EWCS deal identifier, should show problem with service page', () => {
       cy.visit(relative(`/gef/application-details/${BssEwcsDealId}`));
-      signInLink.shouldDisplayProblemWithServiceError();
+      problemWithService.heading().should('exist');
     });
 
     it('Visit BSS/EWCS deal with GEF deal identifier, should show problem with service page', () => {
       cy.visit(relative(`/contract/${gefDealId}`));
-      BssEwcsProblemWithService.shouldDisplayProblemWithServiceError();
+      problemWithService.heading().should('exist');
     });
   });
 });

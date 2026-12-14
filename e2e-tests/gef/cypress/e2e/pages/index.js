@@ -33,7 +33,6 @@ const { providedFacility } = require('./provided-facility');
 const { returnToMaker } = require('./return-to-maker');
 const { securityDetails } = require('./security-details');
 const { selectExportersCorrAddress } = require('./select-exporters-corr-address');
-const { signInLink } = require('./login/sign-in-link');
 const { submitToUkef } = require('./submit-to-ukef');
 const { unissuedFacilityTable } = require('./unissued-facilities');
 
@@ -71,7 +70,6 @@ module.exports = {
   returnToMaker,
   securityDetails,
   selectExportersCorrAddress,
-  signInLink,
   statusBanner,
   submitToUkef,
   unissuedFacilityTable,

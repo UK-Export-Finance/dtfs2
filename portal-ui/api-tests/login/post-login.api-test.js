@@ -5,9 +5,10 @@ jest.mock('@ukef/dtfs2-common', () => ({
 
 jest.mock('../../server/api', () => ({
   login: jest.fn(),
-  sendSignInLink: jest.fn(),
-  loginWithSignInLink: jest.fn(),
-  validateToken: () => true,
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
+  sendSignInOTP: jest.fn().mockResolvedValue({ data: { numberOfSignInOtpAttemptsRemaining: 2 } }),
+  loginWithSignInOtp: jest.fn(),
   getPortalBankList: jest.fn().mockResolvedValue([]),
 }));
 
@@ -41,37 +42,22 @@ describe('POST /login', () => {
   });
 
   describe('when the email is empty', () => {
-    it('does not attempt to login', async () => {
+    it('should not attempt to login', async () => {
       await loginWith({ email: '', password: aPassword });
       expect(api.login).not.toHaveBeenCalled();
-    });
-
-    it('does not send a sign in link', async () => {
-      await loginWith({ email: anEmail, password: '' });
-      expect(api.sendSignInLink).not.toHaveBeenCalled();
     });
   });
 
   describe('when the password is empty', () => {
-    it('does not attempt to login', async () => {
+    it('should not attempt to login', async () => {
       await loginWith({ email: anEmail, password: '' });
       expect(api.login).not.toHaveBeenCalled();
-    });
-
-    it('does not send a sign in link', async () => {
-      await loginWith({ email: anEmail, password: '' });
-      expect(api.sendSignInLink).not.toHaveBeenCalled();
     });
   });
 
   describe('when the login attempt does not succeed', () => {
     beforeEach(() => {
       when(api.login).calledWith(anEmail, aPassword).mockRejectedValueOnce(new AxiosError());
-    });
-
-    it('does not send a sign in link', async () => {
-      await loginWith({ email: anEmail, password: aPassword });
-      expect(api.sendSignInLink).not.toHaveBeenCalled();
     });
   });
 
@@ -82,14 +68,11 @@ describe('POST /login', () => {
         .mockRejectedValue({ response: { status: HttpStatusCode.Forbidden } });
     });
 
-    it('does not send a sign in link', async () => {
-      await loginWith({ email: anEmail, password: aPassword });
-      expect(api.sendSignInLink).not.toHaveBeenCalled();
-    });
+    it('should redirect to the temporarily suspended access code page', async () => {
+      const { status, headers } = await loginWith({ email: anEmail, password: aPassword });
 
-    it(`should return ${HttpStatusCode.Forbidden}`, async () => {
-      const { status } = await loginWith({ email: anEmail, password: aPassword });
-      expect(status).toEqual(HttpStatusCode.Forbidden);
+      expect(status).toEqual(HttpStatusCode.Found);
+      expect(headers).toHaveProperty('location', '/login/temporarily-suspended-access-code');
     });
   });
 
@@ -104,35 +87,36 @@ describe('POST /login', () => {
         });
     });
 
-    it('sends a sign in link', async () => {
+    it('should send an OTP code', async () => {
       await loginWith({ email: anEmail, password: aPassword });
-      expect(api.sendSignInLink).toHaveBeenCalled();
+      expect(api.sendSignInOTP).toHaveBeenCalled();
     });
 
-    it('redirects the user to the check-your-email page if the sign in link is sent successfully', async () => {
+    it('should redirect the user to the check-your-email-access-code page if the sign in OTP is sent successfully', async () => {
       const { status, headers } = await loginWith({ email: anEmail, password: aPassword });
 
       expect(status).toEqual(HttpStatusCode.Found);
-      expect(headers).toHaveProperty('location', '/login/check-your-email');
+      expect(headers).toHaveProperty('location', '/login/check-your-email-access-code');
     });
 
-    it('redirects the user to the check-your-email page if the sign in link is not sent successfully', async () => {
-      when(api.sendSignInLink).calledWith(token).mockRejectedValueOnce(new AxiosError());
+    it('should render the problem-with-service page if the sign in OTP is not sent successfully', async () => {
+      when(api.sendSignInOTP).calledWith(token).mockRejectedValueOnce(new AxiosError());
 
       const { status, headers } = await loginWith({ email: anEmail, password: aPassword });
 
-      expect(status).toEqual(HttpStatusCode.Found);
-      expect(headers).toHaveProperty('location', '/login/check-your-email');
+      expect(status).toEqual(HttpStatusCode.Ok);
+      expect(headers).not.toHaveProperty('location');
     });
 
-    it(`should return ${HttpStatusCode.Forbidden} if the sign in link returns ${HttpStatusCode.Forbidden}`, async () => {
-      when(api.sendSignInLink)
+    it(`should redirect to the temporarily suspended access code page if the sign in OTP returns ${HttpStatusCode.Forbidden}`, async () => {
+      when(api.sendSignInOTP)
         .calledWith(token)
         .mockRejectedValueOnce({ response: { status: HttpStatusCode.Forbidden } });
 
-      const { status } = await loginWith({ email: anEmail, password: aPassword });
+      const { status, headers } = await loginWith({ email: anEmail, password: aPassword });
 
-      expect(status).toEqual(HttpStatusCode.Forbidden);
+      expect(status).toEqual(HttpStatusCode.Found);
+      expect(headers).toHaveProperty('location', '/login/temporarily-suspended-access-code');
     });
   });
 });

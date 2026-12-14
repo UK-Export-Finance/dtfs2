@@ -7,7 +7,7 @@ const { createWebpackPreprocessor } = require('../support/webpack-preprocessor')
 // Read from root `./.env` directory
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const { CONTACT_US_EMAIL_ADDRESS, PORTAL_API_KEY, FF_PORTAL_2FA_ENABLED, TZ } = process.env;
+const { CONTACT_US_EMAIL_ADDRESS, PORTAL_API_KEY, TZ } = process.env;
 
 module.exports = defineConfig({
   allowCypressEnv: false,
@@ -16,7 +16,6 @@ module.exports = defineConfig({
   },
   expose: {
     CONTACT_US_EMAIL_ADDRESS,
-    FF_PORTAL_2FA_ENABLED,
   },
   dealApiProtocol: 'http://',
   dealApiHost: 'localhost',

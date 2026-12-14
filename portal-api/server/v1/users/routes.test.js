@@ -1,6 +1,10 @@
-const mockSignInLinkControllerLoginWithSignInLink = jest.fn();
-jest.mock('./sign-in-link.controller', () => ({
-  SignInLinkController: jest.fn().mockImplementation(() => ({ loginWithSignInLink: mockSignInLinkControllerLoginWithSignInLink })),
+const mockSignInOTPControllerCreateAndEmailSignInOTP = jest.fn();
+const mockSignInOTPControllerLoginWithOTP = jest.fn();
+jest.mock('./sign-in-otp.controller', () => ({
+  SignInOTPController: jest.fn().mockImplementation(() => ({
+    createAndEmailSignInOTP: mockSignInOTPControllerCreateAndEmailSignInOTP,
+    loginWithOTP: mockSignInOTPControllerLoginWithOTP,
+  })),
 }));
 const mockUserControllerUpdateUser = jest.fn((_id, user, auditDetails, callback) => {
   const mockUser = { ...user, _id };
@@ -23,14 +27,13 @@ const { generatePasswordHash } = require('@ukef/dtfs2-common');
 const { generatePortalAuditDetails } = require('@ukef/dtfs2-common/change-stream');
 const { generateMockPortalUserAuditDatabaseRecord } = require('@ukef/dtfs2-common/change-stream/test-helpers');
 const { getUserByPasswordToken } = require('./reset-password.controller');
-const { resetPasswordWithToken, loginWithSignInLink, updateById } = require('./routes');
+const { resetPasswordWithToken, createAndEmailSignInOTP, loginWithOTP, updateById } = require('./routes');
 const { ADMIN } = require('../roles/roles');
 const { USER } = require('../../constants');
 
 jest.mock('./reset-password.controller');
 jest.mock('./login.controller', () => ({
   login: () => Promise.resolve({ tokenObject: {}, user: {} }),
-  sendSignInLinkEmail: jest.fn(),
 }));
 
 describe('users routes', () => {
@@ -114,14 +117,27 @@ describe('users routes', () => {
     });
   });
 
-  describe('loginWithSignInLink', () => {
+  describe('createAndEmailSignInOTP', () => {
     const req = {};
     const res = {};
 
-    it('calls the loginWithSignInLink method on the signInLinkController and returns the result', async () => {
-      when(mockSignInLinkControllerLoginWithSignInLink).calledWith(req, res).mockResolvedValue('mock result');
+    it('should delegate to the signInOTPController and return the result', async () => {
+      when(mockSignInOTPControllerCreateAndEmailSignInOTP).calledWith(req, res).mockResolvedValue('mock result');
 
-      const result = await loginWithSignInLink(req, res);
+      const result = await createAndEmailSignInOTP(req, res);
+
+      expect(result).toEqual('mock result');
+    });
+  });
+
+  describe('loginWithOTP', () => {
+    const req = {};
+    const res = {};
+
+    it('should delegate to the signInOTPController and return the result', async () => {
+      when(mockSignInOTPControllerLoginWithOTP).calledWith(req, res).mockResolvedValue('mock result');
+
+      const result = await loginWithOTP(req, res);
 
       expect(result).toEqual('mock result');
     });

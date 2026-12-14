@@ -69,57 +69,6 @@ module.exports = {
       return users.updateOne({ username: { $eq: username } }, { $set: update });
     };
 
-    const overridePortalUserSignInTokenWithValidTokenByUsername = async ({ username, newSignInToken }) => {
-      const thirtyMinutesInMilliseconds = 30 * 60 * 1000;
-      const saltValue = crypto.randomBytes(64);
-      const hashValue = crypto.pbkdf2Sync(newSignInToken, saltValue, 210000, 64, 'sha512');
-      const saltHex = saltValue.toString('hex');
-      const hashHex = hashValue.toString('hex');
-      const expiry = Date.now() + thirtyMinutesInMilliseconds;
-      const userCollection = await getUsersCollection();
-      return userCollection.updateOne({ username: { $eq: username } }, { $set: { signInTokens: [{ hashHex, saltHex, expiry }] } });
-    };
-
-    const overridePortalUserSignInTokensByUsername = async ({ username, newSignInTokens }) => {
-      const signInTokens = newSignInTokens.map((newSignInToken) => {
-        const { signInTokenFromLink, expiry } = newSignInToken;
-
-        const iterations = 210000;
-        const keyLength = 64;
-        const digest = 'sha512';
-        const stringType = 'hex';
-
-        const saltValue = crypto.randomBytes(64);
-        const hashValue = crypto.pbkdf2Sync(signInTokenFromLink, saltValue, iterations, keyLength, digest);
-        const saltHex = saltValue.toString(stringType);
-        const hashHex = hashValue.toString(stringType);
-
-        return { saltHex, hashHex, expiry };
-      });
-
-      const userCollection = await getUsersCollection();
-      return userCollection.updateOne({ username: { $eq: username } }, { $set: { signInTokens } });
-    };
-
-    const resetPortalUserStatusAndNumberOfSignInLinks = async (username) => {
-      const users = await getUsersCollection();
-      return users.updateOne(
-        { username: { $eq: username } },
-        {
-          $set: {
-            'user-status': 'active',
-          },
-          $unset: {
-            signInLinkSendDate: '',
-            signInLinkSendCount: '',
-            blockedStatusReason: '',
-            signInLikeTokens: '',
-            disabled: '',
-          },
-        },
-      );
-    };
-
     /**
      * Override the user's signInOTPSendCount in the DB for E2E tests.
      *
@@ -474,11 +423,8 @@ module.exports = {
       getUserFromDbByUsername,
       updatePortalUserByUsername,
       overridePortalUserSignInOTPSendCount,
-      overridePortalUserSignInTokenWithValidTokenByUsername,
-      overridePortalUserSignInTokensByUsername,
       overridePortalUserSignInOTPWithValidTokenByUsername,
       overridePortalUserSignInOTPWithExpiredToken,
-      resetPortalUserStatusAndNumberOfSignInLinks,
       resetPortalUserStatusAndNumberOfSignInOTPs,
       disablePortalUserByUsername,
       insertManyTfmDeals,

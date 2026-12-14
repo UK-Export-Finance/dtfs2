@@ -11,7 +11,7 @@ const sendEmail = require('./index');
 describe('sendEmail', () => {
   const templateId = 'aTemplateId';
   const emailAddress = 'aEmail@aDomain.com';
-  const emailVariables = { firstName: 'aFirstName', signInLink: 'aLink' };
+  const emailVariables = { firstName: 'aFirstName', accessCode: '123456' };
 
   let originalConsoleError;
 

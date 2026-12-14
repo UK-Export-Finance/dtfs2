@@ -5,9 +5,10 @@ jest.mock('@ukef/dtfs2-common', () => ({
 
 jest.mock('../server/api', () => ({
   login: jest.fn(),
-  sendSignInLink: jest.fn(),
-  loginWithSignInLink: jest.fn(),
-  validateToken: () => true,
+  sendSignInOTP: jest.fn(),
+  loginWithSignInOtp: jest.fn(),
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
   downloadUtilisationReport: jest.fn().mockResolvedValue({
     headers: {
       'content-disposition': 'attachment; filename=report.csv',

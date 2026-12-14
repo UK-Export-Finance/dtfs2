@@ -7,16 +7,14 @@ const { createWebpackPreprocessor } = require('../support/webpack-preprocessor')
 // Read from root `./.env` directory
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const { PORTAL_API_KEY, TFM_API_KEY, FF_PORTAL_2FA_ENABLED, TZ } = process.env;
+const { PORTAL_API_KEY, TFM_API_KEY, TZ } = process.env;
 
 module.exports = defineConfig({
   allowCypressEnv: false,
   env: {
     TZ,
   },
-  expose: {
-    FF_PORTAL_2FA_ENABLED,
-  },
+  expose: {},
   centralApiProtocol: 'http://',
   centralApiHost: 'localhost',
   centralApiPort: '5005',
