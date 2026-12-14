@@ -1379,14 +1379,14 @@ const getCurrencyExchangeRate = async (source, target, exchangeRateDate) => {
     if (!sourceIsValid || !targetIsValid) {
       console.error('getCurrencyExchangeRate: Invalid currency provided %s, %s', source, target);
 
-      return { status: 400, data: 'Invalid currency provided' };
+      return { status: HttpStatusCode.BadRequest, data: 'Invalid currency provided' };
     }
 
     // Validate date format before interpolating into URL (prevents path traversal)
     if (exchangeRateDate && !isValidDate(exchangeRateDate)) {
       console.error('getCurrencyExchangeRate: Invalid date format provided %s', exchangeRateDate);
 
-      return { status: 400, data: 'Invalid date format. Date must be in YYYY-MM-DD format' };
+      return { status: HttpStatusCode.BadRequest, data: 'Invalid date format. Date must be in YYYY-MM-DD format' };
     }
 
     let url = `${EXTERNAL_API_URL}/currency-exchange-rate/${source}/${target}`;
@@ -1404,7 +1404,7 @@ const getCurrencyExchangeRate = async (source, target, exchangeRateDate) => {
     return response.data;
   } catch (error) {
     console.error('Unable to get currency exchange rate %o', error);
-    return { status: error?.response?.status || 500, data: 'Failed to get currency exchange rate' };
+    return { status: error?.response?.status || HttpStatusCode.InternalServerError, data: 'Failed to get currency exchange rate' };
   }
 };
 
