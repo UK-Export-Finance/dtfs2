@@ -273,12 +273,3 @@ export const SUPPLY_CONTRACT_RETURNED = /Supply Contract returned to maker./;
  * - `Supply Contract abandoned` → no match ✗
  */
 export const SUPPLY_CONTRACT_ABANDONED = /Supply Contract abandoned./;
-
-/**
- * Matches a supply contract review message followed by any non-line-terminator character.
- *
- * Examples:
- * - `Supply Contract submitted for review.` → match ✓
- * - `Supply Contract submitted for review` → no match ✗
- */
-export const SUPPLY_CONTRACT_SUBMITTED_FOR_REVIEW = /Supply Contract submitted for review./;
