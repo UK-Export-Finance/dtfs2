@@ -6,7 +6,8 @@ jest.mock('../server/api', () => ({
   login: jest.fn(),
   sendSignInOTP: jest.fn(),
   loginWithSignInOtp: jest.fn(),
-  validateToken: () => true,
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
 }));
 
 const { ROLES } = require('@ukef/dtfs2-common');

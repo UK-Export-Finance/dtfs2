@@ -7,7 +7,8 @@ jest.mock('../server/api', () => ({
   login: jest.fn(),
   sendSignInOTP: jest.fn(),
   loginWithSignInOtp: jest.fn(),
-  validateToken: () => true,
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
   downloadUtilisationReport: jest.fn().mockResolvedValue({
     headers: {
       'content-disposition': 'attachment; filename=report.csv',

@@ -6,7 +6,8 @@ jest.mock('../server/api', () => ({
   login: jest.fn(),
   sendSignInOTP: jest.fn(),
   loginWithSignInOtp: jest.fn(),
-  validateToken: () => true,
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
   updateUser: jest.fn(),
   banks: jest.fn(),
   user: jest.fn(),
@@ -17,32 +18,18 @@ const {
   ROLES: { ADMIN },
 } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
-const { PORTAL_LOGIN_STATUS } = require('@ukef/dtfs2-common');
 const app = require('../server/createApp');
-const mockLogin = require('./helpers/login');
-const extractSessionCookie = require('./helpers/extractSessionCookie');
-const { login, sendSignInOTP, updateUser, loginWithSignInOtp } = require('../server/api');
-const { withRoleValidationApiTests } = require('./common-tests/role-validation-api-tests');
+const { updateUser } = require('../server/api');
+const { completeLoginWithOTP, withRoleValidationApiTests } = require('./common-tests/role-validation-api-tests');
 
-const email = 'mock email';
-const password = 'mock password';
 const _id = '64f736071f0fd6ecf617db8a';
-const accessCode = '123456';
 let sessionCookie;
 
 const { get, post } = createApi(app);
 
 describe('user routes', () => {
   beforeEach(async () => {
-    login.mockImplementation(mockLogin());
-    sendSignInOTP.mockResolvedValue({ data: { numberOfSignInOtpAttemptsRemaining: 2 } });
-    loginWithSignInOtp.mockResolvedValue({
-      loginStatus: PORTAL_LOGIN_STATUS.VALID_2FA,
-      token: 'mock authenticated token',
-      user: { roles: [ADMIN] },
-    });
-    sessionCookie = await post({ email, password }).to('/login').then(extractSessionCookie);
-    await post({ sixDigitAccessCode: accessCode }, { Cookie: [sessionCookie] }).to('/login/check-your-email-access-code');
+    sessionCookie = await completeLoginWithOTP(ADMIN);
     updateUser.mockImplementation(() => Promise.resolve({ status: 200 }));
   });
 

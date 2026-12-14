@@ -1,5 +1,5 @@
 const { HEADERS } = require('@ukef/dtfs2-common');
-const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../e2e-fixtures/portal-users.fixture');
+const { PORTAL_2FA_ACCESS_CODE } = require('../../../../e2e-fixtures/portal-users.fixture');
 
 const api = () => {
   const url = `${Cypress.config('dealApiProtocol')}${Cypress.config('dealApiHost')}:${Cypress.config('dealApiPort')}`;

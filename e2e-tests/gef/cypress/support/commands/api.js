@@ -1,5 +1,5 @@
 import { HEADERS } from '@ukef/dtfs2-common';
-import { PORTAL_2FA_ACCESS_CODE } from '../../../../../e2e-fixtures/portal-users.fixture';
+import { PORTAL_2FA_ACCESS_CODE } from '../../../../e2e-fixtures/portal-users.fixture';
 import { BANK1_CHECKER1_WITH_MOCK_ID } from '../../../../e2e-fixtures/portal-users.fixture';
 import { UNDERWRITER_1_WITH_MOCK_ID } from '../../../../e2e-fixtures/tfm-users.fixture';
 

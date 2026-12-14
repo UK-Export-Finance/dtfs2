@@ -1,7 +1,7 @@
 const { ROLES } = require('@ukef/dtfs2-common');
 const { PORTAL_LOGIN_STATUS } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
-const { login, sendSignInOTP, loginWithSignInOtp } = require('../../server/api');
+const { login, sendSignInOTP, loginWithSignInOtp, validatePartialAuthToken } = require('../../server/api');
 const app = require('../../server/createApp');
 const extractSessionCookie = require('../helpers/extractSessionCookie');
 const mockLogin = require('../helpers/login');
@@ -22,10 +22,17 @@ const loginWithSignInOtpAsRole = (role) => () => ({
 const completeLoginWithOTP = async (role) => {
   login.mockImplementation(mockLogin());
   sendSignInOTP.mockResolvedValue({ data: { numberOfSignInOtpAttemptsRemaining: 2 } });
+  validatePartialAuthToken.mockClear();
+  loginWithSignInOtp.mockClear();
   loginWithSignInOtp.mockImplementation(loginWithSignInOtpAsRole(role));
 
   const sessionCookie = await post({ email, password }).to('/login').then(extractSessionCookie);
-  await post({ sixDigitAccessCode: accessCode }, { Cookie: sessionCookie }).to('/login/check-your-email-access-code');
+  const response = await post({ sixDigitAccessCode: accessCode }, { Cookie: sessionCookie }).to('/login/check-your-email-access-code');
+
+  expect(validatePartialAuthToken).toHaveBeenCalledWith('mock login token');
+  expect(loginWithSignInOtp).toHaveBeenCalledWith({ token: 'mock login token', userId: 'mock-user-id', signInOTP: accessCode });
+  expect(response.status).toEqual(200);
+  expect(response.text).toContain('http-equiv="Refresh"');
 
   return sessionCookie;
 };
@@ -77,5 +84,6 @@ const withRoleValidationApiTests = ({
 };
 
 module.exports = {
+  completeLoginWithOTP,
   withRoleValidationApiTests,
 };
