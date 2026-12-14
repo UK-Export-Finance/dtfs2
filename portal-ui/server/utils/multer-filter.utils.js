@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { FILE_UPLOAD } = require('../constants/file-upload');
 
 // format file from bytes to MB/KB, etc
@@ -16,7 +17,7 @@ const formatBytes = (bytes, decimals = 2) => {
 };
 
 const multerFilter = (req, file, cb) => {
-  const allowedFormatsRegex = new RegExp(`\\.(${FILE_UPLOAD.ALLOWED_FORMATS.join('|')})$`);
+  const allowedFormatsRegex = REGEX.FILE_EXTENSION(FILE_UPLOAD.ALLOWED_FORMATS);
 
   if (file.originalname.match(allowedFormatsRegex)) {
     cb(null, true);
@@ -32,7 +33,7 @@ const multerFilter = (req, file, cb) => {
 };
 
 const utilisationReportMulterFilter = (req, file, cb) => {
-  const allowedFormatsRegex = new RegExp(`\\.(${FILE_UPLOAD.ALLOWED_FORMATS_UTILISATION_REPORT.join('|')})$`);
+  const allowedFormatsRegex = REGEX.FILE_EXTENSION(FILE_UPLOAD.ALLOWED_FORMATS_UTILISATION_REPORT);
 
   if (file.originalname.match(allowedFormatsRegex) && FILE_UPLOAD.ALLOWED_MIMETYPES_UTILISATION_REPORT.includes(file.mimetype)) {
     cb(null, true);

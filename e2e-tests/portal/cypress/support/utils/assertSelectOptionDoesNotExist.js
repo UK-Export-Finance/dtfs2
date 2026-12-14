@@ -7,6 +7,6 @@
 export const assertSelectOptionDoesNotExist = (selectElement, optionText) => {
   selectElement
     .find('option')
-    .filter((_, option) => option.innerText.trim() === optionText)
+    .filter((unusedParam, option) => option.innerText.trim() === optionText)
     .should('not.exist');
 };

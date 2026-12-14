@@ -128,6 +128,34 @@ export const TRIM_REPLACEMENT = (replacement: string): RegExp => new RegExp(`(^$
 export const GUID_FORMAT = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
 
 /**
+ * Matches a whitespace character or forward slash.
+ *
+ * Examples: `a/b c` becomes `a-b-c` when replaced with a hyphen.
+ */
+export const WHITESPACE_OR_SLASH = /[\s/]/g;
+
+/**
+ * Matches a Windows, Unix or classic Mac line ending.
+ *
+ * Examples: `a\r\nb\nc` becomes `a b c` when replaced with a space.
+ */
+export const LINE_ENDING = /\r\n|\r|\n/g;
+
+/**
+ * Matches individual whitespace characters.
+ *
+ * Examples: `a\tb\nc` becomes `a b c` when replaced with a space.
+ */
+export const WHITESPACE = /\s/g;
+
+/**
+ * Matches consecutive characters outside printable ASCII.
+ *
+ * Examples: `a\u0001\u0002b` matches the two control characters as one run.
+ */
+export const NON_PRINTABLE_ASCII = /[^ -~]+/g;
+
+/**
  * Comma before three digits.
  *
  * Matches a comma followed by three digits, captured for replacement.
@@ -137,6 +165,13 @@ export const GUID_FORMAT = /(.{8})(.{4})(.{4})(.{4})(.{12})/;
  * - `1,23` → no match ✗
  */
 export const COMMA_BEFORE_THREE_DIGITS = /,(\d{3})/g;
+
+/**
+ * Matches digits before groups of three digits and a decimal point.
+ *
+ * Examples: `1234.56` becomes `1,234.56` when replaced with `$&,`.
+ */
+export const THOUSANDS_SEPARATOR_POSITION = /\d(?=(\d{3})+\.)/g;
 
 /**
  * Case-insensitive exact pattern.

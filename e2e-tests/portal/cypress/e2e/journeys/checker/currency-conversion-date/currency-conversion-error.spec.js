@@ -26,8 +26,8 @@ context('First submission with currency conversion date more than 30 days in the
       const { mockFacilities } = firstSubmission;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;
@@ -81,8 +81,8 @@ context('Second submission (has submissionDate) with currency conversion date mo
       const { mockFacilities } = secondSubmission;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;

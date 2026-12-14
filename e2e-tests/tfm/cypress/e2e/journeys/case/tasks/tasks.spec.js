@@ -206,7 +206,7 @@ context('Case tasks - AIN deal', () => {
     let firstTask = tfmPages.tasksPage.tasks.row(1, 1);
     firstTask.link().click();
 
-    const differentUserInSameTeam = usersInTeam.find((u) => u.username !== MOCK_USERS.BUSINESS_SUPPORT_USER_1.username);
+    const differentUserInSameTeam = usersInTeam.find(({ username }) => username !== MOCK_USERS.BUSINESS_SUPPORT_USER_1.username);
 
     assignTaskToSomeoneElseInMyTeam(dealId, differentUserInSameTeam).then((userObj) => {
       const { firstName, lastName } = userObj;
@@ -304,7 +304,7 @@ context('Case tasks - AIN deal', () => {
       const firstTask = tfmPages.tasksPage.tasks.row(1, 1);
       firstTask.link().click();
 
-      const differentUserInSameTeam = usersInTeam.find((u) => u.username !== MOCK_USERS.BUSINESS_SUPPORT_USER_1.username);
+      const differentUserInSameTeam = usersInTeam.find(({ username }) => username !== MOCK_USERS.BUSINESS_SUPPORT_USER_1.username);
 
       assignTaskToSomeoneElseInMyTeam(dealId, differentUserInSameTeam).then(() => {
         tfmPages.tasksPage.filterRadioYourTeam().click();
