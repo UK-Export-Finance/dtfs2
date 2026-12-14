@@ -91,8 +91,6 @@ const loginInProgressAuth = (passport) => {
     jwtPayload.loginStatus === PORTAL_LOGIN_STATUS.VALID_USERNAME_AND_PASSWORD ? PASSPORT_VALIDATION_RESULTS.PASSED : PASSPORT_VALIDATION_RESULTS.FAILED;
   const getAdditionalReturnedFields = (user) => ({
     sessionIdentifier: user.sessionIdentifier,
-    signInLinkSendDate: user.signInLinkSendDate,
-    signInLinkSendCount: user.signInLinkSendCount,
     signInOTPSendDate: user.signInOTPSendDate,
     signInOTPSendCount: user.signInOTPSendCount,
   });

@@ -148,12 +148,6 @@ describe('postLogin', () => {
           expect(api.sendSignInOTP).toHaveBeenNthCalledWith(1, token);
         });
 
-        it('should not call api.sendSignInLink', async () => {
-          await postLogin(req, res);
-
-          expect(api.sendSignInLink).toHaveBeenCalledTimes(0);
-        });
-
         it(`should redirect to ${ACCESS_CODE_PAGES.CHECK_YOUR_EMAIL} when 2 attempts are remaining`, async () => {
           await postLogin(req, res);
 

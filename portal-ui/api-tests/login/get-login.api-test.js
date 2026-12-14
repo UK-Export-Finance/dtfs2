@@ -5,8 +5,6 @@ jest.mock('@ukef/dtfs2-common', () => ({
 
 jest.mock('../../server/api', () => ({
   login: jest.fn(),
-  sendSignInLink: jest.fn(),
-  loginWithSignInLink: jest.fn(),
   validateToken: () => true,
   getPortalBankList: jest.fn().mockResolvedValue([]),
 }));

@@ -1,5 +1,5 @@
 const { HEADERS } = require('@ukef/dtfs2-common');
-const { SIGN_IN_TOKENS } = require('../../../../portal/cypress/fixtures/constants');
+const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../e2e-fixtures/portal-users.fixture');
 
 const api = () => {
   const url = `${Cypress.config('dealApiProtocol')}${Cypress.config('dealApiHost')}:${Cypress.config('dealApiPort')}`;
@@ -11,41 +11,42 @@ const headers = {
   [HEADERS.CONTENT_TYPE.KEY]: HEADERS.CONTENT_TYPE.VALUES.JSON,
 };
 
-const completeLoginWithSignInLink = ({ token2fa, username }) => {
-  const signInToken = SIGN_IN_TOKENS.VALID_FORMAT_SIGN_IN_TOKEN_ONE;
-  cy.overridePortalUserSignInTokenWithValidTokenByUsername({ username, newSignInToken: signInToken });
-  return cy.getUserByUsername(username).then(({ _id: userId }) =>
-    cy
-      .request({
-        url: `${api()}/v1/users/${userId}/sign-in-link/${signInToken}/login`,
+const completeLoginWithOTP = ({ partialAuthToken, username, userId }) =>
+  cy
+    .task('overridePortalUserSignInOTPWithValidTokenByUsername', { username })
+    .then(() =>
+      cy.request({
+        url: `${api()}/v1/users/${userId}/sign-in-otp/${PORTAL_2FA_ACCESS_CODE}/login`,
         method: 'POST',
         headers: {
           ...headers,
-          Authorization: token2fa,
+          Authorization: partialAuthToken,
         },
-      })
-      .then((signInLinkResponse) => {
-        expect(signInLinkResponse.status).to.equal(200);
-        return signInLinkResponse.body.token;
       }),
-  );
-};
-module.exports.logIn = (opts) => {
-  const { username, password } = opts;
-  cy.resetPortalUserStatusAndNumberOfSignInLinks(username);
-  return cy
-    .request({
-      url: `${api()}/v1/login`,
-      method: 'POST',
-      body: { username, password },
-      headers,
-    })
+    )
     .then((loginResponse) => {
       expect(loginResponse.status).to.equal(200);
+      return loginResponse.body.token;
+    });
 
-      return completeLoginWithSignInLink({
-        token2fa: loginResponse.body.token,
+module.exports.logIn = (opts) => {
+  const { username, password } = opts;
+  return cy
+    .task('resetPortalUserStatusAndNumberOfSignInOTPs', username)
+    .then(() =>
+      cy.request({
+        url: `${api()}/v1/login`,
+        method: 'POST',
+        body: { username, password },
+        headers,
+      }),
+    )
+    .then((loginResponse) => {
+      expect(loginResponse.status).to.equal(200);
+      return completeLoginWithOTP({
+        partialAuthToken: loginResponse.body.token,
         username,
+        userId: loginResponse.body.user.userId,
       });
     });
 };

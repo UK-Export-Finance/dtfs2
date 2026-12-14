@@ -1,5 +1,4 @@
-const { checkYourEmail, checkYourEmailAccessCode } = require('../../../../../pages');
-const relative = require('../../../../../relativeURL');
+const { checkYourEmailAccessCode } = require('../../../../../pages');
 const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
@@ -10,12 +9,6 @@ context('2FA Page - Check your email', () => {
   beforeEach(() => {
     // login: false prevents automatic login, allowing tests to manually control the login flow and OTP count setup
     commonBeforeEach(BANK1_MAKER1, { login: false });
-  });
-
-  it('should redirect to login when visited without partial auth', () => {
-    checkYourEmail.visit();
-
-    cy.url().should('eq', relative('/login'));
   });
 
   describe('Page elements', () => {

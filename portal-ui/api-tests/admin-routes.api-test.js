@@ -4,8 +4,8 @@ jest.mock('@ukef/dtfs2-common', () => ({
 }));
 jest.mock('../server/api', () => ({
   login: jest.fn(),
-  sendSignInLink: jest.fn(),
-  loginWithSignInLink: jest.fn(),
+  sendSignInOTP: jest.fn(),
+  loginWithSignInOtp: jest.fn(),
   validateToken: () => true,
   updateUser: jest.fn(),
   banks: jest.fn(),
@@ -17,19 +17,17 @@ const {
   ROLES: { ADMIN },
 } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
+const { PORTAL_LOGIN_STATUS } = require('@ukef/dtfs2-common');
 const app = require('../server/createApp');
 const mockLogin = require('./helpers/login');
 const extractSessionCookie = require('./helpers/extractSessionCookie');
-const { login, updateUser, loginWithSignInLink } = require('../server/api');
+const { login, sendSignInOTP, updateUser, loginWithSignInOtp } = require('../server/api');
 const { withRoleValidationApiTests } = require('./common-tests/role-validation-api-tests');
-const loginWithSignInLinkAsRole = require('./helpers/loginWithSignInLinkAsRole');
-const { SIGN_IN_TOKEN_LINK_TOKEN } = require('./fixtures/sign-in-token-constants');
 
 const email = 'mock email';
 const password = 'mock password';
 const _id = '64f736071f0fd6ecf617db8a';
-const token = SIGN_IN_TOKEN_LINK_TOKEN.EXAMPLE_ONE;
-const userId = '61e567d7db41bd65b00bd47a';
+const accessCode = '123456';
 let sessionCookie;
 
 const { get, post } = createApi(app);
@@ -37,9 +35,14 @@ const { get, post } = createApi(app);
 describe('user routes', () => {
   beforeEach(async () => {
     login.mockImplementation(mockLogin());
-    loginWithSignInLink.mockImplementation(loginWithSignInLinkAsRole(ADMIN));
+    sendSignInOTP.mockResolvedValue({ data: { numberOfSignInOtpAttemptsRemaining: 2 } });
+    loginWithSignInOtp.mockResolvedValue({
+      loginStatus: PORTAL_LOGIN_STATUS.VALID_2FA,
+      token: 'mock authenticated token',
+      user: { roles: [ADMIN] },
+    });
     sessionCookie = await post({ email, password }).to('/login').then(extractSessionCookie);
-    await get('/login/sign-in-link', { t: token, u: userId }, { Cookie: [sessionCookie] });
+    await post({ sixDigitAccessCode: accessCode }, { Cookie: [sessionCookie] }).to('/login/check-your-email-access-code');
     updateUser.mockImplementation(() => Promise.resolve({ status: 200 }));
   });
 

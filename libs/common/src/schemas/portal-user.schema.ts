@@ -30,8 +30,6 @@ export const UPDATE = BASE_PORTAL_USER_SCHEMA.extend({
   resetPwdToken: zod.string(),
   resetPwdTimestamp: zod.string(),
   sessionIdentifier: zod.string(),
-  signInLinkSendDate: zod.number(),
-  signInLinkSendCount: zod.number(),
 })
   .partial()
   .strict();

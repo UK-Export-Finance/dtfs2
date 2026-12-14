@@ -56,7 +56,7 @@ export const asLoggedInUserSession = (session: Session): LoggedInUserSession => 
  * (see use of `Partial` {@link https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/express-session/index.d.ts#L17 here})
  *
  * This helper function asserts that the `loginStatus`, `userToken`, `userEmail`
- * and `numberOfSignInLinkAttemptsRemaining` properties are present in the session,
+ * and `numberOfSignInOtpAttemptsRemaining` properties are present in the session,
  * or throws an `Error` if not.
  *
  * Note: this doesn't assert on the validity of the values (which
@@ -64,7 +64,7 @@ export const asLoggedInUserSession = (session: Session): LoggedInUserSession => 
  * that the values are present.
  */
 export const asPartiallyLoggedInUserSession = (session: Session): PartiallyLoggedInUserSession => {
-  const { userToken, loginStatus, userEmail, numberOfSignInLinkAttemptsRemaining } = session as PartiallyLoggedInUserSession;
+  const { userToken, loginStatus, userEmail, numberOfSignInOtpAttemptsRemaining } = session as PartiallyLoggedInUserSession;
 
   if (loginStatus !== PORTAL_LOGIN_STATUS.VALID_USERNAME_AND_PASSWORD) {
     throw Error('Expected session.loginStatus to be `Valid username and password`', {
@@ -93,16 +93,16 @@ export const asPartiallyLoggedInUserSession = (session: Session): PartiallyLogge
     });
   }
 
-  if (!numberOfSignInLinkAttemptsRemaining) {
-    throw Error('Expected session.numberOfSignInLinkAttemptsRemaining to be defined', {
+  if (numberOfSignInOtpAttemptsRemaining === undefined) {
+    throw Error('Expected session.numberOfSignInOtpAttemptsRemaining to be defined', {
       cause: {
-        code: 'InvalidNumberOfSignInLinkAttemptsRemaining',
-        value: numberOfSignInLinkAttemptsRemaining,
+        code: 'InvalidNumberOfSignInOtpAttemptsRemaining',
+        value: numberOfSignInOtpAttemptsRemaining,
       },
     });
   }
 
-  return Object.assign(session, { userToken, loginStatus, userEmail, numberOfSignInLinkAttemptsRemaining });
+  return Object.assign(session, { userToken, loginStatus, userEmail, numberOfSignInOtpAttemptsRemaining });
 };
 
 /**

@@ -29,7 +29,6 @@ const { withValidatePasswordWhenUpdateUserWithoutCurrentPasswordTests } = requir
 
 jest.mock('../../../server/v1/users/login.controller', () => ({
   ...jest.requireActual('../../../server/v1/users/login.controller'),
-  sendSignInLinkEmail: jest.fn(() => Promise.resolve({ status: 201 })),
 }));
 
 const RESET_PASSWORD_EMAIL_TEMPLATE_ID = '6935e539-1a0c-4eca-a6f3-f239402c0987';

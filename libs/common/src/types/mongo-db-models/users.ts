@@ -29,9 +29,7 @@ export type PortalUser = Prettify<
     lastLogin?: UnixTimestampMilliseconds;
     loginFailureCount?: number;
     sessionIdentifier?: string;
-    signInLinkSendDate?: UnixTimestampMilliseconds;
     signInOTPSendDate?: UnixTimestampMilliseconds;
-    signInLinkSendCount?: number;
     signInOTPSendCount?: number;
     signInTokens?: SignInTokens[];
   }>
