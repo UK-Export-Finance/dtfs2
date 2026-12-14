@@ -1,5 +1,5 @@
-const { checkYourEmailAccessCode } = require('../../../../../pages');
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
+const { checkYourEmailAccessCode } = require('../../../../pages');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 

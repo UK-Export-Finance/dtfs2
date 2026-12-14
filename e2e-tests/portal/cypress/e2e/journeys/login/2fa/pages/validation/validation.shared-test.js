@@ -1,5 +1,5 @@
-const { errorSummary } = require('../../../../../../partials');
-const { accessCodeExpired } = require('../../../../../../pages');
+const { errorSummary } = require('../../../../../partials');
+const { accessCodeExpired } = require('../../../../../pages');
 
 const sharedAccessCodeValidationTests = ({ page, user }) => {
   it('should show validation when submitting empty access code', () => {

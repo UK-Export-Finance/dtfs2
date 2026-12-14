@@ -1,11 +1,11 @@
-const { checkYourEmailAccessCode, newAccessCode, resendAnotherAccessCode } = require('../../../../../pages');
-const relative = require('../../../../../relativeURL');
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
-const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../../../../e2e-fixtures/portal-users.fixture');
+const { checkYourEmailAccessCode, newAccessCode, resendAnotherAccessCode } = require('../../../../pages');
+const relative = require('../../../../relativeURL');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
+const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../../../e2e-fixtures/portal-users.fixture');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 const { commonBeforeEach } = require('../access-code-form.shared-test');
-const { errorSummary, errorSummaryLink } = require('../../../../../partials');
+const { errorSummary, errorSummaryLink } = require('../../../../partials');
 
 const visitCheckYourEmailPage = () => {
   cy.enterUsernameAndPassword(BANK1_MAKER1);

@@ -1,6 +1,6 @@
-const { header, users, editUser, checkYourEmailAccessCode } = require('../../../../../pages');
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
-const relative = require('../../../../../relativeURL');
+const { header, users, editUser, checkYourEmailAccessCode } = require('../../../../pages');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
+const relative = require('../../../../relativeURL');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 

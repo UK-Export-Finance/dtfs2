@@ -1,7 +1,7 @@
-const { checkYourEmailAccessCode } = require('../../../../../pages');
-const relative = require('../../../../../relativeURL');
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
-const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../../../../e2e-fixtures/portal-users.fixture');
+const { checkYourEmailAccessCode } = require('../../../../pages');
+const relative = require('../../../../relativeURL');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
+const { PORTAL_2FA_ACCESS_CODE } = require('../../../../../../../e2e-fixtures/portal-users.fixture');
 
 const { BANK1_MAKER1, BANK1_PAYMENT_REPORT_OFFICER1, BANK1_CHECKER1, ADMINNOMAKER, READ_ONLY } = MOCK_USERS;
 const { commonBeforeEach } = require('../access-code-form.shared-test');

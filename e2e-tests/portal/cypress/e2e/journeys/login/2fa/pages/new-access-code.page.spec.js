@@ -1,9 +1,9 @@
-const relative = require('../../../../../relativeURL');
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
+const relative = require('../../../../relativeURL');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 const { commonBeforeEach, sharedAccessCodeFormTests } = require('../access-code-form.shared-test');
-const { newAccessCode } = require('../../../../../pages');
+const { newAccessCode } = require('../../../../pages');
 
 context('2FA Page - New access code', () => {
   beforeEach(() => {

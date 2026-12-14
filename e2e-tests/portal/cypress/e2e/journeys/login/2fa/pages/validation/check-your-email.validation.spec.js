@@ -1,9 +1,9 @@
-const MOCK_USERS = require('../../../../../../../../../e2e-fixtures');
+const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 const { commonBeforeEach } = require('../../access-code-form.shared-test');
 const { sharedAccessCodeValidationTests } = require('./validation.shared-test');
-const { checkYourEmailAccessCode } = require('../../../../../../pages');
+const { checkYourEmailAccessCode } = require('../../../../../pages');
 
 context('2FA Page Validation - Check your email', () => {
   beforeEach(() => {

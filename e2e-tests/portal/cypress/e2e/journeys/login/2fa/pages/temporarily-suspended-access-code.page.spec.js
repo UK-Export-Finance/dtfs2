@@ -1,8 +1,8 @@
-const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
+const MOCK_USERS = require('../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 const { commonBeforeEach } = require('../access-code-form.shared-test');
-const { temporarilySuspendedAccessCode } = require('../../../../../pages');
+const { temporarilySuspendedAccessCode } = require('../../../../pages');
 
 context('2FA Page - Temporarily suspended account', () => {
   beforeEach(() => {
