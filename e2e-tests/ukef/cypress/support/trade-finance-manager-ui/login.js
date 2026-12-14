@@ -1,20 +1,29 @@
-const { REGEX } = require('@ukef/dtfs2-common');
-const { getSsoEmail } = require('../utils/sso-helpers');
-const { tfmPages } = require('../../../../tfm/cypress/e2e/pages');
+import { REGEX } from '@ukef/dtfs2-common';
+import { getSsoEmail } from '../utils/sso-helpers';
+import { tfmPages } from '../../../../tfm/cypress/e2e/pages';
+import { TFM_URL } from '../../../../e2e-fixtures';
 
 const TFM_SSO_FF = Cypress.expose('FF_TFM_SSO_ENABLED');
 const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
 
-module.exports = (opts) => {
+/**
+ * Logs the user in using either SSO or standard username/password authentication.
+ * @param {*} opts - Options object containing user credentials.
+ * @returns {void}
+ */
+export const tfmLogin = (opts) => {
   if (TFM_SSO_FF === 'true') {
     const { username } = opts;
 
     const email = getSsoEmail(username);
 
+    // End any existing session so the requested user reaches the SSO picker.
+    cy.request({ url: '/logout', followRedirect: false });
+
     // Establish TFM as Cypress's primary origin before its redirect to the mock.
     cy.visit('/cookies');
 
-    cy.visit('/');
+    cy.visit(TFM_URL);
 
     cy.origin(TFM_SSO_MOCK_URL, { args: { accountPattern: REGEX.SSO_ACCOUNT_PICKER_EMAIL(email) } }, ({ accountPattern }) => {
       cy.contains('a', accountPattern).click();
@@ -22,9 +31,9 @@ module.exports = (opts) => {
   } else {
     const { username, password } = opts;
 
+    cy.visitLandingPage();
     cy.keyboardInput(tfmPages.landingPage.email(), username);
     cy.keyboardInput(tfmPages.landingPage.password(), password);
-
     cy.clickSubmitButton();
   }
 };

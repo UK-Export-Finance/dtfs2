@@ -2,6 +2,8 @@ import 'cypress-file-upload';
 import './click-events';
 import { submitDealCancellation } from './trade-finance-manager-ui/submit-deal-cancellation';
 import { submitTfmAmendment } from './trade-finance-manager-ui/submit-tfm-amendment';
+import { tfmLogin } from './trade-finance-manager-ui/login';
+import { visitTfmLandingPage } from './trade-finance-manager-ui/visit-landing-page';
 import { checkAmendmentDetailsEligibilityTable } from './trade-finance-manager-ui/check-amendment-details-eligibility-table';
 import { makerLoginSubmitGefDealForReview } from './portal/makerLoginSubmitGefDealForReview';
 import { checkerLoginSubmitGefDealToUkef } from './portal/checkerLoginSubmitGefDealToUkef';
@@ -51,7 +53,8 @@ Cypress.Commands.add('updateGefDeal', require('./portal-api/updateGefDeal'));
 // commands that abstract common tasks you might perform while clicking round the portal..
 Cypress.Commands.add('login', require('./portal/logIn'));
 Cypress.Commands.add('loginOTP', loginOTP);
-Cypress.Commands.add('tfmLogin', require('./trade-finance-manager-ui/login'));
+Cypress.Commands.add('tfmLogin', tfmLogin);
+Cypress.Commands.add('visitTfmLandingPage', visitTfmLandingPage);
 Cypress.Commands.add('overridePortalUserSignInTokenWithValidTokenByUsername', require('./portal/overridePortalUserSignInTokenWithValidTokenByUsername'));
 Cypress.Commands.add('overridePortalUserSignInOTPWithValidTokenByUsername', require('./portal/overridePortalUserSignInOTPWithValidTokenByUsername'));
 Cypress.Commands.add('resetPortalUserStatusAndNumberOfSignInOTPs', require('./portal/resetPortalUserStatusAndNumberOfSignInOTPs'));
