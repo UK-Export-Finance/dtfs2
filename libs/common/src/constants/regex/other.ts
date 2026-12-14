@@ -1,8 +1,16 @@
+import { escapeRegExp } from 'lodash';
 import { FEE_RECORD_STATUS } from '../fee-record-status';
 import { KEYING_SHEET_ROW_STATUS } from '../keying-sheet-row-status';
 
 const FEE_RECORD_STATUS_GROUP = `(?<status>${Object.values(FEE_RECORD_STATUS).join('|')})`;
 const KEYING_SHEET_ROW_STATUS_GROUP = `(?<status>${Object.values(KEYING_SHEET_ROW_STATUS).join('|')})`;
+
+/**
+ * Matches a mock SSO account link beginning with the given literal email address.
+ * @param email - Account email address.
+ * @returns A regex matching the account email followed by its display name.
+ */
+export const SSO_ACCOUNT_PICKER_EMAIL = (email: string): RegExp => new RegExp(`^\\s*${escapeRegExp(email)} \\(`);
 
 /**
  * Named capture group pattern matching one or more comma-separated numeric IDs.

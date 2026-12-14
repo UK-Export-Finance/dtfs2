@@ -1,3 +1,4 @@
+import { REGEX } from '@ukef/dtfs2-common';
 import { tfmPages } from '../../e2e/pages';
 import { getSsoEmail } from '../utils/sso-helpers';
 
@@ -20,8 +21,8 @@ export const login = (opts) => {
 
     cy.visit('/');
 
-    cy.origin(TFM_SSO_MOCK_URL, { args: { email } }, ({ email: accountEmail }) => {
-      cy.contains('a', new RegExp(`^\\s*${Cypress._.escapeRegExp(accountEmail)} \\(`)).click();
+    cy.origin(TFM_SSO_MOCK_URL, { args: { accountPattern: REGEX.SSO_ACCOUNT_PICKER_EMAIL(email) } }, ({ accountPattern }) => {
+      cy.contains('a', accountPattern).click();
     });
   } else {
     const { username, password } = opts;
