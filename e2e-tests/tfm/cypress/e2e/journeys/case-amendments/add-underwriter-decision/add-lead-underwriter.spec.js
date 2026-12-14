@@ -3,7 +3,7 @@ import relative from '../../../relativeURL';
 import { cancelLink, continueButton } from '../../../partials';
 import facilityPage from '../../../pages/facilityPage';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
-import { PIM_USER_1, T1_USER_1, UNDERWRITER_MANAGER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
+import { PIM_USER_1, BUSINESS_SUPPORT_USER_1, UNDERWRITER_MANAGER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 import { tfmPages as pages } from '../../../pages';
 import { commonTestUnderwriterTasksAssignedToUser } from '../../../common-tests/assessmentTasksAssignedTo';
 import { TASKS } from '../../../../fixtures/constants';
@@ -150,7 +150,7 @@ context('Amendments underwriting - add lead underwriter', () => {
     });
 
     it('should not show change link when logged in as T1_USER', () => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/underwriting`));
 
       pages.underwritingPage.amendmentLeadUnderwriterFullName().contains(`${UNDERWRITER_MANAGER_1.firstName} ${UNDERWRITER_MANAGER_1.lastName}`);

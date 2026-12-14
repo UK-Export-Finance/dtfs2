@@ -2,7 +2,7 @@ import relative from '../../relativeURL';
 import partials from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { UNDERWRITER_MANAGER_1, T1_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { UNDERWRITER_MANAGER_1, BUSINESS_SUPPORT_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Underwriting page', () => {
   let dealId;
@@ -18,7 +18,7 @@ context('Underwriting page', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -42,7 +42,7 @@ context('Underwriting page', () => {
   });
 
   it('should show unassigned and no decision yet if logged in as non-underwriter manager', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
 
     // go to lead underwriter page
@@ -108,7 +108,7 @@ context('Underwriting page', () => {
   });
 
   it('should show correct links and buttons if logged in as T1_USER', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
 
     // go to lead underwriter page

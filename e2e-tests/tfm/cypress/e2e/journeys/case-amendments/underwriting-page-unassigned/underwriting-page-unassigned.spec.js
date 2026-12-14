@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN, tomorrow } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../relativeURL';
 import facilityPage from '../../../pages/facilityPage';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
-import { PIM_USER_1, T1_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
+import { PIM_USER_1, BUSINESS_SUPPORT_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 import { tfmPages as pages } from '../../../pages';
 
 context('Amendments underwriting page', () => {
@@ -32,7 +32,7 @@ context('Amendments underwriting page', () => {
     });
 
     it('should not show amendments on underwriting page as not yet started', () => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/underwriting`));
 
       pages.underwritingPage.amendmentHeading().should('not.exist');
@@ -85,7 +85,7 @@ context('Amendments underwriting page', () => {
 
     it('should shows amendment on underwriting page as non-PIM and non-underwriter manager with no links to add', () => {
       // should be unassigned as nothing added and t1_user is not underwriter manager
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/underwriting`));
 
       const { ukefFacilityId } = dealFacilities[0];

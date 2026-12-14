@@ -3,7 +3,7 @@ import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../relativeURL';
 import { tfmPages as pages } from '../../../pages';
 import { caseSubNavigation, caseSummary } from '../../../partials';
-import { ADMIN, BANK1_MAKER1, T1_USER_1 } from '../../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, BUSINESS_SUPPORT_USER_1 } from '../../../../../../e2e-fixtures';
 
 context('User can view a case deal', () => {
   let dealId;
@@ -19,12 +19,12 @@ context('User can view a case deal', () => {
         dealFacilities = createdFacilities;
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
   });
 

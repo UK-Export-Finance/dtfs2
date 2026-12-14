@@ -2,7 +2,7 @@ import relative from '../../relativeURL';
 import { caseSubNavigation, errorSummary } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Case Underwriting - Pricing and risk - Probability of default', () => {
   let dealId;
@@ -18,7 +18,7 @@ context('Case Underwriting - Pricing and risk - Probability of default', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -32,7 +32,7 @@ context('Case Underwriting - Pricing and risk - Probability of default', () => {
   context('unauthorised user', () => {
     it('a user that is not in the `underwriting support` team cannot view the probability of default page', () => {
       // non-underwriting support user goes to the `Pricing and risk` page
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/underwriting/pricing-and-risk/probability-of-default`), { failOnStatusCode: false });
 
       cy.url().should('eq', relative('/not-found'));

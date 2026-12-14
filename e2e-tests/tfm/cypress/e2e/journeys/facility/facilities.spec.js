@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN, oneMonth } from '@ukef/dtfs2-common/test-helpers';
 import { ALL_CURRENCIES, FACILITY_STAGE, TFM_FACILITY_STAGE } from '@ukef/dtfs2-common';
 import relative from '../../relativeURL';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { caseSummary } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import CONSTANTS from '../../../fixtures/constants';
@@ -29,7 +29,7 @@ context('Facility page', () => {
           .then((createdFacilities) => {
             dealOneFacilities.push(...createdFacilities);
           })
-          .then(() => cy.submitDeal(dealOne._id, dealType, T1_USER_1));
+          .then(() => cy.submitDeal(dealOne._id, dealType, BUSINESS_SUPPORT_USER_1));
       })
       .then(() => cy.insertOneDeal(MOCK_DEAL_MIA, BANK1_MAKER1))
       .then((insertedDeal) => {
@@ -42,12 +42,12 @@ context('Facility page', () => {
           .then((createdFacilities) => {
             dealTwoFacilities.push(...createdFacilities);
           })
-          .then(() => cy.submitDeal(dealTwo._id, dealType, T1_USER_1));
+          .then(() => cy.submitDeal(dealTwo._id, dealType, BUSINESS_SUPPORT_USER_1));
       });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
   });
 
   after(() => {

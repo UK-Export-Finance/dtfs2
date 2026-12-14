@@ -2,7 +2,7 @@ import relative from '../../relativeURL';
 import { caseSubNavigation, errorSummaryItems } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Case Underwriting - Pricing and risk - Facility Risk Profile', () => {
   let dealId;
@@ -21,7 +21,7 @@ context('Case Underwriting - Pricing and risk - Facility Risk Profile', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -35,7 +35,7 @@ context('Case Underwriting - Pricing and risk - Facility Risk Profile', () => {
   context('unauthorised user', () => {
     it('a user that is not in the `underwriters` or `underwriter managers` team cannot view the `edit facility risk profile`page', () => {
       // unauthorised user goes to the `Pricing and risk` page
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
 
       // go to pricing and risk page

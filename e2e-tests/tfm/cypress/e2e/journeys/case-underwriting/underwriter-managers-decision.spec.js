@@ -3,7 +3,7 @@ import relative from '../../relativeURL';
 import { caseSubNavigation, caseSummary, errorSummaryItems } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, UNDERWRITER_MANAGER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context("Case Underwriting - Underwriter Manager's decision - Form and Validation", () => {
   let dealId;
@@ -19,7 +19,7 @@ context("Case Underwriting - Underwriter Manager's decision - Form and Validatio
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -43,7 +43,7 @@ context("Case Underwriting - Underwriter Manager's decision - Form and Validatio
   });
 
   it('a user that is NOT in UNDERWRITER_MANAGERS team should not see `Add decision` link', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
 
     // go to underwriter managers decision page
@@ -184,7 +184,7 @@ context("Case Underwriting - Underwriter Manager's decision - Submit Form", () =
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -257,7 +257,7 @@ context("Case Underwriting - Underwriter Manager's decision AIN", () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 

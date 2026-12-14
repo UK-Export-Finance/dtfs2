@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../../relativeURL';
 import { errorSummary } from '../../../../partials';
 import { tfmPages as pages } from '../../../../pages';
-import { T1_USER_1, BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../../e2e-fixtures';
 
 const CONSTANTS = require('../../../../../fixtures/constants');
 
@@ -24,7 +24,7 @@ context('Agent Party URN - User can add, edit, confirm and submit URN to the TFM
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -212,7 +212,7 @@ context('Agent Party URN - User can add, edit, confirm and submit URN to the TFM
 
   describe('when the TFM user is NOT in `BUSINESS_SUPPORT` team', () => {
     beforeEach(() => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
     });
 
     it('ensure user cannot add or edit party URN', () => {

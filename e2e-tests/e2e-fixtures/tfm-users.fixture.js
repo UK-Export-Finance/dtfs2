@@ -46,14 +46,6 @@ export const BUSINESS_SUPPORT_USER_2 = {
   ...defaultUserDetails,
 };
 
-export const T1_USER_1 = {
-  username: 'T1_USER_1',
-  teams: ['TEAM1'],
-  firstName: 'Joe',
-  lastName: 'Bloggs',
-  ...defaultUserDetails,
-};
-
 export const RISK_MANAGER_1 = {
   username: 'RISK_MANAGER_1',
   teams: ['RISK_MANAGERS'],

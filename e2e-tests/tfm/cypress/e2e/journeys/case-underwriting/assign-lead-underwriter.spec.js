@@ -2,7 +2,7 @@ import relative from '../../relativeURL';
 import { caseSubNavigation } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { UNDERWRITER_MANAGER_1, UNDERWRITER_MANAGER_2, UNDERWRITER_1, T1_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { UNDERWRITER_MANAGER_1, UNDERWRITER_MANAGER_2, UNDERWRITER_1, BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
   let dealId;
@@ -16,15 +16,15 @@ context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
   const underwriterFullName = `${UNDERWRITER_1.firstName} ${UNDERWRITER_1.lastName}`;
 
   before(() => {
-    cy.getUser(UNDERWRITER_MANAGER_1.username, T1_USER_1).then((userObj) => {
+    cy.getUser(UNDERWRITER_MANAGER_1.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       underwriterManager1UserId = userObj._id;
     });
 
-    cy.getUser(UNDERWRITER_MANAGER_2.username, T1_USER_1).then((userObj) => {
+    cy.getUser(UNDERWRITER_MANAGER_2.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       underwriterManager2UserId = userObj._id;
     });
 
-    cy.getUser(UNDERWRITER_1.username, T1_USER_1).then((userObj) => {
+    cy.getUser(UNDERWRITER_1.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       underwriterUserId = userObj._id;
     });
 
@@ -37,7 +37,7 @@ context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -49,7 +49,7 @@ context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
   });
 
   it('should show unassigned on lead underwriter section on underwriting page when not UW or UW_MANAGER', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
 
     // go to lead underwriter page
@@ -62,13 +62,13 @@ context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
   });
 
   it('a user that is NOT in UNDERWRITER_MANAGERS or UNDERWRITERS team cannot manually navigate to assign-lead-underwriter page', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/underwriting/lead-underwriter/assign`), { failOnStatusCode: false });
     cy.url().should('eq', relative('/not-found'));
   });
 
   it('a user that is NOT in UNDERWRITER_MANAGERS or UNDERWRITERS team should NOT see `Assign lead underwriter` link', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/underwriting`));
     cy.url().should('eq', relative(`/case/${dealId}/underwriting`));
 

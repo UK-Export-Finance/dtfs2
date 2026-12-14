@@ -1,6 +1,6 @@
 import { MOCK_DEAL_AIN, today } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
-import { T1_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Facility page - Automatic Inclusion Notice', () => {
   let ainDealId;
@@ -16,12 +16,12 @@ context('Facility page - Automatic Inclusion Notice', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(ainDealId, dealType, T1_USER_1);
+      cy.submitDeal(ainDealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
   });
 
   after(() => {

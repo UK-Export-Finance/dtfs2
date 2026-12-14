@@ -1,7 +1,7 @@
 import { today } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
 import MOCK_DEAL_MIN from '../../../fixtures/deal-MIN';
-import { T1_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Facility page - Manual Inclusion Notice', () => {
   let minDealId;
@@ -17,12 +17,12 @@ context('Facility page - Manual Inclusion Notice', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(minDealId, dealType, T1_USER_1);
+      cy.submitDeal(minDealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
   });
 
   after(() => {

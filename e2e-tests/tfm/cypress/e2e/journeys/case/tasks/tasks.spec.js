@@ -7,11 +7,11 @@ import { BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 
 const TOTAL_DEFAULT_AIN_TASKS = 2;
 
-const { T1_USER_1 } = MOCK_USERS;
+const { BUSINESS_SUPPORT_USER_1 } = MOCK_USERS;
 
 const assignTaskToSomeoneElseInMyTeam = (dealId, differentUserInSameTeam) =>
   new Cypress.Promise((resolve) => {
-    cy.getUser(differentUserInSameTeam.username, T1_USER_1).then((userObj) => {
+    cy.getUser(differentUserInSameTeam.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       const differentUserInSameTeamObj = userObj;
 
       // choose a user in `assigned to` select input, that is not the currently logged in
@@ -35,7 +35,7 @@ context('Case tasks - AIN deal', () => {
   let usersInTeam;
 
   before(() => {
-    cy.getUser(MOCK_USERS.BUSINESS_SUPPORT_USER_1.username, T1_USER_1).then((userObj) => {
+    cy.getUser(MOCK_USERS.BUSINESS_SUPPORT_USER_1.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       userId = userObj._id;
     });
 
@@ -52,7 +52,7 @@ context('Case tasks - AIN deal', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
 
       cy.login(MOCK_USERS.BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
@@ -318,7 +318,7 @@ context('Case tasks - AIN deal', () => {
     });
 
     it('a user in a team that does not have any assigned tasks should not see any task assigned to their team', () => {
-      cy.login(MOCK_USERS.T1_USER_1);
+      cy.login(MOCK_USERS.BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
 
       partials.caseSubNavigation.tasksLink().click();

@@ -74,6 +74,7 @@ export const DEAL_WITH_1_LOAN_AND_BOND_FACILITIES_VARS = {
 };
 
 export const DEAL_NOT_RECENT_VARS = {
+  bankInternalRefName: 'Date sort - not recent',
   details: {
     ukefDealId: 1,
     submissionDate: new Date(twoDaysAgo.unixMilliseconds).setSeconds(0, 0).toString(),
@@ -84,6 +85,7 @@ export const DEAL_NOT_RECENT_VARS = {
 };
 
 export const DEAL_MOST_RECENT_VARS = {
+  bankInternalRefName: 'Date sort - most recent',
   details: {
     ukefDealId: 2,
     submissionDate: new Date(yesterday.unixMilliseconds).setSeconds(0, 0).toString(),

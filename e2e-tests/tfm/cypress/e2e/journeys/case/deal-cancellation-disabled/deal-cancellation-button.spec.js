@@ -1,7 +1,7 @@
 import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../relativeURL';
 import { tfmPages as pages } from '../../../pages';
-import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, PIM_USER_1, BUSINESS_SUPPORT_USER_1 } from '../../../../../../e2e-fixtures';
 import { MOCK_APPLICATION_AIN, MOCK_APPLICATION_MIN } from '../../../../fixtures/mock-gef-deals';
 
 context('Deal cancellation button - feature flag disabled', () => {
@@ -13,7 +13,7 @@ context('Deal cancellation button - feature flag disabled', () => {
 
         const { dealType } = MOCK_DEAL_AIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -44,7 +44,7 @@ context('Deal cancellation button - feature flag disabled', () => {
 
         const { dealType } = MOCK_APPLICATION_AIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -75,7 +75,7 @@ context('Deal cancellation button - feature flag disabled', () => {
 
         const { dealType } = MOCK_APPLICATION_MIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 

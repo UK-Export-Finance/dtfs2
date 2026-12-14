@@ -1,10 +1,10 @@
 const { submitDeal, login } = require('./api');
-const { T1_USER_1 } = require('../../../../e2e-fixtures/tfm-users.fixture');
+const { BUSINESS_SUPPORT_USER_1 } = require('../../../../e2e-fixtures/tfm-users.fixture');
 
 module.exports = (deals) => {
   console.info('submitManyDeals::');
   const persistedDeals = [];
-  const { username, password } = T1_USER_1;
+  const { username, password } = BUSINESS_SUPPORT_USER_1;
 
   deals.forEach((dealToInsert) => {
     login(username, password).then((token) =>

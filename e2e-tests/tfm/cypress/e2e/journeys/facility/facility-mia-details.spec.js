@@ -1,6 +1,6 @@
 import relative from '../../relativeURL';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Facility page - Manual Inclusion Application', () => {
   let miaDealId;
@@ -16,12 +16,12 @@ context('Facility page - Manual Inclusion Application', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(miaDealId, dealType, T1_USER_1);
+      cy.submitDeal(miaDealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
   });
 
   after(() => {
