@@ -1,8 +1,7 @@
 import { HttpStatusCode } from 'axios';
-import { CURRENCY } from '@ukef/dtfs2-common';
+import { CURRENCY, REGEX } from '@ukef/dtfs2-common';
 import { axiosMock } from '@ukef/dtfs2-common/test-helpers/axios-mock-adapter';
 import { app } from '@ukef/external-api/server/createApp';
-import { REGEX } from '@ukef/external-api/server/constants/regex.constants';
 import { api } from '@ukef/external-api/api-tests/api';
 
 const { get } = api(app);
@@ -156,8 +155,8 @@ axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
   const url = config.url || '';
 
   // Extract source and target from query params
-  const sourceMatch = url.match(/[?&]source=(\w+)/i);
-  const targetMatch = url.match(/[?&]target=(\w+)/i);
+  const sourceMatch = url.match(REGEX.SOURCE_QUERY_PARAMETER);
+  const targetMatch = url.match(REGEX.TARGET_QUERY_PARAMETER);
 
   if (!sourceMatch || !targetMatch) {
     return [404, { error: 'Invalid parameters' }];
@@ -300,8 +299,8 @@ describe('/currency-exchange-rate', () => {
         axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
           capturedUrl = config.url || '';
           // Extract source and target from query params
-          const sourceMatch = capturedUrl.match(/[?&]source=(\w+)/i);
-          const targetMatch = capturedUrl.match(/[?&]target=(\w+)/i);
+          const sourceMatch = capturedUrl.match(REGEX.SOURCE_QUERY_PARAMETER);
+          const targetMatch = capturedUrl.match(REGEX.TARGET_QUERY_PARAMETER);
 
           if (!sourceMatch || !targetMatch) {
             return [404, { error: 'Invalid parameters' }];
@@ -334,8 +333,8 @@ describe('/currency-exchange-rate', () => {
         axiosMock.onGet(REGEX.APIM_CURRENCY_EXCHANGE).reply((config) => {
           upstreamCallCount += 1;
           const url = config.url || '';
-          const sourceMatch = url.match(/[?&]source=(\w+)/i);
-          const targetMatch = url.match(/[?&]target=(\w+)/i);
+          const sourceMatch = url.match(REGEX.SOURCE_QUERY_PARAMETER);
+          const targetMatch = url.match(REGEX.TARGET_QUERY_PARAMETER);
 
           if (!sourceMatch || !targetMatch) {
             return [404, { error: 'Invalid parameters' }];
