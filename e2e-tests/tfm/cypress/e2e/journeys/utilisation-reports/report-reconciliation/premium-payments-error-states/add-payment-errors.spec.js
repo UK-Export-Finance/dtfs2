@@ -49,7 +49,7 @@ context('PDC_RECONCILE users cannot add payments with invalid fee selections', (
 
   context('', () => {
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`utilisation-reports/${reportId}`);

@@ -72,7 +72,7 @@ context(`${PDC_TEAMS.PDC_RECONCILE} users can edit payments`, () => {
     const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords([feeRecord]);
     cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`/utilisation-reports/${reportId}`);

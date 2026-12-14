@@ -54,7 +54,7 @@ context(`users can filter payment details by facility id and payment reference a
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -90,7 +90,7 @@ context(`users can filter payment details by facility id and payment reference a
       cy.task(NODE_TASKS.INSERT_PAYMENTS_INTO_DB, payments);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -138,7 +138,7 @@ context(`users can filter payment details by facility id and payment reference a
       cy.task(NODE_TASKS.INSERT_PAYMENTS_INTO_DB, [firstPayment, secondPayment, thirdPayment, fourthPayment]);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);

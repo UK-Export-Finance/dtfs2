@@ -26,7 +26,7 @@ context('Fee record correction', () => {
 
   context('The record correction tab and text is visible for PDC_RECONCILE users', () => {
     beforeEach(() => {
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`utilisation-reports/${reportId}`);
@@ -46,7 +46,7 @@ context('Fee record correction', () => {
 
   context('The record correction tab and text is visible for PDC_READ users', () => {
     beforeEach(() => {
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_READ);
 
       cy.visit(`utilisation-reports/${reportId}`);

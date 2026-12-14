@@ -30,7 +30,7 @@ context('User can login', () => {
   });
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
   });
 
   it('login page should contain correct components and text', () => {

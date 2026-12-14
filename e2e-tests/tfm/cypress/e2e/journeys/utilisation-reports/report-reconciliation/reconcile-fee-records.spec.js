@@ -106,7 +106,7 @@ context('PDC_RECONCILE users can reconcile fee records', () => {
       }
     });
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${REPORT_ID}`);
@@ -132,7 +132,7 @@ context('PDC_RECONCILE users can reconcile fee records', () => {
 
   describe('when logging in as "PDC_READ" user', () => {
     it('should display the relevant text', () => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_READ);
 
       cy.visit(`utilisation-reports/${REPORT_ID}`);

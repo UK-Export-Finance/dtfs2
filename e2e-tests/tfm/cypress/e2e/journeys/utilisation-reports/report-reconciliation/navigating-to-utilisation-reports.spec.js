@@ -82,7 +82,7 @@ context('Users can route to the payments page for a bank', () => {
       .build();
     cy.task(NODE_TASKS.INSERT_UTILISATION_REPORTS_INTO_DB, [mockUtilisationReport]);
 
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     pages.utilisationReportsSummaryPage.visit();
@@ -144,7 +144,7 @@ context('Users can route to the payments page for a bank', () => {
   });
 
   it('should render a read only banner when signing in as a "PDC_READ" user', () => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_READ);
 
     pages.utilisationReportsSummaryPage.visit();

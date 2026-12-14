@@ -56,7 +56,7 @@ context('PDC_RECONCILE users can search for reports by bank and year', () => {
       }
     });
 
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     pages.searchUtilisationReportsFormPage.visit();

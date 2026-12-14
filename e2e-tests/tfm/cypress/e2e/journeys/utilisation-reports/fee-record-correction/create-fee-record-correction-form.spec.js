@@ -39,7 +39,7 @@ context('Fee record correction', () => {
 
   context('PDC_READ users cannot create record correction requests', () => {
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_READ);
 
       cy.visit(`utilisation-reports/${reportId}`);
@@ -59,7 +59,7 @@ context('Fee record correction', () => {
     const additionalInfoUserInput = 'Some additional info.';
 
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`utilisation-reports/${reportId}`);

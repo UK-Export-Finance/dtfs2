@@ -35,7 +35,7 @@ context('PDC_RECONCILE users cannot generate keying data when no data to generat
   });
 
   beforeEach(() => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${reportId}`);

@@ -75,7 +75,7 @@ context('Record correction log table sorting by exporter', () => {
       tenthFeeRecord,
     ]);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
 
     cy.login(USERS.PDC_RECONCILE);
 
@@ -169,7 +169,7 @@ context('Record correction log table sorting by exporter', () => {
   });
 
   beforeEach(() => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${reportId}`);

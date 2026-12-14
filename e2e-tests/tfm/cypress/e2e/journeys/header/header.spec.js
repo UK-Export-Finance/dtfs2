@@ -1,4 +1,3 @@
-import { tfmPages as pages } from '../../pages';
 import { primaryNavigation } from '../../partials';
 import USERS from '../../../fixtures/users';
 import { TFM_USER_TEAMS, PDC_TEAMS } from '../../../fixtures/teams';
@@ -7,7 +6,7 @@ context('Users see correct primary navigation items', () => {
   const findOneUserByTeamId = (teamId) => Object.values(USERS).find((user) => user?.teams?.includes(teamId));
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
   });
 
   it('should not show any of the nav items when a user is not logged in', () => {

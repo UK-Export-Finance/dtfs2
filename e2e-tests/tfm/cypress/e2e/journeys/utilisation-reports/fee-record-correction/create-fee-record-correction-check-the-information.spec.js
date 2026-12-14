@@ -40,7 +40,7 @@ context('Fee record correction', () => {
 
   context('PDC_READ users cannot send record correction requests', () => {
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_READ);
 
       cy.visit(`utilisation-reports/${reportId}`);
@@ -59,7 +59,7 @@ context('Fee record correction', () => {
     const expectedBankEmails = BANKS.find((bank) => bank.id === bankId).paymentOfficerTeam.emails;
 
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
 
       cy.login(USERS.PDC_RECONCILE);
 

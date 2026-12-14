@@ -40,7 +40,7 @@ context('Fee record correction', () => {
     cy.task(NODE_TASKS.INSERT_UTILISATION_REPORTS_INTO_DB, [firstReport]);
     cy.task(NODE_TASKS.INSERT_FEE_RECORDS_INTO_DB, [firstFeeRecord, secondFeeRecord]);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
 
     cy.login(USERS.PDC_RECONCILE);
 
@@ -62,7 +62,7 @@ context('Fee record correction', () => {
   });
 
   beforeEach(() => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${reportId}`);
