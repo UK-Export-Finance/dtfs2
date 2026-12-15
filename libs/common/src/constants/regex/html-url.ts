@@ -95,7 +95,7 @@ export const SOURCE_QUERY_PARAMETER = /[?&]source=(\w+)/i;
  */
 export const TARGET_QUERY_PARAMETER = /[?&]target=(\w+)/i;
 
-/*
+/**
  * Matches a mailto URL prefix at the start of a string.
  *
  * Examples:
