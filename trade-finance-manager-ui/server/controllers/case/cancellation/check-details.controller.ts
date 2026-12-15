@@ -2,7 +2,7 @@ import { Response } from 'express';
 import { CustomExpressRequest, FLASH_TYPES } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
-import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
+import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import api from '@tfm-ui/api';
 import { CheckDetailsViewModel } from '@tfm-ui/types/view-models';
 
