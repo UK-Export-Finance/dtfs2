@@ -31,7 +31,7 @@ export const tfmLogin = (opts) => {
   } else {
     const { username, password } = opts;
 
-    cy.visitLandingPage();
+    cy.visitTfmLandingPage();
     cy.keyboardInput(tfmPages.landingPage.email(), username);
     cy.keyboardInput(tfmPages.landingPage.password(), password);
     cy.clickSubmitButton();
