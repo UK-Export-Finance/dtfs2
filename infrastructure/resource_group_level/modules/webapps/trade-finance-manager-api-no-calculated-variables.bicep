@@ -26,7 +26,7 @@ module tfmApiWebapp 'webapp.bicep' = {
     appSettings: {}
     azureWebsitesDnsZoneId: azureWebsitesDnsZoneId
     connectionStrings: {}
-    deployApplicationInsights: false
+    deployApplicationInsights: true
     dockerImageName: dockerImageName
     ftpsState: 'Disabled'
     product: product
