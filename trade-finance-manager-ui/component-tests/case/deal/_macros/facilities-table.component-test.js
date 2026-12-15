@@ -170,7 +170,7 @@ describe(component, () => {
 
     describe('facilityProduct table cell', () => {
       it('should render value', () => {
-        const facilities = params.facilities.filter(({ facilitySnapshot: f }) => f.facilityProduct.code !== '');
+        const facilities = params.facilities.filter(({ facilitySnapshot }) => facilitySnapshot.facilityProduct.code !== '');
 
         facilities.forEach(({ facilitySnapshot: facility }) => {
           const cellSelector = `[data-cy="facility-${facility._id}-product"]`;
@@ -179,7 +179,7 @@ describe(component, () => {
       });
 
       it('should render a dash when facilityProduct is empty', () => {
-        const facility = params.facilities.find(({ facilitySnapshot: f }) => f.facilityProduct.code === '');
+        const facility = params.facilities.find(({ facilitySnapshot: facility }) => facility.facilityProduct.code === '');
 
         const cellSelector = `[data-cy="facility-${facility._id}-type"]`;
         wrapper.expectText(cellSelector).toRead('-');
@@ -188,14 +188,14 @@ describe(component, () => {
 
     describe('type table cell', () => {
       it('should render type when facility is bond', () => {
-        const { facilitySnapshot: bond } = params.facilities.find(({ facilitySnapshot: f }) => f.facilityProduct.code === 'BSS');
+        const { facilitySnapshot: bond } = params.facilities.find(({ facilitySnapshot: facility }) => facility.facilityProduct.code === 'BSS');
 
         const cellSelector = `[data-cy="facility-${bond._id}-type"]`;
         wrapper.expectText(cellSelector).toRead(bond.type);
       });
 
       it('should render a dash when facility is loan', () => {
-        const facility = params.facilities.find(({ facilitySnapshot: f }) => f.facilityProduct.code !== 'BSS');
+        const facility = params.facilities.find(({ facilitySnapshot: facility }) => facility.facilityProduct.code !== 'BSS');
 
         const cellSelector = `[data-cy="facility-${facility._id}-type"]`;
         wrapper.expectText(cellSelector).toRead('-');
@@ -232,7 +232,7 @@ describe(component, () => {
 
     describe('`facilityValue in GBP` table cell', () => {
       it('should render', () => {
-        const facilities = params.facilities.filter(({ facilitySnapshot: f }) => f.value !== '');
+        const facilities = params.facilities.filter(({ facilitySnapshot }) => facilitySnapshot.value !== '');
 
         facilities.forEach(({ facilitySnapshot: facility }) => {
           const cellSelector = `[data-cy="facility-${facility._id}-value-gbp"]`;
@@ -241,7 +241,7 @@ describe(component, () => {
       });
 
       it('should render a dash when facility Value is empty', () => {
-        const facility = params.facilities.find(({ facilitySnapshot: f }) => f.value === '');
+        const facility = params.facilities.find(({ facilitySnapshot: facility }) => facility.value === '');
 
         const cellSelector = `[data-cy="facility-${facility._id}-value-gbp"]`;
         wrapper.expectText(cellSelector).toRead('-');

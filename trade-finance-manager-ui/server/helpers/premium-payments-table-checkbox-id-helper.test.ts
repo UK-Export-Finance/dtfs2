@@ -84,6 +84,14 @@ describe('premium payments table checkbox id helper', () => {
         'feeRecordIds-456-reportedPaymentsCurrency-EUR-status-DOES_NOT_MATCH',
       ]);
     });
+
+    it.each([
+      'feeRecordIds-abc-reportedPaymentsCurrency-GBP-status-TO_DO',
+      'feeRecordIds-123-reportedPaymentsCurrency-INVALID-status-TO_DO',
+      'feeRecordIds-123-reportedPaymentsCurrency-GBP-status-TO_DO_EXTRA',
+    ])('ignores malformed checkbox id %s', (checkboxId) => {
+      expect(getPremiumPaymentsCheckboxIdsFromObjectKeys({ [checkboxId]: 'on' })).toEqual([]);
+    });
   });
 
   describe('getFeeRecordStatusFromPremiumPaymentsCheckboxId', () => {

@@ -16,10 +16,30 @@ describe('ENTRA_ID_USER_TO_TFM_UPSERT_REQUEST_SCHEMA', () => {
   describe('when provided a valid entra id user', () => {
     const request = anEntraIdUser();
     itShouldReturnAValidUpsertTfmUserRequest(request);
+
+    it('generates the login timestamp but strips it from the upsert request', () => {
+      const nowSpy = jest.spyOn(Date, 'now').mockReturnValue(1234567890123);
+
+      const result = ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(request);
+
+      expect(nowSpy).toHaveBeenCalled();
+      expect(result).not.toHaveProperty('lastLogin');
+      nowSpy.mockRestore();
+    });
   });
 
   describe('when provided a valid entra id user with extra fields', () => {
     const request = { ...anEntraIdUser(), extraField: 'extra-field' };
+    itShouldReturnAValidUpsertTfmUserRequest(request);
+  });
+
+  describe('when provided a lowercase email address', () => {
+    const request = { ...anEntraIdUser(), verified_primary_email: ['test@ukexportfinance.gov.uk'] };
+    itShouldReturnAValidUpsertTfmUserRequest(request);
+  });
+
+  describe('when provided an uppercase email address', () => {
+    const request = { ...anEntraIdUser(), verified_primary_email: ['Test@ukexportfinance.gov.uk'] };
     itShouldReturnAValidUpsertTfmUserRequest(request);
   });
 
@@ -47,10 +67,11 @@ describe('ENTRA_ID_USER_TO_TFM_UPSERT_REQUEST_SCHEMA', () => {
 function itShouldReturnAValidUpsertTfmUserRequest(request: EntraIdUser) {
   it('should return a valid user upsert request', () => {
     const result = ENTRA_ID_USER_TO_UPSERT_TFM_USER_REQUEST_SCHEMA.parse(request);
+
     expect(result).toEqual({
       azureOid: request.oid,
-      email: request.verified_primary_email[0],
-      username: request.verified_primary_email[0],
+      email: request.verified_primary_email[0]?.toLowerCase(),
+      username: request.verified_primary_email[0]?.toLowerCase(),
       teams: request.roles,
       timezone,
       firstName: request.given_name,

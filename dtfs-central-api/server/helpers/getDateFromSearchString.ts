@@ -1,4 +1,5 @@
 import { getYear, parse, set, startOfDay } from 'date-fns';
+import { REGEX } from '@ukef/dtfs2-common';
 
 /**
  *
@@ -21,8 +22,7 @@ import { getYear, parse, set, startOfDay } from 'date-fns';
  *  - dd MM
  */
 export const getDateFromSearchString = (searchString: string) => {
-  const acceptedDateSeparators = /[ /-]/;
-  const [day, month, parsedYear] = searchString.split(acceptedDateSeparators);
+  const [day, month, parsedYear] = searchString.split(REGEX.DATE_SEARCH_SEPARATOR);
 
   if (!month) {
     if (searchString.length === 8) {

@@ -9,7 +9,7 @@ import { isVerifiedPayloadByType } from './is-verified-payload-by-type';
  * New implementation should use schema and zod
  */
 export const isVerifiedPayload = ({ payload, template }: IsVerifiedPayloadParams): boolean => {
-  if (template instanceof zod.Schema) {
+  if (template instanceof zod.ZodType) {
     return isVerifiedPayloadByZod({ payload, template });
   }
 

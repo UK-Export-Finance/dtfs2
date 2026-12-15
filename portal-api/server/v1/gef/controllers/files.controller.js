@@ -1,7 +1,7 @@
 const stream = require('stream');
 const { ObjectId } = require('mongodb');
 const filesize = require('filesize');
-const { MONGO_DB_COLLECTIONS } = require('@ukef/dtfs2-common');
+const { MONGO_DB_COLLECTIONS, REGEX } = require('@ukef/dtfs2-common');
 const { generateAuditDatabaseRecordFromAuditDetails, generatePortalAuditDetails, deleteOne } = require('@ukef/dtfs2-common/change-stream');
 const { mongoDbClient: db } = require('../../../drivers/db-client');
 const File = require('../models/files');
@@ -19,7 +19,7 @@ const DEFAULT_UNITS = ['KiB', 'B', 'kbit'];
 const fileError = (file) => {
   let error;
 
-  const fileExtension = file.originalname.match(/\.[^.]*$/g);
+  const fileExtension = file.originalname.match(REGEX.UPLOAD_FILE_EXTENSION);
 
   if (!FILE_UPLOAD.ALLOWED_FORMATS.includes(fileExtension[0])) {
     error = `The selected file must be ${FILE_UPLOAD.ALLOWED_FORMATS.join(', ')}`;

@@ -1,9 +1,9 @@
 const { param } = require('express-validator');
 const { ObjectId } = require('mongodb');
 const { HttpStatusCode } = require('axios');
-const { isValidIsoMonth, isValidIsoYear, API_ERROR_CODE, isProduction } = require('@ukef/dtfs2-common');
+const { isValidIsoMonth, isValidIsoYear, API_ERROR_CODE, isProduction, REGEX } = require('@ukef/dtfs2-common');
 
-const bankIdValidation = param('bankId').isString().matches(/^\d+$/).withMessage('The bank id provided should be a string of numbers');
+const bankIdValidation = param('bankId').isString().matches(REGEX.DATE_YEAR_DIGITS).withMessage('The bank id provided should be a string of numbers');
 
 exports.bankIdValidation = [bankIdValidation];
 
@@ -35,7 +35,7 @@ exports.mongoIdValidation = mongoIdValidation;
 const sqlIdValidation = (paramName) => (req, res, next) => {
   const pathParam = req.params[paramName];
 
-  if (/^\d+$/.test(pathParam)) {
+  if (REGEX.DATE_YEAR_DIGITS.test(pathParam)) {
     return next();
   }
 

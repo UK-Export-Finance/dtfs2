@@ -4,13 +4,13 @@ const getTask = (groupId, taskId, tasks) => {
   const group = getGroup(groupId, tasks);
 
   if (group) {
-    const task = group.groupTasks.find((t) => t.id === taskId);
+    const taskInGroup = group.groupTasks.find((task) => task.id === taskId);
 
-    if (!task) {
+    if (!taskInGroup) {
       return null;
     }
 
-    return task;
+    return taskInGroup;
   }
 
   return null;

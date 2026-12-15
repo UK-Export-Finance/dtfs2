@@ -16,8 +16,8 @@ context('Dashboard facilities filters - Deal cancellation feature flag disabled'
       dashboardFacilities.visit();
       filters.showHideButton().click();
 
-      dashboardFacilities.filters.panel.form.stage.issued.label().should('not.exist');
-      dashboardFacilities.filters.panel.form.stage.issued.checkbox().should('not.exist');
+      dashboardFacilities.filters.panel.form.stage.riskExpired.label().should('not.exist');
+      dashboardFacilities.filters.panel.form.stage.riskExpired.checkbox().should('not.exist');
     });
   });
 });

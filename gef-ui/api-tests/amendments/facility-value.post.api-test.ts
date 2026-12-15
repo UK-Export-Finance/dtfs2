@@ -190,10 +190,7 @@ describe(`POST ${url}`, () => {
       expect(response.text).toContain('Enter a new facility value');
     });
 
-    it('should render facility value page with errors if facility value is invalid', async () => {
-      // Arrange
-      const facilityValue = '0.99';
-
+    it.each(['0.99', '.99'])('should render facility value page with errors if facility value is below 1: %s', async (facilityValue) => {
       // Act
       const response = await postWithSessionCookie({ facilityValue }, sessionCookie);
 
