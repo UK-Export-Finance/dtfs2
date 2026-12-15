@@ -34,7 +34,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       details: { ukefDealId },
     } as unknown as MappedDealSnapshot;
 
-    it('returns null if deal cancellation is in draft', async () => {
+    it('should return null if deal cancellation is in draft', async () => {
       // Arrange
       getDealCancellationMock.mockResolvedValueOnce({
         bankRequestDate: new Date().valueOf(),

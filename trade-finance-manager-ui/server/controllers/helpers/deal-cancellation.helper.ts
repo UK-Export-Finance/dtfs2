@@ -21,7 +21,7 @@ export const canSubmissionTypeBeCancelled = (submissionType: DealSubmissionType 
 /**
  * Checks if user is allowed to cancel a deal
  * @param user - the session user
- * @returns true or false depending on the feature flag, submission type and user type
+ * @returns true if the user is in the PIM team
  */
 export const isUserAllowedToCancelDeal = (user: TfmSessionUser): boolean => {
   const isUserAllowedToCancelDeal = userIsInTeam(user, [TEAM_IDS.PIM]);
