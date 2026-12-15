@@ -1303,6 +1303,7 @@ jobs:
       FF_PORTAL_2FA_ENABLED: 'true'
       FF_TFM_APIM_GIFT_INTEGRATION_ENABLED: 'false'
       TFM_SSO_MOCK_URL: ${{ vars.TFM_SSO_MOCK_URL }}
+      ENTRA_ID_REDIRECT_URL: ${{ vars.ENTRA_ID_REDIRECT_URL }}
     environment:
       name: ${{ needs.setup.outputs.environment }}
     runs-on: ubuntu-latest

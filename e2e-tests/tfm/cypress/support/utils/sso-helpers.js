@@ -7,7 +7,7 @@ const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');
 
 /**
  * Builds the mock SSO email address for a seeded user.
- * @param {{ username: string }} user - Seeded user.
+ * @param {string} username - Seeded username.
  * @returns {string} Mock SSO email address.
  */
 export const getSsoEmail = (username) => `${username.toLowerCase()}@ukexportfinance.gov.uk`;

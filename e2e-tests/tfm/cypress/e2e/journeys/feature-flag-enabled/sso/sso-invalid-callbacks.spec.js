@@ -27,7 +27,7 @@ describe('SSO authentication with invalid callbacks', () => {
 
         cy.request(authorizationUrl.href).then((picker) => {
           const document = new DOMParser().parseFromString(picker.body, 'text/html');
-          const account = [...document.querySelectorAll('a')].find((link) => link.textContent.trim().startsWith(`${getSsoEmail(USERS.PIM_USER_1)} (`));
+          const account = [...document.querySelectorAll('a')].find((link) => link.textContent.trim().startsWith(`${getSsoEmail(USERS.PIM_USER_1.username)} (`));
 
           expect(Boolean(account), 'mock account').to.equal(true);
 
