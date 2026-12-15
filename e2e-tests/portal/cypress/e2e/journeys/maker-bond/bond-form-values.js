@@ -35,7 +35,7 @@ const valueFormatted = '23,456,789.99';
 const coveredPercentage = '80';
 
 const expectedUkefExposure = () => {
-  const strippedFacilityValue = value.replace(/,/g, '');
+  const strippedFacilityValue = value.replaceAll(',', '');
 
   const calculation = strippedFacilityValue * (coveredPercentage / 100);
 

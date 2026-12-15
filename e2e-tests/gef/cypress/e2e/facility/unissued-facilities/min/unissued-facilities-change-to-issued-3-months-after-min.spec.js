@@ -24,8 +24,8 @@ FACILITY_THREE_SPECIAL.specialIssuePermission = true;
 context('Unissued Facilities MIN - change to issued more than 3 months after MIN submission date', () => {
   before(() => {
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         cy.apiCreateApplication(BANK1_MAKER1, token).then(({ body }) => {

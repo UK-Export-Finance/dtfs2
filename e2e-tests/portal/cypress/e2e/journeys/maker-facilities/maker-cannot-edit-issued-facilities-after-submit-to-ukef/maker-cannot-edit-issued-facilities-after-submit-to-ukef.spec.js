@@ -21,8 +21,8 @@ context('Checker submits a deal with all facility types to UKEF', () => {
       const facilitiesToCreate = [...deal.bondTransactions.items, ...deal.loanTransactions.items];
 
       cy.createFacilities(dealId, facilitiesToCreate, BANK1_MAKER1).then((createdFacilities) => {
-        dealFacilities.bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        dealFacilities.loans = createdFacilities.filter((f) => f.type === 'Loan');
+        dealFacilities.bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        dealFacilities.loans = createdFacilities.filter((facility) => facility.type === 'Loan');
       });
     });
   });

@@ -3,7 +3,7 @@ const api = require('./gef/api');
 const { mongoDbClient } = require('../drivers/db-client');
 
 const cleanEligibilityCriteria = async (token) => {
-  console.info('GEF ECs');
+  console.info('Removing GEF ECs');
   for (const data of await api.listEligibilityCriteria(token)) {
     await api.deleteEligibilityCriteria(data, token);
   }
@@ -13,14 +13,14 @@ const cleanEligibilityCriteria = async (token) => {
  * Deletes all entries in the eligibilityCriteriaAmendments collection
  */
 const cleanEligibilityCriteriaAmendments = async () => {
-  console.info('GEF amendment ECs');
+  console.info('Removing GEF amendment ECs');
 
   const eligibilityCriteriaAmendmentsCollection = await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.ELIGIBILITY_CRITERIA_AMENDMENTS);
   await eligibilityCriteriaAmendmentsCollection.deleteMany({});
 };
 
 const cleanMandatoryCriteriaVersioned = async (token) => {
-  console.info('GEF MCs');
+  console.info('Removing GEF MCs');
 
   for (const mandatoryCriteria of await api.listMandatoryCriteriaVersioned(token)) {
     await api.deleteMandatoryCriteriaVersioned(mandatoryCriteria, token);
@@ -28,12 +28,12 @@ const cleanMandatoryCriteriaVersioned = async (token) => {
 };
 
 const cleanDurableFunctions = async (token) => {
-  console.info('Durable logs');
+  console.info('Removing Durable logs');
   await api.deleteDurableFunctions(token);
 };
 
 const deleteCronJobs = async (token) => {
-  console.info('CRON logs');
+  console.info('Removing CRON logs');
   await api.deleteCronJobs(token);
 };
 

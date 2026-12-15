@@ -75,6 +75,7 @@ on:
       - 'README.md'
       - 'reverse-proxy/**'
       - '*.md'
+      - 'infrastructure/**'
 
   push:
     branches:
@@ -737,6 +738,7 @@ jobs:
             'homepage/**/*.spec.js',
             'admin/**/*.spec.js',
             'checker/**/*.spec.js',
+            'dashboard/*.spec.js',
             'dashboard/dashboard-deals/filter-by/*.spec.js',
             'dashboard/dashboard-deals/filters/*.spec.js',
             'dashboard/dashboard-deals/sort/*.spec.js',
@@ -751,7 +753,7 @@ jobs:
             'maker/dashboard/**/*.spec.js',
             'maker/submit-a-deal-for-review/*.spec.js',
             'maker/submit-a-deal-for-review-with-issued-and-unissued-facilities-and-resubmit-after-checker-returns/*.spec.js',
-            'maker/submit-issued-facilities-for-review/*.spec.js',
+            'maker/submit-issued-facilities-for-review/**/*.spec.js',
             'maker/bank-details/*.spec.js',
             'maker/eligibility/*.spec.js',
             'maker/abandon-a-deal/*.spec.js',
@@ -762,7 +764,9 @@ jobs:
             'maker/select-scheme/*.spec.js',
             'maker/xss/*.spec.js',
             'maker-about-supply-contract/**/*.spec.js',
-            'maker-bond/**/*.spec.js',
+            'maker-bond/**/bond-@(details|fee-details).spec.js',
+            'maker-bond/**/bond-financial-details.spec.js',
+            'maker-bond/**/!(bond-details|bond-fee-details|bond-financial-details).spec.js',
             'maker-facilities/**/*.spec.js',
             'maker-loan/**/*.spec.js',
             'read-only/**/*.spec.js',
@@ -1307,6 +1311,7 @@ jobs:
             './portal/cypress/e2e/journeys/feature-flag-enabled/**/*.spec.js',
             './portal/cypress/e2e/journeys/admin/**/*.spec.js',
             './portal/cypress/e2e/journeys/checker/**/*.spec.js',
+            './portal/cypress/e2e/journeys/dashboard/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/filter-by/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/filters/*.spec.js',
             './portal/cypress/e2e/journeys/dashboard/dashboard-deals/sort/*.spec.js',
@@ -1319,7 +1324,7 @@ jobs:
             './portal/cypress/e2e/journeys/maker/dashboard/**/*.spec.js',
             './portal/cypress/e2e/journeys/maker/submit-a-deal-for-review/*.spec.js',
             './portal/cypress/e2e/journeys/maker/submit-a-deal-for-review-with-issued-and-unissued-facilities-and-resubmit-after-checker-returns/*.spec.js',
-            './portal/cypress/e2e/journeys/maker/submit-issued-facilities-for-review/*.spec.js',
+            './portal/cypress/e2e/journeys/maker/submit-issued-facilities-for-review/**/*.spec.js',
             './portal/cypress/e2e/journeys/maker/bank-details/*.spec.js',
             './portal/cypress/e2e/journeys/maker/eligibility/*.spec.js',
             './portal/cypress/e2e/journeys/maker/abandon-a-deal/*.spec.js',
@@ -1330,7 +1335,9 @@ jobs:
             './portal/cypress/e2e/journeys/maker/select-scheme/*.spec.js',
             './portal/cypress/e2e/journeys/maker/xss/*.spec.js',
             './portal/cypress/e2e/journeys/maker-about-supply-contract/**/*.spec.js',
-            './portal/cypress/e2e/journeys/maker-bond/**/*.spec.js',
+            './portal/cypress/e2e/journeys/maker-bond/**/bond-@(details|fee-details).spec.js',
+            './portal/cypress/e2e/journeys/maker-bond/**/bond-financial-details.spec.js',
+            './portal/cypress/e2e/journeys/maker-bond/**/!(bond-details|bond-fee-details|bond-financial-details).spec.js',
             './portal/cypress/e2e/journeys/maker-facilities/**/*.spec.js',
             './portal/cypress/e2e/journeys/maker-loan/**/*.spec.js',
             './portal/cypress/e2e/journeys/read-only/**/*.spec.js',
@@ -1398,10 +1405,12 @@ jobs:
             './ukef/cypress/e2e/journeys/portal/deal-cancellation/gef/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/change/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/return-amendment-to-maker/*.spec.js',
-            './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/*.spec.js',
+            './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/[a-b]*.spec.js',
+            './ukef/cypress/e2e/journeys/portal/amendments/journeys/portal/[!a-b]*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/journeys/tfm/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/amendment-details/**/*.spec.js',
-            './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/*.spec.js',
+            './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/[a-d]*.spec.js',
+            './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/[!a-d]*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/general/all-facilities-page/*.spec.js', 
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/application-details/amendment-values/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/amendments/pages/portal/application-details/status/*.spec.js',
@@ -1468,9 +1477,11 @@ jobs:
 
       - name: Project
         id: project
+        env:
+          SPEC: ${{ matrix.spec }}
         run: |
-          directory=$(echo ${{ matrix.spec }} | cut -d / -f2)
-          echo "::set-output name=directory::$directory"
+          directory=$(printf '%s\n' "$SPEC" | cut -d / -f2)
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
 
       - name: Execute
         uses: ./.github/actions/rerun
@@ -1557,9 +1568,11 @@ jobs:
 
       - name: Project
         id: project
+        env:
+          SPEC: ${{ matrix.spec }}
         run: |
-          directory=$(echo ${{ matrix.spec }} | cut -d / -f2)
-          echo "::set-output name=directory::$directory"
+          directory=$(printf '%s\n' "$SPEC" | cut -d / -f2)
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
 
       - name: Execute
         uses: ./.github/actions/rerun
@@ -1685,12 +1698,18 @@ jobs:
 
     steps:
       - name: Verify E2E tests
-        if: |
-          needs.e2e-tests-portal.result != 'success' ||
-          needs.e2e-tests-gef.result != 'success' ||
-          needs.e2e-tests-tfm.result != 'success' ||
-          needs.e2e-tests-ukef.result != 'success' ||
-          needs.e2e-tests-ukef-mocked-calls.result != 'success' ||
-          needs.e2e-tests-ff.result != 'success' ||
-          needs.e2e-tests-maintenance.result != 'success'
-        run: exit 1
+        run: |
+          if [[ \
+            "${{ needs.e2e-tests-portal.result }}" != "success" || \
+            "${{ needs.e2e-tests-gef.result }}" != "success" || \
+            "${{ needs.e2e-tests-tfm.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef.result }}" != "success" || \
+            "${{ needs.e2e-tests-ukef-mocked-calls.result }}" != "success" || \
+            "${{ needs.e2e-tests-ff.result }}" != "success" || \
+            "${{ needs.e2e-tests-maintenance.result }}" != "success" \
+          ]]; then
+            echo "One or more E2E test jobs failed"
+            exit 1
+          fi
+
+          echo "All E2E test jobs passed"

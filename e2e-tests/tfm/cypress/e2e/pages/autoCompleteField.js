@@ -18,6 +18,6 @@ export const autoCompleteField = (fieldId) => ({
   selectOption: (option) =>
     cy
       .get(`[id^="${fieldId}__option--"]`)
-      .filter((_, el) => el.innerText.trim() === option)
+      .filter((unusedParam, el) => el.innerText.trim() === option)
       .first(),
 });

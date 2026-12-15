@@ -153,8 +153,8 @@ const getCaseTasks = async (req, res) => {
   }
 
   if (Array.isArray(amendments) && amendments.length > 0) {
-    amendments.map((a) => {
-      const amendment = a;
+    amendments.map((amend) => {
+      const amendment = amend;
       amendment.tasks = filterTasks(amendment.tasks, tasksFilters);
       return amendment;
     });
@@ -227,8 +227,8 @@ const filterCaseTasks = async (req, res) => {
   }
 
   if (Array.isArray(amendments) && amendments.length > 0) {
-    amendments.map((a) => {
-      const amendment = a;
+    amendments.map((amend) => {
+      const amendment = amend;
       amendment.tasks = filterTasks(amendment.tasks, tasksFilters);
       return amendment;
     });
