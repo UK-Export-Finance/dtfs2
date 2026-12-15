@@ -208,7 +208,7 @@ module portalApiWebapp 'webapp.bicep' = {
     logAnalyticsWorkspaceId: logAnalyticsWorkspaceId
     privateEndpointsSubnetId: privateEndpointsSubnetId
     resourceNameFragment: resourceNameFragment
-    scmMinTlsVersion: '1.2'
+    scmMinTlsVersion: '1.3'
     product: product
     version: version
     target: target

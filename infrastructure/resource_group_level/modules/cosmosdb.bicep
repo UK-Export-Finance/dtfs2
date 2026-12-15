@@ -141,7 +141,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -161,7 +161,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -181,7 +181,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -208,7 +208,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -238,7 +238,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -258,7 +258,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -278,7 +278,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -301,7 +301,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -331,7 +331,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -361,7 +361,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -391,7 +391,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -414,7 +414,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -434,10 +434,17 @@ var collectionsArray = [
               ]
             }
           }
+          {
+            key: {
+              keys: [
+                'facilitySnapshot.ukefFacilityId'
+              ]
+            }
+          }
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -457,7 +464,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -477,7 +484,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -497,7 +504,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -520,7 +527,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -543,7 +550,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -566,7 +573,7 @@ var collectionsArray = [
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }
@@ -586,10 +593,17 @@ var collectionsArray = [
               ]
             }
           }
+          {
+            key: {
+              keys: [
+                'version'
+              ]
+            }
+          }
         ]
       }
       options: {
-        throughput: defaultThroughput 
+        throughput: defaultThroughput
       }
     }
   }

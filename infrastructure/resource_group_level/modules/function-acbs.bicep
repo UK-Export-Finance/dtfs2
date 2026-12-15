@@ -100,7 +100,7 @@ resource functionAcbs 'Microsoft.Web/sites@2024-11-01' = {
       minimumElasticInstanceCount: 1
       vnetRouteAllEnabled: true
       ftpsState: 'Disabled'
-      scmMinTlsVersion: '1.2'
+      scmMinTlsVersion: '1.3'
       remoteDebuggingVersion: 'VS2022'
       httpLoggingEnabled: true
     }

@@ -142,6 +142,11 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2024-10-01' =
   }
   properties: {
     sku: applicationGatewaySku
+    // Enable TLS 1.3 support with TLS 1.2 compatibility
+    sslPolicy: {
+      policyType: 'Predefined'
+      policyName: 'AppGwSslPolicy20220101S'
+    }
     gatewayIPConfigurations: [
       {
         name: 'appGatewayFrontendIP'
