@@ -96,12 +96,12 @@ export const postDealCancellationDetails = async (req: PostDealCancellationDetai
 
     const { ukefDealId } = deal.dealSnapshot.details;
     const now = new Date();
-    const effectiveFromDateIsNowOrInPast = effectiveFrom !== undefined && new Date(effectiveFrom) <= now;
+    const effectiveFromDateIsNowOrInPast = effectiveFrom && new Date(effectiveFrom) <= now;
 
-    if (effectiveFromDateIsNowOrInPast) {
-      req.flash(FLASH_TYPES.SUCCESS_MESSAGE, `Deal ${ukefDealId} cancelled`);
-    } else if (effectiveFrom == undefined) {
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
       req.flash(FLASH_TYPES.SUCCESS_MESSAGE, `Deal ${ukefDealId} abandoned`);
+    } else if (effectiveFromDateIsNowOrInPast) {
+      req.flash(FLASH_TYPES.SUCCESS_MESSAGE, `Deal ${ukefDealId} cancelled`);
     }
 
     return res.redirect(`/case/${_id}/deal`);

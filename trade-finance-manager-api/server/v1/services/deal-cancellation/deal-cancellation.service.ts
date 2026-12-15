@@ -1,7 +1,8 @@
 import { endOfDay, format, isAfter, toDate } from 'date-fns';
-import { AuditDetails, DATE_FORMATS, TEAMS, TfmDealCancellation } from '@ukef/dtfs2-common';
+import { HttpStatusCode } from 'axios';
+import { AuditDetails, DATE_FORMATS, DealSubmissionType, isDealMIA, TEAMS, TfmDealCancellation } from '@ukef/dtfs2-common';
 import sendTfmEmail from '../send-tfm-email';
-import { CANCEL_DEAL_PAST_DATE, CANCEL_DEAL_FUTURE_DATE } from '../../../constants/email-template-ids';
+import { ABANDON_DEAL, CANCEL_DEAL_PAST_DATE, CANCEL_DEAL_FUTURE_DATE } from '../../../constants/email-template-ids';
 import * as api from '../../api';
 import { formatFacilityIds } from './helpers/format-facility-ids';
 import { UKEF_ID } from '../../../constants/deals';
@@ -20,13 +21,19 @@ export class DealCancellationService {
    * @param ukefDealId ukef deal id
    * @param dealCancellation deal cancellation object
    * @param facilityIds ukef facility ids
+   * @param submissionType deal submission type
    *
    * This function is exported for unit testing only and should not be used outside of the service
    */
-  public static async sendDealCancellationEmail(ukefDealId: string, dealCancellation: TfmDealCancellation, facilityIds: string[]): Promise<void> {
+  public static async sendDealCancellationEmail(
+    ukefDealId: string,
+    dealCancellation: TfmDealCancellation,
+    facilityIds: string[],
+    submissionType: DealSubmissionType | null,
+  ): Promise<void> {
     console.info(`Sending deal cancellation email for ${ukefDealId}`);
 
-    const effectiveFromDate = dealCancellation.effectiveFrom ? toDate(dealCancellation.effectiveFrom) : undefined;
+    const isMia = isDealMIA(submissionType);
     const endOfToday = endOfDay(new Date());
 
     const { email: pimEmail } = await api.findOneTeam(TEAMS.PIM.id);
@@ -35,18 +42,27 @@ export class DealCancellationService {
       throw Error('Failed to send deal cancellation email to PIM');
     }
 
-    const emailTemplateId = effectiveFromDate && isAfter(effectiveFromDate, endOfToday) ? CANCEL_DEAL_FUTURE_DATE : CANCEL_DEAL_PAST_DATE;
-
-    const formattedEffectiveFromDate = dealCancellation.effectiveFrom ? format(dealCancellation.effectiveFrom, D_MMMM_YYYY) : '-';
     const formattedBankRequestDate = format(dealCancellation.bankRequestDate, D_MMMM_YYYY);
     const cancelReason = dealCancellation.reason || '-';
-
-    await sendTfmEmail(emailTemplateId, pimEmail, {
+    const sharedEmailVariables = {
       ukefDealId,
-      effectiveFromDate: formattedEffectiveFromDate,
       bankRequestDate: formattedBankRequestDate,
       cancelReason,
       formattedFacilitiesList: formatFacilityIds(facilityIds),
+    };
+
+    if (isMia) {
+      await sendTfmEmail(ABANDON_DEAL, pimEmail, sharedEmailVariables);
+      return;
+    }
+
+    const effectiveFromDate = toDate(dealCancellation.effectiveFrom!);
+    const emailTemplateId = isAfter(effectiveFromDate, endOfToday) ? CANCEL_DEAL_FUTURE_DATE : CANCEL_DEAL_PAST_DATE;
+    const formattedEffectiveFromDate = format(effectiveFromDate, D_MMMM_YYYY);
+
+    await sendTfmEmail(emailTemplateId, pimEmail, {
+      ...sharedEmailVariables,
+      effectiveFromDate: formattedEffectiveFromDate,
     });
   }
 
@@ -61,6 +77,14 @@ export class DealCancellationService {
   public static async submitDealCancellation({ dealId, cancellation, auditDetails }: SubmitDealCancellationParams) {
     console.info(`Submitting deal cancellation for ${dealId}`);
 
+    const deal = await api.findOneDeal(dealId);
+
+    if (!deal || ('status' in deal && deal.status === HttpStatusCode.BadRequest)) {
+      throw new Error(`Failed to find deal ${dealId} when submitting deal cancellation`);
+    }
+
+    const submissionType = deal.dealSnapshot.submissionType;
+
     const { cancelledDealUkefId, riskExpiredFacilityUkefIds } = await api.submitDealCancellation({ dealId, cancellation, auditDetails });
 
     if (!riskExpiredFacilityUkefIds.length) {
@@ -71,6 +95,6 @@ export class DealCancellationService {
       throw new Error(`Some UKEF facility ids were invalid when submitting deal ${dealId} for cancellation. No email has been sent`);
     }
 
-    await this.sendDealCancellationEmail(cancelledDealUkefId.toString(), cancellation, riskExpiredFacilityUkefIds);
+    await this.sendDealCancellationEmail(cancelledDealUkefId.toString(), cancellation, riskExpiredFacilityUkefIds, submissionType);
   }
 }

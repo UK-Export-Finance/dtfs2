@@ -234,6 +234,36 @@ describe(`${page} cancel deal button`, () => {
     });
   });
 
+  describe.each([
+    { hasDraftCancellation: false, dealCancelButtonText: 'Abandon deal' },
+    { hasDraftCancellation: true, dealCancelButtonText: 'Continue with deal abandonment' },
+  ])('when the deal is MIA and hasDraftCancellation is $hasDraftCancellation', ({ hasDraftCancellation, dealCancelButtonText }) => {
+    const dealId = '123';
+
+    beforeEach(() => {
+      wrapper = render({
+        ...params,
+        deal: {
+          ...params.deal,
+          submissionType: 'Manual Inclusion Application',
+        },
+        dealId,
+        showDealCancelButton: true,
+        hasDraftCancellation,
+        dealCancelButtonText,
+      });
+    });
+
+    it(`should render the '${dealCancelButtonText}' button`, () => {
+      wrapper.expectElement('[data-cy="cancel-deal-button"]').toExist();
+      wrapper.expectText('[data-cy="cancel-deal-button"]').toRead(dealCancelButtonText);
+    });
+
+    it(`should link the '${dealCancelButtonText}' button to the cancellation flow`, () => {
+      wrapper.expectElement('[data-cy="cancel-deal-button"]').toHaveAttribute('href', `/case/${dealId}/cancellation/reason`);
+    });
+  });
+
   describe(`when showDealCancelButton is false`, () => {
     beforeEach(() => {
       params.showDealCancelButton = false;

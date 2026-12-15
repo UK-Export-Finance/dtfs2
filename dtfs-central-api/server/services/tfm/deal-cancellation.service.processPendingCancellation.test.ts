@@ -1,6 +1,7 @@
 import {
   AuditDetails,
   DEAL_STATUS,
+  DEAL_SUBMISSION_TYPE,
   DEAL_TYPE,
   FACILITY_STAGE,
   TfmActivity,
@@ -19,11 +20,12 @@ import { PortalFacilityRepo } from '../../repositories/portal/facilities.repo';
 import { PortalDealService } from '../portal/deal.service';
 
 const dealType = DEAL_TYPE.GEF;
+const submissionType = DEAL_SUBMISSION_TYPE.AIN;
 
 const riskExpiredFacilityIds = [new ObjectId(), new ObjectId()];
 
 const mockRepositoryResponse = {
-  cancelledDeal: { dealSnapshot: { dealType } } as TfmDeal,
+  cancelledDeal: { dealSnapshot: { dealType, submissionType } } as TfmDeal,
   riskExpiredFacilities: riskExpiredFacilityIds.map((_id) => ({ ...aTfmFacility(), _id })),
 };
 
@@ -90,16 +92,16 @@ describe('DealCancellationService', () => {
 
     it('should call submitDealCancellation with the correct params', async () => {
       // Act
-      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails);
+      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails, submissionType);
 
       // Assert
       expect(submitDealCancellationMock).toHaveBeenCalledTimes(1);
-      expect(submitDealCancellationMock).toHaveBeenCalledWith({ dealId, cancellation, auditDetails });
+      expect(submitDealCancellationMock).toHaveBeenCalledWith({ dealId, cancellation, submissionType, auditDetails });
     });
 
     it(`should call PortalDealService.updateStatus with ${DEAL_STATUS.CANCELLED} status`, async () => {
       // Act
-      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails);
+      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails, submissionType);
 
       // Assert
       expect(updatePortalDealStatusMock).toHaveBeenCalledTimes(1);
@@ -108,7 +110,7 @@ describe('DealCancellationService', () => {
 
     it(`should call PortalFacilityRepo.updateManyByDealId with facilityStage ${DEAL_STATUS.CANCELLED} status for each facility`, async () => {
       // Act
-      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails);
+      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails, submissionType);
 
       // Assert
       expect(updatePortalFacilitiesMock).toHaveBeenCalledTimes(1);
@@ -123,13 +125,14 @@ describe('DealCancellationService', () => {
       const effectiveFrom = new Date(cancellation.effectiveFrom);
 
       // Act
-      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails);
+      await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails, submissionType);
 
       // Assert
       expect(addGefDealCancelledActivityMock).toHaveBeenCalledTimes(1);
       expect(addGefDealCancelledActivityMock).toHaveBeenCalledWith({
         dealId,
         dealType,
+        submissionType,
         author: expectedAuthor,
         auditDetails,
         effectiveFrom,
@@ -138,7 +141,7 @@ describe('DealCancellationService', () => {
 
     it('should return the deal cancellation response object', async () => {
       // Act
-      const dealCancellationResponse = await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails);
+      const dealCancellationResponse = await DealCancellationService.processPendingCancellation(dealId, cancellation, auditDetails, submissionType);
 
       // Assert
       const expected = DealCancellationService.getTfmDealCancellationResponse(mockRepositoryResponse);

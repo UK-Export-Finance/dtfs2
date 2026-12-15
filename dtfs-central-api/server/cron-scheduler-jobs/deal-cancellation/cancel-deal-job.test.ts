@@ -1,6 +1,15 @@
 import { add, sub } from 'date-fns';
 import { ObjectId } from 'mongodb';
-import { AuditDetails, now, TFM_DEAL_CANCELLATION_STATUS, TfmDeal, TfmDealCancellation, TfmDealCancellationResponse } from '@ukef/dtfs2-common';
+import {
+  AuditDetails,
+  DEAL_SUBMISSION_TYPE,
+  DealSubmissionType,
+  now,
+  TFM_DEAL_CANCELLATION_STATUS,
+  TfmDeal,
+  TfmDealCancellation,
+  TfmDealCancellationResponse,
+} from '@ukef/dtfs2-common';
 import { generateSystemAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import { cancelDealJob } from './cancel-deal-job';
 
@@ -17,14 +26,21 @@ jest.mock('../../repositories/tfm-deals-repo', () => ({
 
 jest.mock('../../services/tfm/deal-cancellation.service', () => ({
   DealCancellationService: {
-    processPendingCancellation: (dealId: string, cancellation: TfmDealCancellation, auditDetails: AuditDetails) =>
-      processPendingCancellationMock(dealId, cancellation, auditDetails),
+    processPendingCancellation: (dealId: string, cancellation: TfmDealCancellation, auditDetails: AuditDetails, submissionType: DealSubmissionType) =>
+      processPendingCancellationMock(dealId, cancellation, auditDetails, submissionType),
   },
 }));
 
-const aDealWithPendingCancellation = ({ effectiveFrom }: { effectiveFrom: number }) =>
+const aDealWithPendingCancellation = ({
+  effectiveFrom,
+  submissionType = DEAL_SUBMISSION_TYPE.AIN,
+}: {
+  effectiveFrom: number;
+  submissionType?: DealSubmissionType;
+}) =>
   ({
     _id: new ObjectId(),
+    dealSnapshot: { submissionType },
     tfm: {
       cancellation: {
         status: TFM_DEAL_CANCELLATION_STATUS.PENDING,
@@ -38,7 +54,10 @@ const aDealWithPendingCancellation = ({ effectiveFrom }: { effectiveFrom: number
 describe('cancelDealJob', () => {
   const dealWithCancellationInFuture = aDealWithPendingCancellation({ effectiveFrom: add(today, { days: 1 }).valueOf() });
   const dealWithCancellationToday = aDealWithPendingCancellation({ effectiveFrom: today.valueOf() });
-  const dealWithCancellationInPast = aDealWithPendingCancellation({ effectiveFrom: sub(today, { days: 1 }).valueOf() });
+  const dealWithCancellationInPast = aDealWithPendingCancellation({
+    effectiveFrom: sub(today, { days: 1 }).valueOf(),
+    submissionType: DEAL_SUBMISSION_TYPE.MIN,
+  });
 
   beforeEach(() => {
     jest.resetAllMocks();
@@ -71,11 +90,13 @@ describe('cancelDealJob', () => {
       dealWithCancellationToday._id,
       dealWithCancellationToday.tfm.cancellation,
       generateSystemAuditDetails(),
+      DEAL_SUBMISSION_TYPE.AIN,
     );
     expect(processPendingCancellationMock).toHaveBeenCalledWith(
       dealWithCancellationInPast._id,
       dealWithCancellationInPast.tfm.cancellation,
       generateSystemAuditDetails(),
+      DEAL_SUBMISSION_TYPE.MIN,
     );
   });
 });

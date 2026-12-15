@@ -73,7 +73,7 @@ describe('tfm-deals-cancellation-repo', () => {
       // Assert
       const expectedFilter = {
         _id: { $eq: new ObjectId(dealId) },
-        'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
+        'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
         'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
       };
       const expectedUpdate = { $unset: { 'tfm.cancellation': '' }, $set: { auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails) } };

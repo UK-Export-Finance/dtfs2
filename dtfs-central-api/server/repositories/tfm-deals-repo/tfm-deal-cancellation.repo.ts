@@ -2,6 +2,7 @@ import { Collection, ObjectId, UpdateResult, WithoutId, UpdateFilter } from 'mon
 import {
   AuditDetails,
   DEAL_SUBMISSION_TYPE,
+  DealSubmissionType,
   DealNotFoundError,
   InvalidDealIdError,
   MONGO_DB_COLLECTIONS,
@@ -26,6 +27,21 @@ export class TfmDealCancellationRepo {
 
   private static async getFacilityCollection(): Promise<Collection<WithoutId<TfmFacility>>> {
     return await mongoDbClient.getCollection(MONGO_DB_COLLECTIONS.TFM_FACILITIES);
+  }
+
+  public static async findDealById(dealId: string | ObjectId): Promise<TfmDeal> {
+    if (!ObjectId.isValid(dealId)) {
+      throw new InvalidDealIdError(dealId.toString());
+    }
+
+    const dealCollection = await this.getDealCollection();
+    const deal = await dealCollection.findOne({ _id: new ObjectId(dealId) });
+
+    if (!deal) {
+      throw new DealNotFoundError(dealId.toString());
+    }
+
+    return deal;
   }
 
   /**
@@ -92,7 +108,7 @@ export class TfmDealCancellationRepo {
     const updateResult = await dealCollection.updateOne(
       {
         _id: { $eq: new ObjectId(dealId) },
-        'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
+        'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
         'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
       },
       flatten({
@@ -123,7 +139,7 @@ export class TfmDealCancellationRepo {
     const updateResult = await dealCollection.updateOne(
       {
         _id: { $eq: new ObjectId(dealId) },
-        'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
+        'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
         'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
       },
       { $unset: { 'tfm.cancellation': '' }, $set: { auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails) } },
@@ -141,17 +157,20 @@ export class TfmDealCancellationRepo {
    * @param params
    * @param params.dealId - The deal id
    * @param params.cancellation - The deal cancellation details to submit
+   * @param params.submissionType - The deal submission type
    * @param params.activity - Object to add to the activities array
    * @param params.auditDetails - The users audit details
    */
   public static async submitDealCancellation({
     dealId,
     cancellation,
+    submissionType,
     activity,
     auditDetails,
   }: {
     dealId: string | ObjectId;
     cancellation: TfmDealCancellation;
+    submissionType: DealSubmissionType | null;
     activity?: TfmActivity;
     auditDetails: AuditDetails;
   }): Promise<{ cancelledDeal: TfmDeal; riskExpiredFacilities: TfmFacility[] }> {
@@ -159,16 +178,8 @@ export class TfmDealCancellationRepo {
       throw new InvalidDealIdError(dealId.toString());
     }
 
-    const dealCollection = await this.getDealCollection();
-
-    const existingDeal = await dealCollection.findOne({ _id: new ObjectId(dealId) });
-
-    if (!existingDeal) {
-      throw new DealNotFoundError(dealId.toString());
-    }
-
-    const submissionType = existingDeal.dealSnapshot.submissionType;
     const isMia = submissionType === DEAL_SUBMISSION_TYPE.MIA;
+    const dealCollection = await this.getDealCollection();
 
     const update: UpdateFilter<WithoutId<TfmDeal>> = {
       $set: {
@@ -188,7 +199,7 @@ export class TfmDealCancellationRepo {
       {
         _id: { $eq: new ObjectId(dealId) },
         'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
-        'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
+        'dealSnapshot.submissionType': { $eq: submissionType, $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
         'tfm.cancellation.reason': { $eq: cancellation.reason },
         'tfm.cancellation.bankRequestDate': { $eq: cancellation.bankRequestDate },
         'tfm.cancellation.effectiveFrom': { $eq: cancellation.effectiveFrom },

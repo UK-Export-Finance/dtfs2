@@ -3,7 +3,9 @@ import {
   ActivityAuthor,
   DEAL_TYPE,
   DealStatus,
+  DealSubmissionType,
   DealType,
+  isDealMIA,
   PORTAL_ACTIVITY_LABEL,
   UKEF,
   getLongDateFormat,
@@ -161,6 +163,7 @@ export class PortalDealService {
    * @param {object} params - The parameters for adding the activity.
    * @param {ObjectId | string} params.dealId - The ID of the deal.
    * @param {DealType} params.dealType - The type of the deal.
+   * @param {DealSubmissionType | null} params.submissionType - The submission type of the deal.
    * @param {ActivityAuthor} params.author - The author of the activity.
    * @param {AuditDetails} params.auditDetails - The audit details for the activity.
    * @param {Date} params.effectiveFrom - The date from which the cancellation is effective.
@@ -170,19 +173,21 @@ export class PortalDealService {
   public static async addGefDealCancelledActivity({
     dealId,
     dealType,
+    submissionType,
     author,
     auditDetails,
     effectiveFrom,
   }: {
     dealId: ObjectId | string;
     dealType: DealType;
+    submissionType: DealSubmissionType | null;
     author: ActivityAuthor;
     auditDetails: AuditDetails;
     effectiveFrom: Date | undefined;
   }): Promise<void> {
     if (dealType === DEAL_TYPE.GEF) {
       const newActivity = {
-        label: effectiveFrom === undefined ? PORTAL_ACTIVITY_LABEL.DEAL_ABANDONED : PORTAL_ACTIVITY_LABEL.DEAL_CANCELLED,
+        label: isDealMIA(submissionType) ? PORTAL_ACTIVITY_LABEL.DEAL_ABANDONED : PORTAL_ACTIVITY_LABEL.DEAL_CANCELLED,
         text: `Date effective from: ${effectiveFrom === undefined ? '-' : getLongDateFormat(effectiveFrom)}`,
         timestamp: getUnixTime(new Date()),
         author: {

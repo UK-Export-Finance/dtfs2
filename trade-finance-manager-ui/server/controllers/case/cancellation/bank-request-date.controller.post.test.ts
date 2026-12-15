@@ -23,6 +23,27 @@ jest.mock('../../../api', () => ({
 const dealId = 'dealId';
 const ukefDealId = 'ukefDealId';
 
+const dealTypes = [
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.AIN,
+    dealAction: 'Cancel deal',
+    pageTitle: 'Cancellation - Bank request date',
+    nextPage: 'effective-from-date',
+  },
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.MIN,
+    dealAction: 'Cancel deal',
+    pageTitle: 'Cancellation - Bank request date',
+    nextPage: 'effective-from-date',
+  },
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.MIA,
+    dealAction: 'Abandon deal',
+    pageTitle: 'Abandonment - Bank request date',
+    nextPage: 'check-details',
+  },
+];
+
 describe('postBankRequestDate', () => {
   beforeEach(() => {
     jest.resetAllMocks();
@@ -60,23 +81,7 @@ describe('postBankRequestDate', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  it('redirects to deal summary page if the submission type is invalid (MIA)', async () => {
-    // Arrange
-    jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-
-    const { req, res } = createMocks<PostBankRequestDateRequest>({
-      params: { _id: dealId },
-      session: aRequestSession(),
-    });
-
-    // Act
-    await postBankRequestDate(req, res);
-
-    // Assert
-    expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-  });
-
-  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
+  describe.each(dealTypes)('when the deal type is $submissionType', ({ submissionType, dealAction, pageTitle, nextPage }) => {
     describe('when there are validation errors', () => {
       const errors = {
         summary: [{ text: 'error summary text', href: `#error-field` }],
@@ -95,7 +100,7 @@ describe('postBankRequestDate', () => {
 
       beforeEach(() => {
         validateBankRequestDateMock.mockReturnValueOnce({ errors });
-        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
+        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType } });
       });
 
       it('calls validateBankRequestDate', async () => {
@@ -129,6 +134,8 @@ describe('postBankRequestDate', () => {
         // Assert
         expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
         expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+          dealAction,
+          pageTitle,
           activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
           user: session.user,
           ukefDealId,
@@ -158,6 +165,8 @@ describe('postBankRequestDate', () => {
         // Assert
         expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
         expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+          dealAction,
+          pageTitle,
           activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
           user: session.user,
           ukefDealId,
@@ -185,9 +194,6 @@ describe('postBankRequestDate', () => {
         expect(api.updateDealCancellation).toHaveBeenCalledTimes(0);
       });
     });
-  });
-
-  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
     describe('when there are no validation errors', () => {
       const testDate = new Date('2024-03-21');
 
@@ -196,7 +202,7 @@ describe('postBankRequestDate', () => {
           errors: null,
           bankRequestDate: testDate,
         });
-        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
+        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType } });
       });
 
       it('updates the deal cancellation bank request date', async () => {
@@ -221,7 +227,7 @@ describe('postBankRequestDate', () => {
         expect(api.updateDealCancellation).toHaveBeenCalledWith(dealId, { bankRequestDate: testDate.valueOf() }, session.userToken);
       });
 
-      it('redirects to the effective from date page', async () => {
+      it('redirects to the next page', async () => {
         // Arrange
         const { req, res } = createMocks<PostBankRequestDateRequest>({
           params: { _id: dealId },
@@ -237,7 +243,7 @@ describe('postBankRequestDate', () => {
         await postBankRequestDate(req, res);
 
         // Assert
-        expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/cancellation/effective-from-date`);
+        expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/cancellation/${nextPage}`);
       });
     });
   });

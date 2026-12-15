@@ -37,7 +37,7 @@ describe(page, () => {
     wrapper.expectElement('[data-cy="activities-timeline"]').toExist();
   });
 
-  it('should render an abandonment activity with the cancellation activity details', () => {
+  it('should render an abandonment activity with an abandoned deal stage and details', () => {
     // Arrange
     const abandonmentWrapper = render({
       ...params,
@@ -56,6 +56,7 @@ describe(page, () => {
     // Assert
     abandonmentWrapper.expectText('[data-cy="activities-timeline"]').toContain('Deal abandoned');
     abandonmentWrapper.expectText('[data-cy="deal-stage"]').toContain('Abandoned');
+    abandonmentWrapper.expectElement('[data-cy="cancelled-tag"]').hasClass('govuk-tag--yellow');
     abandonmentWrapper.expectText('[data-cy="bank-request-date"]').toRead('Bank request date: 1 December 2026');
     abandonmentWrapper.expectText('[data-cy="date-effective-from"]').toRead('Date effective from: -');
   });
