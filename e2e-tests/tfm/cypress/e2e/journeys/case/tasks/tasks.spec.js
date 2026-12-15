@@ -7,11 +7,11 @@ import { BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 
 const TOTAL_DEFAULT_AIN_TASKS = 2;
 
-const { BUSINESS_SUPPORT_USER_1 } = MOCK_USERS;
+const { BUSINESS_SUPPORT_USER_1, BUSINESS_SUPPORT_USER_2 } = MOCK_USERS;
 
 const assignTaskToSomeoneElseInMyTeam = (dealId, differentUserInSameTeam) =>
   new Cypress.Promise((resolve) => {
-    cy.getUser(differentUserInSameTeam.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
+    cy.getUser(differentUserInSameTeam.username, BUSINESS_SUPPORT_USER_2).then((userObj) => {
       const differentUserInSameTeamObj = userObj;
 
       // choose a user in `assigned to` select input, that is not the currently logged in
