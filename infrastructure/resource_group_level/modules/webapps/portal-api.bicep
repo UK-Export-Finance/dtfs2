@@ -107,14 +107,14 @@ module portalApiWebapp 'webapp.bicep' = {
     appSettings: appSettings
     azureWebsitesDnsZoneId: azureWebsitesDnsZoneId
     connectionStrings: connectionStringsProperties
-    deployApplicationInsights: false 
+    deployApplicationInsights: false
     dockerImageName: dockerImageName
     ftpsState: 'Disabled'
     location: location
     logAnalyticsWorkspaceId: logAnalyticsWorkspaceId
     privateEndpointsSubnetId: privateEndpointsSubnetId
     resourceNameFragment: resourceNameFragment
-    scmMinTlsVersion: '1.2'
+    scmMinTlsVersion: '1.3'
     product: product
     version: version
     target: target

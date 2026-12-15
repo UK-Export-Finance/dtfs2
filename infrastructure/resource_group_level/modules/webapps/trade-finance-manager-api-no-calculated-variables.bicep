@@ -26,7 +26,7 @@ module tfmApiWebapp 'webapp.bicep' = {
     appSettings: {}
     azureWebsitesDnsZoneId: azureWebsitesDnsZoneId
     connectionStrings: {}
-    deployApplicationInsights: false 
+    deployApplicationInsights: false
     dockerImageName: dockerImageName
     ftpsState: 'Disabled'
     product: product
@@ -36,7 +36,7 @@ module tfmApiWebapp 'webapp.bicep' = {
     logAnalyticsWorkspaceId: logAnalyticsWorkspaceId
     privateEndpointsSubnetId: privateEndpointsSubnetId
     resourceNameFragment: resourceNameFragment
-    scmMinTlsVersion: '1.2'
+    scmMinTlsVersion: '1.3'
   }
 }
 
