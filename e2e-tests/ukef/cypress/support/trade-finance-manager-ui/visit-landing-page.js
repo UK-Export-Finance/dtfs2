@@ -9,7 +9,7 @@ import { TFM_URL } from '../../../../e2e-fixtures';
  */
 export const visitTfmLandingPage = () => {
   if (Cypress.expose('FF_TFM_SSO_ENABLED') === 'true') {
-    cy.visit('/cookies');
+    cy.visit(`${TFM_URL}/cookies`);
   } else {
     cy.visit(TFM_URL);
   }
