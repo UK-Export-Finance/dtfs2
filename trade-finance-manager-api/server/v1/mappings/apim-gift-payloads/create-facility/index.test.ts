@@ -1,9 +1,9 @@
-import { BssEwcsDeal, Facility, getTfmUkefDealId, TfmDeal, TfmFacility } from '@ukef/dtfs2-common';
+import { BssEwcsDeal, FACILITY_TYPE, Facility, getTfmUkefDealId, TfmDeal, TfmFacility } from '@ukef/dtfs2-common';
 import { ObjectId } from 'mongodb';
 import MOCK_TFM_DEAL_BSS_EWCS_AIN_SUBMITTED from '../../../__mocks__/mock-TFM-deal-BSS-EWCS-AIN-submitted';
 import { MOCK_FACILITIES } from '../../../__mocks__/mock-facilities';
 import { MOCK_FACILITY_CATEGORIES } from '../../../__mocks__/mock-facility-categories';
-import { APIM_GIFT_INTEGRATION } from '../constants';
+import { ACCRUAL_SCHEDULE_TYPE_CODES, APIM_GIFT_INTEGRATION } from '../constants';
 import { getDealTypeFlags } from './get-deal-type-flags';
 import { getFacilityTypeFlags } from './get-facility-type-flags';
 import { getGuaranteeFeePayableToUkef } from './get-guarantee-fee-payable-to-ukef';
@@ -140,6 +140,8 @@ describe('createFacility', () => {
         feeFrequency: getFeeFrequency({ facilitySnapshot, isEwcsFacility }),
         feeType: getFeeType({ facilitySnapshot, isEwcsFacility }),
         guaranteeFeePayableToUkef,
+        isCashFacility,
+        isContingentFacility,
         isEwcsFacility,
       }),
       counterparties: mapCounterparties({
@@ -173,5 +175,20 @@ describe('createFacility', () => {
     };
 
     expect(result).toEqual(expected);
+  });
+
+  it.each([FACILITY_TYPE.CASH, FACILITY_TYPE.CONTINGENT])('should map a premium accrual schedule for a %s facility', async (type) => {
+    // Arrange
+    const facility: TfmFacility = {
+      ...mockFacility,
+      facilitySnapshot: { ...facilitySnapshot, type },
+    };
+
+    // Act
+    const result = await createFacility({ ...params, facility });
+
+    // Assert
+    expect(result.accrualSchedules).toHaveLength(1);
+    expect(result.accrualSchedules[0].accrualScheduleTypeCode).toEqual(ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM);
   });
 });

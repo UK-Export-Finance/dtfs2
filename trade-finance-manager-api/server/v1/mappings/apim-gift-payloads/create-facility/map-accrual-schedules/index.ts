@@ -16,10 +16,13 @@ type MapAccrualSchedulesParams = {
   feeType: string;
   guaranteeFeePayableToUkef: string | null;
   isEwcsFacility: boolean;
+  isCashFacility: boolean;
+  isContingentFacility: boolean;
 };
 
 /**
  * Maps the facility "accrual schedules"
+ * If the facility is Cash ot Contingent, the accrual schedule type code should be set to "Premium".
  * If the facility is EWCS, a second accrual schedule should be mapped.
  * @param params - The parameters required to map the accrual schedules, including:
  * @param {Currency} params.currency - The facility currency code, used for EWCS index rate mapping.
@@ -29,6 +32,8 @@ type MapAccrualSchedulesParams = {
  * @param {string} params.feeType - The facility's fee type, used to determine special handling for "At maturity" option.
  * @param {string | null} params.guaranteeFeePayableToUkef - The guarantee fee payable to UKEF, used as the spread rate in the accrual schedule
  * @param {boolean} params.isEwcsFacility - Flag indicating if the facility is an EWCS facility.
+ * @param {boolean} params.isCashFacility - Flag indicating if the facility is a cash facility.
+ * @param {boolean} params.isContingentFacility - Flag indicating if the facility is a contingent facility.
  * @returns {ApimAccrualSchedule[]} - Mapped accrual schedules for the APIM GIFT payload.
  */
 export const mapAccrualSchedules = ({
@@ -39,11 +44,13 @@ export const mapAccrualSchedules = ({
   feeType,
   guaranteeFeePayableToUkef,
   isEwcsFacility,
+  isCashFacility,
+  isContingentFacility,
 }: MapAccrualSchedulesParams): ApimAccrualSchedule[] => {
   const frequencyCode = mapFrequencyCode(feeFrequency, feeType);
 
   const schedule: ApimAccrualSchedule = {
-    accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM,
+    accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.RETIRED_PREMIUM,
     accrualFrequencyCode: frequencyCode,
     accrualDayBasisCode: mapDayBasisCode(dayCountBasis),
     additionalRate: DEFAULTS.ACCRUAL_SCHEDULE.ADDITIONAL_RATE,
@@ -53,6 +60,10 @@ export const mapAccrualSchedules = ({
   };
 
   let accrualSchedules: ApimAccrualSchedule[] = [schedule];
+
+  if (isCashFacility || isContingentFacility) {
+    schedule.accrualScheduleTypeCode = ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM;
+  }
 
   if (isEwcsFacility) {
     accrualSchedules = [

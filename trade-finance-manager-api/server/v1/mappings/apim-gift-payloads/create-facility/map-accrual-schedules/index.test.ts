@@ -17,8 +17,20 @@ describe('mapAccrualSchedules', () => {
   const feeType = 'At maturity';
   const guaranteeFeePayableToUkef = '7.0200%';
 
+  const baseParams = {
+    currency,
+    dayCountBasis,
+    expiryDate,
+    feeFrequency,
+    feeType,
+    guaranteeFeePayableToUkef,
+    isCashFacility: false,
+    isContingentFacility: false,
+    isEwcsFacility: false,
+  };
+
   const baseExpectedSchedule = {
-    accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM,
+    accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.RETIRED_PREMIUM,
     accrualFrequencyCode: mapFrequencyCode(feeFrequency, feeType),
     accrualDayBasisCode: mapDayBasisCode(dayCountBasis),
     additionalRate: DEFAULTS.ACCRUAL_SCHEDULE.ADDITIONAL_RATE,
@@ -34,12 +46,7 @@ describe('mapAccrualSchedules', () => {
 
       // Act
       const result = mapAccrualSchedules({
-        currency,
-        dayCountBasis,
-        expiryDate,
-        feeFrequency,
-        feeType,
-        guaranteeFeePayableToUkef,
+        ...baseParams,
         isEwcsFacility,
       });
 
@@ -57,12 +64,7 @@ describe('mapAccrualSchedules', () => {
 
       // Act
       const result = mapAccrualSchedules({
-        currency,
-        dayCountBasis,
-        expiryDate,
-        feeFrequency,
-        feeType,
-        guaranteeFeePayableToUkef,
+        ...baseParams,
         isEwcsFacility,
       });
 
@@ -77,6 +79,85 @@ describe('mapAccrualSchedules', () => {
           ...baseExpectedSchedule,
           accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.CONTRACTUAL_INTEREST_INDEXED_FLOATING_RATE,
           indexRateCode: expectedIndexRateCode,
+        },
+      ];
+
+      expect(result).toEqual(expected);
+    });
+  });
+
+  describe('when isCashFacility is true', () => {
+    // Arrange
+    const params = {
+      ...baseParams,
+      isCashFacility: true,
+    };
+
+    const baseExpected = {
+      ...baseExpectedSchedule,
+      accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM,
+    };
+
+    it('should return a premium accrual schedule when isEwcsFacility is false', () => {
+      // Act
+      const result = mapAccrualSchedules({ ...params, isEwcsFacility: false });
+
+      // Assert
+      const expected = [baseExpected];
+
+      expect(result).toEqual(expected);
+    });
+
+    it('should also return an indexed interest schedule when isEwcsFacility is true', () => {
+      // Act
+      const result = mapAccrualSchedules({ ...params, isEwcsFacility: true });
+
+      // Assert
+      const expected = [
+        baseExpected,
+        {
+          ...baseExpected,
+          accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.CONTRACTUAL_INTEREST_INDEXED_FLOATING_RATE,
+          indexRateCode: mapEwcsIndexRateCode({ currency, frequencyCode: mapFrequencyCode(feeFrequency, feeType) }),
+        },
+      ];
+
+      expect(result).toEqual(expected);
+    });
+  });
+
+  describe('when isContingentFacility is true', () => {
+    // Arrange
+    const params = {
+      ...baseParams,
+      isContingentFacility: true,
+    };
+    const premiumSchedule = {
+      ...baseExpectedSchedule,
+      accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.PREMIUM,
+    };
+
+    it('should return a premium accrual schedule when isEwcsFacility is false', () => {
+      // Act
+      const result = mapAccrualSchedules({ ...params, isEwcsFacility: false });
+
+      // Assert
+      const expected = [premiumSchedule];
+
+      expect(result).toEqual(expected);
+    });
+
+    it('should also return an indexed interest schedule when isEwcsFacility is true', () => {
+      // Act
+      const result = mapAccrualSchedules({ ...params, isEwcsFacility: true });
+
+      // Assert
+      const expected = [
+        premiumSchedule,
+        {
+          ...premiumSchedule,
+          accrualScheduleTypeCode: ACCRUAL_SCHEDULE_TYPE_CODES.CONTRACTUAL_INTEREST_INDEXED_FLOATING_RATE,
+          indexRateCode: mapEwcsIndexRateCode({ currency, frequencyCode: mapFrequencyCode(feeFrequency, feeType) }),
         },
       ];
 

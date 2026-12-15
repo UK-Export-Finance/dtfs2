@@ -95,6 +95,8 @@ export const createFacility = async ({
       feeFrequency,
       feeType,
       guaranteeFeePayableToUkef,
+      isCashFacility,
+      isContingentFacility,
       isEwcsFacility,
     }),
     counterparties: mapCounterparties({
