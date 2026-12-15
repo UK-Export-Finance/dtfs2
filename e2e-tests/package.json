@@ -25,8 +25,8 @@
     "type-check": "tsc --noEmit --pretty"
   },
   "dependencies": {
-    "@cypress/webpack-batteries-included-preprocessor": "^5.0.0",
-    "@cypress/webpack-preprocessor": "^6.0.4",
+    "@cypress/webpack-batteries-included-preprocessor": "5.0.0",
+    "@cypress/webpack-preprocessor": "6.0.4",
     "@ukef/dtfs2-common": "1.0.0",
     "bson": "6.10.4",
     "chance": "1.1.13",
@@ -34,9 +34,9 @@
     "cypress-file-upload": "5.0.8",
     "cypress-plugin-tab": "2.0.0",
     "date-fns": "4.4.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "17.4.2",
     "mongodb": "4.17.2",
-    "typescript": "^5.9.3"
+    "typescript": "5.9.3"
   },
   "devDependencies": {
     "@eslint/js": "9.39.4",
@@ -44,12 +44,12 @@
     "@typescript-eslint/parser": "8.74.0",
     "@ukef/dtfs2-common": "1.0.0",
     "@ukef/eslint-local-rules": "1.0.0",
-    "bson": "^6.10.4",
-    "chance": "^1.1.13",
-    "cypress": "^16.4.0",
-    "cypress-file-upload": "^5.0.8",
-    "cypress-plugin-tab": "^2.0.0",
-    "date-fns": "^4.4.0",
+    "bson": "6.10.4",
+    "chance": "1.1.13",
+    "cypress": "16.4.0",
+    "cypress-file-upload": "5.0.8",
+    "cypress-plugin-tab": "2.0.0",
+    "date-fns": "4.4.0",
     "eslint": "9.39.4",
     "eslint-config-prettier": "9.1.2",
     "eslint-plugin-check-file": "3.3.2",
@@ -59,8 +59,8 @@
     "eslint-plugin-no-relative-import-paths": "1.6.1",
     "eslint-plugin-prettier": "5.5.5",
     "globals": "17.14.0",
-    "mongodb": "^4.17.2",
-    "ts-loader": "^9.6.2",
+    "mongodb": "4.17.2",
+    "ts-loader": "9.6.2",
     "typescript-eslint": "8.74.0"
   },
   "engines": {
