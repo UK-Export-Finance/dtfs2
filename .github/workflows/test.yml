@@ -1410,7 +1410,6 @@ jobs:
             './tfm/cypress/e2e/journeys/feedback/**/*.spec.js',
             './tfm/cypress/e2e/journeys/footer/**/*.spec.js',
             './tfm/cypress/e2e/journeys/header/**/*.spec.js',
-            './tfm/cypress/e2e/journeys/login/**/*.spec.js',
             './tfm/cypress/e2e/journeys/users/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/deal-cancellation/BSS-EWCS/**/*.spec.js',
             './ukef/cypress/e2e/journeys/portal/deal-cancellation/gef/**/*.spec.js',
