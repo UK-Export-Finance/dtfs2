@@ -1480,6 +1480,7 @@ jobs:
           env: |
             FF_TFM_SSO_ENABLED=true
             TFM_SSO_MOCK_URL=${{ vars.TFM_SSO_MOCK_URL }}
+            GOV_NOTIFY_API_KEY=${{ vars.MOCK_E2E_GOV_NOTIFY_API_KEY }}
           retries: ${{ vars.RETRY_LIMIT }}
 
       - name: SQL

@@ -1,5 +1,11 @@
 const { REGEX } = require('@ukef/dtfs2-common');
 
+/**
+ * Get the SSO authorization code response for a given authorization code URL and email.
+ * @param {string} authCodeUrl - The URL to request the authorization code from.
+ * @param {string} email - The email to match in the SSO account picker.
+ * @returns {Promise<{ code: string, state: string }>} The SSO authorization code and state.
+ */
 const getSsoAuthorizationCodeResponse = (authCodeUrl, email) =>
   cy.request(authCodeUrl).then(({ body }) => {
     const document = new DOMParser().parseFromString(body, 'text/html');
