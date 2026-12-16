@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { EffectiveFromDateViewModel } from '@tfm-ui/types/view-models';
-import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
+import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import api from '@tfm-ui/api';
 import { validateEffectiveFromDate } from './validation/validate-effective-from-date';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';

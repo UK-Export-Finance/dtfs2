@@ -19,7 +19,7 @@ context("A maker is informed of a bond's status before submitting an issued bond
 
       const { mockFacilities } = dealWithNotStartedFacilityStatuses;
 
-      const bonds = mockFacilities.filter((f) => f.type === 'Bond');
+      const bonds = mockFacilities.filter((facility) => facility.type === 'Bond');
 
       cy.createFacilities(dealId, bonds, BANK1_MAKER1).then((createdFacilities) => {
         dealFacilities.bonds = createdFacilities;

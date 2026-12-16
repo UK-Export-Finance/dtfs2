@@ -1,4 +1,5 @@
 const validator = require('validator');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * isValidMongoId
@@ -33,7 +34,7 @@ const isValidCurrencyCode = (code) => (code ? validator.isISO4217(String(code)) 
  * @param {string} bankId
  * @returns {boolean} asserts if regex is matched
  */
-const isValidBankId = (bankId) => isValidRegex(/^\d+$/, bankId);
+const isValidBankId = (bankId) => isValidRegex(REGEX.DATE_YEAR_DIGITS, bankId);
 
 /**
  * isValidMonth

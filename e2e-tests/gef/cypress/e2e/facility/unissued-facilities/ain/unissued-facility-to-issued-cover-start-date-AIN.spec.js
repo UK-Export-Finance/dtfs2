@@ -22,8 +22,8 @@ const unissuedFacilitiesArray = [unissuedCashFacility];
 context('Unissued Facilities AIN - change all to issued from unissued table', () => {
   before(() => {
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         // creates application and inserts facilities and changes status

@@ -7,7 +7,7 @@ import { asString } from './validation';
  * @returns The UKEF GEF Reporting email recipients.
  */
 export const getUkefGefReportingEmailRecipients = () => {
-  const EmailsSchema = zod.array(zod.string().email());
+  const EmailsSchema = zod.array(zod.email());
 
   try {
     const emails = EmailsSchema.parse(JSON.parse(asString(process.env.UKEF_GEF_REPORTING_EMAIL_RECIPIENT, 'UKEF_GEF_REPORTING_EMAIL_RECIPIENT')));

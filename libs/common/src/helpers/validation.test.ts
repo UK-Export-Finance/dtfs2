@@ -85,6 +85,10 @@ describe('validation helpers', () => {
       expect(result).toEqual(false);
     });
 
+    it('should reject a seven-character registration number with a letter prefix', () => {
+      expect(isValidCompanyRegistrationNumber('AB12345')).toEqual(false);
+    });
+
     it(`should return false for company number ${INVALID_TOO_LONG}, which is too long`, () => {
       const result = isValidCompanyRegistrationNumber(INVALID_TOO_LONG);
 

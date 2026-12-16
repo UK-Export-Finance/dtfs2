@@ -58,7 +58,7 @@ const getBusinessDayOfMonth = (dateInMonth, holidays, businessDay) => {
 
   let result = getFirstBusinessDayOfMonth(dateInMonth, holidays);
 
-  for (let i = 1; i < businessDay; i += 1) {
+  for (let index = 1; index < businessDay; index += 1) {
     result = addOneBusinessDayWithHolidays(result, holidays);
   }
 

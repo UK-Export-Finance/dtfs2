@@ -1,8 +1,7 @@
-const { FLOATING_POINT_ROUNDING_DECIMAL_PLACES } = require('@ukef/dtfs2-common');
+const { FLOATING_POINT_ROUNDING_DECIMAL_PLACES, REGEX } = require('@ukef/dtfs2-common');
 const ExcelJS = require('exceljs');
 const csv = require('csv-parser');
 const { Readable } = require('stream');
-const { CELL_ADDRESS_REGEX } = require('../constants/regex');
 
 /**
  * @typedef {import('exceljs').Worksheet} Worksheet
@@ -41,11 +40,11 @@ const columnIndexToExcelColumn = (index) => {
  */
 const excelColumnToColumnIndex = (column) => {
   let result = 0;
-  for (let i = 0; i < column.length; i += 1) {
+  for (let index = 0; index < column.length; index += 1) {
     // 26 represents the number of letters in the alphabet
     result *= 26;
     // the unicode value of A is 65 so we minus 64 to get the index of A as 1
-    result += column.charCodeAt(i) - 64;
+    result += column.charCodeAt(index) - 64;
   }
   return result - 1;
 };
@@ -116,13 +115,7 @@ const extractCellValue = (cell) => {
       .join(' ');
   }
 
-  const cellValueWithoutNewLines =
-    typeof value === 'string'
-      ? value
-          .replace(/\r\n|\r|\n/g, ' ')
-          .replace(/,/g, '')
-          .trim()
-      : value;
+  const cellValueWithoutNewLines = typeof value === 'string' ? value.replace(REGEX.LINE_ENDING, ' ').replaceAll(',', '').trim() : value;
   return cellValueWithoutNewLines;
 };
 
@@ -164,7 +157,7 @@ const parseXlsxToCsvArrays = (worksheet) => {
       while (columnCount < headerCount) {
         rowData.push('');
         // calculate the cell address here given the last address
-        const lastAddressMatch = lastAddress.match(CELL_ADDRESS_REGEX);
+        const lastAddressMatch = lastAddress.match(REGEX.CELL_ADDRESS);
 
         const [lastColumn, lastRow] = lastAddressMatch.slice(1);
 
@@ -212,14 +205,14 @@ const xlsxBasedCsvToJsonPromise = async (csvDataWithCellAddresses) => {
       csvStream
         .pipe(
           csv({
-            mapHeaders: ({ header }) => header.toLowerCase().replace(/\s/g, ' ').trim(),
+            mapHeaders: ({ header }) => header.toLowerCase().replace(REGEX.WHITESPACE, ' ').trim(),
             mapValues: ({ value }) => {
               const lastDashIndex = value.lastIndexOf('-');
               const cellValue = value.substring(0, lastDashIndex);
               const cellAddress = value.substring(lastDashIndex + 1);
 
               // Split the cell address into column and row
-              const cellAddressMatch = cellAddress.match(CELL_ADDRESS_REGEX);
+              const cellAddressMatch = cellAddress.match(REGEX.CELL_ADDRESS);
 
               if (!cellAddressMatch) {
                 return { value: cellValue !== 'null' ? cellValue : null, column: null, row: null };
@@ -253,11 +246,10 @@ const csvBasedCsvToJsonPromise = async (csvBuffer) => {
   return new Promise((resolve, reject) => {
     try {
       const csvData = [];
-      const nonPrintableAsciiCharacterRegex = /[^ -~]+/g;
       csvStream
         .pipe(
           csv({
-            mapHeaders: ({ header }) => header.toLowerCase().replace(/\s/g, ' ').replace(nonPrintableAsciiCharacterRegex, ' ').trim(),
+            mapHeaders: ({ header }) => header.toLowerCase().replace(REGEX.WHITESPACE, ' ').replace(REGEX.NON_PRINTABLE_ASCII, ' ').trim(),
             mapValues: ({ index, value }) => ({ value, column: columnIndexToExcelColumn(index), row: null }),
           }),
         )

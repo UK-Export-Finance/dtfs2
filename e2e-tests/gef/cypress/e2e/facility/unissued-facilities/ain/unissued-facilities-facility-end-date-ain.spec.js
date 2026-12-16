@@ -21,8 +21,8 @@ context('Unissued Facilities AIN - facility end date page', () => {
 
   before(() => {
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         // creates application and inserts facilities and changes status
