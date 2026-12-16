@@ -3,6 +3,7 @@ import { caseSubNavigation } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
 import { UNDERWRITER_MANAGER_1, UNDERWRITER_MANAGER_2, UNDERWRITER_1, BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { getSsoEmail } from '../../../../../support/get-sso-email';
 
 context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
   let dealId;
@@ -99,7 +100,8 @@ context('Case Underwriting - Assign lead underwriter (MIA only)', () => {
     cy.url().should('eq', relative(`/case/${dealId}/underwriting`));
 
     // lead underwriter details should now be displayed
-    cy.assertText(pages.leadUnderwriterPage.leadUnderwriterEmail(), UNDERWRITER_1.email);
+    const expectedEmail = Cypress.expose('FF_TFM_SSO_ENABLED') === 'true' ? getSsoEmail(UNDERWRITER_1.username) : UNDERWRITER_1.email;
+    cy.assertText(pages.leadUnderwriterPage.leadUnderwriterEmail(), expectedEmail);
 
     pages.leadUnderwriterPage
       .leadUnderwriterSummaryList()
