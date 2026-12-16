@@ -63,6 +63,8 @@ const dashboardFacilitiesFiltersQuery = (filters, user) => {
           filterValue.forEach((value) => {
             if (value === FACILITY_STAGE.RISK_EXPIRED) {
               fieldFilter.OR.push({ facilityStage: FACILITY_STAGE.RISK_EXPIRED });
+            } else if (value === FACILITY_STAGE.ABANDONED) {
+              fieldFilter.OR.push({ facilityStage: FACILITY_STAGE.ABANDONED });
             } else {
               fieldFilter.OR.push({
                 hasBeenIssued: value === BESPOKE_FILTER_VALUES.FACILITIES.ISSUED,
