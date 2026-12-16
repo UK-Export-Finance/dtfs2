@@ -1,5 +1,5 @@
 const { getUser, login, loginWithSso } = require('./api');
-const { getSsoEmail } = require('../utils/sso-helpers');
+const { getSsoEmail } = require('../../../../support/get-sso-email');
 
 module.exports = (usernameToGet, opts) => {
   console.info('getUser::');

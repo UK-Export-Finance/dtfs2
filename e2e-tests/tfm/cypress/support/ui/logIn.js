@@ -1,6 +1,6 @@
 import { REGEX } from '@ukef/dtfs2-common';
 import { tfmPages } from '../../e2e/pages';
-import { getSsoEmail } from '../utils/sso-helpers';
+import { getSsoEmail } from '../../../../support/get-sso-email';
 
 const TFM_SSO_FF = Cypress.expose('FF_TFM_SSO_ENABLED');
 const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');

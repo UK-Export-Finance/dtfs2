@@ -1,5 +1,6 @@
 import USERS from '../../../../fixtures/users';
-import { expectLoginRequired, getSsoEmail } from '../../../../support/utils/sso-helpers';
+import { expectLoginRequired } from '../../../../support/utils/sso-helpers';
+import { getSsoEmail } from '../../../../../../support/get-sso-email';
 import { tfmPages } from '../../../pages';
 
 const TFM_SSO_MOCK_URL = Cypress.expose('TFM_SSO_MOCK_URL');

@@ -1,5 +1,5 @@
 import { REGEX } from '@ukef/dtfs2-common';
-import { getSsoEmail } from '../utils/sso-helpers';
+import { getSsoEmail } from '../../../../support/get-sso-email';
 import { tfmPages } from '../../../../tfm/cypress/e2e/pages';
 import { TFM_URL } from '../../../../e2e-fixtures';
 
