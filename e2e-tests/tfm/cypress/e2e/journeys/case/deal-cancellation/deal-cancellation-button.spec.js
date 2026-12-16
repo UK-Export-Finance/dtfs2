@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../relativeURL';
 import { tfmPages as pages } from '../../../pages';
 import MOCK_DEAL_MIA from '../../../../fixtures/deal-MIA';
-import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, PIM_USER_1, BUSINESS_SUPPORT_USER_1 } from '../../../../../../e2e-fixtures';
 import { MOCK_APPLICATION_AIN, MOCK_APPLICATION_MIA, MOCK_APPLICATION_MIN } from '../../../../fixtures/mock-gef-deals';
 import reasonForCancellingPage from '../../../pages/deal-cancellation/reason-for-cancelling';
 
@@ -15,7 +15,7 @@ context('Deal cancellation button', () => {
 
         const { dealType } = MOCK_DEAL_AIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -51,7 +51,7 @@ context('Deal cancellation button', () => {
 
     describe('when logged in as a non-PIM user', () => {
       beforeEach(() => {
-        cy.login(T1_USER_1);
+        cy.login(BUSINESS_SUPPORT_USER_1);
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
@@ -69,7 +69,7 @@ context('Deal cancellation button', () => {
 
         const { dealType } = MOCK_DEAL_MIA;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -90,7 +90,7 @@ context('Deal cancellation button', () => {
 
     describe('when logged in as a non-PIM user', () => {
       beforeEach(() => {
-        cy.login(T1_USER_1);
+        cy.login(BUSINESS_SUPPORT_USER_1);
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
@@ -111,7 +111,7 @@ context('Deal cancellation button', () => {
 
         const { dealType } = MOCK_APPLICATION_AIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -138,7 +138,7 @@ context('Deal cancellation button', () => {
 
     describe('when logged in as a non-PIM user', () => {
       beforeEach(() => {
-        cy.login(T1_USER_1);
+        cy.login(BUSINESS_SUPPORT_USER_1);
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
@@ -159,7 +159,7 @@ context('Deal cancellation button', () => {
 
         const { dealType } = MOCK_APPLICATION_MIN;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -186,7 +186,7 @@ context('Deal cancellation button', () => {
 
     describe('when logged in as a non-PIM user', () => {
       beforeEach(() => {
-        cy.login(T1_USER_1);
+        cy.login(BUSINESS_SUPPORT_USER_1);
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 
@@ -207,7 +207,7 @@ context('Deal cancellation button', () => {
 
         const { dealType } = MOCK_APPLICATION_MIA;
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
       });
     });
 
@@ -228,7 +228,7 @@ context('Deal cancellation button', () => {
 
     describe('when logged in as a non-PIM user', () => {
       beforeEach(() => {
-        cy.login(T1_USER_1);
+        cy.login(BUSINESS_SUPPORT_USER_1);
         cy.visit(relative(`/case/${dealId}/deal`));
       });
 

@@ -4,7 +4,7 @@ import { tfmPages as pages } from '../../pages';
 
 context('User submit feedback on TFM', () => {
   it('feedback should contain correct components and text', () => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     header.betaBannerHref().should('have.attr', 'target', '_blank');
 
     pages.feedbackPage.visit();

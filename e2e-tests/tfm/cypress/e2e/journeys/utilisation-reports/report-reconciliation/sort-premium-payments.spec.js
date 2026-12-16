@@ -55,7 +55,7 @@ context(`users can sort premium payments table by total reported payments and to
     cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
     cy.task(NODE_TASKS.INSERT_PAYMENTS_INTO_DB, [firstPayment, secondPayment]);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`/utilisation-reports/${reportId}`);

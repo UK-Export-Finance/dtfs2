@@ -2,7 +2,7 @@ import { DEAL_WITH_TEST_BUYER_NAME_VARS, DEAL_WITH_TEST_SUPPLIER_NAME_VARS, DEAL
 import relative from '../../relativeURL';
 import { tfmPages as pages } from '../../pages';
 import { primaryNavigation } from '../../partials';
-import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { FACILITY_TYPE, DEAL_TYPE, ALIAS_KEY } from '../../../fixtures/constants';
 import { MOCK_APPLICATION_AIN } from '../../../fixtures/mock-gef-deals';
 import { aliasSelector } from '../../../../../support/alias-selector';
@@ -23,7 +23,7 @@ context('User can view and filter multiple deals', () => {
     cy.loadData('deal-search');
 
     cy.listAllDeals(BANK1_MAKER1).then((deals) => {
-      cy.submitManyDeals(deals, T1_USER_1);
+      cy.submitManyDeals(deals, BUSINESS_SUPPORT_USER_1);
 
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
         ALL_SUBMITTED_DEALS = submittedDeals;
@@ -44,7 +44,7 @@ context('User can view and filter multiple deals', () => {
 
       cy.createGefFacilities(dealId, [anUnissuedCashFacility()], BANK1_MAKER1);
 
-      cy.submitDeal(dealId, DEAL_TYPE.GEF, T1_USER_1);
+      cy.submitDeal(dealId, DEAL_TYPE.GEF, BUSINESS_SUPPORT_USER_1);
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_DEAL)).then((submittedDeal) => {
         ALL_SUBMITTED_DEALS.push(submittedDeal);
       });
@@ -52,7 +52,7 @@ context('User can view and filter multiple deals', () => {
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.url().should('eq', relative('/deals/0'));
   });
 

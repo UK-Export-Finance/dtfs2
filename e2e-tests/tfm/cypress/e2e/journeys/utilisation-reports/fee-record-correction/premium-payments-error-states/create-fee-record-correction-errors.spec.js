@@ -42,7 +42,7 @@ context('Fee record correction', () => {
     });
 
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`utilisation-reports/${reportId}`);

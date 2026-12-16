@@ -67,7 +67,7 @@ context('Fee record correction', () => {
     });
 
     beforeEach(() => {
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.addPaymentToFeeRecords({

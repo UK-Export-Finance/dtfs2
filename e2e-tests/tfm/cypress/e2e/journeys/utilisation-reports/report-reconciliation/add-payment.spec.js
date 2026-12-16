@@ -76,7 +76,7 @@ context('PDC_RECONCILE users can add a payment to a report', () => {
     const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
     cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${REPORT_ID}`);
@@ -239,7 +239,7 @@ context('PDC_RECONCILE users can add a payment to a report', () => {
 
     describe('by clicking the back button with checkboxes for fee records 3 and 4 checked', () => {
       beforeEach(() => {
-        tfmPages.landingPage.visit();
+        cy.visitLandingPage();
         cy.login(USERS.PDC_RECONCILE);
 
         cy.visit(`utilisation-reports/${REPORT_ID}`);
@@ -285,7 +285,7 @@ context('PDC_RECONCILE users can add a payment to a report', () => {
 
     describe('by clicking the cancel button with checkboxes for fee records 3 and 4 checked', () => {
       beforeEach(() => {
-        tfmPages.landingPage.visit();
+        cy.visitLandingPage();
         cy.login(USERS.PDC_RECONCILE);
 
         cy.visit(`utilisation-reports/${REPORT_ID}`);

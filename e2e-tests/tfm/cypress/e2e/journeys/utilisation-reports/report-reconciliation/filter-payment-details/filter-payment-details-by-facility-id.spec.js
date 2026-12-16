@@ -57,7 +57,7 @@ context(`users can filter payment details by facility id`, () => {
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -96,7 +96,7 @@ context(`users can filter payment details by facility id`, () => {
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -134,7 +134,7 @@ context(`users can filter payment details by facility id`, () => {
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -173,7 +173,7 @@ context(`users can filter payment details by facility id`, () => {
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);
@@ -207,7 +207,7 @@ context(`users can filter payment details by facility id`, () => {
       const matchingTfmFacilities = getMatchingTfmFacilitiesForFeeRecords(feeRecords);
       cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, matchingTfmFacilities);
 
-      pages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`/utilisation-reports/${reportId}`);

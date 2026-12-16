@@ -147,7 +147,7 @@ context('Users can view utilisation', () => {
   });
 
   beforeEach(() => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${REPORT_ID}`);

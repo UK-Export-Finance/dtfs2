@@ -68,7 +68,7 @@ context('PDC_RECONCILE users can generate keying data', () => {
     cy.task(NODE_TASKS.INSERT_FEE_RECORDS_INTO_DB, feeRecords);
     cy.task(NODE_TASKS.INSERT_TFM_FACILITIES_INTO_DB, getMatchingTfmFacilitiesForFeeRecords(feeRecords));
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
   });
 

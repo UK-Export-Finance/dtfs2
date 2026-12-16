@@ -35,7 +35,7 @@ context('Pressing the back button after a record correction request is submitted
   });
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     // submit a record correction request

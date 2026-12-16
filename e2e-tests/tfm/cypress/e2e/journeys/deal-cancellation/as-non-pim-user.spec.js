@@ -1,6 +1,6 @@
 import { MOCK_DEAL_AIN, yesterday } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
-import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, PIM_USER_1, BUSINESS_SUPPORT_USER_1 } from '../../../../../e2e-fixtures';
 import caseDealPage from '../../pages/caseDealPage';
 
 context('Deal cancellation - logged in as non-PIM user', () => {
@@ -53,7 +53,7 @@ context('Deal cancellation - logged in as non-PIM user', () => {
     });
 
     beforeEach(() => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
     });
 
     it('should redirect when visiting the reason for cancelling page', () => {

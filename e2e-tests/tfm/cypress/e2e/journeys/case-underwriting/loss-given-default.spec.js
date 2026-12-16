@@ -2,7 +2,7 @@ import relative from '../../relativeURL';
 import partials, { errorSummary } from '../../partials';
 import { tfmPages as pages } from '../../pages';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
-import { T1_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, UNDERWRITER_1, BANK1_MAKER1, ADMIN } from '../../../../../e2e-fixtures';
 
 context('Case Underwriting - Pricing and risk - Loss Given Default', () => {
   let dealId;
@@ -18,7 +18,7 @@ context('Case Underwriting - Pricing and risk - Loss Given Default', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -32,7 +32,7 @@ context('Case Underwriting - Pricing and risk - Loss Given Default', () => {
   context('unauthorised user', () => {
     it('a user that is not in the `underwriting support` team cannot view the loss given default page', () => {
       // non-underwriting support user goes to the `Pricing and risk` page
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/underwriting/pricing-and-risk/loss-given-default`), { failOnStatusCode: false });
 
       cy.url().should('eq', relative('/not-found'));

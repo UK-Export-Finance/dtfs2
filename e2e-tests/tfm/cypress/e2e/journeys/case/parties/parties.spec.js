@@ -1,7 +1,7 @@
 import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../relativeURL';
 import { tfmPages as pages } from '../../../pages';
-import { T1_USER_1, BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN, RISK_MANAGER_1 } from '../../../../../../e2e-fixtures';
 
 context('Parties page', () => {
   let dealId;
@@ -17,7 +17,7 @@ context('Parties page', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -30,7 +30,7 @@ context('Parties page', () => {
 
   describe('for any user', () => {
     beforeEach(() => {
-      cy.login(T1_USER_1);
+      cy.login(RISK_MANAGER_1);
       cy.visit(relative(`/case/${dealId}/parties`));
     });
 

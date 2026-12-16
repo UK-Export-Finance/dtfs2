@@ -2,7 +2,7 @@ import relative from '../../../relativeURL';
 import { tfmPages as pages } from '../../../pages';
 import { caseSummary, caseSubNavigation } from '../../../partials';
 import { MOCK_APPLICATION_AIN, MOCK_APPLICATION_MIA } from '../../../../fixtures/mock-gef-deals';
-import { ADMIN, BANK1_MAKER1, T1_USER_1 } from '../../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, BUSINESS_SUPPORT_USER_1 } from '../../../../../../e2e-fixtures';
 import { DEAL_TYPE } from '../../../../fixtures/constants';
 import facilityPage from '../../../pages/facilityPage';
 import { anUnissuedCashFacility } from '../../../../../../e2e-fixtures/mock-gef-facilities';
@@ -25,12 +25,12 @@ context('User can view a GEF MIA case deal', () => {
       .then((createdFacilities) => {
         dealFacilities = createdFacilities?.details || createdFacilities;
 
-        return cy.submitDeal(dealId, DEAL_TYPE.GEF, T1_USER_1);
+        return cy.submitDeal(dealId, DEAL_TYPE.GEF, BUSINESS_SUPPORT_USER_1);
       });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
   });
 
@@ -127,12 +127,12 @@ context('User can view a GEF AIN case deal', () => {
       .then((createdFacilities) => {
         dealFacilities = createdFacilities?.details || createdFacilities;
 
-        return cy.submitDeal(dealId, DEAL_TYPE.GEF, T1_USER_1);
+        return cy.submitDeal(dealId, DEAL_TYPE.GEF, BUSINESS_SUPPORT_USER_1);
       });
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit(relative(`/case/${dealId}/deal`));
   });
 

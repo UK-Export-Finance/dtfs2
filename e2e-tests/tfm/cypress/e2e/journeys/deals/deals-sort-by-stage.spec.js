@@ -1,7 +1,7 @@
 import { DEAL_CONFIRMED_VARS, DEAL_APPLICATION_VARS } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
 import { tfmPages as pages } from '../../pages';
-import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { ALIAS_KEY } from '../../../fixtures/constants';
 import { aliasSelector } from '../../../../../support/alias-selector';
 
@@ -17,7 +17,7 @@ context('User can view and sort deals by stage', () => {
     cy.loadData('deals-sort-by-stage');
 
     cy.listAllDeals(BANK1_MAKER1).then((deals) => {
-      cy.submitManyDeals(deals, T1_USER_1);
+      cy.submitManyDeals(deals, BUSINESS_SUPPORT_USER_1);
 
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
         ALL_SUBMITTED_DEALS = submittedDeals;
@@ -30,7 +30,7 @@ context('User can view and sort deals by stage', () => {
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.url().should('eq', relative('/deals/0'));
   });
 

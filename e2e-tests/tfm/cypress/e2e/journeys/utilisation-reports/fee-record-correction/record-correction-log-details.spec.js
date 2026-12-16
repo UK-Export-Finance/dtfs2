@@ -70,13 +70,13 @@ context('Record correction log details', () => {
     cy.task(NODE_TASKS.INSERT_FEE_RECORDS_INTO_DB, [feeRecordWithToDoAmendedStatus, feeRecordWithPendingCorrectionStatus]);
     cy.task(NODE_TASKS.INSERT_FEE_RECORD_CORRECTIONS_INTO_DB, [completedCorrection, pendingCorrection]);
 
-    pages.landingPage.visit();
+    cy.visitLandingPage();
 
     cy.login(USERS.PDC_RECONCILE);
   });
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${reportId}`);

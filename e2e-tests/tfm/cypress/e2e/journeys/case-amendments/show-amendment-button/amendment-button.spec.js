@@ -4,7 +4,7 @@ import facilityPage from '../../../pages/facilityPage';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
 import MOCK_DEAL_MIA from '../../../../fixtures/deal-MIA';
 import { MOCK_APPLICATION_MIA, MOCK_APPLICATION_MIN } from '../../../../fixtures/mock-gef-deals';
-import { T1_USER_1, PIM_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, PIM_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 import CONSTANTS from '../../../../fixtures/constants';
 
 import { anUnissuedCashFacility } from '../../../../../../e2e-fixtures/mock-gef-facilities';
@@ -46,7 +46,7 @@ context('Amendments page', () => {
     });
 
     it('should NOT render `add amendment` button if AIN and not PIM user', () => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       const facilityId = dealFacilities[0]._id;
       cy.visit(relative(`/case/${dealId}/facility/${facilityId}`));
 
@@ -90,7 +90,7 @@ context('Amendments page', () => {
     });
 
     it('should NOT render `add amendment` button if MIA and not PIM user', () => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       const facilityId = dealFacilities[0]._id;
       cy.visit(relative(`/case/${dealId}/facility/${facilityId}`));
 
@@ -136,7 +136,7 @@ context('Amendments page', () => {
     });
 
     it('should NOT render `add amendment` button if MIN and not confirmed and PIM user', () => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       const facilityId = dealFacilities._id;
       cy.visit(relative(`/case/${dealId}/facility/${facilityId}`));
 

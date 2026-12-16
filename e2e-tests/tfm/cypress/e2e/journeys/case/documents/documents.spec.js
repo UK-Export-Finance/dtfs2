@@ -1,7 +1,7 @@
 import relative from '../../../relativeURL';
 import partials from '../../../partials';
 import MOCK_DEAL_MIA from '../../../../fixtures/deal-MIA';
-import { T1_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1, ADMIN } from '../../../../../../e2e-fixtures';
 
 context('Documents', () => {
   let dealId;
@@ -17,7 +17,7 @@ context('Documents', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -30,7 +30,7 @@ context('Documents', () => {
 
   context('eStore', () => {
     beforeEach(() => {
-      cy.login(T1_USER_1);
+      cy.login(BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
 
       // go to documents page

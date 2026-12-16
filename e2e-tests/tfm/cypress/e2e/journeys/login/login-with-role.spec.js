@@ -1,4 +1,3 @@
-import { tfmPages as pages } from '../../pages';
 import USERS from '../../../fixtures/users';
 import { PDC_TEAMS, TFM_USER_TEAMS } from '../../../fixtures/teams';
 import relativeURL from '../../relativeURL';
@@ -7,7 +6,7 @@ context('Login to tfm with specific roles', () => {
   const findOneUserByTeamId = (teamId) => Object.values(USERS).find((user) => user?.teams?.includes(teamId));
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
   });
 
   const nonPdcTeams = Object.values(TFM_USER_TEAMS).filter((team) => !PDC_TEAMS[team]);

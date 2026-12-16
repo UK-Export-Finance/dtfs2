@@ -81,13 +81,13 @@ context('Record correction log with correct records', () => {
     cy.task(NODE_TASKS.INSERT_FEE_RECORDS_INTO_DB, [firstFeeRecord, secondFeeRecord]);
     cy.task(NODE_TASKS.INSERT_FEE_RECORD_CORRECTIONS_INTO_DB, [correctionEntity1, correctionEntity2]);
 
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
 
     cy.login(USERS.PDC_RECONCILE);
   });
 
   beforeEach(() => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${reportId}`);

@@ -2,6 +2,8 @@ import { HEADERS } from '@ukef/dtfs2-common';
 import { SIGN_IN_TOKENS } from '../../fixtures/constants';
 import { BANK1_CHECKER1_WITH_MOCK_ID } from '../../../../e2e-fixtures/portal-users.fixture';
 import { UNDERWRITER_1_WITH_MOCK_ID } from '../../../../e2e-fixtures/tfm-users.fixture';
+import { getSsoAuthorizationCodeResponse } from '../../../../support/cypress/sso';
+import { getSsoEmail } from '../../../../support/get-sso-email';
 
 const portalApi = 'http://localhost:5001/v1';
 const centralApiUrl = () => {
@@ -211,19 +213,46 @@ const updateTfmDeal = (dealId, token, body) =>
       return resp.body;
     });
 
-const tfmLogin = (username, password) =>
-  cy
-    .request({
-      url: `${tfmApiUrl()}/v1/login`,
-      method: 'POST',
-      body: { username, password },
-      headers,
-    })
-    .then((resp) => {
-      expect(resp.status).to.equal(200);
+const tfmLogin = (username, password) => {
+  if (Cypress.expose('FF_TFM_SSO_ENABLED') === 'true') {
+    return cy
+      .request({
+        url: `${tfmApiUrl()}/v1/sso/authenticate`,
+        method: 'GET',
+        body: { successRedirect: '/' },
+        headers,
+      })
+      .then(({ body: { authCodeUrl, authCodeUrlRequest } }) =>
+        getSsoAuthorizationCodeResponse(authCodeUrl, getSsoEmail(username)).then(({ code, state }) =>
+          cy
+            .request({
+              url: `${tfmApiUrl()}/v1/sso/redirect`,
+              method: 'POST',
+              headers,
+              body: {
+                authCodeResponse: { code, state },
+                originalAuthCodeUrlRequest: authCodeUrlRequest,
+                auditDetails: { userType: 'system' },
+              },
+            })
+            .then((response) => response.body.token),
+        ),
+      );
+  } else {
+    return cy
+      .request({
+        url: `${tfmApiUrl()}/v1/login`,
+        method: 'POST',
+        body: { username, password },
+        headers,
+      })
+      .then((resp) => {
+        expect(resp.status).to.equal(200);
 
-      return resp.body.token;
-    });
+        return resp.body.token;
+      });
+  }
+};
 
 const submitDealToTfm = (dealId, dealType) =>
   cy

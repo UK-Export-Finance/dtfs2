@@ -2,7 +2,7 @@ import { sixYearsOneDay, threeMonthsOneDay, today } from '@ukef/dtfs2-common/tes
 import relative from '../../../relativeURL';
 import { errorSummary } from '../../../partials';
 import facilityPage from '../../../pages/facilityPage';
-import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../../e2e-fixtures';
+import { ADMIN, BANK1_MAKER1, PIM_USER_1, BUSINESS_SUPPORT_USER_1 } from '../../../../../../e2e-fixtures';
 import { MOCK_APPLICATION_AIN } from '../../../../fixtures/mock-gef-deals';
 import { DEAL_TYPE } from '../../../../../../gef/cypress/fixtures/constants';
 import amendmentsPage from '../../../pages/amendments/amendmentsPage';
@@ -25,7 +25,7 @@ context('Amendments - GEF deal add bank review date', () => {
         facility = createdFacility.details;
       });
 
-      cy.submitDeal(dealId, DEAL_TYPE.GEF, T1_USER_1);
+      cy.submitDeal(dealId, DEAL_TYPE.GEF, BUSINESS_SUPPORT_USER_1);
     });
   });
 

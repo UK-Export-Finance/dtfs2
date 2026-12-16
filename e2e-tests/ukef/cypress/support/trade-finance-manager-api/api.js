@@ -12,7 +12,7 @@ const genericHeaders = {
 
 const headers = (token) => ({
   ...genericHeaders,
-  Authorization: token,
+  ...(token ? { Authorization: token } : {}),
 });
 
 module.exports.submitDeal = (dealId, dealType, token, checker) =>

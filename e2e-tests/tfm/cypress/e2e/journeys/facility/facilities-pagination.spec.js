@@ -1,6 +1,6 @@
 import relative from '../../relativeURL';
 import { tfmPages as pages } from '../../pages';
-import { T1_USER_1 } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1 } from '../../../../../e2e-fixtures';
 
 context('User can navigate through a paginated table of facilities using the pagination navigation', () => {
   const numberOfFacilities = 62;
@@ -12,7 +12,7 @@ context('User can navigate through a paginated table of facilities using the pag
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.visit('/facilities');
 
     cy.url().should('eq', relative('/facilities/0'));

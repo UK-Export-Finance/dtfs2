@@ -1,5 +1,7 @@
 const { HEADERS } = require('@ukef/dtfs2-common');
 const { BANK1_CHECKER1_WITH_MOCK_ID } = require('../../../../e2e-fixtures/portal-users.fixture');
+const { getSsoAuthorizationCodeResponse } = require('../../../../support/cypress/sso');
+const { getSsoEmail } = require('../../../../support/get-sso-email');
 
 const api = () => {
   const url = `${Cypress.config('tfmApiProtocol')}${Cypress.config('tfmApiHost')}:${Cypress.config('tfmApiPort')}`;
@@ -19,7 +21,7 @@ module.exports.submitDeal = (dealId, dealType, token) =>
       body: { dealId, dealType, checker: BANK1_CHECKER1_WITH_MOCK_ID },
       headers: {
         ...headers,
-        Authorization: token,
+        ...(token ? { Authorization: token } : {}),
       },
     })
     .then((resp) => {
@@ -55,3 +57,28 @@ module.exports.login = (username, password) =>
 
       return resp.body.token;
     });
+
+module.exports.loginWithSso = (username) =>
+  cy
+    .request({
+      url: `${api()}/v1/sso/authenticate`,
+      method: 'GET',
+      body: { successRedirect: '/' },
+      headers,
+    })
+    .then(({ body: { authCodeUrl, authCodeUrlRequest } }) =>
+      getSsoAuthorizationCodeResponse(authCodeUrl, getSsoEmail(username)).then(({ code, state }) =>
+        cy
+          .request({
+            url: `${api()}/v1/sso/redirect`,
+            method: 'POST',
+            headers,
+            body: {
+              authCodeResponse: { code, state },
+              originalAuthCodeUrlRequest: authCodeUrlRequest,
+              auditDetails: { userType: 'system' },
+            },
+          })
+          .then((response) => response.body.token),
+      ),
+    );

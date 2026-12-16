@@ -5,7 +5,7 @@ import { tfmPages as pages } from '../../../../pages';
 import * as MOCK_USERS from '../../../../../../../e2e-fixtures';
 import { BANK1_MAKER1, ADMIN } from '../../../../../../../e2e-fixtures';
 
-const { T1_USER_1 } = MOCK_USERS;
+const { BUSINESS_SUPPORT_USER_1 } = MOCK_USERS;
 
 context('Case tasks - AIN deal', () => {
   let dealId;
@@ -15,7 +15,7 @@ context('Case tasks - AIN deal', () => {
   let usersInTeam;
 
   before(() => {
-    cy.getUser(MOCK_USERS.BUSINESS_SUPPORT_USER_1.username, T1_USER_1).then((userObj) => {
+    cy.getUser(MOCK_USERS.BUSINESS_SUPPORT_USER_1.username, BUSINESS_SUPPORT_USER_1).then((userObj) => {
       userId = userObj._id;
     });
 
@@ -32,7 +32,7 @@ context('Case tasks - AIN deal', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
 
       cy.login(MOCK_USERS.BUSINESS_SUPPORT_USER_1);
       cy.visit(relative(`/case/${dealId}/deal`));
@@ -60,7 +60,9 @@ context('Case tasks - AIN deal', () => {
   });
 
   it('should not let wrong user edit a task', () => {
-    cy.login(MOCK_USERS.T1_USER_1);
+    cy.login(MOCK_USERS.UNDERWRITER_1);
+    cy.checkUsernameText(MOCK_USERS.UNDERWRITER_1);
+
     cy.visit(relative(`/case/${dealId}/deal`));
     partials.caseSubNavigation.tasksLink().click();
     cy.url().should('eq', relative(`/case/${dealId}/tasks`));
@@ -70,6 +72,7 @@ context('Case tasks - AIN deal', () => {
     //---------------------------------------------------------------
     pages.tasksPage.filterRadioAllTasks().click();
     const firstTask = pages.tasksPage.tasks.row(1, 1);
+    firstTask.title().should('be.visible');
     firstTask.link().should('not.exist');
   });
 

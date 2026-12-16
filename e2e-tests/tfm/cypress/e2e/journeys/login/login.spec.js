@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
 import { tfmPages as pages } from '../../pages';
 import { header, primaryNavigation, submitButton } from '../../partials';
-import { BANK1_MAKER1, ADMIN, T1_USER_1 } from '../../../../../e2e-fixtures';
+import { BANK1_MAKER1, ADMIN, BUSINESS_SUPPORT_USER_1 } from '../../../../../e2e-fixtures';
 
 context('User can login', () => {
   let dealId;
@@ -18,7 +18,7 @@ context('User can login', () => {
         dealFacilities.push(...createdFacilities);
       });
 
-      cy.submitDeal(dealId, dealType, T1_USER_1);
+      cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
     });
   });
 
@@ -30,7 +30,7 @@ context('User can login', () => {
   });
 
   beforeEach(() => {
-    pages.landingPage.visit();
+    cy.visitLandingPage();
   });
 
   it('login page should contain correct components and text', () => {
@@ -41,7 +41,7 @@ context('User can login', () => {
   });
 
   it("should login, redirect to /deals/0. Header displays user's first and last name and logout link", () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
 
     cy.clickSubmitButton();
     cy.url().should('eq', relative('/deals/0'));
@@ -50,7 +50,7 @@ context('User can login', () => {
       .userLink()
       .invoke('text')
       .then((text) => {
-        const expected = `${T1_USER_1.firstName} ${T1_USER_1.lastName}`;
+        const expected = `${BUSINESS_SUPPORT_USER_1.firstName} ${BUSINESS_SUPPORT_USER_1.lastName}`;
         expect(text.trim()).to.contain(expected);
       });
 
@@ -58,7 +58,7 @@ context('User can login', () => {
   });
 
   it('should login, and show relevant header information', () => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.clickSubmitButton();
     cy.url().should('eq', relative('/deals/0'));
 

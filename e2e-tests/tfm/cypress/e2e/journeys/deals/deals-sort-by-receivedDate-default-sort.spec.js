@@ -1,7 +1,7 @@
 import { DEAL_MOST_RECENT_VARS, DEAL_NOT_RECENT_VARS } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
 import { tfmPages as pages } from '../../pages';
-import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { ALIAS_KEY } from '../../../fixtures/constants';
 import { aliasSelector } from '../../../../../support/alias-selector';
 
@@ -17,14 +17,19 @@ context('User can view and sort deals', () => {
     cy.loadData('deals-sort-by-received-date');
 
     cy.listAllDeals(BANK1_MAKER1).then((deals) => {
-      // reverse array to ensure most recent deal is first
-      deals.reverse();
+      const dealsToSubmit = [DEAL_NOT_RECENT_VARS, DEAL_MOST_RECENT_VARS].map(({ bankInternalRefName }) => {
+        const matchingDeals = deals.filter((deal) => deal.bankInternalRefName === bankInternalRefName);
 
-      deals.forEach((deal) => {
+        expect(matchingDeals, `fixture deal ${bankInternalRefName}`).to.have.length(1);
+
+        return matchingDeals[0];
+      });
+
+      dealsToSubmit.forEach((deal) => {
         // eslint-disable-next-line cypress/no-unnecessary-waiting
         cy.wait(1000);
 
-        cy.submitManyDeals([deal], T1_USER_1);
+        cy.submitManyDeals([deal], BUSINESS_SUPPORT_USER_1);
 
         cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
           ALL_SUBMITTED_DEALS.push(submittedDeals[0]);
@@ -46,7 +51,7 @@ context('User can view and sort deals', () => {
   });
 
   beforeEach(() => {
-    cy.login(T1_USER_1);
+    cy.login(BUSINESS_SUPPORT_USER_1);
     cy.url().should('eq', relative('/deals/0'));
   });
 

@@ -34,7 +34,7 @@ context('Fee record correction', () => {
 
   context('PDC_RECONCILE users cannot create record correction requests with invalid form values', () => {
     beforeEach(() => {
-      tfmPages.landingPage.visit();
+      cy.visitLandingPage();
       cy.login(USERS.PDC_RECONCILE);
 
       cy.visit(`utilisation-reports/${reportId}`);

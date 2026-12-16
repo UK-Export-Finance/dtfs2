@@ -56,7 +56,7 @@ context(`${PDC_TEAMS.PDC_RECONCILE} users can add fee records to existing paymen
   });
 
   const navigateToAddToExistingPaymentScreenForFirstFeeRecord = () => {
-    tfmPages.landingPage.visit();
+    cy.visitLandingPage();
     cy.login(USERS.PDC_RECONCILE);
 
     cy.visit(`utilisation-reports/${REPORT_ID}`);
@@ -220,7 +220,7 @@ context(`${PDC_TEAMS.PDC_RECONCILE} users can add fee records to existing paymen
 
     describe('by clicking the back button', () => {
       beforeEach(() => {
-        tfmPages.landingPage.visit();
+        cy.visitLandingPage();
         cy.login(USERS.PDC_RECONCILE);
 
         cy.visit(`utilisation-reports/${REPORT_ID}`);
@@ -261,7 +261,7 @@ context(`${PDC_TEAMS.PDC_RECONCILE} users can add fee records to existing paymen
 
     describe('by clicking the cancel button', () => {
       beforeEach(() => {
-        tfmPages.landingPage.visit();
+        cy.visitLandingPage();
         cy.login(USERS.PDC_RECONCILE);
 
         cy.visit(`utilisation-reports/${REPORT_ID}`);

@@ -2,7 +2,7 @@ import { MOCK_DEAL_AIN } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../../../relativeURL';
 import facilityPage from '../../../../pages/facilityPage';
 import amendmentsPage from '../../../../pages/amendments/amendmentsPage';
-import { T1_USER_1, PIM_USER_1, BANK1_MAKER1 } from '../../../../../../../e2e-fixtures';
+import { BUSINESS_SUPPORT_USER_1, PIM_USER_1, BANK1_MAKER1 } from '../../../../../../../e2e-fixtures';
 
 context('Amendments page - deal cancellation feature flag enabled', () => {
   describe('cancelled deal', () => {
@@ -19,7 +19,7 @@ context('Amendments page - deal cancellation feature flag enabled', () => {
           dealFacilities.push(...createdFacilities);
         });
 
-        cy.submitDeal(dealId, dealType, T1_USER_1);
+        cy.submitDeal(dealId, dealType, BUSINESS_SUPPORT_USER_1);
         cy.login(PIM_USER_1);
 
         cy.submitDealCancellation({ dealId });

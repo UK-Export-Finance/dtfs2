@@ -29,6 +29,8 @@ import reasonForCancellingPage from './deal-cancellation/reason-for-cancelling';
 import checkDetails from './deal-cancellation/check-details';
 import { utilisationReportPages } from './utilisation-reports';
 import { autoCompleteField } from './autoCompleteField';
+import userLoggedOutPage from './userLoggedOutPage';
+import problemWithServicePage from './problemWithServicePage';
 
 export const tfmPages = {
   landingPage,
@@ -62,4 +64,6 @@ export const tfmPages = {
   checkDetails,
   ...utilisationReportPages,
   autoCompleteField,
+  userLoggedOutPage,
+  problemWithServicePage,
 };

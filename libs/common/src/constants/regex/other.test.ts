@@ -1,5 +1,16 @@
 import { REGEX } from '.';
 
+describe('SSO account picker pattern', () => {
+  it('matches only the literal email at the start of an account link', () => {
+    const pattern = REGEX.SSO_ACCOUNT_PICKER_EMAIL('first.last+test@example.com');
+
+    expect(pattern.test(' \n first.last+test@example.com (Test User)')).toBe(true);
+    expect(pattern.test('firstXlast+test@example.com (Test User)')).toBe(false);
+    expect(pattern.test('otherfirst.last+test@example.com (Test User)')).toBe(false);
+    expect(pattern.test('first.last+test@example.com.extra (Test User)')).toBe(false);
+  });
+});
+
 describe('payment checkbox patterns', () => {
   it('captures complete fee record statuses', () => {
     expect(REGEX.FEE_RECORD_STATUS_WITHIN_CHECKBOX_ID.exec('status-TO_DO_AMENDED')?.groups?.status).toBe('TO_DO_AMENDED');
