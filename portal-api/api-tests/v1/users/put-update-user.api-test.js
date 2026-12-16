@@ -1,4 +1,3 @@
-/* eslint-disable no-param-reassign */
 const { produce } = require('immer');
 
 const databaseHelper = require('../../database-helper');
@@ -135,17 +134,17 @@ describe('a user', () => {
 
       withValidateUsernameAndEmailMatchTests({
         createPayloadWithUpdatedEmailAddress: (email) =>
-          produce({}, (draftRequest) => {
-            draftRequest.email = email;
+          produce({}, (draft) => {
+            draft.email = email;
           }),
         makeRequest: async (updatedUserCredentials) => await as(anAdmin).put(updatedUserCredentials).to(`/v1/users/${createdUser._id}`),
       });
 
       withValidateEmailIsCorrectFormatTests({
         createPayloadWithUpdatedEmailAddress: (email) =>
-          produce({}, (draftRequest) => {
-            draftRequest.username = email;
-            draftRequest.email = email;
+          produce({}, (draft) => {
+            draft.username = email;
+            draft.email = email;
           }),
         makeRequest: async (updatedUserCredentials) => await as(anAdmin).put(updatedUserCredentials).to(`/v1/users/${createdUser._id}`),
       });

@@ -1,4 +1,3 @@
-/* eslint-disable no-param-reassign */
 const { MONGO_DB_COLLECTIONS } = require('@ukef/dtfs2-common');
 const { ObjectId } = require('mongodb');
 const { produce } = require('immer');

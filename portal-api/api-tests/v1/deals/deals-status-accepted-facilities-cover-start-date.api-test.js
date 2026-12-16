@@ -57,12 +57,11 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
 
       submittedMinDeal = getSubmittedDealBody.deal;
 
-      completedDeal.mockFacilities.forEach((facility) => {
+      for (const facility of completedDeal.mockFacilities) {
         if (facility._id) {
-          // eslint-disable-next-line no-param-reassign
           delete facility._id;
         }
-      });
+      }
 
       const createdFacilities = await createFacilities(testbank1Maker, dealId, completedDeal.mockFacilities);
 
@@ -141,12 +140,11 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
 
       submittedMinDeal = getSubmittedDealBody.deal;
 
-      completedDeal.mockFacilities.forEach((facility) => {
+      for (const facility of completedDeal.mockFacilities) {
         if (facility._id) {
-          // eslint-disable-next-line no-param-reassign
           delete facility._id;
         }
-      });
+      }
 
       const createdFacilities = await createFacilities(testbank1Maker, dealId, completedDeal.mockFacilities);
       completedDeal.mockFacilities = createdFacilities;

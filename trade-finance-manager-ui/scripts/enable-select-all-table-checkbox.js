@@ -8,17 +8,15 @@ allTablesWithSelectAllCheckbox.forEach(($table) => {
   const allOtherTableCellCheckboxes = $table.querySelectorAll(allOtherTableCellCheckboxesSelector);
 
   const checkAllTableCheckboxes = () => {
-    allOtherTableCellCheckboxes.forEach((checkbox) => {
-      // eslint-disable-next-line no-param-reassign
+    for (const checkbox of allOtherTableCellCheckboxes) {
       checkbox.checked = true;
-    });
+    }
   };
 
   const uncheckAllTableCheckboxes = () => {
-    allOtherTableCellCheckboxes.forEach((checkbox) => {
-      // eslint-disable-next-line no-param-reassign
+    for (const checkbox of allOtherTableCellCheckboxes) {
       checkbox.checked = false;
-    });
+    }
   };
 
   const areAllOtherTableCellCheckboxesChecked = () => Array.prototype.every.call(allOtherTableCellCheckboxes, (checkbox) => checkbox.checked);

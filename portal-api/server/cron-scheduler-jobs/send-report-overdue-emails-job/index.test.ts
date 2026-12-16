@@ -1,4 +1,3 @@
-/* eslint-disable no-param-reassign */
 import { subDays } from 'date-fns';
 import { produce } from 'immer';
 import { sendReportOverdueEmailsJob } from './index';
@@ -20,8 +19,8 @@ const originalProcessEnv = { ...process.env };
 
 describe('sendReportOverdueEmailsJob', () => {
   const validTestbank1Email = 'valid-testbank1-email@example.com';
-  const validtestBank1 = produce(aBank(), (draftBank) => {
-    draftBank.paymentOfficerTeam.emails = [validTestbank1Email];
+  const validtestBank1 = produce(aBank(), (draft) => {
+    draft.paymentOfficerTeam.emails = [validTestbank1Email];
   });
   const validTestbank2Email1 = 'valid-testbank2-email@example.com';
   const quarterlyReportingSchedule = [
@@ -30,9 +29,9 @@ describe('sendReportOverdueEmailsJob', () => {
     { startMonth: 5, endMonth: 7 },
     { startMonth: 8, endMonth: 10 },
   ];
-  const validtestBank2 = produce(aBank(), (draftBank) => {
-    draftBank.paymentOfficerTeam.emails = [validTestbank2Email1];
-    draftBank.utilisationReportPeriodSchedule = quarterlyReportingSchedule;
+  const validtestBank2 = produce(aBank(), (draft) => {
+    draft.paymentOfficerTeam.emails = [validTestbank2Email1];
+    draft.utilisationReportPeriodSchedule = quarterlyReportingSchedule;
   });
 
   afterEach(() => {

@@ -1,4 +1,3 @@
-/* eslint-disable no-param-reassign */
 import { ZodType } from 'zod';
 import { SchemaTestOptions } from './types/schema-test-options.type';
 import { TestCaseWithPathParameter } from './types/test-case-with-path-parameter.type';
@@ -92,7 +91,7 @@ export const withSchemaValidationTests = <Schema extends ZodType>({
     });
   }
 
-  testCases.forEach((testCase) => {
+  for (const testCase of testCases) {
     const { parameterPath } = testCase;
 
     // Turns parameter optional if the schema is a partial
@@ -122,5 +121,5 @@ export const withSchemaValidationTests = <Schema extends ZodType>({
         getUpdatedParameterFromParsedTestObject,
       });
     });
-  });
+  }
 };

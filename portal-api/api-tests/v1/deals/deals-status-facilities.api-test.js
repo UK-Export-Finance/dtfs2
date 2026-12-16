@@ -241,12 +241,11 @@ describe('/v1/deals/:id/status - facilities', () => {
           createdDeal = postResult.body;
           dealId = createdDeal._id;
 
-          completedDeal.mockFacilities.forEach((facility) => {
+          for (const facility of completedDeal.mockFacilities) {
             if (facility._id) {
-              // eslint-disable-next-line no-param-reassign
               delete facility._id;
             }
-          });
+          }
 
           createdFacilities = await createFacilities(testbank1Maker, dealId, completedDeal.mockFacilities);
 
@@ -320,12 +319,11 @@ describe('/v1/deals/:id/status - facilities', () => {
 
         dealId = createdDeal._id;
 
-        completedDeal.mockFacilities.forEach((facility) => {
+        for (const facility of completedDeal.mockFacilities) {
           if (facility._id) {
-            // eslint-disable-next-line no-param-reassign
             delete facility._id;
           }
-        });
+        }
 
         const createdFacilities = await createFacilities(testbank1Maker, dealId, completedDeal.mockFacilities);
 
@@ -671,12 +669,11 @@ describe('/v1/deals/:id/status - facilities', () => {
 
         api.tfmDealSubmit = () => Promise.resolve();
 
-        completedDeal.mockFacilities.forEach((facility) => {
+        for (const facility of completedDeal.mockFacilities) {
           if (facility._id) {
-            // eslint-disable-next-line no-param-reassign
             delete facility._id;
           }
-        });
+        }
 
         const createdFacilities = await createFacilities(testbank1Maker, dealId, originalFacilities);
 
