@@ -51,7 +51,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       expect(getDealCancellationMock).toHaveBeenCalledWith(dealId, userToken);
     });
 
-    it('returns null if deal cancellation is completed', async () => {
+    it('should return null if deal cancellation is completed', async () => {
       // Arrange
       getDealCancellationMock.mockResolvedValueOnce({
         bankRequestDate: new Date().valueOf(),
@@ -67,7 +67,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       expect(response).toBeNull();
     });
 
-    it('returns null if there is no deal cancellation', async () => {
+    it('should return null if there is no deal cancellation', async () => {
       // Arrange
       getDealCancellationMock.mockResolvedValueOnce({});
 
@@ -78,7 +78,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       expect(response).toBeNull();
     });
 
-    it('returns correct message if deal is pending cancellation', async () => {
+    it('should return correct message if deal is pending cancellation', async () => {
       // Arrange
       const effectiveFromDate = new Date();
       getDealCancellationMock.mockResolvedValueOnce({
@@ -107,7 +107,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       details: { ukefDealId },
     } as unknown as MappedDealSnapshot;
 
-    it('returns null', async () => {
+    it('should return null', async () => {
       // Act
       const response = await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
 
@@ -115,7 +115,7 @@ describe('getScheduledCancellationBannerMessage', () => {
       expect(response).toBeNull();
     });
 
-    it('does not call getDealCancellation', async () => {
+    it('should not call getDealCancellation', async () => {
       // Act
       await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
 
