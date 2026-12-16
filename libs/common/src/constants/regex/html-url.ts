@@ -59,6 +59,43 @@ export const HTML_TAG = /<[^>]*>/g;
 export const HTTP_LOCALHOST_URL_PREFIX = /http:\/\/localhost:[\d]*/;
 
 /**
+ * Matches an APIM currency exchange URL containing source and target query parameters.
+ * Matching is case-insensitive and permits additional parameters, such as a date.
+ *
+ * Examples:
+ * - `v2/ods/currencies/exchange?source=GBP&target=USD`
+ * - `v2/ods/currencies/exchange?source=GBP&target=USD&exchangeRateDate=2026-12-01`
+ *
+ * Does not match:
+ * - `v2/ods/currencies/exchange?source=GBP` (missing target)
+ */
+export const APIM_CURRENCY_EXCHANGE = /v2\/ods\/currencies\/exchange\?source=\w+&target=\w+/i;
+
+/**
+ * Captures a word-character source query parameter, case-insensitively.
+ *
+ * Examples:
+ * - `?source=GBP` → `GBP`
+ * - `&SOURCE=USD` → `USD`
+ *
+ * Does not match:
+ * - `?target=USD` (no source parameter)
+ */
+export const SOURCE_QUERY_PARAMETER = /[?&]source=(\w+)/i;
+
+/**
+ * Captures a word-character target query parameter, case-insensitively.
+ *
+ * Examples:
+ * - `?target=GBP` → `GBP`
+ * - `&TARGET=USD` → `USD`
+ *
+ * Does not match:
+ * - `?source=GBP` (no target parameter)
+ */
+export const TARGET_QUERY_PARAMETER = /[?&]target=(\w+)/i;
+
+/**
  * Matches a mailto URL prefix at the start of a string.
  *
  * Examples:

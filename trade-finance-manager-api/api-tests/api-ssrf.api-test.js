@@ -28,7 +28,7 @@ describe('API is protected against SSRF attacks', () => {
       const url = /^.*\/v1\/portal\/deals\/.*$/;
       mockAxios.onGet(url).reply(200, mockResponse);
     });
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findOnePortalDeal(urlTraversal);
@@ -36,7 +36,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findOnePortalDeal(localIp);
@@ -44,7 +44,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.findOnePortalDeal(validDealId);
 
       expect(response).toEqual(mockResponse.deal);
@@ -59,7 +59,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updatePortalDeal(urlTraversal, { deal: 'Mock deal' }, MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -67,7 +67,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updatePortalDeal(localIp, { deal: 'Mock deal' }, MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -75,7 +75,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updatePortalDeal(validDealId, { deal: 'Mock deal' }, MOCK_PORTAL_USER_AUDIT_DETAILS);
 
       expect(response).toEqual(mockResponse);
@@ -91,7 +91,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updatePortalBssDealStatus({ dealId: urlTraversal, status: 'Mock status', auditDetails: portalAuditDetails });
@@ -99,7 +99,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updatePortalBssDealStatus({ dealId: localIp, status: 'Mock status', auditDetails: portalAuditDetails });
@@ -107,7 +107,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updatePortalBssDealStatus({ dealId: validDealId, status: 'Mock status', auditDetails: portalAuditDetails });
 
       expect(response).toEqual(mockResponse);
@@ -122,19 +122,19 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPost(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const addingAPortalDealComment = () => api.addPortalDealComment(urlTraversal, 'mock', 'mock', MOCK_PORTAL_USER_AUDIT_DETAILS);
 
       await expect(addingAPortalDealComment).rejects.toThrow(`Invalid deal id: ${urlTraversal}`);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const addingAPortalDealComment = () => api.addPortalDealComment(localIp, 'mock', 'mock', MOCK_PORTAL_USER_AUDIT_DETAILS);
 
       await expect(addingAPortalDealComment).rejects.toThrow(`Invalid deal id: ${localIp}`);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.addPortalDealComment(validDealId, 'mock', 'mock', MOCK_PORTAL_USER_AUDIT_DETAILS);
 
       expect(response).toEqual(mockResponse);
@@ -149,7 +149,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.updatePortalFacilityStatus(urlTraversal, 'Mock status', MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -157,7 +157,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.updatePortalFacilityStatus(localIp, 'Mock status', MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -165,7 +165,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.updatePortalFacilityStatus(validFacilityId, 'Mock status', MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -182,7 +182,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findOneDeal(urlTraversal);
@@ -190,7 +190,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findOneDeal(localIp);
@@ -198,7 +198,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.findOneDeal(validDealId);
 
       expect(response).toEqual(mockResponse.deal);
@@ -213,7 +213,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updateDeal({ dealId: urlTraversal, dealUpdate: 'Mock update' });
@@ -221,7 +221,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updateDeal({ dealId: localIp, dealUpdate: 'Mock update' });
@@ -229,7 +229,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.updateDeal({ dealId: validFacilityId, dealUpdate: 'Mock update' });
@@ -246,7 +246,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updateDealSnapshot(urlTraversal, 'Mock update', MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -254,7 +254,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.updateDealSnapshot(localIp, 'Mock update', MOCK_PORTAL_USER_AUDIT_DETAILS);
@@ -262,7 +262,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updateDealSnapshot(validDealId, 'Mock update', MOCK_PORTAL_USER_AUDIT_DETAILS);
 
       expect(response).toEqual(mockResponse);
@@ -277,7 +277,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.findOneFacility(urlTraversal, 'Mock update');
@@ -285,7 +285,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.findOneFacility(localIp, 'Mock update');
@@ -293,7 +293,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.findOneFacility(validFacilityId, 'Mock update');
@@ -310,7 +310,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findFacilitiesByDealId(urlTraversal);
@@ -318,7 +318,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id' };
 
       const response = await api.findFacilitiesByDealId(localIp);
@@ -326,7 +326,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.findFacilitiesByDealId(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -341,7 +341,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.updateFacility({
@@ -353,7 +353,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.updateFacility({
@@ -365,7 +365,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.updateFacility({
@@ -386,7 +386,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPost(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.createFacilityAmendment(urlTraversal, generateTfmAuditDetails(MOCK_TFM_SESSION_USER._id));
@@ -394,7 +394,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility id' };
 
       const response = await api.createFacilityAmendment(localIp, generateTfmAuditDetails(MOCK_TFM_SESSION_USER._id));
@@ -402,7 +402,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.createFacilityAmendment(validFacilityId, generateTfmAuditDetails(MOCK_TFM_SESSION_USER._id));
@@ -419,7 +419,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const validAmendmentId = '5ce819935e539c343f141ece';
       const expectedResponse = { status: 400, data: 'Invalid facility Id or amendment Id provided' };
 
@@ -428,7 +428,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
       const expectedResponse = { status: 400, data: 'Invalid facility Id or amendment Id provided' };
 
@@ -437,7 +437,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility and amendment ids are valid', async () => {
+    it('should make an axios request when the facility and amendment ids are valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
       const validAmendmentId = '5ce819935e539c343f141ece';
 
@@ -455,7 +455,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await api.getAmendmentInProgress(urlTraversal);
@@ -463,7 +463,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await api.getAmendmentInProgress(localIp);
@@ -471,7 +471,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await api.getAmendmentInProgress(validFacilityId);
@@ -515,7 +515,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await apiFunction(urlTraversal);
@@ -523,7 +523,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await apiFunction(localIp);
@@ -531,7 +531,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
 
       const response = await apiFunction(validFacilityId);
@@ -548,7 +548,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const validAmendmentId = '5ce819935e539c343f141ece';
       const expectedResponse = { status: 400, data: 'Invalid facility Id or amendment Id provided' };
 
@@ -557,7 +557,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
       const expectedResponse = { status: 400, data: 'Invalid facility Id or amendment Id provided' };
 
@@ -566,7 +566,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility and amendment ids are valid', async () => {
+    it('should make an axios request when the facility and amendment ids are valid', async () => {
       const validFacilityId = '5ce819935e539c343f141ece';
       const validAmendmentId = '5ce819935e539c343f141ece';
 
@@ -584,7 +584,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getAmendmentsByDealId(urlTraversal);
@@ -592,7 +592,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getAmendmentsByDealId(localIp);
@@ -600,7 +600,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.getAmendmentsByDealId(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -615,7 +615,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getAmendmentInProgressByDealId(urlTraversal);
@@ -623,7 +623,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getAmendmentInProgressByDealId(localIp);
@@ -631,7 +631,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.getAmendmentInProgressByDealId(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -646,7 +646,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getCompletedAmendmentByDealId(urlTraversal);
@@ -654,7 +654,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getCompletedAmendmentByDealId(localIp);
@@ -662,7 +662,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.getCompletedAmendmentByDealId(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -677,7 +677,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getLatestCompletedAmendmentByDealId(urlTraversal);
@@ -685,7 +685,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal Id provided' };
 
       const response = await api.getLatestCompletedAmendmentByDealId(localIp);
@@ -693,7 +693,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.getLatestCompletedAmendmentByDealId(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -708,7 +708,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await api.updateGefFacility({ facilityId: urlTraversal, facilityUpdate: {}, auditDetails: MOCK_PORTAL_USER_AUDIT_DETAILS });
@@ -716,7 +716,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid facility Id provided' };
 
       const response = await api.updateGefFacility({ facilityId: localIp, facilityUpdate: {}, auditDetails: MOCK_PORTAL_USER_AUDIT_DETAILS });
@@ -724,7 +724,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the facility id is valid', async () => {
+    it('should make an axios request when the facility id is valid', async () => {
       const validFacility = '5ce819935e539c343f141ece';
 
       const response = await api.updateGefFacility({ facilityId: validFacility, facilityUpdate: {}, auditDetails: MOCK_PORTAL_USER_AUDIT_DETAILS });
@@ -741,7 +741,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid party urn provided' };
 
       const response = await api.getCompanyInfo(urlTraversal);
@@ -749,7 +749,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid party urn provided' };
 
       const response = await api.getCompanyInfo(localIp);
@@ -757,7 +757,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the party URN is valid', async () => {
+    it('should make an axios request when the party URN is valid', async () => {
       const validPartyUrn = '00381743';
 
       const response = await api.getCompanyInfo(validPartyUrn);
@@ -774,7 +774,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.findUserById(urlTraversal);
@@ -782,7 +782,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.findUserById(localIp);
@@ -790,7 +790,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the user id is valid', async () => {
+    it('should make an axios request when the user id is valid', async () => {
       const validUserId = '5ce819935e539c343f141ece';
 
       const response = await api.findUserById(validUserId);
@@ -807,7 +807,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.findPortalUserById(urlTraversal);
@@ -815,7 +815,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.findPortalUserById(localIp);
@@ -823,7 +823,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the user id is valid', async () => {
+    it('should make an axios request when the user id is valid', async () => {
       const validUserId = '5ce819935e539c343f141ece';
 
       const response = await api.findPortalUserById(validUserId);
@@ -840,7 +840,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.updateUserTasks(urlTraversal);
@@ -848,7 +848,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid user id provided' };
 
       const response = await api.updateUserTasks(localIp);
@@ -856,7 +856,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the user id is valid', async () => {
+    it('should make an axios request when the user id is valid', async () => {
       const validUserId = '5ce819935e539c343f141ece';
 
       const response = await api.updateUserTasks(validUserId);
@@ -873,7 +873,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid TFM team ID provided' };
 
       const response = await api.findOneTeam(urlTraversal);
@@ -881,7 +881,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid TFM team ID provided' };
 
       const response = await api.findOneTeam(localIp);
@@ -889,7 +889,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the team id is valid', async () => {
+    it('should make an axios request when the team id is valid', async () => {
       const validTeamId = 'UNDERWRITERS';
 
       const response = await api.findOneTeam(validTeamId);
@@ -906,7 +906,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid TFM team ID provided' };
 
       const response = await api.findTeamMembers(urlTraversal);
@@ -914,7 +914,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid TFM team ID provided' };
 
       const response = await api.findTeamMembers(localIp);
@@ -922,7 +922,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the team id is valid', async () => {
+    it('should make an axios request when the team id is valid', async () => {
       const validTeamId = 'UNDERWRITERS';
 
       const response = await api.findTeamMembers(validTeamId);
@@ -933,37 +933,135 @@ describe('API is protected against SSRF attacks', () => {
 
   describe('getCurrencyExchangeRate', () => {
     const mockResponse = 'Mock exchange rate';
+    const validSource = CURRENCY.GBP;
+    const validTarget = 'USD';
+
     beforeAll(() => {
       mockAxios.reset();
       const url = /^.*\/currency-exchange-rate\/.*\/.*$/;
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
-      const validCurrencyCode = 'USD';
+    it('should return an error when a url traversal is supplied in source currency', async () => {
       const expectedResponse = { status: 400, data: 'Invalid currency provided' };
 
-      const response = await api.getCurrencyExchangeRate(urlTraversal, validCurrencyCode);
+      const response = await api.getCurrencyExchangeRate(urlTraversal, validTarget);
 
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
-      const validCurrencyCode = 'USD';
+    it('should return an error when a local IP is supplied in target currency', async () => {
       const expectedResponse = { status: 400, data: 'Invalid currency provided' };
 
-      const response = await api.getCurrencyExchangeRate(validCurrencyCode, localIp);
+      const response = await api.getCurrencyExchangeRate(validSource, localIp);
 
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the currencies are valid', async () => {
-      const validCurrencyCodeUSD = 'USD';
-      const validCurrencyCodeGBP = CURRENCY.GBP;
-
-      const response = await api.getCurrencyExchangeRate(validCurrencyCodeGBP, validCurrencyCodeUSD);
+    it('should make an axios request when the currencies are valid without date', async () => {
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget);
 
       expect(response).toEqual(mockResponse);
+    });
+
+    it('should construct a correct undated URL for valid currencies', async () => {
+      let capturedUrl = '';
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*$/).reply((config) => {
+        capturedUrl = config.url;
+        return [200, mockResponse];
+      });
+
+      await api.getCurrencyExchangeRate(validSource, validTarget);
+
+      expect(capturedUrl).toContain(`/currency-exchange-rate/${validSource}/${validTarget}`);
+      expect(capturedUrl).not.toMatch(/\/[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+    });
+
+    it('should return an error when date format is invalid without calling axios', async () => {
+      const invalidDate = 'not-a-date';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, invalidDate);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('should return an error when date is path traversal without calling axios', async () => {
+      const traversalDate = '../../../etc/passwd';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, traversalDate);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('Constructs correct dated URL with valid date', async () => {
+      const validDate = '2026-12-01';
+      let capturedUrl = '';
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*\/.*$/).reply((config) => {
+        capturedUrl = config.url;
+        return [200, mockResponse];
+      });
+
+      await api.getCurrencyExchangeRate(validSource, validTarget, validDate);
+
+      expect(capturedUrl).toContain(`/currency-exchange-rate/${validSource}/${validTarget}/${validDate}`);
+    });
+
+    it('should return an error when date is URL-encoded traversal without calling axios', async () => {
+      const urlEncodedTraversal = '%2e%2e%2f%2e%2e%2f%2e%2e%2f';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, urlEncodedTraversal);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
+    });
+
+    it('should return an error when date is path with leading slash without calling axios', async () => {
+      const pathWithSlash = '/v1/healthcheck';
+      let axiosCallCount = 0;
+      mockAxios.reset();
+      mockAxios.onGet(/^.*\/currency-exchange-rate\/.*\/.*/).reply(() => {
+        axiosCallCount += 1;
+        return [200, mockResponse];
+      });
+
+      const response = await api.getCurrencyExchangeRate(validSource, validTarget, pathWithSlash);
+
+      expect(response).toMatchObject({
+        status: 400,
+        data: 'Invalid date format. Date must be in YYYY-MM-DD format',
+      });
+      expect(axiosCallCount).toBe(0);
     });
   });
 
@@ -975,7 +1073,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.findOneGefDeal(urlTraversal);
@@ -983,7 +1081,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.findOneGefDeal(localIp);
@@ -991,7 +1089,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.findOneGefDeal(validDealId);
 
       expect(response).toEqual(mockResponse);
@@ -1007,7 +1105,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updatePortalGefDealStatus({ dealId: urlTraversal, status: 'mock status', auditDetails });
@@ -1015,7 +1113,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updatePortalGefDealStatus({ dealId: localIp, status: 'mock status', auditDetails });
@@ -1023,7 +1121,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updatePortalGefDealStatus({ dealId: validDealId, status: 'mock status', auditDetails });
 
       expect(response).toEqual(mockResponse);
@@ -1039,7 +1137,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updatePortalGefDeal({ dealId: urlTraversal, status: 'mock update', auditDetails });
@@ -1047,7 +1145,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updatePortalGefDeal({ dealId: localIp, status: 'mock update', auditDetails });
@@ -1055,7 +1153,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updatePortalGefDeal({ dealId: validDealId, status: 'mock update', auditDetails });
 
       expect(response).toEqual(mockResponse);
@@ -1071,7 +1169,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updateGefMINActivity({ dealId: urlTraversal, auditDetails });
@@ -1079,7 +1177,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid deal id provided' };
 
       const response = await api.updateGefMINActivity({ dealId: localIp, auditDetails });
@@ -1087,7 +1185,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.updateGefMINActivity({ dealId: validDealId, auditDetails });
 
       expect(response).toEqual(mockResponse);
@@ -1102,19 +1200,19 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPost(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const addingAComment = () => api.addUnderwriterCommentToGefDeal(urlTraversal, 'mock comment type', 'mock comment');
 
       await expect(addingAComment).rejects.toThrow(`Invalid deal id: ${urlTraversal}`);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const addingAComment = () => api.addUnderwriterCommentToGefDeal(localIp, 'mock comment type', 'mock comment');
 
       await expect(addingAComment).rejects.toThrow(`Invalid deal id: ${localIp}`);
     });
 
-    it('Makes an axios request when the deal id is valid', async () => {
+    it('should make an axios request when the deal id is valid', async () => {
       const response = await api.addUnderwriterCommentToGefDeal(validDealId, 'mock comment type', 'mock comment');
 
       expect(response).toEqual(mockResponse);
@@ -1129,7 +1227,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid bank id provided' };
 
       const response = await api.findBankById(urlTraversal);
@@ -1137,7 +1235,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid bank id provided' };
 
       const response = await api.findBankById(localIp);
@@ -1145,7 +1243,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the bank id is valid', async () => {
+    it('should make an axios request when the bank id is valid', async () => {
       const validBankId = 3;
 
       const response = await api.findBankById(validBankId);
@@ -1162,7 +1260,7 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onGet(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid mandatory criteria version provided' };
 
       const response = await api.getGefMandatoryCriteriaByVersion(urlTraversal);
@@ -1170,7 +1268,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       const expectedResponse = { status: 400, data: 'Invalid mandatory criteria version provided' };
 
       const response = await api.getGefMandatoryCriteriaByVersion(localIp);
@@ -1178,7 +1276,7 @@ describe('API is protected against SSRF attacks', () => {
       expect(response).toMatchObject(expectedResponse);
     });
 
-    it('Makes an axios request when the version is valid', async () => {
+    it('should make an axios request when the version is valid', async () => {
       const validVersion = '37';
 
       const response = await api.getGefMandatoryCriteriaByVersion(validVersion);
@@ -1196,19 +1294,19 @@ describe('API is protected against SSRF attacks', () => {
       mockAxios.onPut(url).reply(200, mockResponse);
     });
 
-    it('Returns an error when a url traversal is supplied', async () => {
+    it('should return an error when a url traversal is supplied', async () => {
       await expect(api.updateDealCancellation({ dealId: urlTraversal, dealCancellationUpdate: {}, auditDetails })).rejects.toThrow(
         new InvalidDealIdError(urlTraversal.toString()),
       );
     });
 
-    it('Returns an error when a local IP is supplied', async () => {
+    it('should return an error when a local IP is supplied', async () => {
       await expect(api.updateDealCancellation({ dealId: localIp, dealCancellationUpdate: {}, auditDetails })).rejects.toThrow(
         new InvalidDealIdError(localIp.toString()),
       );
     });
 
-    it('Makes an axios request when the version is valid', async () => {
+    it('should make an axios request when the version is valid', async () => {
       const response = await api.updateDealCancellation({ dealId: validDealId, dealCancellationUpdate: {}, auditDetails });
 
       expect(response).toEqual(mockResponse);
