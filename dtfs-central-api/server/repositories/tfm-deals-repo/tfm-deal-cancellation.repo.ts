@@ -216,7 +216,7 @@ export class TfmDealCancellationRepo {
     await facilityCollection.updateMany(
       { 'facilitySnapshot.dealId': { $eq: new ObjectId(dealId) } },
       flatten({
-        'tfm.facilityStage': TFM_FACILITY_STAGE.RISK_EXPIRED,
+        'tfm.facilityStage': isMia ? TFM_FACILITY_STAGE.ABANDONED : TFM_FACILITY_STAGE.RISK_EXPIRED,
         auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails),
       }),
     );

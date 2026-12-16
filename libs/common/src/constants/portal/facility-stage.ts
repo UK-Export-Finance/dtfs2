@@ -1,4 +1,5 @@
 export const FACILITY_STAGE = {
+  ABANDONED: 'Abandoned',
   RISK_EXPIRED: 'Risk expired',
   ISSUED: 'Issued',
   UNISSUED: 'Unissued',

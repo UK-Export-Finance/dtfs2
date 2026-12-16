@@ -116,7 +116,15 @@ export class DealCancellationService {
       dealType,
     });
 
-    await PortalFacilityRepo.updateManyByDealId(dealId, { facilityStage: FACILITY_STAGE.RISK_EXPIRED }, auditDetails);
+    let facilityStage;
+
+    if (isDealMIA(submissionType)) {
+      facilityStage = FACILITY_STAGE.ABANDONED;
+    } else {
+      facilityStage = FACILITY_STAGE.RISK_EXPIRED;
+    }
+
+    await PortalFacilityRepo.updateManyByDealId(dealId, { facilityStage }, auditDetails);
 
     await PortalDealService.addGefDealCancelledActivity({
       dealId,
