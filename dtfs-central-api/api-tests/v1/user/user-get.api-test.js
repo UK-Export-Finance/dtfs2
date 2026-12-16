@@ -4,8 +4,8 @@ const { testApi } = require('../../test-api');
 
 const newUser = {
   username: 'maker1@ukexportfinance.gov.uk',
-  firstname: 'First',
-  surname: 'Last',
+  firstName: 'First',
+  lastName: 'Last',
   salt: '00',
   hash: '01',
   email: 'maker1@ukexportfinance.gov.uk',

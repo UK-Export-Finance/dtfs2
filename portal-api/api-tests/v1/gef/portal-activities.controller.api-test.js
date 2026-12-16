@@ -68,8 +68,8 @@ describe('submissionPortalActivity()', () => {
 
     // get author object from checker from db
     const author = {
-      firstName: checker.firstname,
-      lastName: checker.surname,
+      firstName: checker.firstName,
+      lastName: checker.lastName,
       _id: checker._id,
     };
     expect(portalActivityObject.author).toEqual(author);
@@ -137,8 +137,8 @@ describe('facilityChangePortalActivity()', () => {
     MOCK_APPLICATION_FACILITIES.checkerId = checker._id;
 
     const makerToInsert = {
-      firstname: maker.firstname,
-      surname: maker.surname,
+      firstName: maker.firstName,
+      lastName: maker.lastName,
       _id: maker._id,
       email: maker.email,
       roles: maker.roles,
@@ -174,19 +174,19 @@ describe('facilityChangePortalActivity()', () => {
 
     // checker object - checks matches test checker
     const checkerInObject = {
-      firstname: checker.firstname,
-      surname: checker.surname,
+      firstName: checker.firstName,
+      lastName: checker.lastName,
       _id: JSON.stringify(checker._id),
     };
 
-    expect(portalActivityObject.checker.firstname).toEqual(checkerInObject.firstname);
-    expect(portalActivityObject.checker.surname).toEqual(checkerInObject.surname);
+    expect(portalActivityObject.checker.firstName).toEqual(checkerInObject.firstName);
+    expect(portalActivityObject.checker.lastName).toEqual(checkerInObject.lastName);
     expect(JSON.stringify(portalActivityObject.checker._id)).toEqual(checkerInObject._id);
 
     // maker object matches the unissuedToIssuedByMaker
     const makerInObject = {
-      firstname: mockFacilityOne[0].unissuedToIssuedByMaker.firstname,
-      surname: mockFacilityOne[0].unissuedToIssuedByMaker.surname,
+      firstName: mockFacilityOne[0].unissuedToIssuedByMaker.firstName,
+      lastName: mockFacilityOne[0].unissuedToIssuedByMaker.lastName,
       _id: mockFacilityOne[0].unissuedToIssuedByMaker._id,
     };
 
@@ -216,8 +216,8 @@ describe('facilityChangePortalActivity()', () => {
     MOCK_APPLICATION_FACILITIES.checkerId = checker._id;
 
     const makerToInsert = {
-      firstname: maker.firstname,
-      surname: maker.surname,
+      firstName: maker.firstName,
+      lastName: maker.lastName,
       _id: maker._id,
       email: maker.email,
       roles: maker.roles,
@@ -285,15 +285,15 @@ describe('getUserInfo()', () => {
     const returnedUser = await getUserInfo(checker._id);
 
     const expectedUserObject = {
-      firstname: checker.firstname,
-      surname: checker.surname,
+      firstName: checker.firstName,
+      lastName: checker.lastName,
       _id: checker._id,
     };
 
     expect(returnedUser).toEqual(expectedUserObject);
   });
 
-  it('Should return empty `firstname` and `lastname` when user does not exists', async () => {
+  it('Should return empty `firstName` and `lastName` when user does not exists', async () => {
     // Wipe existing collections
     await databaseHelper.wipe([collectionName]);
     await databaseHelper.wipe([applicationCollectionName]);
@@ -304,8 +304,8 @@ describe('getUserInfo()', () => {
     const returnedUser = await getUserInfo(checker?._id);
 
     const expectedUserObject = {
-      firstname: '',
-      surname: '',
+      firstName: '',
+      lastName: '',
       _id: checker?._id,
     };
 

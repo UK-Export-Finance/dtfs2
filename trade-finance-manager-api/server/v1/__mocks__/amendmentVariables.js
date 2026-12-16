@@ -14,8 +14,8 @@ const declined = 'EFGH';
 const approvedWithoutConditionsBothAmendments = {
   _id: 'test',
   user: {
-    firstname: 'Bob',
-    surname: 'Smith',
+    firstName: 'Bob',
+    lastName: 'Smith',
     email: MOCK_EMAIL,
   },
   dealSnapshot: {

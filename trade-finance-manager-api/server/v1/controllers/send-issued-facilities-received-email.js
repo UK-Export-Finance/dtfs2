@@ -30,7 +30,7 @@ const sendIssuedFacilitiesReceivedEmail = async (deal, updatedFacilities) => {
 
     if (shouldSendEmail) {
       const bankId = maker.bank.id;
-      const { firstname: recipientName, email: makerEmailAddress } = maker;
+      const { firstName: recipientName, email: makerEmailAddress } = maker;
       const { emails: bankEmails } = await api.findBankById(bankId);
       // get the email address for PIM user
       const { email: pimEmail } = await api.findOneTeam(CONSTANTS.TEAMS.PIM.id);

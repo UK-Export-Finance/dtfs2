@@ -35,12 +35,12 @@ describe(page, () => {
       ukefFacilityId: '456',
       facilityType: FACILITY_TYPE.CASH,
       maker: {
-        firstname: 'Maker first',
-        surname: 'Maker last',
+        firstName: 'Maker first',
+        lastName: 'Maker last',
       },
       checker: {
-        firstname: 'Checker first',
-        surname: 'Checker last',
+        firstName: 'Checker first',
+        lastName: 'Checker last',
       },
     },
     {
@@ -59,12 +59,12 @@ describe(page, () => {
       ukefFacilityId: undefined,
       facilityType: undefined,
       maker: {
-        firstname: 'Maker first',
-        surname: 'Maker last',
+        firstName: 'Maker first',
+        lastName: 'Maker last',
       },
       checker: {
-        firstname: 'Checker first',
-        surname: 'Checker last',
+        firstName: 'Checker first',
+        lastName: 'Checker last',
       },
       amendmentUrl,
     },
@@ -132,14 +132,14 @@ describe(page, () => {
 
     it('should render `changed by` copy', () => {
       const selector = `[data-cy="facility-changed-by-${mockActivityFacility.ukefFacilityId}"]`;
-      const expected = `Changed by ${mockActivityFacility.maker.firstname} ${mockActivityFacility.maker.surname}`;
+      const expected = `Changed by ${mockActivityFacility.maker.firstName} ${mockActivityFacility.maker.lastName}`;
 
       wrapper.expectText(selector).toRead(expected);
     });
 
     it('should render `checked by` copy', () => {
       const selector = `[data-cy="facility-checked-by-${mockActivityFacility.ukefFacilityId}"]`;
-      const expected = `Checked by ${mockActivityFacility.checker.firstname} ${mockActivityFacility.checker.surname}`;
+      const expected = `Checked by ${mockActivityFacility.checker.firstName} ${mockActivityFacility.checker.lastName}`;
 
       wrapper.expectText(selector).toRead(expected);
     });

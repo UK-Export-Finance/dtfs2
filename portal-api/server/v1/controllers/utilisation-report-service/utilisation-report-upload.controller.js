@@ -57,8 +57,8 @@ const uploadReportAndSendNotification = async (req, res) => {
       formattedReportPeriod,
       parsedUser?.bank?.id,
       new Date(dateUploaded),
-      parsedUser.firstname,
-      parsedUser.surname,
+      parsedUser.firstName,
+      parsedUser.lastName,
     );
     return res.status(201).send({ paymentOfficerEmails });
   } catch (error) {

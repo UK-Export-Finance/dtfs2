@@ -5,8 +5,8 @@ import { UNIX_TIMESTAMP_MILLISECONDS_SCHEMA } from './unix-timestamp.schema';
 const BASE_PORTAL_USER_SCHEMA = zod
   .object({
     username: zod.string(),
-    firstname: zod.string(),
-    surname: zod.string(),
+    firstName: zod.string(),
+    lastName: zod.string(),
     email: zod.string(),
     timezone: zod.string(),
     roles: zod.array(zod.string()),

@@ -4,8 +4,8 @@ const portalActivityGenerator = (activityParams) => {
   const { type, user, activityType, activityText, activityHTML, facility, maker, checker } = activityParams;
 
   const userToAdd = {
-    firstName: user.firstname,
-    lastName: user.surname,
+    firstName: user.firstName,
+    lastName: user.lastName,
     _id: user._id,
   };
 
