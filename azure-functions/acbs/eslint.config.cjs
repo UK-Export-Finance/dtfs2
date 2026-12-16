@@ -131,7 +131,7 @@ module.exports = defineConfig([
         'error',
         {
           props: true,
-          ignorePropertyModificationsFor: ['req', 'res', 'session'],
+          ignorePropertyModificationsFor: ['draft', 'req', 'res', 'session'],
         },
       ],
       'max-classes-per-file': 'off',
