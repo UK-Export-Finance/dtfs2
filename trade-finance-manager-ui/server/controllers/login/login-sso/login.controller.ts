@@ -64,6 +64,10 @@ export class LoginController {
    * Handles the SSO redirect form submission.
    *
    * This method processes the SSO redirect form, verifies the payload, and logs in the user.
+   * A repeated callback can arrive after a successful login has removed session.loginData.
+   * If the existing TFM session token is valid, redirects home without processing the callback again.
+   * If invalid, clears the logged-in data and processes the callback if loginData is still present;
+   * otherwise, redirects to the start of login. Validation failures render the problem page.
    * If the payload is invalid, it throws an `InvalidPayloadError`.
    * On successful login, it redirects the user to the specified URL or the home page.
    * In case of an error, it logs the error and renders a problem with service page.
@@ -75,6 +79,27 @@ export class LoginController {
   public static handleSsoRedirectForm = async (req: HandleSsoRedirectFormUiRequest, res: Response) => {
     try {
       const { body, session } = req;
+
+      /**
+       * If the user is already logged in and has a valid TFM session token, redirect to the home page.
+       * If the token is invalid, clear the logged-in session data.
+       * If there is no loginData in the session, redirect to the start of login.
+       */
+      if (session.user && session.userToken) {
+        if (await LoginService.validateTfmToken(session.userToken)) {
+          return res.redirect('/home');
+        }
+
+        console.info('TFM session token is no longer valid');
+
+        delete session.user;
+        delete session.userToken;
+
+        if (!session.loginData) {
+          return res.redirect('/');
+        }
+      }
+
       const partiallyLoggedInSession = asPartiallyLoggedInUserSession(session);
       const auditDetails = generateSystemAuditDetails();
 

@@ -26,6 +26,34 @@ const generateHeadersWithToken = (token) => ({
 });
 
 /**
+ * Validates the TFM bearer token using the TFM API's Passport JWT middleware.
+ * A 401 means the token is invalid; other API or network failures are errors,
+ * not evidence that the token is invalid.
+ *
+ * @param {string} token - Logged in user's TFM bearer token
+ * @returns {Promise<boolean>} True for a 204 response, false for a 401 response
+ * @throws {Error} If token validation cannot be completed
+ */
+const validateTfmToken = async (token) => {
+  try {
+    const response = await axios({
+      method: 'get',
+      url: `${TFM_API_URL}/v1/validate`,
+      headers: generateHeadersWithToken(token),
+      validateStatus: (status) => status === HttpStatusCode.NoContent || status === HttpStatusCode.Unauthorized,
+    });
+
+    return response.status === HttpStatusCode.NoContent;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      throw new Error(`Failed to validate TFM user token (status: ${error.response?.status ?? 'unavailable'})`);
+    }
+
+    throw error;
+  }
+};
+
+/**
  * @param {string} id - deal id
  * @param {string} token - logged in user token
  * @param {import('@ukef/dtfs2-common').AnyObject} tasksFilters - tasks filters
@@ -1572,6 +1600,7 @@ module.exports = {
   updateLeadUnderwriter,
   createActivity,
   login,
+  validateTfmToken,
   handleSsoRedirectForm,
   getAuthCodeUrl,
   getFacilities,

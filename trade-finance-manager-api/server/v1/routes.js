@@ -1,4 +1,5 @@
 const express = require('express');
+const { HttpStatusCode } = require('axios');
 
 const openRouter = express.Router();
 const authRouter = express.Router();
@@ -32,6 +33,25 @@ openRouter.use('/', dealsOpenRouter);
 authRouter.use('/', dealsAuthRouter);
 authRouter.use('/', teamsRoutes);
 authRouter.use('/', tasksRouter);
+
+/**
+ * @openapi
+ * /validate:
+ *   get:
+ *     summary: Validate a TFM user token
+ *     description: >
+ *       The authRouter Passport JWT middleware checks the bearer token's signature
+ *       and expiry, then verifies that its user and session identifier still match.
+ *       This validates the TFM token issued after SSO, not the Entra ID token.
+ *     tags: [Users]
+ *     responses:
+ *       204:
+ *         description: Token is valid
+ *       401:
+ *         description: Token is invalid
+ */
+// Reaching this handler means authRouter's Passport middleware has accepted the token.
+authRouter.get('/validate', (_req, res) => res.status(HttpStatusCode.NoContent).send());
 
 /**
  * @openapi
