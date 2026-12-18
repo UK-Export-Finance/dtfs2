@@ -97,6 +97,7 @@ export const createGitHubRelease = async ({ owner, repo, tag, name, body, target
       body,
       draft: false,
       prerelease: false,
+      make_latest: 'legacy',
     },
   });
 
