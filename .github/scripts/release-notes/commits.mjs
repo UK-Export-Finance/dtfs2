@@ -184,7 +184,7 @@ export const extractReleasedIdentifiers = (releaseNotesContents) => {
 
   for (const content of releaseNotesContents) {
     for (const line of content.split('\n')) {
-      if (!line.startsWith('- ')) {
+      if (!/^[-*] /.test(line)) {
         continue;
       }
 
@@ -222,8 +222,10 @@ export const extractReleasedIdentifiers = (releaseNotesContents) => {
  * 2. Their PR number already exists in `releasedIdentifiers.prNumbers` or an earlier commit in this batch.
  * 3. Their normalised `(scope, description)` key already exists in `releasedIdentifiers.descriptions` or this batch.
  *
- * Note: `Release-As:` is scanned across *all* parsed commits before filtering so a
- * `chore(release): prepare 5.0.0` commit with a `Release-As: 5.0.0` body still works.
+ * Note: `Release-As:` is scanned across non-deduplicated commits (including `chore`
+ * commits) so a fresh `chore(release): prepare 5.0.0` commit with a `Release-As: 5.0.0`
+ * body still works, while cherry-picked already-released commits carrying an old
+ * `Release-As` footer are ignored.
  *
  * @param {Array<{ hash: string, subject: string, body?: string }>} rawCommits - Commits returned by `getUnreleasedRawCommits` (newest first).
  * @param {{ prNumbers: Set<string>, descriptions: Set<string> }} [releasedIdentifiers] - Identifiers already recorded in prior releases.
@@ -231,7 +233,13 @@ export const extractReleasedIdentifiers = (releaseNotesContents) => {
  */
 export const filterUnreleasedCommits = (rawCommits, releasedIdentifiers = { prNumbers: new Set(), descriptions: new Set() }) => {
   const parsedCommits = rawCommits.map(parseConventionalCommit);
-  const releaseAsOverride = parsedCommits.find((commit) => commit.releaseAs)?.releaseAs ?? null;
+  const releaseAsOverride =
+    parsedCommits.find(
+      (commit) =>
+        commit.releaseAs &&
+        !(commit.prNumber && releasedIdentifiers.prNumbers.has(commit.prNumber)) &&
+        !releasedIdentifiers.descriptions.has(buildDescriptionKey(commit.scope, commit.description)),
+    )?.releaseAs ?? null;
 
   const seenPrs = new Set(releasedIdentifiers.prNumbers);
   const seenDescriptions = new Set(releasedIdentifiers.descriptions);

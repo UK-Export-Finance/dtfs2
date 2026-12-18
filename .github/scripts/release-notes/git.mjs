@@ -190,6 +190,25 @@ export const getChangedFilesInCommit = (cwd, ref = 'HEAD') => {
 };
 
 /**
+ * Finds the commit SHA on the target branch's first-parent history that added `filePath`.
+ *
+ * Uses `--first-parent -m --diff-filter=A` so both squash-merged and merge-committed
+ * release PRs resolve to the exact commit on `main` / `release-*` that introduced
+ * `release-notes/vX.Y.Z.md`.
+ *
+ * @param {string} cwd - Repository working directory.
+ * @param {string} filePath - Repository-relative path (for example, `'release-notes/v4.1.0.md'`).
+ * @param {string} [ref='HEAD'] - Git ref to search backwards from.
+ * @returns {string | null} Full commit SHA, or `null` if no matching commit is found.
+ */
+export const getCommitAddingFile = (cwd, filePath, ref = 'HEAD') => {
+  const output = runGit(['log', ref, '--first-parent', '-m', '-n', '1', '--diff-filter=A', '--format=%H', '--', filePath], cwd);
+  const hash = output.split('\n')[0]?.trim();
+
+  return hash || null;
+};
+
+/**
  * Reads all immutable `vX.Y.Z.md` release note files from the `release-notes/`
  * directory (ignoring any non-matching files or missing directories).
  *

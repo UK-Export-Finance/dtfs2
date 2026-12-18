@@ -10,11 +10,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { determineBumpType, extractReleasedIdentifiers, extractReleaseVersionFromCommitSubject, filterUnreleasedCommits } from './commits.mjs';
+import { determineBumpType, extractReleasedIdentifiers, filterUnreleasedCommits } from './commits.mjs';
 import {
   getAllVersionTags,
-  getChangedFilesInCommit,
-  getHeadCommitInfo,
+  getCommitAddingFile,
   getReachableVersionTags,
   getUnreleasedRawCommits,
   readReleaseNotesDirectory,
@@ -24,11 +23,10 @@ import {
 } from './git.mjs';
 import { createGitHubRelease, createOrUpdateReleasePr, getReleaseByTag } from './github-api.mjs';
 import { buildChangelog, formatReleaseNotes } from './markdown.mjs';
-import { computeNextVersion } from './semver.mjs';
+import { compareSemVer, computeNextVersion, parseSemVer } from './semver.mjs';
 
 const RELEASE_NOTES_DIR = 'release-notes';
 const RELEASE_PR_LABELS = ['Type: chore', 'Type: Docs'];
-const RELEASE_NOTE_FILE_REGEX = /^release-notes\/v(\d+\.\d+\.\d+)\.md$/;
 
 /**
  * Builds the deterministic bot branch name used for a target branch's release notes PR.
@@ -47,42 +45,56 @@ const RELEASE_NOTE_FILE_REGEX = /^release-notes\/v(\d+\.\d+\.\d+)\.md$/;
 export const getReleaseBranchName = (targetBranch) => `chore/release-notes--${targetBranch.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
 
 /**
- * Detects whether `ref` represents a newly merged release notes PR whose `vX.Y.Z`
- * git tag has not been created yet.
+ * Finds all `release-notes/vX.Y.Z.md` files currently on the branch whose `vX.Y.Z`
+ * git tag does not exist yet, paired with the original commit SHA that introduced each file.
  *
- * Checks two signals in order so both GitHub merge strategies work seamlessly:
- * 1. **Squash-merged PRs**: matches the commit subject `chore(<branch>): release X.Y.Z (#PR)`.
- * 2. **Merge-committed PRs**: inspects files changed in `ref` for a `release-notes/vX.Y.Z.md` file.
- *
- * In both cases, returns `null` if tag `vX.Y.Z` already exists locally — this ensures
- * that back-merging an already-tagged hotfix branch (which brings `release-notes/v4.0.1.md`
- * onto `main`) is never mistaken for a new release to publish.
+ * Checking the `release-notes/` directory rather than only `HEAD` ensures:
+ * 1. Both squash-merged and merge-committed release PRs are detected reliably.
+ * 2. If a multi-commit push or GitHub Actions concurrency cancellation skips a
+ *    release merge run, the next push automatically recovers and tags the release
+ *    at its original commit SHA before planning subsequent releases.
+ * 3. Already-tagged hotfix back-merges (`v4.0.1` already tagged) and Release Please
+ *    PRs (no `release-notes/vX.Y.Z.md` file) are safely ignored.
  *
  * @param {string} cwd - Repository working directory.
- * @param {string} [ref='HEAD'] - Git ref or commit SHA to inspect.
- * @returns {{ version: string, commitHash: string } | null} Untagged release version and commit SHA to tag, or `null` if `ref` is not an untagged release commit.
+ * @param {string} [ref='HEAD'] - Git ref to search backwards from.
+ * @returns {Array<{ version: string, commitHash: string }>} Unpublished releases sorted in ascending SemVer order.
  */
-export const detectMergedReleaseVersion = (cwd, ref = 'HEAD') => {
-  const head = getHeadCommitInfo(cwd, ref);
-  const versionFromSubject = extractReleaseVersionFromCommitSubject(head.subject);
+export const findUnpublishedReleases = (cwd, ref = 'HEAD') => {
+  const entries = readReleaseNotesDirectory(cwd, RELEASE_NOTES_DIR);
+  const unpublished = [];
 
-  if (versionFromSubject && !tagExists(cwd, `v${versionFromSubject}`)) {
-    return { version: versionFromSubject, commitHash: head.hash };
-  }
+  for (const entry of entries) {
+    if (tagExists(cwd, `v${entry.version}`)) {
+      continue;
+    }
 
-  // Fallback for merge-committed release PRs whose subject is `Merge pull request #...`
-  const changedFiles = getChangedFilesInCommit(cwd, ref);
+    const commitHash = getCommitAddingFile(cwd, `${RELEASE_NOTES_DIR}/${entry.file}`, ref);
 
-  for (const file of changedFiles) {
-    const match = file.match(RELEASE_NOTE_FILE_REGEX);
-
-    if (match && !tagExists(cwd, `v${match[1]}`)) {
-      return { version: match[1], commitHash: head.hash };
+    if (commitHash) {
+      unpublished.push({
+        version: entry.version,
+        commitHash,
+        parsed: parseSemVer(entry.version),
+      });
     }
   }
 
-  return null;
+  return unpublished
+    .filter((item) => item.parsed !== null)
+    .sort((a, b) => compareSemVer(a.parsed, b.parsed))
+    .map(({ version, commitHash }) => ({ version, commitHash }));
 };
+
+/**
+ * Convenience helper returning the first unpublished release detected on `ref`
+ * (or `null` if all `release-notes/v*.md` files on the branch are already tagged).
+ *
+ * @param {string} cwd - Repository working directory.
+ * @param {string} [ref='HEAD'] - Git ref to inspect.
+ * @returns {{ version: string, commitHash: string } | null} Earliest untagged release version and commit SHA, or `null`.
+ */
+export const detectMergedReleaseVersion = (cwd, ref = 'HEAD') => findUnpublishedReleases(cwd, ref)[0] ?? null;
 
 /**
  * Computes the complete release plan for a target branch **without** mutating any
@@ -228,20 +240,24 @@ const publishMergedRelease = async ({ cwd, mergedRelease, owner, repo, token, dr
 
   if (existingRelease) {
     console.log(`GitHub Release ${tag} already exists (${existingRelease.html_url}).`);
-    return;
+  } else {
+    const created = await createGitHubRelease({
+      owner,
+      repo,
+      tag,
+      name: tag,
+      body: releaseBody,
+      targetCommitish: mergedRelease.commitHash,
+      token,
+    });
+
+    console.log(`Created GitHub Release ${tag}: ${created.html_url}`);
   }
 
-  const created = await createGitHubRelease({
-    owner,
-    repo,
-    tag,
-    name: tag,
-    body: releaseBody,
-    targetCommitish: mergedRelease.commitHash,
-    token,
-  });
-
-  console.log(`Created GitHub Release ${tag}: ${created.html_url}`);
+  // Record the tag locally so subsequent planning in the same run sees it immediately
+  if (!tagExists(cwd, tag)) {
+    runGit(['tag', tag, mergedRelease.commitHash], cwd);
+  }
 };
 
 /**
@@ -349,19 +365,25 @@ const runCli = async () => {
     throw new Error('RELEASE_TOKEN or GITHUB_TOKEN is required when not running with --dry-run.');
   }
 
-  // Mode 1: a release notes PR was just merged -> publish its tag and GitHub Release
-  const mergedRelease = detectMergedReleaseVersion(cwd, 'HEAD');
+  // Mode 1: publish any untagged release(s) merged onto this branch (including recovered skipped runs)
+  const unpublishedReleases = findUnpublishedReleases(cwd, 'HEAD');
 
-  if (mergedRelease) {
+  for (const mergedRelease of unpublishedReleases) {
     await publishMergedRelease({ cwd, mergedRelease, owner, repo, token, dryRun });
+  }
+
+  if (dryRun && unpublishedReleases.length > 0) {
     return;
   }
 
-  // Mode 2: normal commit/merge pushed -> open or update the branch's release notes PR
+  // Mode 2: check for unreleased commits after all published tags and open/update the branch's release PR
   const plan = planReleaseForBranch({ cwd, targetBranch, repoUrl });
 
   if (!plan) {
-    console.log(`No unreleased conventional commits found on ${targetBranch}.`);
+    if (unpublishedReleases.length === 0) {
+      console.log(`No unreleased conventional commits found on ${targetBranch}.`);
+    }
+
     return;
   }
 

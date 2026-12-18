@@ -117,7 +117,15 @@ export const formatReleaseNotes = ({ version, previousTag, date, commits, repoUr
   const sections = [heading];
 
   if (breakingCommits.length > 0) {
-    const lines = breakingCommits.map(formatBreakingLine);
+    const lines = breakingCommits.map((commit) => {
+      if (commit.type === 'feat' || commit.type === 'fix') {
+        return formatBreakingLine(commit);
+      }
+
+      const line = formatCommitLine(commit, repoUrl);
+
+      return commit.breakingDescription && commit.breakingDescription !== commit.description ? `${line}\n\n  ${commit.breakingDescription}` : line;
+    });
     sections.push(['### ⚠ BREAKING CHANGES', '', ...lines].join('\n'));
   }
 
