@@ -155,25 +155,28 @@ describe('DealCancellationService', () => {
         submissionType: DEAL_SUBMISSION_TYPE.AIN,
         expectedActivityType: ACTIVITY_TYPES.CANCELLATION,
         expectedStatus: DEAL_STATUS.CANCELLED,
+        facilityStage: FACILITY_STAGE.RISK_EXPIRED,
         effectiveFromTestCases: effectiveFromPresentAndPastTestCases,
       },
       {
         submissionType: DEAL_SUBMISSION_TYPE.MIN,
         expectedActivityType: ACTIVITY_TYPES.CANCELLATION,
         expectedStatus: DEAL_STATUS.CANCELLED,
+        facilityStage: FACILITY_STAGE.RISK_EXPIRED,
         effectiveFromTestCases: effectiveFromPresentAndPastTestCases,
       },
       {
         submissionType: DEAL_SUBMISSION_TYPE.MIA,
         expectedActivityType: ACTIVITY_TYPES.ABANDONMENT,
         expectedStatus: DEAL_STATUS.ABANDONED,
+        facilityStage: FACILITY_STAGE.ABANDONED,
         effectiveFromTestCases: [{ description: 'not provided', effectiveFrom: undefined }],
       },
     ];
 
     describe.each(submissionTypeTestCases)(
       'when the deal is $submissionType',
-      ({ submissionType, expectedActivityType, expectedStatus, effectiveFromTestCases }) => {
+      ({ submissionType, expectedActivityType, expectedStatus, effectiveFromTestCases, facilityStage }) => {
         let cancellation: TfmDealCancellation;
         let repositoryResponse: typeof mockRepositoryResponse;
 
@@ -243,13 +246,13 @@ describe('DealCancellationService', () => {
             expect(updatePortalDealStatusMock).toHaveBeenCalledWith({ dealId, dealType, auditDetails, newStatus: expectedStatus });
           });
 
-          it(`should call PortalFacilityRepo.updateManyByDealId with facilityStage ${DEAL_STATUS.CANCELLED} status for each facility`, async () => {
+          it(`should call PortalFacilityRepo.updateManyByDealId with facilityStage ${facilityStage} status`, async () => {
             // Act
             await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
 
             // Assert
             expect(updatePortalFacilitiesMock).toHaveBeenCalledTimes(1);
-            expect(updatePortalFacilitiesMock).toHaveBeenCalledWith(dealId, { facilityStage: FACILITY_STAGE.RISK_EXPIRED }, auditDetails);
+            expect(updatePortalFacilitiesMock).toHaveBeenCalledWith(dealId, { facilityStage }, auditDetails);
           });
 
           it('should not call PortalDealService.addGefDealCancellationPendingActivity', async () => {

@@ -77,11 +77,11 @@ context('BSS/EWCS MIA deal - When TFM submits a deal abandonment - Portal status
       cy.assertText(portalPages.contract.status(), DEAL_STATUS.ABANDONED);
     });
 
-    it(`should render facility stage ${FACILITY_STAGE.RISK_EXPIRED} on deal summary page`, () => {
+    it(`should render facility stage ${FACILITY_STAGE.ABANDONED} on deal summary page`, () => {
       portalPages.contract.visit(deal);
 
-      cy.assertText(portalPages.contract.bondTransactionsTable.row(dealFacilities[1]._id).facilityStage(), FACILITY_STAGE.RISK_EXPIRED);
-      cy.assertText(portalPages.contract.loansTransactionsTable.row(dealFacilities[0]._id).facilityStage(), FACILITY_STAGE.RISK_EXPIRED);
+      cy.assertText(portalPages.contract.bondTransactionsTable.row(dealFacilities[1]._id).facilityStage(), FACILITY_STAGE.ABANDONED);
+      cy.assertText(portalPages.contract.loansTransactionsTable.row(dealFacilities[0]._id).facilityStage(), FACILITY_STAGE.ABANDONED);
     });
   });
 });

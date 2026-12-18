@@ -3,6 +3,7 @@ import { TFM_DEAL_STAGE, TFM_FACILITY_STAGE } from '@ukef/dtfs2-common';
 import relative from '../../../relativeURL';
 import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../../e2e-fixtures';
 import caseDealPage from '../../../pages/caseDealPage';
+import facilityPage from '../../../pages/facilityPage';
 import dealsPage from '../../../pages/dealsPage';
 import { caseSubNavigation, caseSummary, successBanner } from '../../../partials';
 import activitiesPage from '../../../pages/activities/activitiesPage';
@@ -59,7 +60,9 @@ context('Deal abandonment - submit GEF MIA abandonment', () => {
     successBanner().should('not.exist');
     caseDealPage.cancelDealButton().should('not.exist');
     cy.assertText(caseDealPage.dealStage(), TFM_DEAL_STAGE.ABANDONED);
-    cy.assertText(caseDealPage.dealFacilitiesTable.row(facility._id).facilityStage(), TFM_FACILITY_STAGE.RISK_EXPIRED);
+    cy.assertText(caseDealPage.dealFacilitiesTable.row(facility._id).facilityStage(), TFM_FACILITY_STAGE.ABANDONED);
+    cy.visit(relative(`/case/${dealId}/facility/${facility._id}`));
+    cy.assertText(facilityPage.facilityStage(), TFM_FACILITY_STAGE.ABANDONED);
 
     cy.visit(relative('/deals/0'));
 

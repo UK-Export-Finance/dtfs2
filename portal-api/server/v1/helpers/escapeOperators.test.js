@@ -121,7 +121,7 @@ describe('escapeOperators function', () => {
     expect(result).toEqual(expected);
   });
 
-  it('should handle `hasBeenIssued`, filtering out risk expired facilities', () => {
+  it('should handle `hasBeenIssued`, filtering out risk expired and abandoned facilities', () => {
     // Arrange
     const filter = {
       AND: [
@@ -145,8 +145,8 @@ describe('escapeOperators function', () => {
         },
         {
           $or: [
-            { hasBeenIssued: { $eq: true }, facilityStage: { $ne: FACILITY_STAGE.RISK_EXPIRED } },
-            { hasBeenIssued: { $eq: false }, facilityStage: { $ne: FACILITY_STAGE.RISK_EXPIRED } },
+            { hasBeenIssued: { $eq: true }, facilityStage: { $nin: [FACILITY_STAGE.RISK_EXPIRED, FACILITY_STAGE.ABANDONED] } },
+            { hasBeenIssued: { $eq: false }, facilityStage: { $nin: [FACILITY_STAGE.RISK_EXPIRED, FACILITY_STAGE.ABANDONED] } },
           ],
         },
       ],

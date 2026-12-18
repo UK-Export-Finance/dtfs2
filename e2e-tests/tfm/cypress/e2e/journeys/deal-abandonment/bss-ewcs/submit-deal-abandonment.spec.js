@@ -5,6 +5,7 @@ import { ADMIN, BANK1_MAKER1, PIM_USER_1, T1_USER_1 } from '../../../../../../e2
 import MOCK_DEAL_MIA from '../../../../fixtures/deal-MIA';
 import caseDealPage from '../../../pages/caseDealPage';
 import dealsPage from '../../../pages/dealsPage';
+import facilityPage from '../../../pages/facilityPage';
 import { caseSubNavigation, successBanner } from '../../../partials';
 import activitiesPage from '../../../pages/activities/activitiesPage';
 
@@ -50,11 +51,15 @@ context('Deal abandonment - submit BSS/EWCS MIA abandonment', () => {
     successBanner().should('not.exist');
     caseDealPage.cancelDealButton().should('not.exist');
     cy.assertText(caseDealPage.dealStage(), TFM_DEAL_STAGE.ABANDONED);
-    cy.assertText(caseDealPage.dealFacilitiesTable.row(dealFacilities[0]._id).facilityStage(), TFM_FACILITY_STAGE.RISK_EXPIRED);
+    cy.assertText(caseDealPage.dealFacilitiesTable.row(dealFacilities[0]._id).facilityStage(), TFM_FACILITY_STAGE.ABANDONED);
 
     cy.visit(relative('/deals/0'));
 
     cy.assertText(dealsPage.dealsTable.row(dealId).stage(), TFM_DEAL_STAGE.ABANDONED);
+    dealFacilities.forEach((facility) => {
+      cy.visit(relative(`/case/${dealId}/facility/${facility._id}`));
+      cy.assertText(facilityPage.facilityStage(), TFM_FACILITY_STAGE.ABANDONED);
+    });
 
     cy.visit(relative(`/case/${dealId}/deal`));
     caseSubNavigation.activityLink().click();

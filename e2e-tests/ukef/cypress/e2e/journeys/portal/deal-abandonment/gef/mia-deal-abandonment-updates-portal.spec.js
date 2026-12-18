@@ -1,11 +1,12 @@
 import { today } from '@ukef/dtfs2-common/test-helpers';
-import { DEAL_STATUS, PORTAL_ACTIVITY_LABEL, UKEF } from '@ukef/dtfs2-common';
+import { DEAL_STATUS, FACILITY_STAGE, PORTAL_ACTIVITY_LABEL, UKEF } from '@ukef/dtfs2-common';
 import relative from '../../../../relativeURL';
 import { applicationActivities } from '../../../../../../../gef/cypress/e2e/pages/application-activities';
+import { applicationDetails } from '../../../../../../../gef/cypress/e2e/pages/application-details';
 import { statusBanner } from '../../../../../../../gef/cypress/e2e/pages/application-status-banner';
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
 import { MOCK_APPLICATION_MIA_DRAFT } from '../../../../../../../gef/cypress/fixtures/mocks/mock-deals';
-import { anIssuedCashFacility } from '../../../../../../../e2e-fixtures/mock-gef-facilities';
+import { multipleMockGefFacilities } from '../../../../../../../e2e-fixtures/mock-gef-facilities';
 import { PIM_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
 
 const { BANK1_MAKER1 } = MOCK_USERS;
@@ -14,7 +15,10 @@ context('GEF MIA deal - When TFM submits a deal abandonment - Portal status and 
   let gefDeal;
   let dealId;
 
-  const mockFacility = anIssuedCashFacility({ facilityEndDateEnabled: true });
+  const { issuedCashFacility, unissuedCashFacility, issuedContingentFacility, unissuedContingentFacility } = multipleMockGefFacilities({
+    facilityEndDateEnabled: true,
+  });
+  const facilities = [issuedCashFacility, unissuedCashFacility, { ...issuedContingentFacility, ukefFacilityId: '0000000018' }, unissuedContingentFacility];
 
   before(() => {
     cy.insertOneGefDeal(MOCK_APPLICATION_MIA_DRAFT, BANK1_MAKER1).then((insertedDeal) => {
@@ -23,8 +27,7 @@ context('GEF MIA deal - When TFM submits a deal abandonment - Portal status and 
 
       cy.updateGefDeal(dealId, MOCK_APPLICATION_MIA_DRAFT, BANK1_MAKER1);
 
-      cy.createGefFacilities(dealId, [mockFacility], BANK1_MAKER1).then((createdFacilities) => {
-        gefDeal.facilities = createdFacilities;
+      cy.createGefFacilities(dealId, facilities, BANK1_MAKER1).then(() => {
         cy.makerLoginSubmitGefDealForReview(gefDeal);
         cy.checkerLoginSubmitGefDealToUkef(gefDeal);
         cy.clearSessionCookies();
@@ -58,6 +61,15 @@ context('GEF MIA deal - When TFM submits a deal abandonment - Portal status and 
 
   it(`should update the deal status to ${DEAL_STATUS.ABANDONED}`, () => {
     cy.assertText(statusBanner.bannerStatus(), DEAL_STATUS.ABANDONED);
+  });
+
+  it(`should update all facility statuses to ${FACILITY_STAGE.ABANDONED}`, () => {
+    applicationActivities.subNavigationBarApplication().click();
+
+    applicationDetails.facilitySummaryList().should('have.length', facilities.length);
+    for (const index of facilities.keys()) {
+      cy.assertText(applicationDetails.facilitySummaryListTable(index).hasBeenIssuedValue(), FACILITY_STAGE.ABANDONED);
+    }
   });
 
   describe('activity feed', () => {

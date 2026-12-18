@@ -127,10 +127,10 @@ describe('tfm-deals-cancellation-repo', () => {
 
     describe('updating the deal stage', () => {
       describe.each([
-        { submissionType: DEAL_SUBMISSION_TYPE.AIN, expectedStage: TFM_DEAL_STAGE.CANCELLED },
-        { submissionType: DEAL_SUBMISSION_TYPE.MIN, expectedStage: TFM_DEAL_STAGE.CANCELLED },
-        { submissionType: DEAL_SUBMISSION_TYPE.MIA, expectedStage: TFM_DEAL_STAGE.ABANDONED },
-      ])('when submission type is $submissionType', ({ submissionType, expectedStage }) => {
+        { submissionType: DEAL_SUBMISSION_TYPE.AIN, expectedStage: TFM_DEAL_STAGE.CANCELLED, expectedFacilityStage: TFM_FACILITY_STAGE.RISK_EXPIRED },
+        { submissionType: DEAL_SUBMISSION_TYPE.MIN, expectedStage: TFM_DEAL_STAGE.CANCELLED, expectedFacilityStage: TFM_FACILITY_STAGE.RISK_EXPIRED },
+        { submissionType: DEAL_SUBMISSION_TYPE.MIA, expectedStage: TFM_DEAL_STAGE.ABANDONED, expectedFacilityStage: TFM_FACILITY_STAGE.ABANDONED },
+      ])('when submission type is $submissionType', ({ submissionType, expectedStage, expectedFacilityStage }) => {
         it(`should call findOneAndUpdate with stage ${expectedStage} and the supplied activity`, async () => {
           // Act
           await TfmDealCancellationRepo.submitDealCancellation({
@@ -163,6 +163,29 @@ describe('tfm-deals-cancellation-repo', () => {
 
           expect(findOneAndUpdateMock).toHaveBeenCalledTimes(1);
           expect(findOneAndUpdateMock).toHaveBeenCalledWith(expectedFilter, expectedUpdate);
+        });
+
+        it(`should call updateMany with facility stage ${expectedStage}`, async () => {
+          // Act
+          await TfmDealCancellationRepo.submitDealCancellation({
+            dealId,
+            cancellation: mockDealCancellationObject,
+            submissionType,
+            auditDetails,
+            activity: mockActivity,
+          });
+
+          // Assert
+          const expectedFilter = {
+            'facilitySnapshot.dealId': { $eq: new ObjectId(dealId) },
+          };
+          const expectedUpdate = flatten({
+            'tfm.facilityStage': expectedFacilityStage,
+            auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails),
+          });
+
+          expect(updateManyMock).toHaveBeenCalledTimes(1);
+          expect(updateManyMock).toHaveBeenCalledWith(expectedFilter, expectedUpdate);
         });
       });
     });
