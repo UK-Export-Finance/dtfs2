@@ -132,4 +132,19 @@ describe('GET /v1/validate', () => {
     expect(response.status).toEqual(HttpStatusCode.InternalServerError);
     expect(response.body.code).not.toEqual(API_ERROR_CODE.TFM_TOKEN_REJECTED);
   });
+
+  it('should report a rejected user lookup promise as a server error rather than hanging', async () => {
+    // Arrange
+    findByUsername.mockImplementationOnce(() => Promise.reject(new Error('Database unavailable')));
+
+    // Act
+    const response = await request(app)
+      .get('/v1/validate')
+      .set('x-api-key', apiKey)
+      .set('Authorization', `Bearer ${token(user.sessionIdentifier, '1h')}`);
+
+    // Assert
+    expect(response.status).toEqual(HttpStatusCode.InternalServerError);
+    expect(response.body.code).not.toEqual(API_ERROR_CODE.TFM_TOKEN_REJECTED);
+  });
 });
