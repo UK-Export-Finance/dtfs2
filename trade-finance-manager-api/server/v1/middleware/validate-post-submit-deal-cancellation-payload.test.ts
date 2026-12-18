@@ -46,13 +46,6 @@ describe('validatePostSubmitDealCancellationPayload', () => {
       },
     },
     {
-      description: "the 'effectiveFrom' is undefined",
-      payload: {
-        ...aValidPayload(),
-        effectiveFrom: undefined,
-      },
-    },
-    {
       description: "the 'bankRequestDate' is a string",
       payload: {
         ...aValidPayload(),
@@ -84,12 +77,18 @@ describe('validatePostSubmitDealCancellationPayload', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it("calls the 'next' function if the payload is valid", () => {
+  it.each([
+    { description: 'with effectiveFrom', payload: aValidPayload() },
+    {
+      description: 'without effectiveFrom',
+      payload: { reason: aValidPayload().reason, bankRequestDate: aValidPayload().bankRequestDate },
+    },
+  ])("calls the 'next' function if the payload is valid $description", ({ payload }) => {
     // Arrange
     const { req, res } = getHttpMocks();
     const next = jest.fn();
 
-    req.body = aValidPayload();
+    req.body = payload;
 
     // Act
     validatePostSubmitDealCancellationPayload(req, res, next);

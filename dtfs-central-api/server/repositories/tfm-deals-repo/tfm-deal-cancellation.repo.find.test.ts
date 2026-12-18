@@ -17,6 +17,31 @@ describe('tfm-deals-cancellation-repo', () => {
     jest.resetAllMocks();
   });
 
+  describe('findDealById', () => {
+    beforeEach(() => {
+      getCollectionMock.mockResolvedValue({ findOne: findOneMock });
+      jest.spyOn(db, 'getCollection').mockImplementation(getCollectionMock);
+    });
+
+    it('should return the deal when found', async () => {
+      findOneMock.mockResolvedValue(mockDealObject);
+
+      await expect(TfmDealCancellationRepo.findDealById(dealId)).resolves.toEqual(mockDealObject);
+      expect(findOneMock).toHaveBeenCalledWith({ _id: dealId });
+    });
+
+    it('should throw an InvalidDealIdError for an invalid deal id', async () => {
+      await expect(TfmDealCancellationRepo.findDealById('xyz')).rejects.toThrow(new InvalidDealIdError('xyz'));
+      expect(getCollectionMock).not.toHaveBeenCalled();
+    });
+
+    it('should throw a DealNotFoundError when no deal is found', async () => {
+      findOneMock.mockResolvedValue(null);
+
+      await expect(TfmDealCancellationRepo.findDealById(dealId)).rejects.toThrow(new DealNotFoundError(dealId.toString()));
+    });
+  });
+
   describe('findDealCancellationByDealId', () => {
     beforeEach(() => {
       findOneMock.mockResolvedValue(mockDealObject);
@@ -36,7 +61,7 @@ describe('tfm-deals-cancellation-repo', () => {
       expect(findOneMock).toHaveBeenCalled();
     });
 
-    it('throws an InvalidDealIdError if deal id is not a valid object id', async () => {
+    it('should throw an InvalidDealIdError if deal id is not a valid object id', async () => {
       // Arrange
       const invalidDealId = 'xyz';
 
@@ -44,7 +69,7 @@ describe('tfm-deals-cancellation-repo', () => {
       await expect(TfmDealCancellationRepo.findDealCancellationByDealId(invalidDealId)).rejects.toThrow(new InvalidDealIdError(invalidDealId.toString()));
     });
 
-    it('throws a DealNotFoundError if no matching result is found', async () => {
+    it('should throw a DealNotFoundError if no matching result is found', async () => {
       // Arrange
       findOneMock.mockResolvedValue(undefined);
 
@@ -54,7 +79,7 @@ describe('tfm-deals-cancellation-repo', () => {
       await expect(TfmDealCancellationRepo.findDealCancellationByDealId(dealId)).rejects.toThrow(new DealNotFoundError(dealId.toString()));
     });
 
-    it('returns an empty object if a deal is found without a cancellation', async () => {
+    it('should return an empty object if a deal is found without a cancellation', async () => {
       // Arrange
       findOneMock.mockResolvedValue({ tfm: {} });
 
@@ -67,7 +92,7 @@ describe('tfm-deals-cancellation-repo', () => {
       expect(result).toEqual({});
     });
 
-    it('returns the found deal cancellation', async () => {
+    it('should return the found deal cancellation', async () => {
       // Act
       const result = await TfmDealCancellationRepo.findDealCancellationByDealId(dealId);
 

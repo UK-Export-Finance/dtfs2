@@ -187,6 +187,27 @@ describe('controllers/dashboard/facilities - filters query', () => {
     expect(result).toEqual(expected);
   });
 
+  it(`should return facilityStage filter when stage is ${FACILITY_STAGE.ABANDONED}`, () => {
+    const mockFilters = [
+      {
+        [STAGE]: [FACILITY_STAGE.ABANDONED],
+      },
+    ];
+
+    const result = dashboardFacilitiesFiltersQuery(mockFilters, mockUser);
+
+    const expected = {
+      AND: [
+        { 'deal.bank.id': mockUser.bank.id },
+        {
+          OR: [{ facilityStage: FACILITY_STAGE.ABANDONED }],
+        },
+      ],
+    };
+
+    expect(result).toEqual(expected);
+  });
+
   it('should remove _crsf from the query', () => {
     const mockFilters = [
       {

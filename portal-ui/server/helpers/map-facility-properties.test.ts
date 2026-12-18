@@ -26,6 +26,8 @@ describe('mapFacilityProperties', () => {
       const bondIssued = mockDashboardFacility({ hasBeenIssued: true });
       const bondIssuedRiskExpired = mockDashboardFacility({ hasBeenIssued: true, facilityStage: FACILITY_STAGE.RISK_EXPIRED });
       const bondUnissuedRiskExpired = mockDashboardFacility({ facilityStage: FACILITY_STAGE.RISK_EXPIRED });
+      const bondIssuedAbandoned = mockDashboardFacility({ hasBeenIssued: true, facilityStage: FACILITY_STAGE.ABANDONED });
+      const bondUnissuedAbandoned = mockDashboardFacility({ facilityStage: FACILITY_STAGE.ABANDONED });
       const bondUnissuedFacilityStage = mockDashboardFacility({ hasBeenIssued: false, facilityStage: FACILITY_STAGE.UNISSUED });
       const bondIssuedFacilityStage = mockDashboardFacility({ hasBeenIssued: true, facilityStage: FACILITY_STAGE.ISSUED });
 
@@ -34,6 +36,8 @@ describe('mapFacilityProperties', () => {
         bondIssued,
         bondIssuedRiskExpired,
         bondUnissuedRiskExpired,
+        bondIssuedAbandoned,
+        bondUnissuedAbandoned,
         bondUnissuedFacilityStage,
         bondIssuedFacilityStage,
       ];
@@ -46,8 +50,10 @@ describe('mapFacilityProperties', () => {
       expect(result[1].facilityStage).toBe(FACILITY_STAGE.ISSUED);
       expect(result[2].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
       expect(result[3].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
-      expect(result[4].facilityStage).toBe(FACILITY_STAGE.UNISSUED);
-      expect(result[5].facilityStage).toBe(FACILITY_STAGE.ISSUED);
+      expect(result[4].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
+      expect(result[5].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
+      expect(result[6].facilityStage).toBe(FACILITY_STAGE.UNISSUED);
+      expect(result[7].facilityStage).toBe(FACILITY_STAGE.ISSUED);
     });
 
     it('should return correct facility stages for facility type loan (BSS/EWCS)', () => {
@@ -60,6 +66,8 @@ describe('mapFacilityProperties', () => {
         facilityStage: FACILITY_STAGE.RISK_EXPIRED,
       });
       const loanUnissuedRiskExpired = mockDashboardFacility({ type: BSS_EWCS_FACILITY_TYPE.LOAN, facilityStage: FACILITY_STAGE.RISK_EXPIRED });
+      const loanIssuedAbandoned = mockDashboardFacility({ type: BSS_EWCS_FACILITY_TYPE.LOAN, hasBeenIssued: true, facilityStage: FACILITY_STAGE.ABANDONED });
+      const loanUnissuedAbandoned = mockDashboardFacility({ type: BSS_EWCS_FACILITY_TYPE.LOAN, facilityStage: FACILITY_STAGE.ABANDONED });
       const loanUnconditionalFacilityStage = mockDashboardFacility({
         type: BSS_EWCS_FACILITY_TYPE.LOAN,
         hasBeenIssued: true,
@@ -74,6 +82,8 @@ describe('mapFacilityProperties', () => {
         loanUnissuedRiskExpired,
         loanUnconditionalFacilityStage,
         loanConditionalFacilityStage,
+        loanIssuedAbandoned,
+        loanUnissuedAbandoned,
       ];
 
       // Act
@@ -86,6 +96,8 @@ describe('mapFacilityProperties', () => {
       expect(result[3].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
       expect(result[4].facilityStage).toBe(FACILITY_STAGE.ISSUED);
       expect(result[5].facilityStage).toBe(FACILITY_STAGE.UNISSUED);
+      expect(result[6].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
+      expect(result[7].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
     });
 
     it('should return correct facility stages for facility type cash (GEF)', () => {
@@ -98,8 +110,9 @@ describe('mapFacilityProperties', () => {
         facilityStage: FACILITY_STAGE.RISK_EXPIRED,
       });
       const cashUnissuedRiskExpired = mockDashboardFacility({ type: GEF_FACILITY_TYPE.CASH, facilityStage: FACILITY_STAGE.RISK_EXPIRED });
-
-      const mockDashboardFacilities = [cashUnissued, cashIssued, cashIssuedRiskExpired, cashUnissuedRiskExpired];
+      const cashIssuedAbandoned = mockDashboardFacility({ type: GEF_FACILITY_TYPE.CASH, hasBeenIssued: true, facilityStage: FACILITY_STAGE.ABANDONED });
+      const cashUnissuedAbandoned = mockDashboardFacility({ type: GEF_FACILITY_TYPE.CASH, facilityStage: FACILITY_STAGE.ABANDONED });
+      const mockDashboardFacilities = [cashUnissued, cashIssued, cashIssuedRiskExpired, cashUnissuedRiskExpired, cashIssuedAbandoned, cashUnissuedAbandoned];
 
       // Act
       const result = mapFacilityProperties(mockDashboardFacilities);
@@ -109,6 +122,8 @@ describe('mapFacilityProperties', () => {
       expect(result[1].facilityStage).toBe(FACILITY_STAGE.ISSUED);
       expect(result[2].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
       expect(result[3].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
+      expect(result[4].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
+      expect(result[5].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
     });
 
     it('should return correct facility stages for facility type contingent (GEF)', () => {
@@ -121,8 +136,21 @@ describe('mapFacilityProperties', () => {
         facilityStage: FACILITY_STAGE.RISK_EXPIRED,
       });
       const contingentUnissuedRiskExpired = mockDashboardFacility({ type: GEF_FACILITY_TYPE.CONTINGENT, facilityStage: FACILITY_STAGE.RISK_EXPIRED });
+      const contingentIssuedAbandoned = mockDashboardFacility({
+        type: GEF_FACILITY_TYPE.CONTINGENT,
+        hasBeenIssued: true,
+        facilityStage: FACILITY_STAGE.ABANDONED,
+      });
+      const contingentUnissuedAbandoned = mockDashboardFacility({ type: GEF_FACILITY_TYPE.CONTINGENT, facilityStage: FACILITY_STAGE.ABANDONED });
 
-      const mockDashboardFacilities = [contingentUnissued, contingentIssued, contingentIssuedRiskExpired, contingentUnissuedRiskExpired];
+      const mockDashboardFacilities = [
+        contingentUnissued,
+        contingentIssued,
+        contingentIssuedRiskExpired,
+        contingentUnissuedRiskExpired,
+        contingentIssuedAbandoned,
+        contingentUnissuedAbandoned,
+      ];
 
       // Act
       const result = mapFacilityProperties(mockDashboardFacilities);
@@ -132,6 +160,8 @@ describe('mapFacilityProperties', () => {
       expect(result[1].facilityStage).toBe(FACILITY_STAGE.ISSUED);
       expect(result[2].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
       expect(result[3].facilityStage).toBe(FACILITY_STAGE.RISK_EXPIRED);
+      expect(result[4].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
+      expect(result[5].facilityStage).toBe(FACILITY_STAGE.ABANDONED);
     });
   });
 });

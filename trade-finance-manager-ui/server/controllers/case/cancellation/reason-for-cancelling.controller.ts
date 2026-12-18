@@ -1,10 +1,9 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isDealMIA } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { ReasonForCancellingViewModel } from '@tfm-ui/types/view-models';
 import api from '@tfm-ui/api';
-import { canSubmissionTypeBeCancelled } from '@tfm-ui/controllers/helpers';
 import { validateReasonForCancelling } from './validation/validate-reason-for-cancelling';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';
 
@@ -31,13 +30,22 @@ export const getReasonForCancelling = async (req: GetReasonForCancellingRequest,
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
-    }
-
     const cancellation = await api.getDealCancellation(_id, userToken);
 
+    let dealAction = 'Cancel deal';
+    let pageTitle = 'Cancellation - Reason for cancelling';
+    let reasonHeading = 'Reason for cancelling deal (optional)';
+
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      dealAction = 'Abandon deal';
+      pageTitle = 'Abandonment - Reason for abandoning';
+      reasonHeading = 'Reason for abandoning deal (optional)';
+    }
+
     const reasonForCancellingViewModel: ReasonForCancellingViewModel = {
+      dealAction,
+      pageTitle,
+      reasonHeading,
       activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
       user,
       ukefDealId: deal.dealSnapshot.details.ukefDealId,
@@ -71,16 +79,25 @@ export const postReasonForCancelling = async (req: PostReasonForCancellingReques
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
-    }
-
     const validationErrors = validateReasonForCancelling(reason);
 
     const formHasErrors = validationErrors.errorSummary.length !== 0;
 
     if (formHasErrors) {
+      let dealAction = 'Cancel deal';
+      let pageTitle = 'Cancellation - Reason for cancelling';
+      let reasonHeading = 'Reason for cancelling deal (optional)';
+
+      if (isDealMIA(deal.dealSnapshot.submissionType)) {
+        dealAction = 'Abandon deal';
+        pageTitle = 'Abandonment - Reason for abandoning';
+        reasonHeading = 'Reason for abandoning deal (optional)';
+      }
+
       const reasonForCancellingViewModel: ReasonForCancellingViewModel = {
+        dealAction,
+        pageTitle,
+        reasonHeading,
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user,
         ukefDealId: deal.dealSnapshot.details.ukefDealId,

@@ -3,6 +3,9 @@ import { ReasonForCancellingViewModel } from '../../../../server/types/view-mode
 import { aTfmSessionUser } from '../../tfm-session-user';
 
 export const aReasonForCancellingViewModel = (): ReasonForCancellingViewModel => ({
+  dealAction: 'Cancel deal',
+  pageTitle: 'Cancellation - Reason for cancelling',
+  reasonHeading: 'Reason for cancelling deal (optional)',
   user: aTfmSessionUser(),
   activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
   ukefDealId: 'testUkefId',

@@ -4,7 +4,7 @@
 {% extends "index.njk" %}
 
 {% block pageTitle -%}
-  Cancellation - Reason for cancelling
+  {{ pageTitle }}
 {%- endblock %}
 
 {% block sub_content %}
@@ -17,7 +17,7 @@
     }) }}
 
   <h1>
-    <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">Cancel deal {{ ukefDealId }}</span>
+    <span class="govuk-caption-l govuk-!-margin-top-3 govuk-!-margin-bottom-1">{{ dealAction }} {{ ukefDealId }}</span>
     <span class="govuk-heading-xl govuk-!-margin-bottom-1">Are you sure you want to cancel the request?</span>
   </h1>
   <p>You'll lose all the data you have entered and return to deal summary</p>

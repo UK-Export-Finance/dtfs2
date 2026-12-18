@@ -142,6 +142,7 @@ describe('when FF_PORTAL_FACILITY_AMENDMENTS_ENABLED is disabled', () => {
             user: session.user,
             hasDraftCancellation: false,
             showDealCancelButton: false,
+            dealCancelButtonText: 'Cancel deal',
             hasAmendmentInProgressSubmittedFromPim: true,
             amendments: mockAmendments,
             amendmentsInProgressSubmittedFromPim: mockAmendments,
@@ -226,6 +227,53 @@ describe('when FF_PORTAL_FACILITY_AMENDMENTS_ENABLED is disabled', () => {
                 'case/deal/deal.njk',
                 expect.objectContaining({
                   hasDraftCancellation: false,
+                }),
+              );
+            });
+          });
+
+          describe('when the deal cancellation is in draft for a non-MIA deal', () => {
+            it('should render the template with the continue with deal cancellation button text', async () => {
+              jest.mocked(api.getDealCancellation).mockReturnValueOnce({ status: DRAFT });
+
+              await caseController.getCaseDeal(req, res);
+
+              expect(res.render).toHaveBeenCalledWith(
+                'case/deal/deal.njk',
+                expect.objectContaining({
+                  dealCancelButtonText: 'Continue with deal cancellation',
+                }),
+              );
+            });
+          });
+
+          describe(`when the deal is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+            beforeEach(() => {
+              api.getDeal = () => Promise.resolve({ ...mockDeal, dealSnapshot: { ...mockDeal.dealSnapshot, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+            });
+
+            it('should render the template with the abandon deal button text', async () => {
+              jest.mocked(api.getDealCancellation).mockReturnValueOnce({});
+
+              await caseController.getCaseDeal(req, res);
+
+              expect(res.render).toHaveBeenCalledWith(
+                'case/deal/deal.njk',
+                expect.objectContaining({
+                  dealCancelButtonText: 'Abandon deal',
+                }),
+              );
+            });
+
+            it('should render the template with the continue with deal abandonment button text when the abandonment is in draft', async () => {
+              jest.mocked(api.getDealCancellation).mockReturnValueOnce({ status: DRAFT });
+
+              await caseController.getCaseDeal(req, res);
+
+              expect(res.render).toHaveBeenCalledWith(
+                'case/deal/deal.njk',
+                expect.objectContaining({
+                  dealCancelButtonText: 'Continue with deal abandonment',
                 }),
               );
             });

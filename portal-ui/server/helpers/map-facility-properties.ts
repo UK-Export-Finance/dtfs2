@@ -10,8 +10,10 @@ import { cloneDeep } from 'lodash';
 const mapFacilityStage = (facility: FacilityDashboard): FacilityDashboard => {
   const mappedFacility = cloneDeep(facility);
 
-  if (facility.facilityStage !== FACILITY_STAGE.RISK_EXPIRED) {
+  if (facility.facilityStage !== FACILITY_STAGE.RISK_EXPIRED && facility.facilityStage !== FACILITY_STAGE.ABANDONED) {
     mappedFacility.facilityStage = facility.hasBeenIssued ? FACILITY_STAGE.ISSUED : FACILITY_STAGE.UNISSUED;
+  } else {
+    mappedFacility.facilityStage = facility.facilityStage;
   }
 
   return mappedFacility;

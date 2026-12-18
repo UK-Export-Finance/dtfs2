@@ -70,6 +70,10 @@ const page = {
             label: () => cy.get('[data-cy="filter-label-Risk-expired"]'),
             checkbox: () => cy.get('[data-cy="filter-input-Risk-expired"]'),
           },
+          abandoned: {
+            label: () => cy.get('[data-cy="filter-label-Abandoned"]'),
+            checkbox: () => cy.get('[data-cy="filter-input-Abandoned"]'),
+          },
         },
       },
     },
@@ -84,6 +88,7 @@ const page = {
         typeIssued: () => cy.get('[data-cy="main-container-selected-filter-Issued"]'),
         typeUnissued: () => cy.get('[data-cy="main-container-selected-filter-Unissued"]'),
         typeRiskExpired: () => cy.get('[data-cy="main-container-selected-filter-Risk-expired"]'),
+        typeAbandoned: () => cy.get('[data-cy="main-container-selected-filter-Abandoned"]'),
       },
     },
   },

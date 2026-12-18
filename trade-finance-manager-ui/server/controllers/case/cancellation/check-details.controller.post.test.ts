@@ -166,4 +166,51 @@ describe('postDealCancellationDetails', () => {
       expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
     });
   });
+
+  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+    beforeEach(() => {
+      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+    });
+
+    it('should submit the deal abandonment without an effectiveFrom date', async () => {
+      // Arrange
+      const session = aRequestSession();
+
+      const { req, res } = createMocks<PostDealCancellationDetailsRequest>({
+        params: { _id: dealId },
+        session,
+        body: { reason, bankRequestDate },
+        flash: flashMock,
+      });
+
+      // Act
+      await postDealCancellationDetails(req, res);
+
+      // Assert
+      expect(api.submitDealCancellation).toHaveBeenCalledTimes(1);
+      expect(api.submitDealCancellation).toHaveBeenCalledWith(
+        dealId,
+        { reason, bankRequestDate: Number(bankRequestDate), effectiveFrom: undefined },
+        session.userToken,
+      );
+    });
+
+    it('should add an abandoned successMessage to req.flash', async () => {
+      // Arrange
+      const { req, res } = createMocks<PostDealCancellationDetailsRequest>({
+        params: { _id: dealId },
+        session: aRequestSession(),
+        body: { reason, bankRequestDate },
+        flash: flashMock,
+      });
+
+      // Act
+      await postDealCancellationDetails(req, res);
+
+      // Assert
+      expect(flashMock).toHaveBeenCalledTimes(1);
+      expect(flashMock).toHaveBeenCalledWith(FLASH_TYPES.SUCCESS_MESSAGE, `Deal ${ukefDealId} abandoned`);
+      expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
+    });
+  });
 });

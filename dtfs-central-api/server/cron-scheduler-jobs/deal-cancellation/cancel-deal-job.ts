@@ -12,7 +12,15 @@ const { DEAL_CANCELLATION_SCHEDULE } = process.env;
  */
 const cancelDeals = async (deals: TfmDealWithCancellation[]) => {
   await Promise.all(
-    deals.map(async (deal) => await DealCancellationService.processPendingCancellation(deal._id, deal.tfm.cancellation, generateSystemAuditDetails())),
+    deals.map(
+      async (deal) =>
+        await DealCancellationService.processPendingCancellation(
+          deal._id,
+          deal.tfm.cancellation,
+          generateSystemAuditDetails(),
+          deal.dealSnapshot.submissionType,
+        ),
+    ),
   );
 };
 
@@ -23,7 +31,10 @@ const cancelDeals = async (deals: TfmDealWithCancellation[]) => {
 const getDealsWithPastPendingCancellations = async (): Promise<TfmDealWithCancellation[]> => {
   const dealsPendingCancellation = await TfmDealCancellationRepo.findPendingDealCancellations();
 
-  return dealsPendingCancellation.filter((deals) => deals.tfm.cancellation.effectiveFrom < endOfDay(now()).valueOf());
+  return dealsPendingCancellation.filter((deal) => {
+    const effectiveFrom = deal.tfm.cancellation.effectiveFrom;
+    return effectiveFrom !== undefined && effectiveFrom < endOfDay(now()).valueOf();
+  });
 };
 
 /**

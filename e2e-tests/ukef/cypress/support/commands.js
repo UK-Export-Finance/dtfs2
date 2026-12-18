@@ -1,6 +1,7 @@
 import 'cypress-file-upload';
 import './click-events';
 import { submitDealCancellation } from './trade-finance-manager-ui/submit-deal-cancellation';
+import { submitDealAbandonment } from './trade-finance-manager-ui/submit-deal-abandonment';
 import { submitTfmAmendment } from './trade-finance-manager-ui/submit-tfm-amendment';
 import { checkAmendmentDetailsEligibilityTable } from './trade-finance-manager-ui/check-amendment-details-eligibility-table';
 import { makerLoginSubmitGefDealForReview } from './portal/makerLoginSubmitGefDealForReview';
@@ -79,6 +80,7 @@ Cypress.Commands.add('submitToUkefMultipleAmendmentsOnFacility', submitToUkefMul
 Cypress.Commands.add('loginAndSubmitPortalAmendmentRequestToUkef', loginAndSubmitPortalAmendmentRequestToUkef);
 
 Cypress.Commands.add('submitDealCancellation', submitDealCancellation);
+Cypress.Commands.add('submitDealAbandonment', submitDealAbandonment);
 Cypress.Commands.add('submitTfmAmendment', submitTfmAmendment);
 
 Cypress.Commands.add('checkAmendmentDetailsEligibilityTable', checkAmendmentDetailsEligibilityTable);

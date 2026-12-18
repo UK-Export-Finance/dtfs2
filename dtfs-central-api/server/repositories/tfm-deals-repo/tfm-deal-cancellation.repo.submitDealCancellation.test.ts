@@ -1,4 +1,5 @@
 import {
+  ACTIVITY_TYPES,
   DEAL_SUBMISSION_TYPE,
   DealNotFoundError,
   InvalidDealIdError,
@@ -32,7 +33,8 @@ const tfmUserId = aTfmUser()._id;
 
 const auditDetails = generateTfmAuditDetails(tfmUserId);
 
-const mockActivity = { text: 'This is an activity' } as TfmActivity;
+const mockActivity = { type: ACTIVITY_TYPES.CANCELLATION } as TfmActivity;
+const submissionType = DEAL_SUBMISSION_TYPE.AIN;
 
 describe('tfm-deals-cancellation-repo', () => {
   const findOneAndUpdateMock = jest.fn();
@@ -59,7 +61,6 @@ describe('tfm-deals-cancellation-repo', () => {
       updateManyMock.mockResolvedValue(mockUpdateResult);
       findToArrayMock.mockResolvedValue(mockMatchedFacilities);
       findMock.mockReturnValue({ toArray: findToArrayMock });
-
       getCollectionMock.mockResolvedValue({
         findOneAndUpdate: findOneAndUpdateMock,
         updateMany: updateManyMock,
@@ -74,7 +75,13 @@ describe('tfm-deals-cancellation-repo', () => {
 
     it('calls the DB with the correct collection names', async () => {
       // Act
-      await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation: mockDealCancellationObject, auditDetails, activity: mockActivity });
+      await TfmDealCancellationRepo.submitDealCancellation({
+        dealId,
+        cancellation: mockDealCancellationObject,
+        submissionType,
+        auditDetails,
+        activity: mockActivity,
+      });
 
       // Assert
       expect(getCollectionMock).toHaveBeenCalledTimes(2);
@@ -91,6 +98,7 @@ describe('tfm-deals-cancellation-repo', () => {
         TfmDealCancellationRepo.submitDealCancellation({
           dealId: invalidDealId,
           cancellation: mockDealCancellationObject,
+          submissionType,
           auditDetails,
           activity: mockActivity,
         }),
@@ -107,44 +115,91 @@ describe('tfm-deals-cancellation-repo', () => {
 
       // Assert
       await expect(
-        TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation: mockDealCancellationObject, auditDetails, activity: mockActivity }),
+        TfmDealCancellationRepo.submitDealCancellation({
+          dealId,
+          cancellation: mockDealCancellationObject,
+          submissionType,
+          auditDetails,
+          activity: mockActivity,
+        }),
       ).rejects.toThrow(new DealNotFoundError(dealId.toString()));
     });
 
     describe('updating the deal stage', () => {
-      it('calls findOneAndUpdate with the expected parameters', async () => {
-        // Act
-        await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation: mockDealCancellationObject, auditDetails, activity: mockActivity });
+      describe.each([
+        { submissionType: DEAL_SUBMISSION_TYPE.AIN, expectedStage: TFM_DEAL_STAGE.CANCELLED, expectedFacilityStage: TFM_FACILITY_STAGE.RISK_EXPIRED },
+        { submissionType: DEAL_SUBMISSION_TYPE.MIN, expectedStage: TFM_DEAL_STAGE.CANCELLED, expectedFacilityStage: TFM_FACILITY_STAGE.RISK_EXPIRED },
+        { submissionType: DEAL_SUBMISSION_TYPE.MIA, expectedStage: TFM_DEAL_STAGE.ABANDONED, expectedFacilityStage: TFM_FACILITY_STAGE.ABANDONED },
+      ])('when submission type is $submissionType', ({ submissionType, expectedStage, expectedFacilityStage }) => {
+        it(`should call findOneAndUpdate with stage ${expectedStage} and the supplied activity`, async () => {
+          // Act
+          await TfmDealCancellationRepo.submitDealCancellation({
+            dealId,
+            cancellation: mockDealCancellationObject,
+            submissionType,
+            auditDetails,
+            activity: mockActivity,
+          });
 
-        // Assert
-        const expectedFilter = {
-          _id: { $eq: new ObjectId(dealId) },
-          'tfm.stage': { $ne: TFM_DEAL_STAGE.CANCELLED },
-          'dealSnapshot.submissionType': { $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN] },
-          'tfm.cancellation.reason': { $eq: mockReason },
-          'tfm.cancellation.bankRequestDate': { $eq: mockBankRequestDate },
-          'tfm.cancellation.effectiveFrom': { $eq: mockEffectiveFrom },
-        };
-        const expectedUpdate = {
-          $set: {
-            'tfm.stage': TFM_DEAL_STAGE.CANCELLED,
-            'tfm.cancellation.status': TFM_DEAL_CANCELLATION_STATUS.COMPLETED,
+          // Assert
+          const expectedFilter = {
+            _id: { $eq: new ObjectId(dealId) },
+            'tfm.stage': { $nin: [TFM_DEAL_STAGE.CANCELLED, TFM_DEAL_STAGE.ABANDONED] },
+            'dealSnapshot.submissionType': { $eq: submissionType, $in: [DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA] },
+            'tfm.cancellation.reason': { $eq: mockReason },
+            'tfm.cancellation.bankRequestDate': { $eq: mockBankRequestDate },
+            'tfm.cancellation.effectiveFrom': { $eq: mockEffectiveFrom },
+          };
+          const expectedUpdate = {
+            $set: {
+              'tfm.stage': expectedStage,
+              'tfm.cancellation.status': TFM_DEAL_CANCELLATION_STATUS.COMPLETED,
+              auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails),
+            },
+            $push: {
+              'tfm.activities': mockActivity,
+            },
+          };
+
+          expect(findOneAndUpdateMock).toHaveBeenCalledTimes(1);
+          expect(findOneAndUpdateMock).toHaveBeenCalledWith(expectedFilter, expectedUpdate);
+        });
+
+        it(`should call updateMany with facility stage ${expectedStage}`, async () => {
+          // Act
+          await TfmDealCancellationRepo.submitDealCancellation({
+            dealId,
+            cancellation: mockDealCancellationObject,
+            submissionType,
+            auditDetails,
+            activity: mockActivity,
+          });
+
+          // Assert
+          const expectedFilter = {
+            'facilitySnapshot.dealId': { $eq: new ObjectId(dealId) },
+          };
+          const expectedUpdate = flatten({
+            'tfm.facilityStage': expectedFacilityStage,
             auditRecord: generateAuditDatabaseRecordFromAuditDetails(auditDetails),
-          },
-          $push: {
-            'tfm.activities': mockActivity,
-          },
-        };
+          });
 
-        expect(findOneAndUpdateMock).toHaveBeenCalledTimes(1);
-        expect(findOneAndUpdateMock).toHaveBeenCalledWith(expectedFilter, expectedUpdate);
+          expect(updateManyMock).toHaveBeenCalledTimes(1);
+          expect(updateManyMock).toHaveBeenCalledWith(expectedFilter, expectedUpdate);
+        });
       });
     });
 
     describe('updating and finding the matching facilities', () => {
       it('calls updateMany with the expected parameters', async () => {
         // Act
-        await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation: mockDealCancellationObject, auditDetails, activity: mockActivity });
+        await TfmDealCancellationRepo.submitDealCancellation({
+          dealId,
+          cancellation: mockDealCancellationObject,
+          submissionType,
+          auditDetails,
+          activity: mockActivity,
+        });
 
         // Assert
         const expectedFilter = {
@@ -161,7 +216,13 @@ describe('tfm-deals-cancellation-repo', () => {
 
       it('calls find with the expected parameters', async () => {
         // Act
-        await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation: mockDealCancellationObject, auditDetails, activity: mockActivity });
+        await TfmDealCancellationRepo.submitDealCancellation({
+          dealId,
+          cancellation: mockDealCancellationObject,
+          submissionType,
+          auditDetails,
+          activity: mockActivity,
+        });
 
         // Assert
         const expectedFilter = {
@@ -178,6 +239,7 @@ describe('tfm-deals-cancellation-repo', () => {
       const result = await TfmDealCancellationRepo.submitDealCancellation({
         dealId,
         cancellation: mockDealCancellationObject,
+        submissionType,
         auditDetails,
         activity: mockActivity,
       });

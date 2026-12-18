@@ -22,6 +22,26 @@ jest.mock('../../../api', () => ({
 
 const dealId = 'dealId';
 const ukefDealId = 'ukefDealId';
+const dealTypes = [
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.AIN,
+    dealAction: 'Cancel deal',
+    pageTitle: 'Cancellation - Reason for cancelling',
+    reasonHeading: 'Reason for cancelling deal (optional)',
+  },
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.MIN,
+    dealAction: 'Cancel deal',
+    pageTitle: 'Cancellation - Reason for cancelling',
+    reasonHeading: 'Reason for cancelling deal (optional)',
+  },
+  {
+    submissionType: DEAL_SUBMISSION_TYPE.MIA,
+    dealAction: 'Abandon deal',
+    pageTitle: 'Abandonment - Reason for abandoning',
+    reasonHeading: 'Reason for abandoning deal (optional)',
+  },
+];
 
 describe('postReasonForCancelling', () => {
   beforeEach(() => {
@@ -68,26 +88,7 @@ describe('postReasonForCancelling', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  it('redirects to deal summary page if the submission type is invalid (MIA)', async () => {
-    // Arrange
-    jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-
-    const { req, res } = createMocks<PostReasonForCancellingRequest>({
-      params: { _id: dealId },
-      session: aRequestSession(),
-      body: {
-        reason: 'reasonForCancelling',
-      },
-    });
-
-    // Act
-    await postReasonForCancelling(req, res);
-
-    // Assert
-    expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-  });
-
-  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
+  describe.each(dealTypes)('when the deal type is $submissionType', ({ submissionType, dealAction, pageTitle, reasonHeading }) => {
     describe('when there are validation errors', () => {
       const validationErrors = {
         errorSummary: [{ text: 'an error', href: 'reason ' }],
@@ -96,7 +97,7 @@ describe('postReasonForCancelling', () => {
 
       beforeEach(() => {
         validateReasonForCancellingMock.mockReturnValueOnce(validationErrors);
-        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
+        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType } });
       });
 
       it('calls validateReasonForCancelling', async () => {
@@ -136,6 +137,9 @@ describe('postReasonForCancelling', () => {
         // Assert
         expect(res._getRenderView()).toEqual('case/cancellation/reason-for-cancelling.njk');
         expect(res._getRenderData() as ReasonForCancellingViewModel).toEqual({
+          dealAction,
+          pageTitle,
+          reasonHeading,
           activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
           user: session.user,
           ukefDealId,
@@ -167,6 +171,9 @@ describe('postReasonForCancelling', () => {
         // Assert
         expect(res._getRenderView()).toEqual('case/cancellation/reason-for-cancelling.njk');
         expect(res._getRenderData() as ReasonForCancellingViewModel).toEqual({
+          dealAction,
+          pageTitle,
+          reasonHeading,
           activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
           user: session.user,
           ukefDealId,
@@ -195,16 +202,13 @@ describe('postReasonForCancelling', () => {
         expect(api.updateDealCancellation).toHaveBeenCalledTimes(0);
       });
     });
-  });
-
-  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
     describe('when there are no validation errors', () => {
       beforeEach(() => {
         validateReasonForCancellingMock.mockReturnValueOnce({
           errorSummary: [],
           reasonForCancellingErrorMessage: undefined,
         });
-        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
+        jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType } });
       });
 
       it('updates the deal cancellation reason', async () => {

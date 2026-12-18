@@ -12,6 +12,8 @@ export type BankRequestDateValidationViewModel = {
 };
 
 export type BankRequestDateViewModel = BaseCancellationViewModel & {
+  dealAction: string;
+  pageTitle: string;
   day?: string;
   month?: string;
   year?: string;

@@ -1,6 +1,6 @@
 import { TestApiError } from '@ukef/dtfs2-common/test-helpers';
 import { add, format } from 'date-fns';
-import { AnyObject, MAX_CHARACTER_COUNT, TEAM_IDS, TfmDealCancellationResponse, TfmFacility } from '@ukef/dtfs2-common';
+import { AnyObject, DEAL_SUBMISSION_TYPE, MAX_CHARACTER_COUNT, TEAM_IDS, TfmDealCancellationResponse, TfmFacility } from '@ukef/dtfs2-common';
 import { ObjectId, UpdateResult } from 'mongodb';
 import { HttpStatusCode } from 'axios';
 import { createApi } from '../../api';
@@ -9,12 +9,13 @@ import { initialiseTestUsers } from '../../api-test-users';
 import { TestUser } from '../../types/test-user';
 import { withTeamAuthorisationTests } from '../../common-tests/with-team-authorisation.api-tests';
 import { PostSubmitDealCancellationPayload } from '../../../server/v1/middleware/validate-post-submit-deal-cancellation-payload';
-import { CANCEL_DEAL_FUTURE_DATE, CANCEL_DEAL_PAST_DATE } from '../../../server/constants/email-template-ids';
+import { ABANDON_DEAL, CANCEL_DEAL_FUTURE_DATE, CANCEL_DEAL_PAST_DATE } from '../../../server/constants/email-template-ids';
 
 const updateDealCancellationMock = jest.fn() as jest.Mock<Promise<UpdateResult>>;
 const sendEmailMock = jest.fn() as jest.Mock<Promise<void>>;
 const submitDealCancellationMock = jest.fn() as jest.Mock<Promise<TfmDealCancellationResponse>>;
 const findFacilitiesByDealIdMock = jest.fn() as jest.Mock<Promise<TfmFacility[]>>;
+const findOneDealMock = jest.fn() as jest.Mock<object>;
 
 const mockPimEmailAddress = 'pim@example.com';
 
@@ -24,6 +25,7 @@ jest.mock('../../../server/v1/api', () => ({
   sendEmail: (templateId: string, sendToEmailAddress: string, emailVariables: object) => sendEmailMock(templateId, sendToEmailAddress, emailVariables),
   findOneTeam: () => ({ email: mockPimEmailAddress }),
   submitDealCancellation: (params: AnyObject) => submitDealCancellationMock(params),
+  findOneDeal: () => findOneDealMock(),
   findFacilitiesByDealId: () => findFacilitiesByDealIdMock(),
 }));
 
@@ -58,6 +60,7 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
       cancelledDealUkefId: ukefDealId,
       riskExpiredFacilityUkefIds: ukefFacilityIds,
     } as TfmDealCancellationResponse);
+      findOneDealMock.mockReturnValue({ dealSnapshot: { submissionType: DEAL_SUBMISSION_TYPE.AIN } });
   });
 
   afterAll(() => {
@@ -206,6 +209,53 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
 
       // Assert
       expect(response.status).toEqual(HttpStatusCode.Ok);
+    });
+
+    describe(`when the deal is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+      const anAbandonmentPayload = (): PostSubmitDealCancellationPayload => ({
+        reason: 'a reason',
+        bankRequestDate: new Date().valueOf(),
+      });
+
+      beforeEach(() => {
+        findOneDealMock.mockReturnValue({ dealSnapshot: { submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+      });
+
+      it('returns 200 and submits the abandonment without an effectiveFrom date', async () => {
+        // Arrange
+        const url = getSubmitTfmDealCancellationUrl({ id: validId });
+        const abandonment = anAbandonmentPayload();
+
+        // Act
+        const response = await as(aPimUser).post(abandonment).to(url);
+
+        // Assert
+        expect(response.status).toEqual(HttpStatusCode.Ok);
+        expect(submitDealCancellationMock).toHaveBeenCalledWith({
+          dealId: validId,
+          cancellation: abandonment,
+          auditDetails: expect.any(Object) as object,
+        });
+      });
+
+      it('sends the abandonment email without an effective from date', async () => {
+        // Arrange
+        const url = getSubmitTfmDealCancellationUrl({ id: validId });
+        const abandonment = anAbandonmentPayload();
+
+        // Act
+        await as(aPimUser).post(abandonment).to(url);
+
+        // Assert
+        expect(sendEmailMock).toHaveBeenCalledTimes(1);
+        expect(sendEmailMock).toHaveBeenCalledWith(ABANDON_DEAL, mockPimEmailAddress, {
+          bankRequestDate: format(abandonment.bankRequestDate, 'd MMMM yyyy'),
+          cancelReason: abandonment.reason,
+          formattedFacilitiesList: ` 1. Facility ID ${ukefFacilityIds[0]}
+          2. Facility ID ${ukefFacilityIds[1]}`,
+          ukefDealId,
+        });
+      });
     });
   });
 });

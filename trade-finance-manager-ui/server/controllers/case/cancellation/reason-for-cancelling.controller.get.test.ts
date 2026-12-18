@@ -51,22 +51,6 @@ describe('getReasonForCancelling', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  it('redirects to deal summary page if the submission type is invalid (MIA)', async () => {
-    // Arrange
-    jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-
-    const { req, res } = createMocks<GetReasonForCancellingRequest>({
-      params: { _id: dealId },
-      session: aRequestSession(),
-    });
-
-    // Act
-    await getReasonForCancelling(req, res);
-
-    // Assert
-    expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-  });
-
   describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
     it('renders the reason for cancelling page', async () => {
       // Arrange
@@ -87,6 +71,9 @@ describe('getReasonForCancelling', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/reason-for-cancelling.njk');
       expect(res._getRenderData() as ReasonForCancellingViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Reason for cancelling',
+        reasonHeading: 'Reason for cancelling deal (optional)',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,
@@ -116,12 +103,48 @@ describe('getReasonForCancelling', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/reason-for-cancelling.njk');
       expect(res._getRenderData() as ReasonForCancellingViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Reason for cancelling',
+        reasonHeading: 'Reason for cancelling deal (optional)',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,
         dealId,
         reasonForCancelling: reason,
         previousPage: `/case/${dealId}/cancellation/check-details`,
+      });
+    });
+  });
+
+  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+    it('renders the reason for abandoning page', async () => {
+      // Arrange
+      const reason = 'Existing reason';
+      jest.mocked(api.getDealCancellation).mockResolvedValue({ reason });
+      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+
+      const session = aRequestSession();
+
+      const { req, res } = createMocks<GetReasonForCancellingRequest>({
+        params: { _id: dealId },
+        session,
+      });
+
+      // Act
+      await getReasonForCancelling(req, res);
+
+      // Assert
+      expect(res._getRenderView()).toEqual('case/cancellation/reason-for-cancelling.njk');
+      expect(res._getRenderData() as ReasonForCancellingViewModel).toEqual({
+        dealAction: 'Abandon deal',
+        pageTitle: 'Abandonment - Reason for abandoning',
+        reasonHeading: 'Reason for abandoning deal (optional)',
+        activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
+        user: session.user,
+        ukefDealId,
+        dealId,
+        reasonForCancelling: reason,
+        previousPage: `/case/${dealId}/deal`,
       });
     });
   });

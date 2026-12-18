@@ -29,7 +29,7 @@ export const getScheduledCancellationBannerMessage = async ({
 
   const dealIsPendingCancellation = cancellation.status === TFM_DEAL_CANCELLATION_STATUS.PENDING;
 
-  if (!dealIsPendingCancellation) {
+  if (!dealIsPendingCancellation || !cancellation.effectiveFrom) {
     return null;
   }
 

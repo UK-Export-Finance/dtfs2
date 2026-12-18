@@ -11,7 +11,7 @@ describe('controllers/dashboard/facilities - selected-filters', () => {
         keyword: ['Testing'],
         type: [FACILITY_TYPE.BOND, FACILITY_TYPE.LOAN],
         'deal.submissionType': [CONSTANTS.SUBMISSION_TYPE.AIN],
-        stage: [FACILITY_STAGE.RISK_EXPIRED],
+        stage: [FACILITY_STAGE.RISK_EXPIRED, FACILITY_STAGE.ABANDONED],
       };
 
       const result = selectedFilters(mockSubmittedFilters);

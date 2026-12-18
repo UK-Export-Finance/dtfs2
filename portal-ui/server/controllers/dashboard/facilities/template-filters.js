@@ -39,8 +39,15 @@ const stageFilters = (submittedFilters) => {
       value: BESPOKE_FILTER_VALUES.FACILITIES.UNISSUED,
     },
     {
+    {
       text: FACILITY_STAGE.RISK_EXPIRED,
       value: FACILITY_STAGE.RISK_EXPIRED,
+    },
+    {
+    },
+    {
+      text: FACILITY_STAGE.ABANDONED,
+      value: FACILITY_STAGE.ABANDONED,
     },
   ];
 
