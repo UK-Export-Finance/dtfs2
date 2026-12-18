@@ -1,5 +1,6 @@
 const express = require('express');
 const { HttpStatusCode } = require('axios');
+const { API_ERROR_CODE } = require('@ukef/dtfs2-common');
 
 const openRouter = express.Router();
 const authRouter = express.Router();
@@ -25,14 +26,6 @@ const { tasksRouter } = require('./tasks/routes');
 const { ssoOpenRouter } = require('./sso/routes');
 
 openRouter.use(checkApiKey);
-authRouter.use(passport.authenticate('jwt', { session: false }));
-
-openRouter.use('/sso', validateSsoFeatureFlagTrue, ssoOpenRouter);
-openRouter.use('/', dealsOpenRouter);
-
-authRouter.use('/', dealsAuthRouter);
-authRouter.use('/', teamsRoutes);
-authRouter.use('/', tasksRouter);
 
 /**
  * @openapi
@@ -48,10 +41,30 @@ authRouter.use('/', tasksRouter);
  *       204:
  *         description: Token is valid
  *       401:
- *         description: Token is invalid
+ *         description: JWT rejection returns code TFM_TOKEN_REJECTED; API-key rejection does not.
  */
-// Reaching this handler means authRouter's Passport middleware has accepted the token.
-authRouter.get('/validate', (_req, res) => res.status(HttpStatusCode.NoContent).send());
+authRouter.get('/validate', (req, res, next) =>
+  passport.authenticate('jwt', { session: false }, (error, user) => {
+    if (error) {
+      return next(error);
+    }
+
+    if (!user) {
+      return res.status(HttpStatusCode.Unauthorized).json({ code: API_ERROR_CODE.TFM_TOKEN_REJECTED });
+    }
+
+    return res.status(HttpStatusCode.NoContent).send();
+  })(req, res, next),
+);
+
+authRouter.use(passport.authenticate('jwt', { session: false }));
+
+openRouter.use('/sso', validateSsoFeatureFlagTrue, ssoOpenRouter);
+openRouter.use('/', dealsOpenRouter);
+
+authRouter.use('/', dealsAuthRouter);
+authRouter.use('/', teamsRoutes);
+authRouter.use('/', tasksRouter);
 
 /**
  * @openapi

@@ -1,7 +1,7 @@
 const { HANDLE_SSO_REDIRECT_FORM_RESPONSE_SCHEMA } = require('@ukef/dtfs2-common/schemas');
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { HEADERS, logUserAuthError } = require('@ukef/dtfs2-common');
+const { API_ERROR_CODE, HEADERS, logUserAuthError } = require('@ukef/dtfs2-common');
 const { isValidMongoId, isValidPartyUrn, isValidGroupId, isValidTaskId, isValidBankId } = require('./helpers/validateIds');
 const { assertValidIsoMonth, assertValidIsoYear } = require('./helpers/date');
 const PageOutOfBoundsError = require('./errors/page-out-of-bounds.error');
@@ -27,11 +27,12 @@ const generateHeadersWithToken = (token) => ({
 
 /**
  * Validates the TFM bearer token using the TFM API's Passport JWT middleware.
- * A 401 means the token is invalid; other API or network failures are errors,
- * not evidence that the token is invalid.
+ * Only an explicit JWT rejection means the token is invalid.
+ * API-key rejections and other API or network failures are errors
+ * should not be be interpreted as an invalid token.
  *
  * @param {string} token - Logged in user's TFM bearer token
- * @returns {Promise<boolean>} True for a 204 response, false for a 401 response
+ * @returns {Promise<boolean>} True for a 204 response, false for an explicit JWT rejection
  * @throws {Error} If token validation cannot be completed
  */
 const validateTfmToken = async (token) => {
@@ -43,7 +44,21 @@ const validateTfmToken = async (token) => {
       validateStatus: (status) => status === HttpStatusCode.NoContent || status === HttpStatusCode.Unauthorized,
     });
 
-    return response.status === HttpStatusCode.NoContent;
+    // If the response status is 204, the token is valid
+    if (response.status === HttpStatusCode.NoContent) {
+      return true;
+    }
+
+    /**
+     * if the response is 401 and contains the TFM_TOKEN_REJECTED code,
+     * the token is explicitly rejected
+     */
+    if (response.data?.code === API_ERROR_CODE.TFM_TOKEN_REJECTED) {
+      return false;
+    }
+
+    // Any other 401 response without the TFM_TOKEN_REJECTED code is treated as an error
+    throw new Error(`Failed to validate TFM user token (status: ${response.status})`);
   } catch (error) {
     if (axios.isAxiosError(error)) {
       throw new Error(`Failed to validate TFM user token (status: ${error.response?.status ?? 'unavailable'})`);

@@ -111,12 +111,11 @@ describe('controllers - login (sso)', () => {
     });
 
     describe('when the user is already logged in', () => {
-      it.each([false, true])('should redirect without processing the callback when loginData is present: %s', async (hasLoginData) => {
+      it('should redirect to /home without processing the callback when there is no login data', async () => {
         // Arrange
         const session = aSession({
           user: aTfmSessionUser(),
           userToken: 'token',
-          ...(hasLoginData ? { loginData: { authCodeUrlRequest: anAuthorisationCodeRequest() } } : {}),
         });
 
         ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
@@ -127,30 +126,132 @@ describe('controllers - login (sso)', () => {
         // Assert
         expect(res._getRedirectUrl()).toEqual('/home');
         expect(validateTfmTokenMock).toHaveBeenCalledWith('token');
+        expect(session.regenerate).not.toHaveBeenCalled();
         expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
         expect(createLoggedInSessionMock).not.toHaveBeenCalled();
         expect(consoleErrorMock).not.toHaveBeenCalled();
       });
 
-      it('should clear an invalid session and restart login when there is no login data', async () => {
+      it('should finish a pending login and use its requested redirect when the existing token is valid', async () => {
         // Arrange
-        validateTfmTokenMock.mockResolvedValueOnce(false);
+        const authCodeUrlRequest = anAuthorisationCodeRequest();
 
-        const session = aSession({ user: aTfmSessionUser(), userToken: 'expired-token' });
-        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+        const session = aSession({
+          user: aTfmSessionUser(),
+          userToken: 'token',
+          loginData: { authCodeUrlRequest },
+        });
+
+        const body = aValidRequestBody();
+
+        const response = { ...aHandleSsoRedirectFormResponse(), successRedirect: '/requested-page' };
+        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
+        ({ req, res } = getHttpMocks({ session, body }));
 
         // Act
         await LoginController.handleSsoRedirectForm(req, res);
 
         // Assert
-        expect(res._getRedirectUrl()).toEqual('/');
-        expect(session.user).toBeUndefined();
-        expect(session.userToken).toBeUndefined();
-        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        const expectedSSORedirectFormBody = {
+          authCodeResponse: body,
+          originalAuthCodeUrlRequest: authCodeUrlRequest,
+          auditDetails: expect.objectContaining(generateSystemAuditDetails()) as AuditDetails,
+        };
+
+        expect(session.regenerate).not.toHaveBeenCalled();
+
+        expect(handleSsoRedirectFormMock).toHaveBeenCalledWith(expectedSSORedirectFormBody);
+
+        expect(createLoggedInSessionMock).toHaveBeenCalledWith({ session, user: response.user, userToken: response.token });
+
+        expect(res._getRedirectUrl()).toEqual('/requested-page');
       });
 
-      it('should process the callback if the token is invalid but login data is present', async () => {
+      it('should regenerate the session and restart login when the token is invalid and there is no login data', async () => {
         // Arrange
+        validateTfmTokenMock.mockResolvedValueOnce(false);
+
+        const session = Object.assign(aSession({ user: aTfmSessionUser(), userToken: 'expired-token' }), { commissionRate: '1.234' });
+
+        const newSession = aSession({});
+        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          req.session = newSession;
+          callback(null);
+          return session;
+        });
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(session.regenerate).toHaveBeenCalledTimes(1);
+        expect(req.session).toBe(newSession);
+        expect(req.session.user).toBeUndefined();
+        expect(req.session.userToken).toBeUndefined();
+        expect(req.session).not.toHaveProperty('commissionRate');
+        expect(res._getRedirectUrl()).toEqual('/');
+        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        expect(createLoggedInSessionMock).not.toHaveBeenCalled();
+      });
+
+      it('should preserve only pending login data when regenerating an invalid session', async () => {
+        // Arrange
+        validateTfmTokenMock.mockResolvedValueOnce(false);
+
+        const authCodeUrlRequest = anAuthorisationCodeRequest();
+
+        const session = Object.assign(
+          aSession({
+            user: aTfmSessionUser(),
+            userToken: 'expired-token',
+            loginData: { authCodeUrlRequest },
+            checkedCheckboxIds: { stale: true },
+          }),
+          { commissionRate: '1.234' },
+        );
+        const newSession = aSession({});
+        const body = aValidRequestBody();
+
+        const response = { ...aHandleSsoRedirectFormResponse(), successRedirect: '/requested-page' };
+
+        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
+
+        ({ req, res } = getHttpMocks({ session, body }));
+
+        jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          req.session = newSession;
+          callback(null);
+          return session;
+        });
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        const expectedSSORedirectFormBody = {
+          authCodeResponse: body,
+          originalAuthCodeUrlRequest: authCodeUrlRequest,
+          auditDetails: expect.objectContaining(generateSystemAuditDetails()) as AuditDetails,
+        };
+
+        expect(session.regenerate).toHaveBeenCalledTimes(1);
+        expect(req.session).toBe(newSession);
+        expect(newSession.loginData).toEqual({ authCodeUrlRequest });
+        expect(newSession.user).toBeUndefined();
+        expect(newSession.userToken).toBeUndefined();
+        expect(newSession.checkedCheckboxIds).toBeUndefined();
+        expect(newSession).not.toHaveProperty('commissionRate');
+        expect(handleSsoRedirectFormMock).toHaveBeenCalledWith(expectedSSORedirectFormBody);
+        expect(createLoggedInSessionMock).toHaveBeenCalledWith({ session: newSession, user: response.user, userToken: response.token });
+        expect(res._getRedirectUrl()).toEqual('/requested-page');
+      });
+
+      it('should render an error if session regeneration fails', async () => {
+        // Arrange
+        const error = new Error('Unable to regenerate session');
+
         validateTfmTokenMock.mockResolvedValueOnce(false);
 
         const session = aSession({
@@ -159,18 +260,21 @@ describe('controllers - login (sso)', () => {
           loginData: { authCodeUrlRequest: anAuthorisationCodeRequest() },
         });
 
-        const response = aHandleSsoRedirectFormResponse();
-        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
         ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          callback(error);
+          return session;
+        });
 
         // Act
         await LoginController.handleSsoRedirectForm(req, res);
 
         // Assert
-        expect(session.user).toBeUndefined();
-        expect(session.userToken).toBeUndefined();
-        expect(handleSsoRedirectFormMock).toHaveBeenCalledTimes(1);
-        expect(res._getRedirectUrl()).toEqual(response.successRedirect ?? '/');
+        expect(consoleErrorMock).toHaveBeenCalledWith('Unable to redirect the user after login %o', error);
+        expect(res._getRenderView()).toEqual('_partials/problem-with-service.njk');
+        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        expect(createLoggedInSessionMock).not.toHaveBeenCalled();
       });
 
       it('should render an error without clearing the session if token validation fails', async () => {
