@@ -3,7 +3,6 @@ const jwt = require('jsonwebtoken');
 const request = require('supertest');
 const { HttpStatusCode } = require('axios');
 const { API_ERROR_CODE } = require('@ukef/dtfs2-common');
-const userController = require('./controllers/user/user.controller');
 
 jest.mock('../cron-scheduler-jobs', () => ({ cronSchedulerJobs: [] }));
 
@@ -30,11 +29,13 @@ describe('GET /v1/validate', () => {
     process.env.RATE_LIMIT_THRESHOLD = '100';
     process.env.MAINTENANCE_ACTIVE = 'false';
 
-    findByUsername = jest.spyOn(userController, 'findByUsername').mockImplementation((_username, callback) => callback(null, user));
-
-    const { generateApp } = require('../generateApp');
-
-    app = generateApp();
+    jest.isolateModules(() => {
+      // These modules read environment variables during initialization.
+      const userController = jest.requireActual('./controllers/user/user.controller');
+      findByUsername = jest.spyOn(userController, 'findByUsername').mockImplementation((_username, callback) => callback(null, user));
+      const { generateApp } = jest.requireActual('../generateApp');
+      app = generateApp();
+    });
   });
 
   beforeEach(() => {
