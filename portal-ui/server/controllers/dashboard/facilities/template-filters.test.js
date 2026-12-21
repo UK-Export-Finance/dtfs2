@@ -40,7 +40,7 @@ describe('controllers/dashboard/facilities - template-filters', () => {
 
       const result = stageFilters(mockSubmittedFilters);
 
-      const expectedFieldName = FIELD_NAMES.FACILITY.HAS_BEEN_ISSUED;
+      const expectedFieldName = FIELD_NAMES.FACILITY.STAGE;
 
       const expectedFieldInputs = [
         {
