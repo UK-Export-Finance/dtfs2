@@ -1,4 +1,6 @@
 const express = require('express');
+const { HttpStatusCode } = require('axios');
+const { API_ERROR_CODE } = require('@ukef/dtfs2-common');
 
 const openRouter = express.Router();
 const authRouter = express.Router();
@@ -24,6 +26,37 @@ const { tasksRouter } = require('./tasks/routes');
 const { ssoOpenRouter } = require('./sso/routes');
 
 openRouter.use(checkApiKey);
+
+/**
+ * @openapi
+ * /validate:
+ *   get:
+ *     summary: Validate a TFM user token
+ *     description: >
+ *       The authRouter Passport JWT middleware checks the bearer token's signature
+ *       and expiry, then verifies that its user and session identifier still match.
+ *       This validates the TFM token issued after SSO, not the Entra ID token.
+ *     tags: [Users]
+ *     responses:
+ *       204:
+ *         description: Token is valid
+ *       401:
+ *         description: JWT rejection returns code TFM_TOKEN_REJECTED; API-key rejection does not.
+ */
+authRouter.get('/validate', (req, res, next) =>
+  passport.authenticate('jwt', { session: false }, (error, user) => {
+    if (error) {
+      return next(error);
+    }
+
+    if (!user) {
+      return res.status(HttpStatusCode.Unauthorized).json({ code: API_ERROR_CODE.TFM_TOKEN_REJECTED });
+    }
+
+    return res.status(HttpStatusCode.NoContent).send();
+  })(req, res, next),
+);
+
 authRouter.use(passport.authenticate('jwt', { session: false }));
 
 openRouter.use('/sso', validateSsoFeatureFlagTrue, ssoOpenRouter);
