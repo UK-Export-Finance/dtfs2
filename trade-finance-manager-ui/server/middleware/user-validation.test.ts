@@ -5,6 +5,7 @@ import { asPartiallyLoggedInUserSession } from '../helpers/express-session';
 import { aRequestSession } from '../../test-helpers';
 import { validateUser } from './user-validation';
 import { LoginController } from '../controllers/login/login-sso/login.controller';
+import { LoginService } from '../services/login.service';
 
 // Mock the isTfmSsoFeatureFlagEnabled function to control SSO feature flag in tests
 jest.mock('@ukef/dtfs2-common', (): typeof import('@ukef/dtfs2-common') => ({
@@ -15,6 +16,12 @@ jest.mock('@ukef/dtfs2-common', (): typeof import('@ukef/dtfs2-common') => ({
 jest.mock('../controllers/login/login-sso/login.controller', () => ({
   LoginController: {
     getLogin: jest.fn(),
+  },
+}));
+
+jest.mock('../services/login.service', () => ({
+  LoginService: {
+    validateTfmToken: jest.fn(),
   },
 }));
 
@@ -34,11 +41,61 @@ describe('validateUser', () => {
     });
 
     it('should call next', async () => {
+      jest.mocked(LoginService.validateTfmToken).mockResolvedValueOnce(true);
+
       // Act
       await validateUser(req, res, next);
 
       // Assert
       expect(next).toHaveBeenCalled();
+    });
+
+    it.each([true, false])('should restart login after regenerating a rejected session when SSO enabled is %s', async (ssoEnabled) => {
+      // Arrange
+      jest.mocked(isTfmSsoFeatureFlagEnabled).mockReturnValue(ssoEnabled);
+      jest.mocked(LoginService.validateTfmToken).mockResolvedValueOnce(false);
+
+      const regenerateMock = jest.fn<Request['session'], [callback: (error?: Error) => void]>().mockImplementation((callback) => {
+        delete req.session.user;
+        delete req.session.userToken;
+        callback();
+        return req.session;
+      });
+
+      req.session.regenerate = regenerateMock;
+
+      // Act
+      await validateUser(req, res, next);
+
+      // Assert
+      expect(regenerateMock).toHaveBeenCalledTimes(1);
+      expect(next).not.toHaveBeenCalled();
+
+      if (ssoEnabled) {
+        expect(LoginController.getLogin).toHaveBeenCalledWith(req, res);
+      } else {
+        expect(res._getRedirectUrl()).toEqual('/');
+      }
+    });
+
+    it('should pass session regeneration errors to next', async () => {
+      // Arrange
+      const error = new Error('Session regeneration failed');
+      jest.mocked(LoginService.validateTfmToken).mockResolvedValueOnce(false);
+
+      req.session.regenerate = jest.fn<Request['session'], [callback: (regenerationError?: Error) => void]>().mockImplementation((callback) => {
+        callback(error);
+        return req.session;
+      });
+      const consoleError = jest.spyOn(console, 'error').mockImplementation();
+
+      // Act
+      await validateUser(req, res, next);
+
+      // Assert
+      expect(next).toHaveBeenCalledWith(error);
+      expect(LoginController.getLogin).not.toHaveBeenCalled();
+      consoleError.mockRestore();
     });
   });
 

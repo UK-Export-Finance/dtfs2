@@ -1,6 +1,7 @@
 import { isTfmSsoFeatureFlagEnabled } from '@ukef/dtfs2-common';
 import { Request, Response, NextFunction } from 'express';
 import { LoginController } from '../controllers/login/login-sso/login.controller';
+import { LoginService } from '../services/login.service';
 
 /**
  * Middleware to validate the user session
@@ -13,14 +14,41 @@ export const validateUser = async (req: Request, res: Response, next: NextFuncti
   // it does not modify the prior synchronous behaviour of this middleware
   try {
     if (req.session.user) {
-      next();
-    } else if (isTfmSsoFeatureFlagEnabled()) {
-      await LoginController.getLogin(req, res);
-    } else {
-      res.redirect('/');
+      /**
+       * Check if the user's token is valid
+       * token should be valid and not expired
+       */
+      const isTokenValid = req.session.userToken ? await LoginService.validateTfmToken(req.session.userToken) : false;
+
+      // If the token is valid, proceed to the next middleware
+      if (isTokenValid) {
+        return next();
+      }
+
+      /**
+       * if token is invalid,
+       * the session should be regenerated to clear any existing user data
+       * this ensures that any stale or invalid session data is cleared
+       * On SSO, user will be redirected to the login page to re-authenticate
+       */
+      await new Promise<void>((resolve, reject) => {
+        req.session.regenerate((error) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        });
+      });
     }
+
+    if (isTfmSsoFeatureFlagEnabled()) {
+      return await LoginController.getLogin(req, res);
+    }
+
+    return res.redirect('/');
   } catch (error) {
     console.error('Unable to validate user: %o', error);
-    next(error);
+    return next(error);
   }
 };

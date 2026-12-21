@@ -666,7 +666,8 @@ const getAllAmendmentsInProgress = async (token) => {
     return { status: 200, data: response.data };
   } catch (error) {
     console.error('Unable to get the amendments in progress %o', error);
-    return { status: error?.response?.status || 500, data: 'Failed to get all amendments in progress' };
+
+    throw error;
   }
 };
 
