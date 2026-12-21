@@ -38,5 +38,11 @@ context('Login with multiple sessions for the same user', () => {
 
     primaryNavigation.allDealsLink().should('not.exist');
     primaryNavigation.allFacilitiesLink().should('not.exist');
+
+    cy.login(T1_USER_1);
+    cy.url().should('eq', relative('/deals/0'));
+
+    primaryNavigation.allDealsLink().should('be.visible');
+    primaryNavigation.allFacilitiesLink().should('be.visible');
   });
 });
