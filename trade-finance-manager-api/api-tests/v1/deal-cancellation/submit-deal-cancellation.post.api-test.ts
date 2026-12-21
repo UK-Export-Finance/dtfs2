@@ -60,7 +60,7 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
       cancelledDealUkefId: ukefDealId,
       riskExpiredFacilityUkefIds: ukefFacilityIds,
     } as TfmDealCancellationResponse);
-      findOneDealMock.mockReturnValue({ dealSnapshot: { submissionType: DEAL_SUBMISSION_TYPE.AIN } });
+    findOneDealMock.mockReturnValue({ dealSnapshot: { submissionType: DEAL_SUBMISSION_TYPE.AIN } });
   });
 
   afterAll(() => {

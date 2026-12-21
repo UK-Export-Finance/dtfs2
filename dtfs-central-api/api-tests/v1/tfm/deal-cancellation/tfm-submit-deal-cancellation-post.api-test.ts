@@ -98,7 +98,6 @@ describe('/v1/tfm/deals/:dealId/cancellation/submit', () => {
   });
 
   describe('POST /v1/tfm/deals/:dealId/cancellation/submit', () => {
-
     describe.each([
       {
         submissionType: DEALS.SUBMISSION_TYPE.AIN,
@@ -182,8 +181,8 @@ describe('/v1/tfm/deals/:dealId/cancellation/submit', () => {
         const invalidDealId = '1234';
 
         const submitCancellationResponse = await testApi
-            .post({ cancellation: dealCancellation, auditDetails })
-            .to(`/v1/tfm/deals/${invalidDealId}/cancellation/submit`);
+          .post({ cancellation: dealCancellation, auditDetails })
+          .to(`/v1/tfm/deals/${invalidDealId}/cancellation/submit`);
         expect(submitCancellationResponse.status).toEqual(400);
         expect(submitCancellationResponse.body).toEqual({
           code: 'INVALID_MONGO_ID_PATH_PARAMETER',
