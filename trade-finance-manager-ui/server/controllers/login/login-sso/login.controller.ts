@@ -61,12 +61,26 @@ export class LoginController {
   }
 
   /**
-   * Handles the SSO redirect form submission.
+   * Checks the saved session before continuing the sign-in process.
    *
-   * This method processes the SSO redirect form, verifies the payload, and logs in the user.
-   * If the payload is invalid, it throws an `InvalidPayloadError`.
-   * On successful login, it redirects the user to the specified URL or the home page.
-   * In case of an error, it logs the error and renders a problem with service page.
+   * The session can contain two different kinds of sign-in information:
+   * - `user` and `userToken` identify the person currently signed in.
+   * - `loginData` stores the authorization request for a sign-in that has already started.
+   *
+   * A valid token with no `loginData` means there is no new sign-in to finish, so the existing
+   * session can be used. If `loginData` is present, continue that sign-in instead of sending the
+   * user to the home page; its saved authorization request is needed to finish sign-in and retain
+   * the destination originally requested.
+   *
+   * If the existing token is invalid, create a fresh session rather than only deleting the user
+   * and token fields. This also removes unrelated values left in the old session, such as a
+   * commission rate entered during another workflow. Save `loginData` first and restore only that
+   * value afterward, because it is the one piece of old session data needed to finish a sign-in
+   * already in progress. Express replaces `req.session` when it creates the fresh session, so the
+   * local `session` variable must then be updated to point at the replacement.
+   *
+   * If there is no saved sign-in request to restore, return to the start of sign-in. Errors while
+   * validating the token or creating the new session are logged and show the service problem page.
    *
    * @param req - The request object containing the form data and session.
    * @param res - The response object used to redirect or render a page.
@@ -74,7 +88,52 @@ export class LoginController {
    */
   public static handleSsoRedirectForm = async (req: HandleSsoRedirectFormUiRequest, res: Response) => {
     try {
-      const { body, session } = req;
+      const { body } = req;
+      let { session } = req;
+
+      if (session.user && session.userToken) {
+        // Check the saved token with the API before deciding whether the existing sign-in is usable.
+        const isTokenValid = await LoginService.validateTfmToken(session.userToken);
+
+        // A saved sign-in request means the user is in the middle of a new sign-in.
+        if (isTokenValid && !session.loginData) {
+          return res.redirect('/home');
+        }
+
+        /**
+         * if the token is not valid anymore,
+         * the session needs to be regenerated to remove old data and start fresh.
+         * session.regenerate() will create a new session and replace req.session with it.
+         */
+        if (!isTokenValid) {
+          console.info('TFM session token is no longer valid - regenerating session');
+
+          // Keep the authorization request temporarily; regenerating deletes all old session data.
+          const pendingLoginData = session.loginData;
+
+          await new Promise<void>((resolve, reject) => {
+            session.regenerate((error) => {
+              if (error) {
+                reject(error);
+                return;
+              }
+
+              resolve();
+            });
+          });
+
+          // Express has replaced req.session with the new, empty session.
+          session = req.session;
+
+          // Restore only the sign-in data needed to finish the request already in progress.
+          if (pendingLoginData) {
+            session.loginData = pendingLoginData;
+          } else {
+            return res.redirect('/');
+          }
+        }
+      }
+
       const partiallyLoggedInSession = asPartiallyLoggedInUserSession(session);
       const auditDetails = generateSystemAuditDetails();
 

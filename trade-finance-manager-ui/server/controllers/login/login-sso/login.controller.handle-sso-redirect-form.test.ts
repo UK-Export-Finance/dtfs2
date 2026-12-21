@@ -7,7 +7,7 @@ import {
   InvalidPayloadError,
   UserPartialLoginDataNotDefinedError,
 } from '@ukef/dtfs2-common';
-import { Session, SessionData } from 'express-session';
+import { Cookie, Session, SessionData } from 'express-session';
 import { Response } from 'express';
 import { generateSystemAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import { LoginController } from './login.controller';
@@ -19,6 +19,7 @@ import { LoginService } from '../../../services/login.service';
 jest.mock('../../../services/login.service', () => ({
   LoginService: {
     handleSsoRedirectForm: jest.fn(),
+    validateTfmToken: jest.fn(),
   },
 }));
 
@@ -28,9 +29,24 @@ jest.mock('../../../services/user-session.service', () => ({
   },
 }));
 
+function aSession(sessionData: Partial<SessionData>): Session & Partial<SessionData> {
+  return {
+    ...sessionData,
+    id: 'mock-id',
+    cookie: {} as Cookie,
+    regenerate: jest.fn(),
+    destroy: jest.fn(),
+    reload: jest.fn(),
+    save: jest.fn(),
+    touch: jest.fn(),
+    resetMaxAge: jest.fn(),
+  };
+}
+
 describe('controllers - login (sso)', () => {
   describe('handleSsoRedirectForm', () => {
     const handleSsoRedirectFormMock = jest.mocked(LoginService.handleSsoRedirectForm);
+    const validateTfmTokenMock = jest.mocked(LoginService.validateTfmToken);
     const createLoggedInSessionMock = jest.mocked(UserSessionService.createLoggedInSession);
     const consoleErrorMock = jest.fn();
     console.error = consoleErrorMock;
@@ -40,25 +56,31 @@ describe('controllers - login (sso)', () => {
 
     beforeEach(() => {
       jest.resetAllMocks();
+      validateTfmTokenMock.mockResolvedValue(true);
     });
 
     describe('when the user does not have an active partially logged in session', () => {
-      describe.each([
+      describe.each<{ description: string; session: Partial<SessionData> }>([
         {
           description: 'no user data',
           session: {},
         },
         {
-          description: 'logged in user data',
+          description: 'user data without a token',
           session: {
             user: aTfmSessionUser(),
+          },
+        },
+        {
+          description: 'a token without user data',
+          session: {
             userToken: 'token',
           },
         },
       ])('when the session has $description', ({ session }) => {
         beforeEach(() => {
           ({ req, res } = getHttpMocks({
-            session: session as Session & Partial<SessionData>,
+            session: aSession(session),
             body: aValidRequestBody(),
           }));
         });
@@ -77,6 +99,232 @@ describe('controllers - login (sso)', () => {
       });
     });
 
+    describe('when the user is already logged in', () => {
+      it('should redirect to /home without processing the callback when there is no login data', async () => {
+        // Arrange
+        const session = aSession({
+          user: aTfmSessionUser(),
+          userToken: 'token',
+        });
+        const regenerateMock = jest.spyOn(session, 'regenerate');
+
+        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(res._getRedirectUrl()).toEqual('/home');
+        expect(validateTfmTokenMock).toHaveBeenCalledWith('token');
+        expect(regenerateMock).not.toHaveBeenCalled();
+        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        expect(createLoggedInSessionMock).not.toHaveBeenCalled();
+        expect(consoleErrorMock).not.toHaveBeenCalled();
+      });
+
+      it('should finish a pending login and use its requested redirect when the existing token is valid', async () => {
+        // Arrange
+        const authCodeUrlRequest = anAuthorisationCodeRequest();
+
+        const session = aSession({
+          user: aTfmSessionUser(),
+          userToken: 'token',
+          loginData: { authCodeUrlRequest },
+        });
+        const regenerateMock = jest.spyOn(session, 'regenerate');
+
+        const body = aValidRequestBody();
+
+        const response = { ...aHandleSsoRedirectFormResponse(), successRedirect: '/requested-page' };
+        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
+        ({ req, res } = getHttpMocks({ session, body }));
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        const expectedSSORedirectFormBody = {
+          authCodeResponse: body,
+          originalAuthCodeUrlRequest: authCodeUrlRequest,
+          auditDetails: expect.objectContaining(generateSystemAuditDetails()) as AuditDetails,
+        };
+
+        expect(regenerateMock).not.toHaveBeenCalled();
+
+        expect(handleSsoRedirectFormMock).toHaveBeenCalledWith(expectedSSORedirectFormBody);
+
+        expect(createLoggedInSessionMock).toHaveBeenCalledWith({ session, user: response.user, userToken: response.token });
+
+        expect(res._getRedirectUrl()).toEqual('/requested-page');
+      });
+
+      it('should regenerate the session and restart login when the token is invalid and there is no login data', async () => {
+        // Arrange
+        validateTfmTokenMock.mockResolvedValueOnce(false);
+
+        const session = Object.assign(aSession({ user: aTfmSessionUser(), userToken: 'expired-token' }), { commissionRate: '1.234' });
+
+        const newSession = aSession({});
+        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        const regenerateMock = jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          req.session = newSession;
+          callback(null);
+          return session;
+        });
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(regenerateMock).toHaveBeenCalledTimes(1);
+        expect(req.session).toBe(newSession);
+        expect(req.session.user).toBeUndefined();
+        expect(req.session.userToken).toBeUndefined();
+        expect(req.session).not.toHaveProperty('commissionRate');
+        expect(res._getRedirectUrl()).toEqual('/');
+        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        expect(createLoggedInSessionMock).not.toHaveBeenCalled();
+      });
+
+      it('should preserve only pending login data when regenerating an invalid session', async () => {
+        // Arrange
+        validateTfmTokenMock.mockResolvedValueOnce(false);
+
+        const authCodeUrlRequest = anAuthorisationCodeRequest();
+
+        const session = Object.assign(
+          aSession({
+            user: aTfmSessionUser(),
+            userToken: 'expired-token',
+            loginData: { authCodeUrlRequest },
+            checkedCheckboxIds: { stale: true },
+          }),
+          { commissionRate: '1.234' },
+        );
+        const newSession = aSession({});
+        const body = aValidRequestBody();
+
+        const response = { ...aHandleSsoRedirectFormResponse(), successRedirect: '/requested-page' };
+
+        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
+
+        ({ req, res } = getHttpMocks({ session, body }));
+
+        const regenerateMock = jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          req.session = newSession;
+          callback(null);
+          return session;
+        });
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        const expectedSSORedirectFormBody = {
+          authCodeResponse: body,
+          originalAuthCodeUrlRequest: authCodeUrlRequest,
+          auditDetails: expect.objectContaining(generateSystemAuditDetails()) as AuditDetails,
+        };
+
+        expect(regenerateMock).toHaveBeenCalledTimes(1);
+        expect(req.session).toBe(newSession);
+        expect(newSession.loginData).toEqual({ authCodeUrlRequest });
+        expect(newSession.user).toBeUndefined();
+        expect(newSession.userToken).toBeUndefined();
+        expect(newSession.checkedCheckboxIds).toBeUndefined();
+        expect(newSession).not.toHaveProperty('commissionRate');
+        expect(handleSsoRedirectFormMock).toHaveBeenCalledWith(expectedSSORedirectFormBody);
+        expect(createLoggedInSessionMock).toHaveBeenCalledWith({ session: newSession, user: response.user, userToken: response.token });
+        expect(res._getRedirectUrl()).toEqual('/requested-page');
+      });
+
+      it('should render an error if session regeneration fails', async () => {
+        // Arrange
+        const error = new Error('Unable to regenerate session');
+
+        validateTfmTokenMock.mockResolvedValueOnce(false);
+
+        const session = aSession({
+          user: aTfmSessionUser(),
+          userToken: 'expired-token',
+          loginData: { authCodeUrlRequest: anAuthorisationCodeRequest() },
+        });
+
+        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        jest.spyOn(session, 'regenerate').mockImplementation((callback) => {
+          callback(error);
+          return session;
+        });
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(consoleErrorMock).toHaveBeenCalledWith('Unable to redirect the user after login %o', error);
+        expect(res._getRenderView()).toEqual('_partials/problem-with-service.njk');
+        expect(handleSsoRedirectFormMock).not.toHaveBeenCalled();
+        expect(createLoggedInSessionMock).not.toHaveBeenCalled();
+      });
+
+      it('should render an error without clearing the session if token validation fails', async () => {
+        // Arrange
+        const error = new Error('Token validation unavailable');
+
+        validateTfmTokenMock.mockRejectedValueOnce(error);
+
+        const session = aSession({ user: aTfmSessionUser(), userToken: 'token' });
+
+        ({ req, res } = getHttpMocks({ session, body: aValidRequestBody() }));
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(res._getRenderView()).toEqual('_partials/problem-with-service.njk');
+        expect(session.userToken).toEqual('token');
+        expect(consoleErrorMock).toHaveBeenCalledWith('Unable to redirect the user after login %o', error);
+      });
+
+      it('should accept a repeated callback after successful login has removed loginData', async () => {
+        // Arrange
+        const { UserSessionService: actualUserSessionService } =
+          jest.requireActual<typeof import('../../../services/user-session.service')>('../../../services/user-session.service');
+
+        createLoggedInSessionMock.mockImplementationOnce(actualUserSessionService.createLoggedInSession);
+
+        const response = aHandleSsoRedirectFormResponse();
+        handleSsoRedirectFormMock.mockResolvedValueOnce(response);
+
+        const session = aSession({ loginData: { authCodeUrlRequest: anAuthorisationCodeRequest() } });
+        const body = aValidRequestBody();
+        ({ req, res } = getHttpMocks({ session, body }));
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(res._getRedirectUrl()).toEqual(response.successRedirect ?? '/');
+        expect(session.loginData).toBeUndefined();
+        expect(session.user).toEqual(response.user);
+        expect(session.userToken).toEqual(response.token);
+
+        ({ req, res } = getHttpMocks({ session, body }));
+
+        // Act
+        await LoginController.handleSsoRedirectForm(req, res);
+
+        // Assert
+        expect(res._getRedirectUrl()).toEqual('/home');
+        expect(handleSsoRedirectFormMock).toHaveBeenCalledTimes(1);
+        expect(createLoggedInSessionMock).toHaveBeenCalledTimes(1);
+        expect(session.user).toEqual(response.user);
+        expect(session.userToken).toEqual(response.token);
+        expect(consoleErrorMock).not.toHaveBeenCalled();
+      });
+    });
+
     describe('when the user has an active partially logged in session', () => {
       let validSession: PartiallyLoggedInUserSessionData;
 
@@ -91,7 +339,7 @@ describe('controllers - login (sso)', () => {
       describe('when the payload is not verified', () => {
         beforeEach(() => {
           ({ req, res } = getHttpMocks({
-            session: validSession as Session & Partial<SessionData>,
+            session: aSession(validSession),
             body: { invalidBody: 'invalid-body' } as unknown as HandleSsoRedirectFormUiRequest['body'],
           }));
         });
@@ -112,7 +360,7 @@ describe('controllers - login (sso)', () => {
       describe('when the payload is verified', () => {
         beforeEach(() => {
           ({ req, res } = getHttpMocks({
-            session: validSession as Session & Partial<SessionData>,
+            session: aSession(validSession),
             body: aValidRequestBody(),
           }));
         });
