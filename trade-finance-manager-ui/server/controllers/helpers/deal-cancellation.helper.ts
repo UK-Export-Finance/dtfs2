@@ -8,14 +8,14 @@ import {
 } from '@ukef/dtfs2-common';
 import { userIsInTeam } from '@tfm-ui/helpers/user';
 
-const { AIN, MIN } = DEAL_SUBMISSION_TYPE;
+const { AIN, MIN, MIA } = DEAL_SUBMISSION_TYPE;
 /**
  * Checks if the deal submission type can be cancelled
  * @param submissionType - the deal submission type
  * @returns true if the deal is AIN or MIN
  */
 export const canSubmissionTypeBeCancelled = (submissionType: DealSubmissionType | null): boolean => {
-  return submissionType === AIN || submissionType === MIN;
+  return submissionType === AIN || submissionType === MIN || submissionType === MIA;
 };
 
 /**
