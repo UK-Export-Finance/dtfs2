@@ -42,7 +42,7 @@ export const validateUser = async (req: Request, res: Response, next: NextFuncti
       });
     }
 
-    if (isTfmSsoFeatureFlagEnabled()) {
+    if (isTfmSsoFeatureFlagEnabled() && req.method === 'GET') {
       return await LoginController.getLogin(req, res);
     }
 

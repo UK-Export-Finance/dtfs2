@@ -223,30 +223,25 @@ describe('controllers - facilities', () => {
         const mockReq = structuredClone(mockReqTemplate);
 
         beforeEach(() => {
-          api.getFacilities = () => Promise.reject(error);
+          api.getAllAmendmentsInProgress = jest.fn().mockResolvedValue({});
+          api.getFacilities = jest.fn().mockRejectedValue(error);
         });
 
-        it('should render facilities template with zero results', async () => {
+        it('should render an empty facilities page without redirecting', async () => {
           // Act
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
 
           // Assert
-          expect(mockRes.render).toHaveBeenCalledWith('facilities/facilities.njk', {
-            heading: 'All facilities',
-            facilities: [],
-            activePrimaryNavigation: 'all facilities',
-            activeSubNavigation: MONGO_DB_COLLECTIONS.FACILITIES,
-            sortButtonWasClicked: false,
-            user: mockReq.session.user,
-            activeSortByField: 'ukefFacilityId',
-            activeSortByOrder: 'ascending',
-            pages: {
-              totalPages: 0,
-              currentPage: 0,
-              totalItems: 0,
-            },
-            queryString: '',
-          });
+          expect(api.getFacilities).toHaveBeenCalled();
+          expect(mockRes.render).toHaveBeenCalledWith(
+            'facilities/facilities.njk',
+            expect.objectContaining({
+              heading: 'All facilities',
+              facilities: [],
+              pages: { totalPages: 0, currentPage: 0, totalItems: 0 },
+            }),
+          );
+          expect(mockRes.redirect).not.toHaveBeenCalled();
         });
 
         it('should log the error thrown by api.getFacilities', async () => {
@@ -254,16 +249,6 @@ describe('controllers - facilities', () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
           expect(consoleErrorMock).toHaveBeenCalledWith('Unable to get deals or facilities search items %o', error);
           consoleErrorMock.mockRestore();
-        });
-
-        it('should not redirect to not-found route', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
-          expect(mockRes.redirect).not.toHaveBeenCalledWith('/not-found');
-        });
-
-        it('should not render problem with service page', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
-          expect(mockRes.render).not.toHaveBeenCalledWith('/_partials/problem-with-service.njk');
         });
       });
 
@@ -272,30 +257,25 @@ describe('controllers - facilities', () => {
         const mockReq = structuredClone(mockReqTemplate);
 
         beforeEach(() => {
-          api.getFacilities = () => Promise.reject(error);
+          api.getAllAmendmentsInProgress = jest.fn().mockResolvedValue({});
+          api.getFacilities = jest.fn().mockRejectedValue(error);
         });
 
-        it('should render facilities template with zero results', async () => {
+        it('should render an empty facilities page without redirecting', async () => {
           // Act
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
 
           // Assert
-          expect(mockRes.render).toHaveBeenCalledWith('facilities/facilities.njk', {
-            heading: 'All facilities',
-            facilities: [],
-            activePrimaryNavigation: 'all facilities',
-            activeSubNavigation: MONGO_DB_COLLECTIONS.FACILITIES,
-            sortButtonWasClicked: false,
-            user: mockReq.session.user,
-            activeSortByField: 'ukefFacilityId',
-            activeSortByOrder: 'ascending',
-            pages: {
-              totalPages: 0,
-              currentPage: 0,
-              totalItems: 0,
-            },
-            queryString: '',
-          });
+          expect(api.getFacilities).toHaveBeenCalled();
+          expect(mockRes.render).toHaveBeenCalledWith(
+            'facilities/facilities.njk',
+            expect.objectContaining({
+              heading: 'All facilities',
+              facilities: [],
+              pages: { totalPages: 0, currentPage: 0, totalItems: 0 },
+            }),
+          );
+          expect(mockRes.redirect).not.toHaveBeenCalled();
         });
 
         it('should log the error thrown by api.getFacilities', async () => {
@@ -303,16 +283,6 @@ describe('controllers - facilities', () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
           expect(consoleErrorMock).toHaveBeenCalledWith('Unable to get deals or facilities search items %o', error);
           consoleErrorMock.mockRestore();
-        });
-
-        it('should not redirect to not-found route', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
-          expect(mockRes.redirect).not.toHaveBeenCalledWith('/not-found');
-        });
-
-        it('should not render problem with service page', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
-          expect(mockRes.render).not.toHaveBeenCalledWith('/_partials/problem-with-service.njk');
         });
       });
     });

@@ -52,6 +52,7 @@ describe('validateUser', () => {
 
     it.each([true, false])('should restart login after regenerating a rejected session when SSO enabled is %s', async (ssoEnabled) => {
       // Arrange
+      req.originalUrl = '/deals/0?search=test';
       jest.mocked(isTfmSsoFeatureFlagEnabled).mockReturnValue(ssoEnabled);
       jest.mocked(LoginService.validateTfmToken).mockResolvedValueOnce(false);
 
@@ -76,6 +77,33 @@ describe('validateUser', () => {
       } else {
         expect(res._getRedirectUrl()).toEqual('/');
       }
+    });
+
+    it.each(['POST', 'PUT'])('should redirect a rejected %s request to the root login path', async (method) => {
+      // Arrange
+      req.method = method;
+      req.originalUrl = '/utilisation-reports/1/add-payment';
+
+      jest.mocked(isTfmSsoFeatureFlagEnabled).mockReturnValue(true);
+      jest.mocked(LoginService.validateTfmToken).mockResolvedValueOnce(false);
+
+      const regenerateMock = jest.fn<Request['session'], [callback: (error?: Error) => void]>().mockImplementation((callback) => {
+        delete req.session.user;
+        delete req.session.userToken;
+        callback();
+        return req.session;
+      });
+
+      req.session.regenerate = regenerateMock;
+
+      // Act
+      await validateUser(req, res, next);
+
+      // Assert
+      expect(regenerateMock).toHaveBeenCalledTimes(1);
+      expect(res._getRedirectUrl()).toEqual('/');
+      expect(LoginController.getLogin).not.toHaveBeenCalled();
+      expect(next).not.toHaveBeenCalled();
     });
 
     it('should pass session regeneration errors to next', async () => {
@@ -125,6 +153,20 @@ describe('validateUser', () => {
 
           // Assert
           expect(getLoginMock).toHaveBeenCalledWith(req, res);
+        });
+
+        it('should redirect an unauthenticated POST request to the root login path', async () => {
+          // Arrange
+          req.method = 'POST';
+          req.originalUrl = '/utilisation-reports/1/add-payment';
+
+          // Act
+          await validateUser(req, res, next);
+
+          // Assert
+          expect(res._getRedirectUrl()).toEqual('/');
+          expect(getLoginMock).not.toHaveBeenCalled();
+          expect(next).not.toHaveBeenCalled();
         });
       });
     });

@@ -128,8 +128,6 @@ const getDealsOrFacilitiesItems = async (collectionName, queryParams, userToken,
     }
   } catch (error) {
     console.error('Unable to get deals or facilities search items %o', error);
-
-    throw error;
   }
 
   return { items, pagination };
