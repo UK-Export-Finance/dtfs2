@@ -11,7 +11,7 @@ import api from '@tfm-ui/api';
 import { mockRes } from '@tfm-ui/test-mocks';
 import { getTask } from '@tfm-ui/controllers/helpers';
 import mapAssignToSelectOptions from '@tfm-ui/helpers/map-assign-to-select-options';
-import { canSubmissionTypeBeCancelled, isUserAllowedToCancelDeal } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
+import { canSubmissionTypeBeCancelled, isUserAllowedToCancelDeal } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import caseController from '.';
 
 const mockGetDealSuccessBannerMessage = jest.fn();
@@ -20,8 +20,8 @@ jest.mock('../helpers/get-success-banner-message.helper', () => ({
   getDealSuccessBannerMessage: (params) => mockGetDealSuccessBannerMessage(params),
 }));
 
-jest.mock('../helpers/deal-cancellation-enabled.helper', () => ({
-  ...jest.requireActual('../helpers/deal-cancellation-enabled.helper'),
+jest.mock('../helpers/deal-cancellation.helper', () => ({
+  ...jest.requireActual('../helpers/deal-cancellation.helper'),
   isUserAllowedToCancelDeal: jest.fn().mockReturnValue(false),
   canSubmissionTypeBeCancelled: jest.fn().mockReturnValue(false),
 }));

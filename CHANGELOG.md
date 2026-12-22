@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/UK-Export-Finance/dtfs2/compare/v4.0.0...v4.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **DTFS2-8806:** transform entra received email address to lowercase ([#5183](https://github.com/UK-Export-Finance/dtfs2/issues/5183)) ([7235da8](https://github.com/UK-Export-Finance/dtfs2/commit/7235da8e51d9c76f9c56da1e32f2950902513d66))
+
 ## [4.0.0](https://github.com/UK-Export-Finance/dtfs2/compare/v3.2.0...v4.0.0) (2026-11-20)
 
 ### Features

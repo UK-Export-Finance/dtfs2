@@ -77,7 +77,7 @@ export const PORTAL_FACILITY_AMENDMENT = PORTAL_FACILITY_AMENDMENT_USER_VALUES.m
     createdBy: zod.object({
       username: zod.string(),
       name: zod.string(),
-      email: zod.string().email(),
+      email: zod.email(),
     }),
     eligibilityCriteria: zod.object({
       version: zod.number(),

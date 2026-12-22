@@ -9,7 +9,7 @@ const coveredPercentageInput = document.getElementById('coveredPercentage');
 const ukefExposureInput = document.getElementById('ukefExposure');
 
 function calculateUkefExposure() {
-  const value = facilityValueInput.value.replace(/,/g, ''); // remove commas
+  const value = facilityValueInput.value.split(',').join(''); // remove commas
 
   const calculation = value * (coveredPercentageInput.value / 100);
 

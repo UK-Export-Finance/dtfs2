@@ -6,7 +6,7 @@ const { mongoDbClient: db } = require('../drivers/db-client');
 const { mockDataLoaderUser } = require('./user-helper');
 
 const cleanBanks = async (token) => {
-  console.info('Banks');
+  console.info('Removing Banks');
   const banks = await api.listBanks(token);
 
   if (banks.length > 0) {
@@ -17,13 +17,13 @@ const cleanBanks = async (token) => {
 };
 
 const cleanPortalBankList = async () => {
-  console.info('Portal bank list');
+  console.info('Removing Portal bank list');
   const collection = await db.getCollection(MONGO_DB_COLLECTIONS.PORTAL_BANK_LIST);
   await collection.deleteMany({});
 };
 
 const cleanFacilities = async (token) => {
-  console.info('Facilities');
+  console.info('Removing Facilities');
 
   const facilities = await centralApi.listFacilities();
   for (const facility of facilities) {
@@ -38,7 +38,7 @@ const cleanFacilities = async (token) => {
 };
 
 const cleanDeals = async (token) => {
-  console.info('Deals');
+  console.info('Removing Deals');
 
   const deals = await api.listDeals(token);
 
@@ -61,7 +61,7 @@ const cleanDeals = async (token) => {
 };
 
 const cleanMandatoryCriteria = async (token) => {
-  console.info('BSS MCs');
+  console.info('Removing BSS MCs');
 
   for (const mandatoryCriteria of await api.listMandatoryCriteria(token)) {
     await api.deleteMandatoryCriteria(mandatoryCriteria.version, token);
@@ -69,7 +69,7 @@ const cleanMandatoryCriteria = async (token) => {
 };
 
 const cleanEligibilityCriteria = async (token) => {
-  console.info('BSS ECs');
+  console.info('Removing BSS ECs');
 
   for (const eligibilityCriteria of await api.listEligibilityCriteria(token)) {
     await api.deleteEligibilityCriteria(eligibilityCriteria.version, token);
@@ -77,7 +77,7 @@ const cleanEligibilityCriteria = async (token) => {
 };
 
 const cleanUsers = async (token) => {
-  console.info('Users');
+  console.info('Removing Users');
 
   for (const user of await api.listUsers(token)) {
     if (user.username !== mockDataLoaderUser.username) {

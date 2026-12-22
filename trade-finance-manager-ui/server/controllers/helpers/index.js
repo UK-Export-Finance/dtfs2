@@ -13,12 +13,7 @@ const { probabilityOfDefaultValidation } = require('./probabilityOfDefault.valid
 const { overrideDealsIfAmendmentsInProgress } = require('./overrideDealsIfAmendmentsInProgress.helper');
 const { overrideFacilitiesIfAmendmentsInProgress } = require('./overrideFacilitiesIfAmendmentsInProgress.helper');
 const { renderDealsOrFacilitiesPage, queryDealsOrFacilities } = require('./dealsAndFacilities.helper');
-const {
-  isUserAllowedToCancelDeal,
-  canSubmissionTypeBeCancelled,
-  canDealBeCancelled,
-  isDealCancellationInDraft,
-} = require('./deal-cancellation-enabled.helper');
+const { isUserAllowedToCancelDeal, canSubmissionTypeBeCancelled, canDealBeCancelled, isDealCancellationInDraft } = require('./deal-cancellation.helper');
 
 module.exports = {
   showAmendmentButton,

@@ -1,7 +1,7 @@
 import { TFM_DEAL_CANCELLATION_STATUS, TfmDealCancellationWithStatus, DATE_FORMATS, MappedDealSnapshot } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import api from '@tfm-ui/api';
-import { canSubmissionTypeBeCancelled } from './deal-cancellation-enabled.helper';
+import { canSubmissionTypeBeCancelled } from './deal-cancellation.helper';
 
 /**
  * Returns deal cancellation message if the deal is pending cancellation

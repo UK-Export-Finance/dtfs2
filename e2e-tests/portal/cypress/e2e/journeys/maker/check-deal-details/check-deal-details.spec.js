@@ -27,8 +27,8 @@ context('Check deal details', () => {
       const { mockFacilities } = fullyCompletedDeal;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;
