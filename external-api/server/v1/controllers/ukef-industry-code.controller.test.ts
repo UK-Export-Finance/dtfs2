@@ -26,6 +26,10 @@ const createHttpMocks = (options?: RequestOptions) => httpMocks.createMocks<Ukef
 
 jest.mock('axios');
 
+beforeEach(() => {
+  jest.spyOn(axios, 'isAxiosError').mockImplementation((value) => jest.requireActual<typeof import('axios')>('axios').isAxiosError(value));
+});
+
 describe('getByCompaniesHouseIndustryCode', () => {
   beforeEach(() => {
     ({ req, res } = createHttpMocks({
@@ -42,7 +46,7 @@ describe('getByCompaniesHouseIndustryCode', () => {
 
   it(`should return ${HttpStatusCode.InternalServerError} when an error is thrown`, async () => {
     // Arrange
-    const mockError = new Error('Mock error');
+    const mockError = Object.assign(new Error('Mock error'), { code: 'ECONNRESET', isAxiosError: true });
 
     jest.mocked(axios).mockRejectedValueOnce(mockError);
 
@@ -52,7 +56,7 @@ describe('getByCompaniesHouseIndustryCode', () => {
     // Assert
     expect(console.error).toHaveBeenCalledTimes(2);
 
-    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling UKEF Industry Code API, %o', mockError);
+    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling UKEF Industry Code API, %o', expect.objectContaining({ code: 'ECONNRESET' }));
 
     expect(console.error).toHaveBeenNthCalledWith(
       2,
@@ -67,6 +71,7 @@ describe('getByCompaniesHouseIndustryCode', () => {
   it(`should forward non-${HttpStatusCode.Ok} status and body when APIM MDM returns an HTTP error response`, async () => {
     // Arrange
     const mockAxiosError = {
+      isAxiosError: true,
       response: {
         status: HttpStatusCode.BadGateway,
         data: {
@@ -84,7 +89,10 @@ describe('getByCompaniesHouseIndustryCode', () => {
 
     // Assert
     expect(console.error).toHaveBeenCalledTimes(1);
-    expect(console.error).toHaveBeenCalledWith('Error calling UKEF Industry Code API, %o', mockAxiosError);
+    expect(console.error).toHaveBeenCalledWith(
+      'Error calling UKEF Industry Code API, %o',
+      expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
+    );
 
     expect(res._getStatusCode()).toBe(mockAxiosError.response.status);
     expect(res._getData()).toEqual(mockAxiosError.response.data);

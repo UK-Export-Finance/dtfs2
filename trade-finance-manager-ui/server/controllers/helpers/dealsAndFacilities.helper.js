@@ -1,4 +1,5 @@
-const { MONGO_DB_COLLECTIONS } = require('@ukef/dtfs2-common');
+const { MONGO_DB_COLLECTIONS, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
+const axios = require('axios');
 const api = require('../../api');
 const CONSTANTS = require('../../constants');
 const PageOutOfBoundsError = require('../../errors/page-out-of-bounds.error');
@@ -127,7 +128,7 @@ const getDealsOrFacilitiesItems = async (collectionName, queryParams, userToken,
       }
     }
   } catch (error) {
-    console.error('Unable to get deals or facilities search items %o', error);
+    console.error('Unable to get deals or facilities search items %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
   }
 
   return { items, pagination };

@@ -28,7 +28,7 @@ Additional aspects:
 import { Request, Response } from 'express';
 import axios, { HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
-import { HEADERS } from '@ukef/dtfs2-common';
+import { HEADERS, axiosErrorSanitiser } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -55,7 +55,7 @@ export const findAll = async (req: Request, res: Response) => {
       url,
       headers,
     }).catch((error: any) => {
-      console.error('Error calling Obligation Subtypes API, %o', error);
+      console.error('Error calling Obligation Subtypes API, %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
       return {
         data: error.response?.data,
         status: error.response?.status,
@@ -76,7 +76,7 @@ export const findAll = async (req: Request, res: Response) => {
 
     return res.status(status).send(data);
   } catch (error) {
-    console.error('🚩 Error occurred during obligation subtypes endpoint call %o', error);
+    console.error('🚩 Error occurred during obligation subtypes endpoint call %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
     return res
       .status(HttpStatusCode.InternalServerError)

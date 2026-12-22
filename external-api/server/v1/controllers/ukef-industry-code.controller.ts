@@ -28,7 +28,7 @@ Additional aspects:
 import { Response } from 'express';
 import axios, { HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
-import { HEADERS, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { HEADERS, CustomExpressRequest, axiosErrorSanitiser } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -63,7 +63,7 @@ export const getByCompaniesHouseIndustryCode = async (req: UkefIndustryCodeReque
       url,
       headers,
     }).catch((error: any) => {
-      console.error('Error calling UKEF Industry Code API, %o', error);
+      console.error('Error calling UKEF Industry Code API, %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
       return {
         data: error.response?.data,
@@ -87,7 +87,7 @@ export const getByCompaniesHouseIndustryCode = async (req: UkefIndustryCodeReque
 
     return res.status(status).send(data);
   } catch (error) {
-    console.error('🚩 Error occurred during UKEF industry code endpoint call %o', error);
+    console.error('🚩 Error occurred during UKEF industry code endpoint call %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
     return res
       .status(HttpStatusCode.InternalServerError)

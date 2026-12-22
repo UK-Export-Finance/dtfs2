@@ -43,7 +43,7 @@ export const postCheckYourEmailAccessCode = async (req: PostCheckYourEmailAccess
     } = req;
 
     if (!userId || !userToken) {
-      console.error('UserId %s or userToken %s were not found', userId, userToken);
+      console.error('UserId %s or userToken was not found', userId);
 
       return res.redirect('/not-found');
     }

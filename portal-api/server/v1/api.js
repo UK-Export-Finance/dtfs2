@@ -1,7 +1,7 @@
 const axios = require('axios');
 const { ObjectId } = require('mongodb');
 
-const { TIMEOUT, HEADERS, REPORT_DATA_VALIDATION_ROUTE } = require('@ukef/dtfs2-common');
+const { TIMEOUT, HEADERS, REPORT_DATA_VALIDATION_ROUTE, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
 const { PORTAL_FACILITY_AMENDMENT } = require('@ukef/dtfs2-common/schemas');
 const { isValidMongoId, isValidBankId, isValidReportPeriod } = require('./validation/validateIds');
 const { InvalidDatabaseQueryError } = require('./errors/invalid-database-query.error');
@@ -42,6 +42,7 @@ const createSignInOTPCode = async (user, auditDetails) => {
     return response.data;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+
     const errorDetails = {
       message,
       code: error?.code,
@@ -74,8 +75,10 @@ const verifySignInOTPCode = async (userId, signInOTPCode, auditDetails) => {
         auditDetails,
       },
     });
-  } catch ({ response }) {
-    console.error('Error verifying sign in OTP code: %o', response?.data || response);
+  } catch (error) {
+    const response = error?.response;
+
+    console.error('Error verifying sign in OTP code: %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
     return response;
   }
@@ -96,7 +99,7 @@ const findOneDeal = async (dealId) => {
 
     return response.data.deal;
   } catch (error) {
-    console.error('Unable to find one deal %o', error);
+    console.error('Unable to find one deal %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return false;
   }
 };
@@ -147,7 +150,7 @@ const updateDeal = async ({ dealId, dealUpdate, user, auditDetails }) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update deal %o', error);
+    console.error('Unable to update deal %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return false;
   }
 };
@@ -168,7 +171,7 @@ const deleteDeal = async (dealId, auditDetails) => {
       },
     });
   } catch (error) {
-    console.error('Unable to delete deal %o', error);
+    console.error('Unable to delete deal %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || 500, data: 'Error when deleting deal' };
   }
 };
@@ -193,7 +196,7 @@ const addDealComment = async (dealId, commentType, comment, auditDetails) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to add deal comment %o', error);
+    console.error('Unable to add deal comment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return false;
   }
 };
@@ -248,7 +251,7 @@ const findOneFacility = async (facilityId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to find one facility %o', error);
+    console.error('Unable to find one facility %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return false;
   }
 };
@@ -272,7 +275,7 @@ const findGefFacilitiesByDealId = async (dealId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to find facilities for deal ID %s %o', dealId, error);
+    console.error('Unable to find facilities for deal ID %s %o', dealId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || 500, data: 'Error when finding facilities by dealId' };
   }
 };
@@ -295,7 +298,7 @@ const updateFacility = async (facilityId, facility, user, auditDetails) => {
       },
     });
   } catch (error) {
-    console.error('Unable to update facility %o', error);
+    console.error('Unable to update facility %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || 500, data: 'Error when updating facility' };
   }
 };
@@ -317,7 +320,7 @@ const deleteFacility = async (facilityId, user, auditDetails) => {
       },
     });
   } catch (error) {
-    console.error('Unable to delete facility %o', error);
+    console.error('Unable to delete facility %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.response?.status || 500, data: 'Error when deleting facility' };
   }
 };
@@ -348,7 +351,7 @@ const tfmDealSubmit = async (dealId, dealType, checker) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to submit deal %s to TFM %o', dealId, error);
+    console.error('Unable to submit deal %s to TFM %o', dealId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return false;
   }
 };
@@ -363,7 +366,7 @@ const findLatestGefMandatoryCriteria = async () => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the latest mandatory criteria for GEF deals %o', error);
+    console.error('Unable to get the latest mandatory criteria for GEF deals %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.response?.status || 500, data: 'Failed to get latest mandatory criteria for GEF deals' };
   }
 };
@@ -386,7 +389,7 @@ const validateUtilisationReportData = async (reportData) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to validate utilisation report data %o', error);
+    console.error('Unable to validate utilisation report data %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -415,7 +418,7 @@ const saveUtilisationReport = async (reportId, reportData, user, fileInfo) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to save utilisation report %o', error);
+    console.error('Unable to save utilisation report %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -465,7 +468,7 @@ const getUtilisationReports = async (bankId, options) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get previous utilisation reports %o', error);
+    console.error('Unable to get previous utilisation reports %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -483,7 +486,7 @@ const getUtilisationReportById = async (id) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get utilisation report with id %s: %O', id, error);
+    console.error('Unable to get utilisation report with id %s: %O', id, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -519,7 +522,7 @@ const getAllBanks = async () => {
 
     return response.data;
   } catch (error) {
-    console.error('Failed to get all banks', error);
+    console.error('Failed to get all banks', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -561,7 +564,7 @@ const getNextReportPeriodByBankId = async (bankId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get next report period by bank ID %s', error);
+    console.error('Unable to get next report period by bank ID %s', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.response?.status || 500, data: 'Failed to get next report period by bank ID' };
   }
 };
@@ -581,7 +584,7 @@ const getUtilisationReportPendingCorrectionsByBankId = async (bankId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get pending corrections: %o', error);
+    console.error('Unable to get pending corrections: %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -599,7 +602,7 @@ const getFeeRecordCorrectionById = async (correctionId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get fee record correction with id %s: %o', correctionId, error);
+    console.error('Unable to get fee record correction with id %s: %o', correctionId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -617,7 +620,11 @@ const getCompletedFeeRecordCorrections = async (bankId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get completed fee record corrections for bank with id %s: %o', bankId, error);
+    console.error(
+      'Unable to get completed fee record corrections for bank with id %s: %o',
+      bankId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -646,7 +653,12 @@ const saveFeeRecordCorrection = async (bankId, correctionId, userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to save fee record correction with id %s and bank id %s: %o', correctionId, bankId, error);
+    console.error(
+      'Unable to save fee record correction with id %s and bank id %s: %o',
+      correctionId,
+      bankId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -665,7 +677,12 @@ const getFeeRecordCorrectionTransientFormData = async (correctionId, userId) => 
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get fee record correction transient form data with correction id %s and user id %s: %o', correctionId, userId, error);
+    console.error(
+      'Unable to get fee record correction transient form data with correction id %s and user id %s: %o',
+      correctionId,
+      userId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -698,7 +715,7 @@ const putFeeRecordCorrectionTransientFormData = async (bankId, correctionId, use
       bankId,
       correctionId,
       userId,
-      error,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
     );
 
     throw error;
@@ -734,7 +751,7 @@ const getAllPortalFacilityAmendments = async (statuses) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting all portal facility amendments %o', error);
+    console.error('Error getting all portal facility amendments %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -758,7 +775,11 @@ const getLatestAmendmentFacilityValueAndCoverEndDate = async (facilityId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting latest value and cover end date for the facility %s: %o', facilityId, error);
+    console.error(
+      'Error getting latest value and cover end date for the facility %s: %o',
+      facilityId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -778,7 +799,11 @@ const getAcknowledgedAmendmentsByFacilityId = async (facilityId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting acknowledged portal facility amendments for facility ID %s %o', facilityId, error);
+    console.error(
+      'Error getting acknowledged portal facility amendments for facility ID %s %o',
+      facilityId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -799,7 +824,12 @@ const getPortalFacilityAmendment = async (facilityId, amendmentId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting portal facility amendment with facility id %s and amendment id %s: %o', facilityId, amendmentId, error);
+    console.error(
+      'Error getting portal facility amendment with facility id %s and amendment id %s: %o',
+      facilityId,
+      amendmentId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -825,7 +855,7 @@ const getFacilityAmendmentsOnDeal = async (dealId, statuses) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting facility amendments on deal with id %s %o', dealId, error);
+    console.error('Error getting facility amendments on deal with id %s %o', dealId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -847,7 +877,7 @@ const getPortalFacilityAmendmentsOnDeal = async (dealId, statuses) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error getting portal facility amendments on deal with id %s: %o', dealId, error);
+    console.error('Error getting portal facility amendments on deal with id %s: %o', dealId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     throw error;
   }
 };
@@ -880,11 +910,19 @@ const putPortalFacilityAmendment = async ({ dealId, facilityId, amendment, audit
       return data;
     }
 
-    console.error('Type validation error occurred when receiving portal amendment from dtfs-central %o', error);
+    console.error(
+      'Type validation error occurred when receiving portal amendment from dtfs-central %o',
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
 
     throw new Error('Type validation error occurred');
   } catch (error) {
-    console.error('Error upserting portal facility amendment for facility with id %s: with amendment details: %o, %o', facilityId, amendment, error);
+    console.error(
+      'Error upserting portal facility amendment for facility with id %s: with amendment details: %o, %o',
+      facilityId,
+      amendment,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -955,11 +993,19 @@ const patchPortalFacilitySubmitAmendment = async ({
       return data;
     }
 
-    console.error('Type validation error occurred when receiving portal amendment from dtfs-central %o', error);
+    console.error(
+      'Type validation error occurred when receiving portal amendment from dtfs-central %o',
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
 
     throw new Error('Type validation error occurred');
   } catch (error) {
-    console.error('Error updating the amendment with id %s on facility with id %s: %o', amendmentId, facilityId, error);
+    console.error(
+      'Error updating the amendment with id %s on facility with id %s: %o',
+      amendmentId,
+      facilityId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -997,11 +1043,19 @@ const patchPortalFacilityAmendmentStatus = async ({ facilityId, amendmentId, aud
       return data;
     }
 
-    console.error('Type validation error occurred when receiving portal amendment from dtfs-central %o', error);
+    console.error(
+      'Type validation error occurred when receiving portal amendment from dtfs-central %o',
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
 
     throw new Error('Type validation error occurred');
   } catch (error) {
-    console.error('Error updating the status of amendment with id %s on facility with id %s: %o', amendmentId, facilityId, error);
+    console.error(
+      'Error updating the status of amendment with id %s on facility with id %s: %o',
+      amendmentId,
+      facilityId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -1020,7 +1074,12 @@ const getFeeRecordCorrectionReview = async (correctionId, userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get fee record correction review (correction id: %s, user id: %s): %o', correctionId, userId, error);
+    console.error(
+      'Unable to get fee record correction review (correction id: %s, user id: %s): %o',
+      correctionId,
+      userId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -1052,7 +1111,10 @@ const patchPortalFacilityAmendment = async ({ facilityId, amendmentId, update, a
       return data;
     }
 
-    console.error('Type validation error occurred when receiving portal amendment from dtfs-central %o', error);
+    console.error(
+      'Type validation error occurred when receiving portal amendment from dtfs-central %o',
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
 
     throw new Error('Type validation error occurred');
   } catch (error) {
@@ -1061,7 +1123,7 @@ const patchPortalFacilityAmendment = async ({ facilityId, amendmentId, update, a
       amendmentId,
       facilityId,
       update,
-      error,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
     );
     throw error;
   }
@@ -1092,7 +1154,12 @@ const deletePortalFacilityAmendment = async (facilityId, amendmentId, auditDetai
       },
     });
   } catch (error) {
-    console.error('Error deleting portal facility amendment with facility ID %s and amendment ID %s %o', facilityId, amendmentId, error);
+    console.error(
+      'Error deleting portal facility amendment with facility ID %s and amendment ID %s %o',
+      facilityId,
+      amendmentId,
+      axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+    );
     throw error;
   }
 };
@@ -1114,7 +1181,7 @@ const getTfmTeam = async (teamId) => {
       headers: headers.central,
     });
   } catch (error) {
-    console.error('Unable to get the TFM team with ID %s %o', teamId, error);
+    console.error('Unable to get the TFM team with ID %s %o', teamId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || axios.HttpStatusCode.InternalServerError, data: 'Unable to get the TFM team' };
   }
 };
@@ -1135,7 +1202,7 @@ const getTfmDeal = async (dealId) => {
       headers: headers.central,
     });
   } catch (error) {
-    console.error('Unable to get the TFM deal with ID %s %o', dealId, error);
+    console.error('Unable to get the TFM deal with ID %s %o', dealId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || axios.HttpStatusCode.InternalServerError, data: 'Unable to get the TFM deal' };
   }
 };
@@ -1156,7 +1223,7 @@ const getTfmFacility = async (facilityId) => {
       headers: headers.central,
     });
   } catch (error) {
-    console.error('Unable to get the TFM facility with ID %s %o', facilityId, error);
+    console.error('Unable to get the TFM facility with ID %s %o', facilityId, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     return { status: error?.code || axios.HttpStatusCode.InternalServerError, data: 'Unable to get the TFM facility' };
   }
 };

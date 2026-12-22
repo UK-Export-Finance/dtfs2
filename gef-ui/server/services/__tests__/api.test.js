@@ -782,6 +782,19 @@ describe('getTfmDeal', () => {
   });
 
   describe('Exception handling', () => {
+    it('should log sanitised Axios error details', async () => {
+      // Arrange
+      const error = new AxiosError('Request failed', 'ERR_NETWORK');
+      portalApi.get.mockRejectedValueOnce(error);
+
+      // Act
+      const response = await getTfmDeal({ dealId, userToken });
+
+      // Assert
+      expect(console.error).toHaveBeenCalledWith('Unable to get TFM deal %s %o', dealId, expect.objectContaining({ code: 'ERR_NETWORK' }));
+      expect(response).toBeFalsy();
+    });
+
     it('should catch an error if an exception is thrown', async () => {
       // Arrange
       const mockError = new Error('Test error');
@@ -927,6 +940,19 @@ describe('getTfmFacility', () => {
   });
 
   describe('Exception handling', () => {
+    it('should log sanitised Axios error details', async () => {
+      // Arrange
+      const error = new AxiosError('Request failed', 'ERR_NETWORK');
+      portalApi.get.mockRejectedValueOnce(error);
+
+      // Act
+      const response = await getTfmFacility({ facilityId, userToken });
+
+      // Assert
+      expect(console.error).toHaveBeenCalledWith('Unable to fetch TFM facility %s %o', facilityId, expect.objectContaining({ code: 'ERR_NETWORK' }));
+      expect(response).toBeFalsy();
+    });
+
     it('should catch an error if an exception is thrown', async () => {
       // Arrange
       portalApi.get.mockRejectedValueOnce(mockError);

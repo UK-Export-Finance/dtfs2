@@ -1,4 +1,4 @@
-import { HEADERS, IndustrySectorInterface, industrySector } from '@ukef/dtfs2-common';
+import { HEADERS, IndustrySectorInterface, industrySector, axiosErrorSanitiser } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import axios, { AxiosError, HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
@@ -28,7 +28,7 @@ export const findACBSIndustrySector = async (industryId: number): Promise<{ data
     url: `${APIM_MDM_URL}v1/sector-industries?ukefIndustryId=${industryId}`,
     headers,
   }).catch((error: AxiosError) => {
-    console.error('Error calling ACBS industry sector %o %s', error?.response?.data, error?.response?.status);
+    console.error('Error calling ACBS industry sector %o %s', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error, error?.response?.status);
     return { data: 'Failed to find ACBS industry sector', status: error?.response?.status || HttpStatusCode.InternalServerError };
   });
 

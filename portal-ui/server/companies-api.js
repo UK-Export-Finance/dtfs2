@@ -1,4 +1,4 @@
-const { HEADERS, isValidCompanyRegistrationNumber } = require('@ukef/dtfs2-common');
+const { HEADERS, isValidCompanyRegistrationNumber, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
 const axios = require('axios');
 
 const { HttpStatusCode } = axios;
@@ -30,7 +30,7 @@ const getCompanyByRegistrationNumber = async (registrationNumber, token) => {
 
     return { company: data };
   } catch (error) {
-    console.error(`Error calling Portal API 'GET /companies/:registrationNumber': %o`, error);
+    console.error(`Error calling Portal API 'GET /companies/:registrationNumber': %o`, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
     switch (error?.response?.status) {
       case HttpStatusCode.BadRequest:
         return {

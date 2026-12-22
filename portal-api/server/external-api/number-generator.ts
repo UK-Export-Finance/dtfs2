@@ -1,5 +1,5 @@
 import * as dotenv from 'dotenv';
-import { HEADERS } from '@ukef/dtfs2-common';
+import { HEADERS, axiosErrorSanitiser } from '@ukef/dtfs2-common';
 import axios, { AxiosResponse, HttpStatusCode } from 'axios';
 
 dotenv.config({ quiet: true });
@@ -45,7 +45,7 @@ export const getNumber = async (entityType: string, dealId: string): Promise<obj
 
     return response;
   } catch (error: unknown) {
-    console.error('❌ Error sending payload to external-api microservice %o', error);
+    console.error('❌ Error sending payload to external-api microservice %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
     return {
       status: HttpStatusCode.InternalServerError,

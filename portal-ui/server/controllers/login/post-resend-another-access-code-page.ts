@@ -33,7 +33,7 @@ export const postResendAnotherAccessCodePage = async (req: PostResendAnotherAcce
     } = req;
 
     if (!userId || !userToken) {
-      console.error('UserId %s or userToken %s was not found', userId, userToken);
+      console.error('UserId %s or userToken was not found', userId);
       return res.redirect('/not-found');
     }
 

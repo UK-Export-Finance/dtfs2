@@ -42,6 +42,10 @@ let mockResponse: MockResponse<Response>;
 
 jest.mock('axios');
 
+beforeEach(() => {
+  jest.spyOn(axios, 'isAxiosError').mockImplementation((value) => jest.requireActual<typeof import('axios')>('axios').isAxiosError(value));
+});
+
 describe('findAll', () => {
   beforeEach(() => {
     ({ req: mockRequest, res: mockResponse } = httpMocks.createMocks());
@@ -56,7 +60,7 @@ describe('findAll', () => {
 
   it(`should return ${HttpStatusCode.InternalServerError} when an error is thrown`, async () => {
     // Arrange
-    const mockError = new Error('Mock error');
+    const mockError = Object.assign(new Error('Mock error'), { code: 'ECONNRESET', isAxiosError: true });
 
     jest.mocked(axios).mockRejectedValueOnce(mockError);
 
@@ -66,7 +70,7 @@ describe('findAll', () => {
     // Assert
     expect(console.error).toHaveBeenCalledTimes(2);
 
-    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling Facility Categories API, %o', mockError);
+    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling Facility Categories API, %o', expect.objectContaining({ code: 'ECONNRESET' }));
 
     expect(console.error).toHaveBeenNthCalledWith(
       2,
@@ -81,6 +85,7 @@ describe('findAll', () => {
   it(`should forward non-${HttpStatusCode.Ok} status and body when APIM MDM returns an HTTP error response`, async () => {
     // Arrange
     const mockAxiosError = {
+      isAxiosError: true,
       response: {
         status: HttpStatusCode.BadGateway,
         data: {
@@ -98,7 +103,10 @@ describe('findAll', () => {
 
     // Assert
     expect(console.error).toHaveBeenCalledTimes(1);
-    expect(console.error).toHaveBeenCalledWith('Error calling Facility Categories API, %o', mockAxiosError);
+    expect(console.error).toHaveBeenCalledWith(
+      'Error calling Facility Categories API, %o',
+      expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
+    );
 
     expect(mockResponse._getStatusCode()).toBe(mockAxiosError.response.status);
     expect(mockResponse._getData()).toEqual(mockAxiosError.response.data);

@@ -1,5 +1,6 @@
-const { FACILITY_PROVIDED_DETAILS, DEAL_STATUS, getAmendmentStatusTagColour } = require('@ukef/dtfs2-common');
+const { FACILITY_PROVIDED_DETAILS, DEAL_STATUS, getAmendmentStatusTagColour, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
 const httpError = require('http-errors');
+const axios = require('axios');
 const lodashIsEmpty = require('lodash/isEmpty');
 const commaNumber = require('comma-number');
 const cleanDeep = require('clean-deep');
@@ -35,8 +36,10 @@ const isMIAWithoutChangedToIssuedFacilities = (app) =>
   app.status === DEAL_STATUS.CHANGES_REQUIRED && app.submissionType === CONSTANTS.DEAL_SUBMISSION_TYPE.MIA && app.submissionCount > 0;
 
 // Converts Api errors into more manageable objects
-const apiErrorHandler = ({ code, response }) => {
-  console.error('API error %s %o', code, response);
+const apiErrorHandler = (error) => {
+  const { code, response } = error;
+
+  console.error('API error %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
 
   if (code === 'ECONNABORTED') {
     throw httpError(501, 'Request timed out.');

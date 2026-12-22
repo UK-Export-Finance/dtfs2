@@ -42,7 +42,7 @@ module.exports.loginWithSignInLink = async (req, res) => {
     }
 
     if (!isValidSignInToken(signInToken)) {
-      console.error('Error validating sign in token: invalid signInToken %s', signInToken);
+      console.error('Error validating sign in token: invalid signInToken');
       return res.status(400).render('_partials/problem-with-service.njk');
     }
 
