@@ -20,9 +20,101 @@ describe('redactSensitiveValues', () => {
     expect(input.newPassword).toBe('a password');
     expect(input.ACCESS_TOKEN).toBe('a token');
   });
+
+  it('should redact nested objects and arrays without modifying the input', () => {
+    // Arrange
+    const input = {
+      user: { username: 'a user', password: 'a password' },
+      requests: [{ signInOTPCode: '123456', details: { token: 'a token', name: 'example' } }],
+    };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual({
+      user: { username: 'a user', password: '[REDACTED]' },
+      requests: [{ signInOTPCode: '[REDACTED]', details: { token: '[REDACTED]', name: 'example' } }],
+    });
+
+    expect(input.user.password).toBe('a password');
+    expect(input.requests[0]?.details.token).toBe('a token');
+  });
+
+  it('should handle circular references while retaining repeated non-circular objects', () => {
+    // Arrange
+    const shared = { name: 'example' };
+    const input: Record<string, unknown> = { first: shared, second: shared };
+    input.self = input;
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toHaveProperty('first', shared);
+    expect(result).toHaveProperty('second', shared);
+    expect(result).toHaveProperty('self', result);
+
+    expect(input.self).toBe(input);
+  });
+
+  it('should preserve unstructured text and non-plain objects unless they contain obvious sensitive names', () => {
+    // Arrange
+    const file = Buffer.from('sensitive upload');
+    const headers = new AxiosHeaders({ Authorization: 'Bearer credential' });
+    const input = { file, headers, message: 'Password=secret', status: 'Unauthorized' };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual({ file, headers: '[REDACTED]', message: '[REDACTED]', status: 'Unauthorized' });
+
+    expect(redactSensitiveValues('password=secret')).toBe('[REDACTED]');
+    expect(redactSensitiveValues('{"password":')).toBe('[REDACTED]');
+    expect(redactSensitiveValues('Unauthorized')).toBe('Unauthorized');
+  });
+
+  it('should preserve missing and non-string scalar values', () => {
+    // Arrange
+    const input = [undefined, null, false, 0];
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual(input);
+    expect(redactSensitiveValues(undefined)).toBeUndefined();
+  });
 });
 
 describe('axiosErrorSanitiser', () => {
+  it('should redact serialised request data and nested response fields', () => {
+    // Arrange
+    const config = {
+      headers: new AxiosHeaders(),
+      params: { filter: { accessToken: 'query token', page: 1 } },
+      data: '{"username":"a user","password":"a password","details":[{"signInOTPCode":"123456"}]}',
+    };
+
+    const response = { data: { user: { token: 'response token', name: 'example' } }, status: 401, statusText: 'Unauthorized', headers: {}, config };
+
+    const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', config, undefined, response);
+
+    // Act
+    const result = axiosErrorSanitiser(error);
+
+    // Assert
+    expect(result.params).toEqual({ filter: { accessToken: '[REDACTED]', page: 1 } });
+
+    expect(result.requestData).toBe('{"username":"a user","password":"[REDACTED]","details":[{"signInOTPCode":"[REDACTED]"}]}');
+
+    expect(result.data).toEqual({ user: { token: '[REDACTED]', name: 'example' } });
+    expect(config.data).toContain('a password');
+
+    expect(response.data.user.token).toBe('response token');
+  });
+
   it('should omit streamed responses containing request credentials', () => {
     // Arrange
     const config = { headers: new AxiosHeaders(), responseType: 'stream' as const };
@@ -37,8 +129,10 @@ describe('axiosErrorSanitiser', () => {
 
     // Assert
     expect(result.data).toBe('[stream omitted]');
+
     expect(format('%o', result)).not.toContain('stream-token');
     expect(format('%o', result)).not.toContain('stream-api-key');
+
     expect(error.response?.data).toBe(stream);
   });
 
@@ -73,6 +167,7 @@ describe('axiosErrorSanitiser', () => {
     };
 
     expect(result).toEqual(expected);
+
     expect(JSON.stringify(result)).not.toContain('test-token');
     expect(JSON.stringify(result)).not.toContain('test-key');
   });
@@ -89,7 +184,9 @@ describe('axiosErrorSanitiser', () => {
 
       // Assert
       expect(result).toEqual(expect.objectContaining({ url: '/email', responseStatus: 401, code: 'ERR_BAD_REQUEST' }));
+
       expect(JSON.stringify(result)).not.toContain('test-key');
+
       expect(error.config?.headers.get('x-api-key')).toBe('test-key');
       expect(error.response).toBe(response);
     });

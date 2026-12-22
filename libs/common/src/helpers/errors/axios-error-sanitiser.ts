@@ -1,31 +1,57 @@
 import axios, { AxiosError } from 'axios';
+import { cloneDeepWith, isPlainObject } from 'lodash';
 import { SENSITIVE_LOGGING_KEYS } from '../../constants';
 
+const containsSensitiveName = (value: string): boolean =>
+  SENSITIVE_LOGGING_KEYS.some((sensitiveKey) => value.toLowerCase().includes(sensitiveKey.toLowerCase()));
+
 /**
- * Redacts sensitive values from an object based on predefined sensitive keys.
- * eg { password: 'my-password' } becomes { password: '[REDACTED]' }
- * used for tokens, passwords, otp or api-keys etc
- * @param obj The object containing potentially sensitive values.
- * @returns A new object with sensitive values redacted.
+ * Redacts sensitive names in structured values and obvious unstructured text.
+ * Unstructured text and non-plain objects may still contain undiscovered secrets.
+ * @param value The value containing potentially sensitive fields.
+ * @returns A redacted logging projection.
  */
-export const redactSensitiveValues = (obj: Record<string, unknown>): Record<string, unknown> => {
-  const redactedObj: Record<string, unknown> = { ...obj };
+export const redactSensitiveValues = (value: unknown): unknown => {
+  let parsed = value;
 
-  for (const key of Object.keys(redactedObj)) {
-    const lowerCaseKey = key.toLowerCase();
+  // Attempt to parse string values as JSON to handle structured data.
+  if (typeof value === 'string') {
+    try {
+      const json: unknown = JSON.parse(value);
+      parsed = json;
+    } catch {
+      return containsSensitiveName(value) ? '[REDACTED]' : value;
+    }
 
-    if (SENSITIVE_LOGGING_KEYS.some((sensitiveKey) => lowerCaseKey.includes(sensitiveKey.toLowerCase()))) {
-      redactedObj[key] = '[REDACTED]';
+    // If parsing succeeded but the result is not an object, treat it as unstructured text.
+    if (parsed === null || typeof parsed !== 'object') {
+      return containsSensitiveName(value) ? '[REDACTED]' : value;
     }
   }
 
-  return redactedObj;
+  // Recursively redact sensitive values in objects and arrays.
+  const redacted: unknown = cloneDeepWith(parsed, (item: unknown, key: unknown) => {
+    // Redact if the key or the value contains sensitive information.
+    if ((typeof key === 'string' && containsSensitiveName(key)) || (typeof item === 'string' && containsSensitiveName(item))) {
+      return '[REDACTED]';
+    }
+
+    // Redact arrays containing sensitive values.
+    if (item !== null && typeof item === 'object' && !Array.isArray(item) && !isPlainObject(item)) {
+      return Object.keys(item).some(containsSensitiveName) ? '[REDACTED]' : item;
+    }
+
+    return undefined;
+  });
+
+  // Return the redacted value, stringifying it if the original input was a string.
+  return typeof value === 'string' ? JSON.stringify(redacted) : redacted;
 };
 
 /**
  * Sanitises an Axios error for logging purposes.
  * Extracts relevant fields from an Axios error while omitting headers and connection details.
- * URLs, query parameters, request payloads and response data are not redacted.
+ * URLs are not redacted. Sensitive keys in structured parameters and payloads are redacted.
  * logs the:
  * - request URL and base URL
  * - query parameters
@@ -35,7 +61,7 @@ export const redactSensitiveValues = (obj: Record<string, unknown>): Record<stri
  * - HTTP status codes
  * - error code
  * @param error The Axios error to sanitise.
- * @returns An object containing selected Axios error fields for  logging.
+ * @returns An object containing selected Axios error fields for logging.
  */
 export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>) => {
   const params: unknown = error.config?.params;
@@ -43,10 +69,10 @@ export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>) => {
   return {
     url: error?.config?.url,
     baseURL: error?.config?.baseURL,
-    params: redactSensitiveValues(params as Record<string, unknown>),
+    params: redactSensitiveValues(params),
     method: error?.config?.method,
-    requestData: redactSensitiveValues(error?.config?.data as Record<string, unknown>),
-    data: error.config?.responseType === 'stream' ? '[stream omitted]' : redactSensitiveValues(error.response?.data as Record<string, unknown>),
+    requestData: redactSensitiveValues(error?.config?.data),
+    data: error.config?.responseType === 'stream' ? '[stream omitted]' : redactSensitiveValues(error.response?.data),
     status: error?.status,
     responseStatus: error.response?.status,
     code: error?.code,

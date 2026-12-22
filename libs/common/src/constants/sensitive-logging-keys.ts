@@ -6,6 +6,7 @@ export const SENSITIVE_LOGGING_KEYS = [
   '_csrf',
   'secret',
   'sessionidentifier',
+  'signInLink',
   'hash',
   'salt',
   'hashhex',
