@@ -180,6 +180,29 @@ describe('controllers - facilities', () => {
           itShouldMakeRequestsForFacilitiesDataWithDefaultArguments(mockReq);
           itShouldRenderFacilitiesTemplateWithDefaultArguments({ mockReq, hasAmendmentInProgressSubmittedFromPim: true });
         });
+
+        it('should render the service-problem page when the amendments lookup fails', async () => {
+          // Arrange
+          const mockReq = structuredClone(mockReqTemplate);
+          const error = new Error('Amendments lookup failed');
+          const consoleErrorMock = jest.spyOn(console, 'error').mockImplementation();
+          api.getAllAmendmentsInProgress.mockRejectedValueOnce(error);
+
+          // Act
+          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.FACILITIES, mockReq, mockRes);
+
+          // Assert
+          expect(api.getAllAmendmentsInProgress).toHaveBeenCalledWith('userToken');
+
+          expect(api.getFacilities).not.toHaveBeenCalled();
+
+          expect(mockRes.render).toHaveBeenNthCalledWith(1, '_partials/problem-with-service.njk');
+
+          expect(mockRes.redirect).not.toHaveBeenCalled();
+
+          expect(consoleErrorMock).toHaveBeenCalledWith('Error rendering deals or facilities page %o', error);
+          consoleErrorMock.mockRestore();
+        });
       });
 
       describe('when there are no facilities', () => {

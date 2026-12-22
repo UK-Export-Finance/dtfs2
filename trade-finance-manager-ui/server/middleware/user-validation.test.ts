@@ -125,6 +125,26 @@ describe('validateUser', () => {
       expect(LoginController.getLogin).not.toHaveBeenCalled();
       consoleError.mockRestore();
     });
+
+    it('should pass token validation errors to next without restarting login', async () => {
+      // Arrange
+      const error = new Error('Token validation timed out');
+      const regenerateMock = jest.fn();
+      req.session.regenerate = regenerateMock;
+      jest.mocked(isTfmSsoFeatureFlagEnabled).mockReturnValue(true);
+      jest.mocked(LoginService.validateTfmToken).mockRejectedValueOnce(error);
+      const consoleError = jest.spyOn(console, 'error').mockImplementation();
+
+      // Act
+      await validateUser(req, res, next);
+
+      // Assert
+      expect(next).toHaveBeenCalledWith(error);
+      expect(regenerateMock).not.toHaveBeenCalled();
+      expect(LoginController.getLogin).not.toHaveBeenCalled();
+      expect(res._getRedirectUrl()).toBe('');
+      consoleError.mockRestore();
+    });
   });
 
   const noLoggedInUserSessionTestCases = [
