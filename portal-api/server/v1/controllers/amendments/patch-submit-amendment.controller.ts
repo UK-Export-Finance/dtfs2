@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { generatePortalAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import api from '../../api';
 import { PatchPortalFacilitySubmitAmendmentPayload } from '../../validation/route-validators/amendments/validate-patch-portal-facility-submit-amendment-payload';
@@ -43,7 +43,7 @@ export const patchSubmitAmendment = async (req: PatchSubmitAmendmentRequest, res
     return res.status(HttpStatusCode.Ok).send(updatedAmendment);
   } catch (error) {
     const errorMessage = 'Failed to update the amendment';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

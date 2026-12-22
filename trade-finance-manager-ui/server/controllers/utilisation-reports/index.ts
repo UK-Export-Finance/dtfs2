@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import api from '../../api';
 import { getIsoMonth } from '../../helpers/date';
@@ -31,7 +32,7 @@ export const getUtilisationReports = async (req: Request, res: Response) => {
 
     return res.render('utilisation-reports/utilisation-reports.njk', viewModel);
   } catch (error) {
-    console.error('Error rendering utilisation reports page: %o', error);
+    console.error('Error rendering utilisation reports page: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

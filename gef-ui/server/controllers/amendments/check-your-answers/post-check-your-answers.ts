@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, PortalAmendmentSubmittedToCheckerEmailVariables } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, PortalAmendmentSubmittedToCheckerEmailVariables, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -101,7 +101,7 @@ export const postCheckYourAnswers = async (req: PostCheckYourAnswersRequest, res
 
     return res.redirect(getNextPage(PORTAL_AMENDMENT_PAGES.CHECK_YOUR_ANSWERS, updatedAmendment));
   } catch (error) {
-    console.error('Error posting amendments check your answers page %o', error);
+    console.error('Error posting amendments check your answers page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

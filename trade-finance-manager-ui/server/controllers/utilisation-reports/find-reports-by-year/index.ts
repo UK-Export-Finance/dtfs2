@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { asString, isNonEmptyString } from '@ukef/dtfs2-common';
+import { asString, isNonEmptyString, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
 import { validateSearchInput } from './search-input-validator';
@@ -115,7 +115,7 @@ export const getFindReportsByYear = async (req: Request, res: Response) => {
 
     return res.render(utilisationReportsByBankAndYearResultsTemplate, viewModel);
   } catch (error) {
-    console.error('Failed to render find reports by year page: %o', error);
+    console.error('Failed to render find reports by year page: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

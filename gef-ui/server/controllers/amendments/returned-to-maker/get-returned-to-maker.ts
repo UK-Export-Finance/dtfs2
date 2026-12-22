@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -37,7 +37,7 @@ export const getReturnedToMaker = async (req: GetReturnedToMakerRequest, res: Re
 
     return res.render('partials/amendments/submitted-page.njk', viewModel);
   } catch (error) {
-    console.error('Error getting return to maker page %o', error);
+    console.error('Error getting return to maker page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

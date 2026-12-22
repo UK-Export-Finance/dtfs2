@@ -1,4 +1,5 @@
 import { CronScheduleFunc, CronSchedulerJobTask } from './scheduler.types';
+import { sanitiseErrorForLogging } from '../helpers/errors/axios-error-sanitiser';
 
 /**
  * 'node-cron' requires the task function to be synchronous (return type `void`)
@@ -23,7 +24,7 @@ export const taskWithErrorLogging =
     try {
       await task(now);
     } catch (error) {
-      console.error("An error occurred running job '%s' %o", description, error);
+      console.error("An error occurred running job '%s' %o", description, sanitiseErrorForLogging(error));
       throw error;
     }
   };

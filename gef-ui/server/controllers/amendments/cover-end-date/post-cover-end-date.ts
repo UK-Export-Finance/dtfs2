@@ -1,4 +1,4 @@
-import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_STATUS, formatDatesForTenor } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_STATUS, formatDatesForTenor, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { CoverEndDateViewModel } from '../../../types/view-models/amendments/cover-end-date-view-model';
@@ -106,7 +106,7 @@ export const postCoverEndDate = async (req: PostCoverEndDateRequest, res: Respon
 
     return res.redirect(nextPage);
   } catch (error) {
-    console.error('Error posting amendments cover end date page %o', error);
+    console.error('Error posting amendments cover end date page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

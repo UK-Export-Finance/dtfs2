@@ -1,4 +1,4 @@
-import { getTfmUiUrl, getUkefGefReportingEmailRecipients } from '@ukef/dtfs2-common';
+import { getTfmUiUrl, getUkefGefReportingEmailRecipients, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import externalApi from '../../../../../external-api/api';
 import EMAIL_TEMPLATE_IDS from '../../../../../constants/email-template-ids';
 import { getBankById } from '../../../../../repositories/banks-repo';
@@ -67,7 +67,7 @@ export const sendFeeRecordCorrectionReceivedEmails = async (exporter: string, ba
 
     return { emails };
   } catch (error) {
-    console.error('Error sending fee record correction request email: %o', error);
+    console.error('Error sending fee record correction request email: %o', sanitiseErrorForLogging(error));
 
     throw error;
   }

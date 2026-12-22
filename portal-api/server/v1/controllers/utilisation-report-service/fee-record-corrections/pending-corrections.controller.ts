@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { HttpStatusCode, isAxiosError } from 'axios';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 
 export type GetUtilisationReportPendingCorrectionsRequest = CustomExpressRequest<{
@@ -27,7 +27,7 @@ export const getUtilisationReportPendingCorrectionsByBankId = async (req: GetUti
     const errorMessage = 'Failed to get pending corrections';
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
     return res.status(errorStatus).send(errorMessage);
   }
 };

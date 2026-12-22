@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
 import { asUserSession } from '../../../helpers/express-session';
@@ -64,7 +64,7 @@ export const getEffectiveFromDate = async (req: GetEffectiveFromDateRequest, res
     };
     return res.render('case/cancellation/effective-from-date.njk', effectiveFromDateViewModel);
   } catch (error) {
-    console.error('Error getting bank request date', error);
+    console.error('Error getting bank request date', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -113,7 +113,7 @@ export const postEffectiveFromDate = async (req: PostEffectiveFromDateRequest, r
 
     return res.redirect(`/case/${_id}/cancellation/check-details`);
   } catch (error) {
-    console.error('Error updating effective from date', error);
+    console.error('Error updating effective from date', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

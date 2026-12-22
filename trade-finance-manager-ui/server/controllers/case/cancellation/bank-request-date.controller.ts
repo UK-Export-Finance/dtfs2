@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
 import { asUserSession } from '../../../helpers/express-session';
@@ -65,7 +65,7 @@ export const getBankRequestDate = async (req: GetBankRequestDateRequest, res: Re
     };
     return res.render('case/cancellation/bank-request-date.njk', bankRequestDateViewModel);
   } catch (error) {
-    console.error('Error getting bank request date', error);
+    console.error('Error getting bank request date', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -113,7 +113,7 @@ export const postBankRequestDate = async (req: PostBankRequestDateRequest, res: 
 
     return res.redirect(`/case/${_id}/cancellation/effective-from-date`);
   } catch (error) {
-    console.error('Error updating bank request date', error);
+    console.error('Error updating bank request date', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

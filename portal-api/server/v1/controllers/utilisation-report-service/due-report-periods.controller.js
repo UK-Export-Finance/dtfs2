@@ -1,4 +1,4 @@
-const { REPORT_NOT_RECEIVED } = require('@ukef/dtfs2-common');
+const { REPORT_NOT_RECEIVED, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 
 /**
@@ -14,7 +14,7 @@ const getDueReportPeriodsByBankId = async (req, res) => {
 
     return res.status(200).send(dueReportPeriods);
   } catch (error) {
-    console.error('Cannot get due reports %o', error);
+    console.error('Cannot get due reports %o', sanitiseErrorForLogging(error));
     return res.status(error.response?.status ?? 500).send({ message: 'Failed to get due reports' });
   }
 };

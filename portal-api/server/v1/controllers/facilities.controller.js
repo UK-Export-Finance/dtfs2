@@ -1,4 +1,4 @@
-const { mapFacilityFieldsToAmendmentFields, isPortalFacilityAmendmentsFeatureFlagEnabled } = require('@ukef/dtfs2-common');
+const { mapFacilityFieldsToAmendmentFields, isPortalFacilityAmendmentsFeatureFlagEnabled, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { generatePortalAuditDetails } = require('@ukef/dtfs2-common/change-stream');
 const { mongoDbClient: db } = require('../../drivers/db-client');
 const api = require('../api');
@@ -186,7 +186,7 @@ const queryAllFacilities = async (filters = {}, sort = {}, start = 0, pagesize =
               }
             }
           } catch (error) {
-            console.error('Error fetching and mapping amendments for facility %s %o', facility._id, error);
+            console.error('Error fetching and mapping amendments for facility %s %o', facility._id, sanitiseErrorForLogging(error));
           }
 
           return facility;

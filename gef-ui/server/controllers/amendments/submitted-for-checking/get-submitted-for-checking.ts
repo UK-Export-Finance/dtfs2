@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -32,7 +32,7 @@ export const getSubmittedForChecking = async (req: GetSubmittedForCheckingReques
 
     return res.render('partials/amendments/submitted-page.njk', { submittedToChecker: true });
   } catch (error) {
-    console.error('Error getting submitted for checking amendment page %o', error);
+    console.error('Error getting submitted for checking amendment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

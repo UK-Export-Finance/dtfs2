@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
 import { asUserSession } from '../../../helpers/express-session';
 import { CancelCancellationViewModel } from '../../../types/view-models';
@@ -46,7 +46,7 @@ export const getCancelCancellation = async (req: GetCancelCancellationRequest, r
     };
     return res.render('case/cancellation/cancel.njk', cancelCancellationViewModel);
   } catch (error) {
-    console.error('Error getting cancel cancellation page', error);
+    console.error('Error getting cancel cancellation page', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -80,7 +80,7 @@ export const postCancelCancellation = async (req: PostCancelCancellationRequest,
 
     return res.redirect(`/case/${_id}/deal`);
   } catch (error) {
-    console.error('Error deleting the cancellation', error);
+    console.error('Error deleting the cancellation', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

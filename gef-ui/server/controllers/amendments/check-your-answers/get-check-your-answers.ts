@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -46,7 +46,7 @@ export const getCheckYourAnswers = async (req: GetCheckYourAnswersRequest, res: 
 
     return res.render('partials/amendments/check-your-answers.njk', createCheckYourAnswersViewModel({ amendment, facility, deal }));
   } catch (error) {
-    console.error('Error getting amendments check your answers page %o', error);
+    console.error('Error getting amendments check your answers page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

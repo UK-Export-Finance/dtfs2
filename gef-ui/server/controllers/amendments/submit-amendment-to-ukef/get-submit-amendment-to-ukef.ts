@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -50,7 +50,7 @@ export const getSubmitAmendmentToUkef = async (req: GetSubmitAmendmentToUkefRequ
 
     return res.render('partials/submit-to-ukef.njk', viewModel);
   } catch (error) {
-    console.error('Error getting for submit amendment to ukef page %o', error);
+    console.error('Error getting for submit amendment to ukef page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

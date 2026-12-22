@@ -1,4 +1,10 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS, TEAM_IDS } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES,
+  PORTAL_AMENDMENT_STATUS,
+  TEAM_IDS,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { WhatNeedsToChangeViewModel } from '../../../types/view-models/amendments/what-needs-to-change-view-model.ts';
@@ -72,7 +78,7 @@ export const getWhatNeedsToChange = async (req: GetWhatNeedsToChangeRequest, res
 
     return res.render('partials/amendments/what-needs-to-change.njk', viewModel);
   } catch (error) {
-    console.error('Error getting amendments what needs to change page %o', error);
+    console.error('Error getting amendments what needs to change page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

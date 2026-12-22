@@ -1,5 +1,11 @@
 import { Request, Response } from 'express';
-import { CustomExpressRequest, EntraIdAuthCodeRedirectResponseBody, HandleSsoRedirectFormUiRequest, InvalidPayloadError } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  EntraIdAuthCodeRedirectResponseBody,
+  HandleSsoRedirectFormUiRequest,
+  InvalidPayloadError,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { isVerifiedPayload } from '@ukef/dtfs2-common/payload-verification';
 import { ENTRA_ID_AUTH_CODE_REDIRECT_RESPONSE_BODY_SCHEMA } from '@ukef/dtfs2-common/schemas';
 import { generateSystemAuditDetails } from '@ukef/dtfs2-common/change-stream';
@@ -34,7 +40,7 @@ export class LoginController {
 
       return res.redirect(authCodeUrl);
     } catch (error) {
-      console.error('Unable to login TFM user %o', error);
+      console.error('Unable to login TFM user %o', sanitiseErrorForLogging(error));
       return res.render('_partials/problem-with-service.njk');
     }
   };
@@ -152,7 +158,7 @@ export class LoginController {
       const url = successRedirect ?? '/';
       return res.redirect(url);
     } catch (error) {
-      console.error('Unable to redirect the user after login %o', error);
+      console.error('Unable to redirect the user after login %o', sanitiseErrorForLogging(error));
       return res.render('_partials/problem-with-service.njk');
     }
   };

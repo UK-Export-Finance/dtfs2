@@ -1,4 +1,4 @@
-import { CustomExpressRequest, RecordCorrectionFormValues } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, RecordCorrectionFormValues, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import api from '../../../api';
@@ -29,7 +29,7 @@ export const getFeeRecordCorrectionTransientFormData = async (req: GetFeeRecordC
   } catch (error) {
     const errorMessage = 'Failed to get fee record correction transient form data';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 
@@ -65,7 +65,7 @@ export const putFeeRecordCorrectionTransientFormData = async (req: PutFeeRecordC
   } catch (error) {
     const errorMessage = 'Failed to put fee record correction transient form data';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 

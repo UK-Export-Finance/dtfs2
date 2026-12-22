@@ -1,4 +1,10 @@
-import { PORTAL_AMENDMENT_STATUS, FacilityAllTypeAmendmentWithUkefId, TFM_AMENDMENT_STATUS, createAmendmentReferenceNumber } from '@ukef/dtfs2-common';
+import {
+  PORTAL_AMENDMENT_STATUS,
+  FacilityAllTypeAmendmentWithUkefId,
+  TFM_AMENDMENT_STATUS,
+  createAmendmentReferenceNumber,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import api from '../../../services/api';
 /**
  * Gets the amendment reference number for a given deal and facility.
@@ -31,7 +37,7 @@ export const getAmendmentReferenceNumber = async (dealId: string, facilityId: st
 
     return referenceNumber;
   } catch (error) {
-    console.error('Error creating amendment reference number %o', error);
+    console.error('Error creating amendment reference number %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };

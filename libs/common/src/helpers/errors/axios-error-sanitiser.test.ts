@@ -1,5 +1,5 @@
 import { AxiosError, AxiosHeaders } from 'axios';
-import { axiosErrorSanitiser } from './axios-error-sanitiser';
+import { axiosErrorSanitiser, sanitiseErrorForLogging } from './axios-error-sanitiser';
 
 describe('axiosErrorSanitiser', () => {
   it('should include Axios request and response details without headers', () => {
@@ -35,6 +35,35 @@ describe('axiosErrorSanitiser', () => {
     expect(result).toEqual(expected);
     expect(JSON.stringify(result)).not.toContain('test-token');
     expect(JSON.stringify(result)).not.toContain('test-key');
+  });
+
+  describe('sanitiseErrorForLogging', () => {
+    it('should omit Axios headers without modifying the original error', () => {
+      // Arrange
+      const config = { url: '/email', headers: new AxiosHeaders({ 'x-api-key': 'test-key' }) };
+      const response = { status: 401, statusText: 'Unauthorized', data: 'Unauthorized', headers: {}, config };
+      const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', config, undefined, response);
+
+      // Act
+      const result = sanitiseErrorForLogging(error);
+
+      // Assert
+      expect(result).toEqual(expect.objectContaining({ url: '/email', responseStatus: 401, code: 'ERR_BAD_REQUEST' }));
+      expect(JSON.stringify(result)).not.toContain('test-key');
+      expect(error.config?.headers.get('x-api-key')).toBe('test-key');
+      expect(error.response).toBe(response);
+    });
+
+    it('should preserve non-Axios errors', () => {
+      // Arrange
+      const error = new Error('Unexpected error');
+
+      // Act
+      const result = sanitiseErrorForLogging(error);
+
+      // Assert
+      expect(result).toBe(error);
+    });
   });
 
   it('should preserve missing response details for a network error', () => {
