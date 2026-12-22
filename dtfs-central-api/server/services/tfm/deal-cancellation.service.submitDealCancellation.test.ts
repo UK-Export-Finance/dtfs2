@@ -190,111 +190,114 @@ describe('DealCancellationService', () => {
           submitDealCancellationMock.mockResolvedValue(repositoryResponse);
         });
 
-        describe.each(effectiveFromTestCases)('when effectiveFrom is $description', ({ effectiveFrom }) => {
-          beforeEach(() => {
-            cancellation =
-              submissionType === DEAL_SUBMISSION_TYPE.MIA
-                ? { reason: 'a reason', bankRequestDate: now().valueOf() }
-                : { ...aDealCancellation(), effectiveFrom };
-          });
+        describe.each(effectiveFromTestCases.map((testCase) => [testCase.description, testCase.effectiveFrom]))(
+          'when effectiveFrom is $description',
+          (description, effectiveFrom) => {
+            beforeEach(() => {
+              cancellation =
+                submissionType === DEAL_SUBMISSION_TYPE.MIA
+                  ? { reason: 'a reason', bankRequestDate: now().valueOf() }
+                  : { ...aDealCancellation(), effectiveFrom };
+            });
 
-          it('should call submitDealCancellation with the correct params', async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+            it('should call submitDealCancellation with the correct params', async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
 
-            // Assert
-            expect(submitDealCancellationMock).toHaveBeenCalledTimes(1);
+              // Assert
+              expect(submitDealCancellationMock).toHaveBeenCalledTimes(1);
 
-            const expectedActivity: TfmActivity = {
-              type: expectedActivityType,
-              timestamp: getUnixTime(now()),
-              author: {
+              const expectedActivity: TfmActivity = {
+                type: expectedActivityType,
+                timestamp: getUnixTime(now()),
+                author: {
+                  firstName: mockUser.firstName,
+                  lastName: mockUser.lastName,
+                  _id: mockUser._id.toString(),
+                },
+                ...cancellation,
+              };
+
+              expect(submitDealCancellationMock).toHaveBeenCalledWith({ dealId, cancellation, submissionType, activity: expectedActivity, auditDetails });
+            });
+
+            it('should not call scheduleDealCancellation', async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              expect(scheduleDealCancellationMock).toHaveBeenCalledTimes(0);
+            });
+
+            it('should return the deal cancellation response object', async () => {
+              // Act
+              const dealCancellationResponse = await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              const expected = DealCancellationService.getTfmDealCancellationResponse(repositoryResponse);
+
+              expect(dealCancellationResponse).toEqual(expected);
+            });
+
+            it(`should call PortalDealService.updateStatus with ${expectedStatus} status`, async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              expect(updatePortalDealStatusMock).toHaveBeenCalledTimes(1);
+              expect(updatePortalDealStatusMock).toHaveBeenCalledWith({ dealId, dealType, auditDetails, newStatus: expectedStatus });
+            });
+
+            it(`should call PortalFacilityRepo.updateManyByDealId with facilityStage ${facilityStage} status`, async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              expect(updatePortalFacilitiesMock).toHaveBeenCalledTimes(1);
+              expect(updatePortalFacilitiesMock).toHaveBeenCalledWith(dealId, { facilityStage }, auditDetails);
+            });
+
+            it('should not call PortalDealService.addGefDealCancellationPendingActivity', async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              expect(addGefDealCancellationPendingActivityMock).toHaveBeenCalledTimes(0);
+            });
+
+            it('should call PortalDealService.addGefDealCancelledActivity with relevant params', async () => {
+              // Act
+              await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
+
+              // Assert
+              const expectedAuthor = {
                 firstName: mockUser.firstName,
                 lastName: mockUser.lastName,
                 _id: mockUser._id.toString(),
-              },
-              ...cancellation,
-            };
+              };
 
-            expect(submitDealCancellationMock).toHaveBeenCalledWith({ dealId, cancellation, submissionType, activity: expectedActivity, auditDetails });
-          });
-
-          it('should not call scheduleDealCancellation', async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            expect(scheduleDealCancellationMock).toHaveBeenCalledTimes(0);
-          });
-
-          it('should return the deal cancellation response object', async () => {
-            // Act
-            const dealCancellationResponse = await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            const expected = DealCancellationService.getTfmDealCancellationResponse(repositoryResponse);
-
-            expect(dealCancellationResponse).toEqual(expected);
-          });
-
-          it(`should call PortalDealService.updateStatus with ${expectedStatus} status`, async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            expect(updatePortalDealStatusMock).toHaveBeenCalledTimes(1);
-            expect(updatePortalDealStatusMock).toHaveBeenCalledWith({ dealId, dealType, auditDetails, newStatus: expectedStatus });
-          });
-
-          it(`should call PortalFacilityRepo.updateManyByDealId with facilityStage ${facilityStage} status`, async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            expect(updatePortalFacilitiesMock).toHaveBeenCalledTimes(1);
-            expect(updatePortalFacilitiesMock).toHaveBeenCalledWith(dealId, { facilityStage }, auditDetails);
-          });
-
-          it('should not call PortalDealService.addGefDealCancellationPendingActivity', async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            expect(addGefDealCancellationPendingActivityMock).toHaveBeenCalledTimes(0);
-          });
-
-          it('should call PortalDealService.addGefDealCancelledActivity with relevant params', async () => {
-            // Act
-            await DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails);
-
-            // Assert
-            const expectedAuthor = {
-              firstName: mockUser.firstName,
-              lastName: mockUser.lastName,
-              _id: mockUser._id.toString(),
-            };
-
-            expect(addGefDealCancelledActivityMock).toHaveBeenCalledTimes(1);
-            expect(addGefDealCancelledActivityMock).toHaveBeenCalledWith({
-              dealId,
-              dealType,
-              submissionType,
-              author: expectedAuthor,
-              auditDetails,
-              effectiveFrom: effectiveFrom === undefined ? undefined : toDate(effectiveFrom),
+              expect(addGefDealCancelledActivityMock).toHaveBeenCalledTimes(1);
+              expect(addGefDealCancelledActivityMock).toHaveBeenCalledWith({
+                dealId,
+                dealType,
+                submissionType,
+                author: expectedAuthor,
+                auditDetails,
+                effectiveFrom: effectiveFrom === undefined ? undefined : toDate(effectiveFrom),
+              });
             });
-          });
 
-          it('should throw InvalidAuditDetailsError when no user is found', async () => {
-            // Arrange
-            findOneUserByIdMock.mockResolvedValueOnce(null);
+            it('should throw InvalidAuditDetailsError when no user is found', async () => {
+              // Arrange
+              findOneUserByIdMock.mockResolvedValueOnce(null);
 
-            // Assert
-            await expect(() => DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails)).rejects.toThrow(
-              new InvalidAuditDetailsError(`Supplied auditDetails 'id' ${auditDetails.id.toString()} does not correspond to a valid user`),
-            );
-          });
-        });
+              // Assert
+              await expect(() => DealCancellationService.submitDealCancellation(dealId, cancellation, auditDetails)).rejects.toThrow(
+                new InvalidAuditDetailsError(`Supplied auditDetails 'id' ${auditDetails.id.toString()} does not correspond to a valid user`),
+              );
+            });
+          },
+        );
       },
     );
 

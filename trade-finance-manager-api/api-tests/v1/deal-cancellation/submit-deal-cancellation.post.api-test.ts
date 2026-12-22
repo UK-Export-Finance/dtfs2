@@ -252,7 +252,7 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
           bankRequestDate: format(abandonment.bankRequestDate, 'd MMMM yyyy'),
           cancelReason: abandonment.reason,
           formattedFacilitiesList: ` 1. Facility ID ${ukefFacilityIds[0]}
-          2. Facility ID ${ukefFacilityIds[1]}`,
+2. Facility ID ${ukefFacilityIds[1]}`,
           ukefDealId,
         });
       });

@@ -107,7 +107,32 @@ describe('getScheduledCancellationBannerMessage', () => {
       details: { ukefDealId },
     } as unknown as MappedDealSnapshot;
 
-    it('should return null', async () => {
+    it('should return null if deal cancellation is in draft', async () => {
+      // Arrange
+      getDealCancellationMock.mockResolvedValueOnce({
+        bankRequestDate: new Date().valueOf(),
+        effectiveFrom: new Date().valueOf(),
+        reason: '',
+        status: TFM_DEAL_CANCELLATION_STATUS.DRAFT,
+      });
+
+      // Act
+      const response = await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
+
+      // Assert
+      expect(response).toBeNull();
+      expect(getDealCancellationMock).toHaveBeenCalledWith(dealId, userToken);
+    });
+
+    it('should return null if deal cancellation is completed', async () => {
+      // Arrange
+      getDealCancellationMock.mockResolvedValueOnce({
+        bankRequestDate: new Date().valueOf(),
+        effectiveFrom: new Date().valueOf(),
+        reason: '',
+        status: TFM_DEAL_CANCELLATION_STATUS.COMPLETED,
+      });
+
       // Act
       const response = await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
 
@@ -115,12 +140,15 @@ describe('getScheduledCancellationBannerMessage', () => {
       expect(response).toBeNull();
     });
 
-    it('should not call getDealCancellation', async () => {
+    it('should return null if there is no deal cancellation', async () => {
+      // Arrange
+      getDealCancellationMock.mockResolvedValueOnce({});
+
       // Act
-      await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
+      const response = await getScheduledCancellationBannerMessage({ userToken, dealSnapshot });
 
       // Assert
-      expect(getDealCancellationMock).toHaveBeenCalledTimes(0);
+      expect(response).toBeNull();
     });
   });
 });

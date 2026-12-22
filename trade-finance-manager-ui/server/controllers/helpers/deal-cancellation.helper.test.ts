@@ -28,10 +28,10 @@ describe('canSubmissionTypeBeCancelled', () => {
     expect(result).toEqual(true);
   });
 
-  it(`returns false when deal submission type is ${MIA}`, () => {
+  it(`returns true when deal submission type is ${MIA}`, () => {
     const result = canSubmissionTypeBeCancelled(MIA);
 
-    expect(result).toEqual(false);
+    expect(result).toEqual(true);
   });
 });
 
