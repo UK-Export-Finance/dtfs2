@@ -1,0 +1,16 @@
+export const SENSITIVE_LOGGING_KEYS = [
+  'password',
+  'otp',
+  'code',
+  'token',
+  '_csrf',
+  'secret',
+  'sessionidentifier',
+  'hash',
+  'salt',
+  'hashhex',
+  'salthex',
+  'authorization',
+  'x-api-key',
+  'cookie',
+] as const;

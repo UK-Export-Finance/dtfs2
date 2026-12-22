@@ -1,7 +1,47 @@
 import { AxiosError, AxiosHeaders } from 'axios';
-import { axiosErrorSanitiser, sanitiseErrorForLogging } from './axios-error-sanitiser';
+import { Readable } from 'node:stream';
+import { format } from 'node:util';
+import { axiosErrorSanitiser, redactSensitiveValues, sanitiseErrorForLogging } from './axios-error-sanitiser';
+
+describe('redactSensitiveValues', () => {
+  it('should redact keys containing a sensitive name regardless of case without modifying the original', () => {
+    // Arrange
+    const input = {
+      newPassword: 'a password',
+      ACCESS_TOKEN: 'a token',
+      username: 'a user',
+    };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual({ newPassword: '[REDACTED]', ACCESS_TOKEN: '[REDACTED]', username: 'a user' });
+    expect(input.newPassword).toBe('a password');
+    expect(input.ACCESS_TOKEN).toBe('a token');
+  });
+});
 
 describe('axiosErrorSanitiser', () => {
+  it('should omit streamed responses containing request credentials', () => {
+    // Arrange
+    const config = { headers: new AxiosHeaders(), responseType: 'stream' as const };
+    const stream = Object.assign(Readable.from([]), {
+      req: { headers: { Authorization: 'Bearer stream-token', 'x-api-key': 'stream-api-key' } },
+    });
+    const response = { data: stream, status: 401, statusText: 'Unauthorized', headers: {}, config };
+    const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', config, undefined, response);
+
+    // Act
+    const result = axiosErrorSanitiser(error);
+
+    // Assert
+    expect(result.data).toBe('[stream omitted]');
+    expect(format('%o', result)).not.toContain('stream-token');
+    expect(format('%o', result)).not.toContain('stream-api-key');
+    expect(error.response?.data).toBe(stream);
+  });
+
   it('should include Axios request and response details without headers', () => {
     // Arrange
     const config = {

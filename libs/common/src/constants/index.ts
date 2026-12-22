@@ -59,5 +59,6 @@ export * from './access-code-pages';
 export * from './countries';
 export * from './utilisation-report-routes';
 export * from './salesforce';
+export * from './sensitive-logging-keys';
 
 export * as PAYLOAD_VERIFICATION from './payload-verification';

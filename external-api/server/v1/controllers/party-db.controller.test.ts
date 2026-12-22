@@ -197,7 +197,7 @@ describe('getOrCreateParty', () => {
     const error = new AxiosError('Request failed');
     error.code = 'ERR_BAD_REQUEST';
     jest.mocked(findACBSIndustrySector).mockRejectedValueOnce(error);
-    jest.spyOn(axios, 'isAxiosError').mockReturnValueOnce(true);
+    jest.spyOn(axios, 'isAxiosError').mockReturnValue(true);
 
     // Act
     await getOrCreateParty(mockRequest, mockResponse);
@@ -205,6 +205,7 @@ describe('getOrCreateParty', () => {
     // Assert
     expect(console.error).toHaveBeenCalledWith('Error calling Party DB API %o', expect.objectContaining({ code: 'ERR_BAD_REQUEST' }));
     expect(mockResponse._getStatusCode()).toBe(HttpStatusCode.InternalServerError);
+    expect(mockResponse._getData()).toBe('Error calling Party DB API');
   });
 
   it(`should return ${HttpStatusCode.InternalServerError} when UKEF industry code is not found`, async () => {
