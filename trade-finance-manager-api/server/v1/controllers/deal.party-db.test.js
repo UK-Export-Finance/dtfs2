@@ -91,10 +91,6 @@ jest.mock('../api.js', () => ({
   updateDeal: jest.fn(),
 }));
 
-jest.mock('@ukef/dtfs2-common', () => ({
-  ...jest.requireActual('@ukef/dtfs2-common'),
-}));
-
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -218,7 +214,7 @@ describe('getOrCreatePartyUrn', () => {
     const result = await api.getOrCreatePartyUrn(companyData);
 
     // Assert
-    expect(getOrCreatePartyDbInfo).toHaveBeenCalledWith({ ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
+    expect(getOrCreatePartyDbInfo).toHaveBeenNthCalledWith(1, { ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
     expect(getOrCreatePartyDbInfo).toHaveBeenCalledTimes(1);
     expect(getPartyDbInfo).not.toHaveBeenCalled();
     expect(result).toBe('TEST_URN');
@@ -241,7 +237,7 @@ describe('getOrCreatePartyUrn', () => {
     const result = await api.getOrCreatePartyUrn(companyData);
 
     // Assert
-    expect(getOrCreatePartyDbInfo).toHaveBeenCalledWith({ ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
+    expect(getOrCreatePartyDbInfo).toHaveBeenNthCalledWith(1, { ...companyData, customerType: CUSTOMER_TYPE.COMPANY });
     expect(getOrCreatePartyDbInfo).toHaveBeenCalledTimes(1);
     expect(result).toBe('');
   });
