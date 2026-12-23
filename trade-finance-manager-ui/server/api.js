@@ -1,7 +1,7 @@
 const { HANDLE_SSO_REDIRECT_FORM_RESPONSE_SCHEMA } = require('@ukef/dtfs2-common/schemas');
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { API_ERROR_CODE, HEADERS, logUserAuthError } = require('@ukef/dtfs2-common');
+const { API_ERROR_CODE, HEADERS, TIMEOUT, logUserAuthError } = require('@ukef/dtfs2-common');
 const { isValidMongoId, isValidPartyUrn, isValidGroupId, isValidTaskId, isValidBankId } = require('./helpers/validateIds');
 const { assertValidIsoMonth, assertValidIsoYear } = require('./helpers/date');
 const PageOutOfBoundsError = require('./errors/page-out-of-bounds.error');
@@ -41,6 +41,7 @@ const validateTfmToken = async (token) => {
       method: 'get',
       url: `${TFM_API_URL}/v1/validate`,
       headers: generateHeadersWithToken(token),
+      timeout: TIMEOUT.MEDIUM,
       validateStatus: (status) => status === HttpStatusCode.NoContent || status === HttpStatusCode.Unauthorized,
     });
 
@@ -666,7 +667,8 @@ const getAllAmendmentsInProgress = async (token) => {
     return { status: 200, data: response.data };
   } catch (error) {
     console.error('Unable to get the amendments in progress %o', error);
-    return { status: error?.response?.status || 500, data: 'Failed to get all amendments in progress' };
+
+    throw error;
   }
 };
 
