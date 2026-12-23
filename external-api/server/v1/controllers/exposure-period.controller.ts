@@ -2,7 +2,7 @@
 import axios from 'axios';
 import { Request, Response } from 'express';
 import * as dotenv from 'dotenv';
-import { HEADERS, FACILITY_TYPE, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { HEADERS, FACILITY_TYPE, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { PRODUCT_GROUP } from '../../constants';
 import { isValidDate } from '../../helpers';
 import { ExposurePeriodRequestParams } from '../../interfaces';
@@ -113,7 +113,7 @@ export const getExposurePeriod = async (req: Request<ExposurePeriodRequestParams
       exposurePeriodInMonths: exposurePeriod,
     });
   } catch (error) {
-    console.error('Error calling Exposure Period API %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error calling Exposure Period API %o', sanitiseErrorForLogging(error));
     return res.status(400).send({});
   }
 };

@@ -10,7 +10,7 @@
 import axios from 'axios';
 import * as dotenv from 'dotenv';
 import { Request, Response } from 'express';
-import { HEADERS, UKEF_ID, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { HEADERS, UKEF_ID, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { PremiumSchedule } from '../../interfaces';
 import { validUkefId, objectIsEmpty } from '../../helpers';
 
@@ -54,7 +54,7 @@ export const premiumScheduleCalls = {
         console.error(
           'Error calling POST Premium schedule with facilityURN %s %o %s',
           premiumSchedulePayloadFormatted?.facilityURN,
-          axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error,
+          sanitiseErrorForLogging(error),
           error?.response?.status,
         );
         return { data: 'Failed to POST premium schedule', status: error?.response?.status || 500 };
@@ -63,7 +63,7 @@ export const premiumScheduleCalls = {
       console.info('Premium schedule successfully created for %s', premiumSchedulePayloadFormatted.facilityURN);
       return response.status ? response.status : response;
     } catch (error) {
-      console.error('Error calling POST Premium schedule %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+      console.error('Error calling POST Premium schedule %o', sanitiseErrorForLogging(error));
       return null;
     }
   },

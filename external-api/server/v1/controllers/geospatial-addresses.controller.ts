@@ -4,7 +4,7 @@
 import axios, { HttpStatusCode } from 'axios';
 import { Response } from 'express';
 import * as dotenv from 'dotenv';
-import { CustomExpressRequest, HEADERS, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, HEADERS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { isValidPostcode } from '../../helpers';
 
 dotenv.config({ quiet: true });
@@ -34,7 +34,7 @@ export const lookup = async (req: GeospatialAddressLookupRequest, res: Response)
     url: `${APIM_MDM_URL}v1/geospatial/addresses/postcode?postcode=${postcode}`,
     headers,
   }).catch((error: any) => {
-    console.error('Error calling MDM Geospatial Addresses API %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error calling MDM Geospatial Addresses API %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || HttpStatusCode.InternalServerError, data: 'Failed to call Geospatial Addresses API' };
   });

@@ -1,7 +1,6 @@
 export const SENSITIVE_LOGGING_KEYS = [
   'password',
   'otp',
-  'code',
   'token',
   '_csrf',
   'secret',

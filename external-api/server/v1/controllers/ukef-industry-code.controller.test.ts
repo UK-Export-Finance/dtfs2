@@ -91,7 +91,10 @@ describe('getByCompaniesHouseIndustryCode', () => {
     expect(console.error).toHaveBeenCalledTimes(1);
     expect(console.error).toHaveBeenCalledWith(
       'Error calling UKEF Industry Code API, %o',
-      expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
+      expect.objectContaining({
+        responseStatus: mockAxiosError.response.status,
+        data: { ...mockAxiosError.response.data, errors: [{ code: 'UPSTREAM_FAILURE' }] },
+      }),
     );
 
     expect(res._getStatusCode()).toBe(mockAxiosError.response.status);

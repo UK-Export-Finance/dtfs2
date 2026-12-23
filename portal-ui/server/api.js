@@ -1,7 +1,7 @@
 const { HttpStatusCode } = require('axios');
 const axios = require('axios');
 const FormData = require('form-data');
-const { HEADERS, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
+const { HEADERS, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { isValidMongoId, isValidResetPasswordToken, isValidDocumentType, isValidFileName, isValidBankId } = require('./validation/validate-ids');
 const { FILE_UPLOAD } = require('./constants');
 
@@ -131,7 +131,7 @@ const resetPasswordFromToken = async (resetPwdToken, formData) => {
       data: response.data,
     };
   } catch (error) {
-    console.error('Reset password failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Reset password failed %o', sanitiseErrorForLogging(error));
     return {
       status: error?.response?.status || 500,
       data: error?.response?.data,
@@ -265,7 +265,7 @@ const updateDealStatus = async (statusUpdate, token) => {
       data: response.data,
     };
   } catch (error) {
-    console.error('❌ Unable to update the deal status of deal %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ Unable to update the deal status of deal %o', sanitiseErrorForLogging(error));
     return {
       status: HttpStatusCode.InternalServerError,
       data: null,
@@ -722,7 +722,7 @@ const validateBank = async (dealId, bankId, token) => {
     });
     return data;
   } catch (error) {
-    console.error('Unable to validate the bank %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to validate the bank %o', sanitiseErrorForLogging(error));
     return 'Failed to validate the bank';
   }
 };
@@ -783,7 +783,7 @@ const createUser = async (userToCreate, token) => {
     },
     data: userToCreate,
   }).catch((error) => {
-    console.error('Unable to create user:', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to create user:', sanitiseErrorForLogging(error));
     return error.response;
   });
 
@@ -810,7 +810,7 @@ const updateUser = async (id, update, token) => {
     },
     data: update,
   }).catch((error) => {
-    console.error('Unable to update user %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update user %o', sanitiseErrorForLogging(error));
     return error.response;
   });
 
@@ -917,7 +917,7 @@ const getUnissuedFacilitiesReport = async (token) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to return unissued facilities %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to return unissued facilities %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Error getting unissued facilities report.' };
   }
 };
@@ -935,7 +935,7 @@ const getUkefDecisionReport = async (token, payload) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to return UKEF decision report %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to return UKEF decision report %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Error getting Ukef decision report.' };
   }
 };
@@ -980,7 +980,7 @@ const uploadUtilisationReportData = async (uploadingUser, reportPeriod, csvData,
 
     return response;
   } catch (error) {
-    console.error('Unable to upload utilisation report %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to upload utilisation report %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Error uploading utilisation report.' };
   }
 };
@@ -1119,7 +1119,7 @@ const getUkBankHolidays = async (token) => {
     });
     return data;
   } catch (error) {
-    console.error('Unable to get UK bank holidays:', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get UK bank holidays:', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || 500, data: 'Error getting UK bank holidays.' };
   }
 };

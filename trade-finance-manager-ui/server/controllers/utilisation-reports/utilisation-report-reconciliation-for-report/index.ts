@@ -4,6 +4,7 @@ import {
   getFormattedReportPeriodWithLongMonth,
   isFeeRecordCorrectionFeatureFlagEnabled,
   UTILISATION_REPORT_STATUS_TAG_COLOURS,
+  sanitiseErrorForLogging,
 } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
@@ -138,7 +139,7 @@ export const getUtilisationReportReconciliationByReportId = async (req: GetUtili
 
     return res.render('utilisation-reports/utilisation-report-reconciliation-for-report.njk', viewModel);
   } catch (error) {
-    console.error('Failed to render utilisation report with id %s: %o', reportId, error);
+    console.error('Failed to render utilisation report with id %s: %o', reportId, sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

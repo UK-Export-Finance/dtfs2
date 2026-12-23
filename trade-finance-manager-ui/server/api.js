@@ -1,7 +1,7 @@
 const { HANDLE_SSO_REDIRECT_FORM_RESPONSE_SCHEMA } = require('@ukef/dtfs2-common/schemas');
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { API_ERROR_CODE, HEADERS, TIMEOUT, logUserAuthError, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
+const { API_ERROR_CODE, HEADERS, TIMEOUT, logUserAuthError, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { isValidMongoId, isValidPartyUrn, isValidGroupId, isValidTaskId, isValidBankId } = require('./helpers/validateIds');
 const { assertValidIsoMonth, assertValidIsoYear } = require('./helpers/date');
 const PageOutOfBoundsError = require('./errors/page-out-of-bounds.error');
@@ -103,7 +103,7 @@ const getDeal = async (id, token, tasksFilters = {}, activityFilters = {}) => {
 
     return response?.data;
   } catch (error) {
-    console.error('Error getting deal: %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error getting deal: %o', sanitiseErrorForLogging(error));
 
     return {};
   }
@@ -180,7 +180,7 @@ const getFacility = async (id, token) => {
     });
     return response.data.facility;
   } catch (error) {
-    console.error('Error getting facility: %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error getting facility: %o', sanitiseErrorForLogging(error));
 
     return {};
   }
@@ -196,7 +196,7 @@ const getTeamMembers = async (teamId, token) => {
     });
     return response?.data?.teamMembers ? response?.data?.teamMembers : fallbackTeamMembers;
   } catch (error) {
-    console.error('Error getting team members %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error getting team members %o', sanitiseErrorForLogging(error));
 
     return fallbackTeamMembers;
   }
@@ -219,7 +219,7 @@ const updateParty = async (id, partyUpdate, token) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to update party %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update party %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update party' };
   }
@@ -243,7 +243,7 @@ const updateFacility = async (id, facilityUpdate, token) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update facility %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update facility %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update facility' };
   }
@@ -266,7 +266,7 @@ const updateFacilityRiskProfile = async (id, facilityUpdate, token) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to update facility risk profile %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update facility risk profile %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update facility risk profile' };
   }
@@ -300,7 +300,7 @@ const updateTask = async (dealId, groupId, taskId, taskUpdate, token) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update task %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update task %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update task' };
   }
@@ -330,7 +330,7 @@ const updateCreditRating = async (dealId, creditRatingUpdate, token) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update credit rating request %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update credit rating request %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update credit rating' };
   }
@@ -360,7 +360,7 @@ const updateLossGivenDefault = async (dealId, lossGivenDefaultUpdate, token) => 
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update loss given default request %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update loss given default request %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update loss given default' };
   }
@@ -390,7 +390,7 @@ const updateProbabilityOfDefault = async (dealId, probabilityOfDefaultUpdate, to
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update probability of default request %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update probability of default request %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update probability of default' };
   }
@@ -413,7 +413,7 @@ const updateUnderwriterManagersDecision = async (dealId, newUnderwriterManagersD
 
     return response.data;
   } catch (error) {
-    console.error("Unable to update underwriter manager's decision %o", axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error("Unable to update underwriter manager's decision %o", sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: "Failed to update underwriter manager's decision" };
   }
@@ -437,7 +437,7 @@ const updateLeadUnderwriter = async ({ dealId, token, leadUnderwriterUpdate }) =
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update lead underwriter %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to update lead underwriter %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update lead underwriter' };
   }
@@ -466,7 +466,7 @@ const createActivity = async (dealId, activityUpdate, token) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to create activity request %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to create activity request %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to create activity' };
   }
@@ -486,7 +486,7 @@ const login = async (username, password) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to log in %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to log in %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to login' };
   }
@@ -529,7 +529,7 @@ const getAuthCodeUrl = async (getAuthCodeUrlRequest) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get auth code url %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get auth code url %o', sanitiseErrorForLogging(error));
 
     throw error;
   }
@@ -593,7 +593,7 @@ const getUser = async (userId, token) => {
 
     return response.data.user;
   } catch (error) {
-    console.error('Unable to get the user details %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the user details %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get user' };
   }
@@ -618,7 +618,7 @@ const createFacilityAmendment = async (facilityId, token) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to create new amendment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to create new amendment %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to create facility amendment' };
   }
@@ -648,7 +648,7 @@ const updateAmendment = async (facilityId, amendmentId, data, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to create amendment request %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to create amendment request %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to update amendment' };
   }
@@ -671,7 +671,7 @@ const getAmendmentInProgress = async (facilityId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendment in progress %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendment in progress %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get amendment in progress' };
   }
@@ -687,7 +687,7 @@ const getAllAmendmentsInProgress = async (token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendments in progress %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendments in progress %o', sanitiseErrorForLogging(error));
 
     throw error;
   }
@@ -710,7 +710,7 @@ const getCompletedAmendment = async (facilityId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the completed amendment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the completed amendment %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get completed amendment' };
   }
@@ -743,7 +743,7 @@ const getApprovedAmendments = async (dealId, token) => {
 
     return { status: HttpStatusCode.Ok, response: response.data };
   } catch (error) {
-    console.error('Unable to get approved amendments %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get approved amendments %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || HttpStatusCode.InternalServerError, data: 'Failed to get completed amendment' };
   }
@@ -766,7 +766,7 @@ const getLatestCompletedAmendmentValue = async (facilityId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the latest completed value amendment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the latest completed value amendment %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get latest completed amendment value' };
   }
@@ -789,7 +789,7 @@ const getLatestCompletedAmendmentDate = async (facilityId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the latest completed coverEndDate amendment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the latest completed coverEndDate amendment %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get latest completed amendment date' };
   }
@@ -817,7 +817,7 @@ const getLatestCompletedAmendmentFacilityEndDate = async (facilityId, token) => 
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the latest completed facility end date amendment %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the latest completed facility end date amendment %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get latest completed facility end date amendment' };
   }
@@ -846,7 +846,7 @@ const getAmendmentById = async (facilityId, amendmentId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendment by Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendment by Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get amendment by id' };
   }
@@ -869,7 +869,7 @@ const getAmendmentsByFacilityId = async (facilityId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendment by Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendment by Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get amendments by facility id' };
   }
@@ -892,7 +892,7 @@ const getAmendmentsByDealId = async (dealId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendment by deal Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendment by deal Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get amendments by dealId' };
   }
@@ -915,7 +915,7 @@ const getAmendmentInProgressByDealId = async (dealId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the amendment in progress by deal Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the amendment in progress by deal Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get amendments in progress by dealId' };
   }
@@ -938,7 +938,7 @@ const getCompletedAmendmentByDealId = async (dealId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the completed amendment by deal Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the completed amendment by deal Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get completed amendment by dealId' };
   }
@@ -961,7 +961,7 @@ const getLatestCompletedAmendmentByDealId = async (dealId, token) => {
 
     return { status: 200, data: response.data };
   } catch (error) {
-    console.error('Unable to get the latest completed amendment by deal Id %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get the latest completed amendment by deal Id %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get latest completed amendment by dealId' };
   }
@@ -987,7 +987,7 @@ const getParty = async (partyUrn, token) => {
       data: response.data,
     };
   } catch (error) {
-    console.error('Unable to get party %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get party %o', sanitiseErrorForLogging(error));
 
     return { status: error?.response?.status || 500, data: 'Failed to get party' };
   }
@@ -1005,7 +1005,7 @@ const getUkBankHolidays = async (token) => {
 
     return data;
   } catch (error) {
-    console.error('Failed to get UK bank holidays', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get UK bank holidays', sanitiseErrorForLogging(error));
 
     throw error;
   }
@@ -1027,7 +1027,7 @@ const getUtilisationReportsReconciliationSummary = async (submissionMonth, userT
 
     return data;
   } catch (error) {
-    console.error('Failed to get utilisation report reconciliation summary', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get utilisation report reconciliation summary', sanitiseErrorForLogging(error));
 
     throw error;
   }
@@ -1128,7 +1128,7 @@ const getAllBanks = async (userToken) => {
 
     return data;
   } catch (error) {
-    console.error('Failed to get banks %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get banks %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1146,7 +1146,7 @@ const getAllBanksWithReportingYears = async (userToken) => {
 
     return data;
   } catch (error) {
-    console.error('Failed to get banks with reporting years %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get banks with reporting years %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1169,7 +1169,7 @@ const getReportSummariesByBankAndYear = async (userToken, bankId, year) => {
 
     return data;
   } catch (error) {
-    console.error('Failed to get utilisation report summaries by bank ID and year %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get utilisation report summaries by bank ID and year %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1430,7 +1430,7 @@ const updateDealCancellation = async (dealId, cancellationUpdate, userToken) => 
       data: cancellationUpdate,
     });
   } catch (error) {
-    console.error('Failed to update deal cancellation %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to update deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1451,7 +1451,7 @@ const getDealCancellation = async (dealId, userToken) => {
 
     return response.data;
   } catch (error) {
-    console.error('Failed to get deal cancellation %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1470,7 +1470,7 @@ const deleteDealCancellation = async (dealId, userToken) => {
       headers: generateHeadersWithToken(userToken),
     });
   } catch (error) {
-    console.error('Failed to get deal cancellation %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1491,7 +1491,7 @@ const submitDealCancellation = async (dealId, cancellation, userToken) => {
       data: cancellation,
     });
   } catch (error) {
-    console.error('Failed to submit deal cancellation %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to submit deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1547,7 +1547,7 @@ const updateFeeRecordCorrectionTransientFormData = async (reportId, feeRecordId,
       },
     });
   } catch (error) {
-    console.error('Failed to update fee record correction transient form data %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to update fee record correction transient form data %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1570,7 +1570,7 @@ const getFeeRecordCorrectionTransientFormData = async (reportId, feeRecordId, us
 
     return data;
   } catch (error) {
-    console.error('Failed to get fee record correction transient form data %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to get fee record correction transient form data %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1593,7 +1593,7 @@ const deleteFeeRecordCorrectionTransientFormData = async (reportId, feeRecordId,
       headers: generateHeadersWithToken(userToken),
     });
   } catch (error) {
-    console.error('Failed to delete fee record correction transient form data %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to delete fee record correction transient form data %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -1628,7 +1628,7 @@ const getCreditRiskRatings = async () => {
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get credit risk ratings %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Unable to get credit risk ratings %o', sanitiseErrorForLogging(error));
     return false;
   }
 };

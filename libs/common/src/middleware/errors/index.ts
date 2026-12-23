@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { HttpStatusCode } from 'axios';
+import { sanitiseErrorForLogging } from '../../helpers/errors/axios-error-sanitiser';
 
 /**
  * Creates an Express error-handling middleware factory that logs errors and renders a specified view.
@@ -19,7 +20,7 @@ export const errors = (path: string, options?: object) => {
   return (error: unknown, req: Request, res: Response, next: NextFunction) => {
     next();
 
-    console.error('❌ An error has occurred for the requested URI `%s` %o', req.url, error);
+    console.error('❌ An error has occurred for the requested URI `%s` %o', req.url, sanitiseErrorForLogging(error));
     return res.status(HttpStatusCode.BadRequest).render(path, options);
   };
 };

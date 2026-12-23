@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { CustomExpressRequest, mapCurrenciesToRadioItems, RecordCorrectionFormValues } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, mapCurrenciesToRadioItems, RecordCorrectionFormValues, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../../api';
 import { asLoggedInUserSession } from '../../../../helpers/express-session';
 import { ProvideUtilisationReportCorrectionViewModel } from '../../../../types/view-models/record-correction/provide-utilisation-report-correction';
@@ -63,7 +63,7 @@ export const getProvideUtilisationReportCorrection = async (req: GetProvideUtili
 
     return res.render('utilisation-report-service/record-correction/provide-utilisation-report-correction.njk', viewModel);
   } catch (error) {
-    console.error('Failed to get provide utilisation report correction %o', error);
+    console.error('Failed to get provide utilisation report correction %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -126,7 +126,7 @@ export const postProvideUtilisationReportCorrection = async (req: PostProvideUti
 
     return res.render('utilisation-report-service/record-correction/provide-utilisation-report-correction.njk', viewModel);
   } catch (error) {
-    console.error('Failed to post provide utilisation report correction %o', error);
+    console.error('Failed to post provide utilisation report correction %o', sanitiseErrorForLogging(error));
 
     return res.render('_partials/problem-with-service.njk', { user });
   }

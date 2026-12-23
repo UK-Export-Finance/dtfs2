@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { HEADERS, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
+const { HEADERS, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 require('dotenv').config({ quiet: true });
 const {
   ROLES: { MAKER, ADMIN },
@@ -53,7 +53,7 @@ module.exports.getToken = async () => {
     headers,
     data: migrationUserFields,
   }).catch((error) => {
-    console.error('Failed to create temp user %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Failed to create temp user %o', sanitiseErrorForLogging(error));
   });
 
   migrationUserId = user._id;

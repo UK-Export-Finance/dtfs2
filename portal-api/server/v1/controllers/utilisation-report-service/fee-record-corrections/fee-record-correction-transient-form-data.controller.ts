@@ -102,7 +102,7 @@ export const deleteFeeRecordCorrectionTransientFormData = async (req: GetFeeReco
   } catch (error) {
     const errorMessage = 'Failed to delete fee record correction transient form data';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 

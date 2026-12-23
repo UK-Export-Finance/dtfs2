@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
 import { EditPaymentViewModel } from '../../../types/view-models';
@@ -70,7 +70,7 @@ export const getEditPayment = async (req: GetEditPaymentRequest, res: Response) 
 
     return res.render(template, editPaymentViewModel);
   } catch (error) {
-    console.error('Error updating utilisation report status: %o', error);
+    console.error('Error updating utilisation report status: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -108,7 +108,7 @@ export const postEditPayment = async (req: PostEditPaymentRequest, res: Response
 
     return res.render(template, editPaymentViewModel);
   } catch (error) {
-    console.error('Error updating utilisation report status: %o', error);
+    console.error('Error updating utilisation report status: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

@@ -12,7 +12,7 @@ import {
   ENTITY_TYPE,
   NUMBER_TYPE,
   USER,
-  axiosErrorSanitiser,
+  sanitiseErrorForLogging,
 } from '@ukef/dtfs2-common';
 import { NumberGeneratorErrorResponse } from '../../interfaces';
 import { InvalidEntityTypeError } from '../errors';
@@ -109,7 +109,7 @@ export const getNumber = async (req: Request, res: Response): Promise<Response<N
       data,
     });
   } catch (error: any) {
-    console.error('❌ Error getting number from number generator %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ Error getting number from number generator %o', sanitiseErrorForLogging(error));
 
     if (error instanceof InvalidEntityTypeError) {
       return res.status(HttpStatusCode.BadRequest).send({

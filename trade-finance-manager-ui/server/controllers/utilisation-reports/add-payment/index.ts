@@ -1,5 +1,11 @@
 import { Response } from 'express';
-import { CustomExpressRequest, FEE_RECORD_STATUS, getFormattedCurrencyAndAmount, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  FEE_RECORD_STATUS,
+  getFormattedCurrencyAndAmount,
+  getFormattedReportPeriodWithLongMonth,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { format, parseISO } from 'date-fns';
 import { AddPaymentViewModel, RecordedPaymentDetailsViewModel } from '../../../types/view-models';
 import api from '../../../api';
@@ -94,7 +100,7 @@ export const addPayment = async (req: AddPaymentRequest, res: Response) => {
 
     return res.render('utilisation-reports/add-payment.njk', viewModel);
   } catch (error) {
-    console.error('Failed to add payment: %o', error);
+    console.error('Failed to add payment: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

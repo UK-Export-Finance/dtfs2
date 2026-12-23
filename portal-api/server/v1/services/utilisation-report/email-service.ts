@@ -1,4 +1,4 @@
-import { PaymentOfficerTeam, formatDateForEmail, getTfmUiUrl, getUkefGefReportingEmailRecipients } from '@ukef/dtfs2-common';
+import { PaymentOfficerTeam, formatDateForEmail, getTfmUiUrl, getUkefGefReportingEmailRecipients, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import sendEmail from '../../email';
 import { EMAIL_TEMPLATE_IDS } from '../../../constants';
 import api from '../../api';
@@ -33,7 +33,7 @@ const getPaymentOfficerTeamDetailsFromBank = async (bankId: string): Promise<Pay
     const bank = await api.getBankById(bankId);
     return bank.paymentOfficerTeam;
   } catch (error) {
-    console.error('Unable to get bank payment officer team details by ID %o', error);
+    console.error('Unable to get bank payment officer team details by ID %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -71,7 +71,7 @@ export const sendUtilisationReportUploadConfirmationEmailToBankPaymentOfficerTea
     );
     return { paymentOfficerEmails: emails };
   } catch (error) {
-    console.error('Unable to get payment officer team details and send email %o', error);
+    console.error('Unable to get payment officer team details and send email %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };

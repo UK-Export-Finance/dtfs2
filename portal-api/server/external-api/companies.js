@@ -1,4 +1,4 @@
-const { isValidCompanyRegistrationNumber, axiosErrorSanitiser } = require('@ukef/dtfs2-common');
+const { isValidCompanyRegistrationNumber, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const axios = require('axios');
 const { HEADERS } = require('@ukef/dtfs2-common');
 
@@ -35,7 +35,7 @@ const getCompanyByRegistrationNumber = async (registrationNumber) => {
 
     return response;
   } catch (error) {
-    console.error(`Error calling External API 'GET /companies/:registrationNumber': %o`, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error(`Error calling External API 'GET /companies/:registrationNumber': %o`, sanitiseErrorForLogging(error));
     const status = error?.response?.status || HttpStatusCode.InternalServerError;
     const data = error?.response?.data || 'Error getting the company from External API';
 

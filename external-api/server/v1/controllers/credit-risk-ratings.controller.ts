@@ -28,7 +28,7 @@ Additional aspects:
 import { Request, Response } from 'express';
 import axios, { HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
-import { HEADERS, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { HEADERS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -55,7 +55,7 @@ export const findAll = async (req: Request, res: Response) => {
       url,
       headers,
     }).catch((error: any) => {
-      console.error('Error calling Credit Risk Ratings API %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+      console.error('Error calling Credit Risk Ratings API %o', sanitiseErrorForLogging(error));
       return {
         data: error.response?.data,
         status: error.response?.status,
@@ -76,7 +76,7 @@ export const findAll = async (req: Request, res: Response) => {
 
     return res.status(status).send(data);
   } catch (error) {
-    console.error('🚩 Error occurred during credit risk ratings endpoint call %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('🚩 Error occurred during credit risk ratings endpoint call %o', sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)

@@ -1,5 +1,5 @@
 import { HttpStatusCode } from 'axios';
-import { CustomExpressRequest, OTP_RESULT_TYPE } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, OTP_RESULT_TYPE, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { attemptOtpLogin } from './attempt-otp-login';
 import { updateSessionAfterLogin } from '../../helpers/updateSessionsAfterLogin';
@@ -119,7 +119,7 @@ export const postCheckYourEmailAccessCode = async (req: PostCheckYourEmailAccess
       redirectUrl,
     });
   } catch (error) {
-    console.error('Error submitting access code %o', error);
+    console.error('Error submitting access code %o', sanitiseErrorForLogging(error));
 
     return res.render('_partials/problem-with-service.njk');
   }

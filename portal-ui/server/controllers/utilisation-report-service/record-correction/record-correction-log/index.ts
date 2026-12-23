@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import { asLoggedInUserSession } from '../../../../helpers/express-session';
 import { PRIMARY_NAV_KEY } from '../../../../constants';
@@ -28,7 +29,7 @@ export const getRecordCorrectionLog = async (req: Request, res: Response) => {
 
     return res.render('utilisation-report-service/record-correction/correction-log.njk', viewModel);
   } catch (error) {
-    console.error('Failed to get record correction log %o', error);
+    console.error('Failed to get record correction log %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

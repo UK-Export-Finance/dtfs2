@@ -1,6 +1,6 @@
 import axios, { HttpStatusCode } from 'axios';
 import dotenv from 'dotenv';
-import { HEADERS, customValidateStatus, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { HEADERS, customValidateStatus, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import {
   Estore,
   EstoreSite,
@@ -102,7 +102,7 @@ export const siteExists = async (exporterName: string): Promise<SiteExistsRespon
       },
     };
   } catch (error: unknown) {
-    console.error('❌ eStore site exist check failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore site exist check failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -140,7 +140,7 @@ const postToEstore = async (
       data: response.data,
     };
   } catch (error: unknown) {
-    console.error('❌ Error calling eStore endpoint %s %o', endpoint, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ Error calling eStore endpoint %s %o', endpoint, sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -161,7 +161,7 @@ export const createExporterSite = async (exporterName: EstoreSite): Promise<Site
 
     return response;
   } catch (error: unknown) {
-    console.error('❌ eStore create exporter site has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore create exporter site has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -182,7 +182,7 @@ export const addFacilityToTermStore = async (facilityId: EstoreTermStore): Promi
 
     return response;
   } catch (error: unknown) {
-    console.error('❌ eStore adding facility term has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore adding facility term has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -204,7 +204,7 @@ export const createBuyerFolder = async (siteId: string, buyerName: EstoreBuyer):
     const endpoint = `v1/${ENDPOINT.SITE}/${siteId}/${ENDPOINT.BUYER}`;
     return postToEstore(endpoint, [buyerName], oneMinute);
   } catch (error: unknown) {
-    console.error('❌ eStore create buyer folder request has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore create buyer folder request has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -226,7 +226,7 @@ export const createDealFolder = async (siteId: string, data: EstoreDealFolder): 
     const endpoint = `v1/${ENDPOINT.SITE}/${siteId}/${ENDPOINT.DEAL}`;
     return postToEstore(endpoint, [data], twoMinutes);
   } catch (error: unknown) {
-    console.error('❌ eStore create deal folder request has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore create deal folder request has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -253,7 +253,7 @@ export const createFacilityFolder = async (
     const endpoint = `v1/${ENDPOINT.SITE}/${siteId}/${ENDPOINT.DEAL}/${dealIdentifier}/${ENDPOINT.FACILITY}`;
     return postToEstore(endpoint, [data], twoMinutes);
   } catch (error: unknown) {
-    console.error('❌ eStore create facility folder request has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore create facility folder request has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };
@@ -280,7 +280,7 @@ export const uploadSupportingDocuments = async (
     const endpoint = `v1/${ENDPOINT.SITE}/${siteId}/${ENDPOINT.DEAL}/${dealIdentifier}/${ENDPOINT.DOCUMENT}`;
     return postToEstore(endpoint, [file], oneMinute);
   } catch (error: unknown) {
-    console.error('❌ eStore uploading document has failed %o', axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('❌ eStore uploading document has failed %o', sanitiseErrorForLogging(error));
     return estoreInternalServerError(error);
   }
 };

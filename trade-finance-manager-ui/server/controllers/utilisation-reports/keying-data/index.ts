@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
 import { getFeeRecordIdsForKeyingSheetRowsWithStatusFromObjectKeys } from './keying-sheet-checkbox-id-helpers';
@@ -24,7 +24,7 @@ export const postKeyingData = async (req: PostKeyingDataRequest, res: Response) 
 
     return res.redirect(`/utilisation-reports/${reportId}#keying-sheet`);
   } catch (error) {
-    console.error('Failed to add payment', error);
+    console.error('Failed to add payment', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -55,7 +55,7 @@ export const postKeyingDataMarkAsDone = async (req: PostKeyingDataMarkAsRequest,
 
     return res.redirect(`/utilisation-reports/${reportId}#keying-sheet`);
   } catch (error) {
-    console.error('Failed to mark keying data as done', error);
+    console.error('Failed to mark keying data as done', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -73,7 +73,7 @@ export const postKeyingDataMarkAsToDo = async (req: PostKeyingDataMarkAsRequest,
 
     return res.redirect(`/utilisation-reports/${reportId}#keying-sheet`);
   } catch (error) {
-    console.error('Failed to mark keying data as to do', error);
+    console.error('Failed to mark keying data as to do', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

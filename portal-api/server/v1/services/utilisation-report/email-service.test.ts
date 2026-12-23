@@ -1,4 +1,5 @@
 import { InvalidEnvironmentVariableError } from '@ukef/dtfs2-common';
+import { AxiosError, AxiosHeaders } from 'axios';
 import { BankResponse } from '../../api-response-types';
 import {
   sendUtilisationReportUploadConfirmationEmailToBankPaymentOfficerTeam,
@@ -78,6 +79,31 @@ describe('emailService', () => {
   });
 
   describe('sendUtilisationReportUploadConfirmationEmailToBankPaymentOfficerTeam', () => {
+    it('should sanitise both logs and rethrow the original Axios error', async () => {
+      // Arrange
+      const config = { url: '/v1/bank/123', headers: new AxiosHeaders({ 'x-api-key': 'api-secret' }) };
+      const response = { status: 500, statusText: 'Server error', headers: {}, config, data: { token: 'response-secret' } };
+      const error = new AxiosError('Request failed', 'ERR_BAD_RESPONSE', config, undefined, response);
+      jest.mocked(getBankById).mockRejectedValue(error);
+
+      // Act
+      const result = sendUtilisationReportUploadConfirmationEmailToBankPaymentOfficerTeam('April 2024', '123', new Date(), 'first', 'last');
+
+      // Assert
+      await expect(result).rejects.toBe(error);
+      expect(console.error).toHaveBeenCalledTimes(2);
+      expect(console.error).toHaveBeenCalledWith(
+        'Unable to get bank payment officer team details by ID %o',
+        expect.objectContaining({ responseStatus: 500, data: { token: '[REDACTED]' } }),
+      );
+      expect(console.error).toHaveBeenCalledWith(
+        'Unable to get payment officer team details and send email %o',
+        expect.objectContaining({ responseStatus: 500, data: { token: '[REDACTED]' } }),
+      );
+      expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('api-secret');
+      expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('response-secret');
+    });
+
     it('should send utilisation report notification email to all emails belonging to bank payment officer team and return email addresses', async () => {
       // Arrange
       const bankId = '123';

@@ -1,6 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
-import { HEADERS, AnyObject, axiosErrorSanitiser } from '@ukef/dtfs2-common';
+import { HEADERS, AnyObject, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -29,7 +29,7 @@ export const sendEmail = async (templateId: string, sendToEmailAddress: string, 
       },
     });
   } catch (error) {
-    console.error('Error sending email to %s %o', sendToEmailAddress, axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+    console.error('Error sending email to %s %o', sendToEmailAddress, sanitiseErrorForLogging(error));
 
     throw error;
   }
