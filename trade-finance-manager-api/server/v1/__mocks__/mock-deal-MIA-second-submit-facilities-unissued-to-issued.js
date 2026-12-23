@@ -20,8 +20,8 @@ const MOCK_DEAL_MIA_SUBMITTED_FACILITIES_UNISSUED_TO_ISSUED = {
     ukefDealId: '20010739',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
-      surname: 'Largo',
+      firstName: 'Emilio',
+      lastName: 'Largo',
     },
     submissionDate: '1606900616651',
     submissionCount: 2,

@@ -16,16 +16,16 @@ export const MOCK_DEAL_AIN = {
   },
   maker: {
     username: BANK1_MAKER1.username,
-    firstname: 'Joe',
-    surname: 'Bloggs',
+    firstName: 'Joe',
+    lastName: 'Bloggs',
     email: BANK1_MAKER1.email,
   },
   details: {
     bank: 'Mock bank',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
-      surname: 'Largo',
+      firstName: 'Emilio',
+      lastName: 'Largo',
     },
     submissionDate: today.unixMillisecondsString,
     submissionCount: 1,

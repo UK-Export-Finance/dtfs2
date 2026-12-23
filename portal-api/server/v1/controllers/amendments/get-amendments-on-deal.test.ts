@@ -63,7 +63,7 @@ describe('controllers - facility amendments', () => {
         eligibilityCriteria: { version: 1, criteria: [] },
         createdBy: {
           username: aPortalSessionUser().username,
-          name: aPortalSessionUser().firstname,
+          name: aPortalSessionUser().firstName,
           email: aPortalSessionUser().email,
         },
       };

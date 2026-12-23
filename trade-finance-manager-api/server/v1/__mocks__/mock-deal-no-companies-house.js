@@ -21,8 +21,8 @@ const MOCK_DEAL_NO_COMPANIES_HOUSE = {
     ukefDealId: '20010739',
     checker: {
       username: 'CHECKER',
-      firstname: 'Emilio',
-      surname: 'Largo',
+      firstName: 'Emilio',
+      lastName: 'Largo',
     },
     submissionDate: '1606900616651',
     submissionCount: 1,

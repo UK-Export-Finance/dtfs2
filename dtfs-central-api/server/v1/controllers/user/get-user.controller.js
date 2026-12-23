@@ -31,8 +31,8 @@ exports.findOneUserGet = async (req, res) => {
 
 const sanitizeUser = (user) => ({
   username: user.username,
-  firstname: user.firstname,
-  surname: user.surname,
+  firstName: user.firstName,
+  lastName: user.lastName,
   email: user.email,
   roles: user.roles,
   bank: user.bank,

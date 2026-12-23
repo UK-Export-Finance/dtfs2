@@ -40,8 +40,8 @@ describe('getUtilisationReport', () => {
   describe.each(reportUploadStatuses)("when a report has been uploaded and is in the '%s' state", (status) => {
     const uploadedByUser: UploadedByUserDetails = {
       id: '5ce819935e539c343f141ece',
-      firstname: 'Test',
-      surname: 'User',
+      firstName: 'Test',
+      lastName: 'User',
     };
 
     const azureFileInfo = AzureFileInfoEntity.create({
@@ -96,8 +96,8 @@ describe('getUtilisationReport', () => {
       // Arrange
       const mockGetUserByIdResponse = {
         _id: new ObjectId(uploadedByUser.id),
-        firstname: uploadedByUser.firstname,
-        surname: uploadedByUser.surname,
+        firstName: uploadedByUser.firstName,
+        lastName: uploadedByUser.lastName,
       } as PortalUser;
       jest.mocked(getUserById).mockResolvedValue(mockGetUserByIdResponse);
 

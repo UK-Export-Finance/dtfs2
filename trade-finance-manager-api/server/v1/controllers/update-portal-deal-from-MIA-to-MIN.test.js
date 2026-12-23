@@ -13,8 +13,8 @@ describe('updatePortalDealFromMIAtoMIN()', () => {
       id: '1',
       name: 'bank',
     },
-    firstname: 'bob',
-    surname: 'bob',
+    firstName: 'bob',
+    lastName: 'bob',
   };
 
   const checkerAuditDetails = generatePortalAuditDetails(checker);

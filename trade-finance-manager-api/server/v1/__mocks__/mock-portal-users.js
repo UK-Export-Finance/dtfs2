@@ -4,8 +4,8 @@ const MOCK_PORTAL_USERS = [
     'user-status': 'active',
     timezone: 'Europe/London',
     username: 'maker1@ukexportfinance.gov.uk',
-    firstname: 'First',
-    surname: 'Last',
+    firstName: 'First',
+    lastName: 'Last',
     email: 'maker1@ukexportfinance.gov.uk',
     roles: ['maker'],
     bank: {

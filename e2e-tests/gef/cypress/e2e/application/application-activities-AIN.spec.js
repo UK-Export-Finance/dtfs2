@@ -102,7 +102,7 @@ context('Submit AIN deal and check portalActivities', () => {
         .should('not.exist');
 
       applicationActivities.activityTimeline().contains(today.d_MMMM_yyyy);
-      applicationActivities.activityTimeline().contains(BANK1_CHECKER1.firstname);
+      applicationActivities.activityTimeline().contains(BANK1_CHECKER1.firstName);
     });
 
     it('should display the application banner', () => {
@@ -113,8 +113,8 @@ context('Submit AIN deal and check portalActivities', () => {
       statusBanner.bannerDateCreated().contains(today.dd_MMM_yyyy);
       statusBanner.bannerDateSubmitted().contains(today.dd_MMM_yyyy);
 
-      statusBanner.bannerCreatedBy().contains(deal.maker.firstname);
-      statusBanner.bannerCheckedBy().contains(BANK1_CHECKER1.firstname);
+      statusBanner.bannerCreatedBy().contains(deal.maker.firstName);
+      statusBanner.bannerCheckedBy().contains(BANK1_CHECKER1.firstName);
 
       statusBanner.bannerSubmissionType().contains(DEAL_SUBMISSION_TYPE.AIN);
     });
