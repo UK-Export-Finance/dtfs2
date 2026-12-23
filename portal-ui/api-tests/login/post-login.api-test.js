@@ -59,6 +59,15 @@ describe('POST /login', () => {
     beforeEach(() => {
       when(api.login).calledWith(anEmail, aPassword).mockRejectedValueOnce(new AxiosError());
     });
+
+    it('should render the login page with errors without sending an OTP', async () => {
+      const { status, text } = await loginWith({ email: anEmail, password: aPassword });
+
+      expect(status).toEqual(HttpStatusCode.Ok);
+      expect(text).toContain('Enter an email address in the correct format');
+      expect(text).toContain('Enter a valid password');
+      expect(api.sendSignInOTP).not.toHaveBeenCalled();
+    });
   });
 
   describe(`when the login attempt returns a ${HttpStatusCode.Forbidden}`, () => {
