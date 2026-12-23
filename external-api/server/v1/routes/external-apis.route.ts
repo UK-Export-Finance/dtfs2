@@ -502,13 +502,6 @@ apiRoutes.get('/party-db/urn/:urn', partyUrn.lookup);
  *           example: USD
  *         required: true
  *         description: Currency Code to exchange to
- *       - in: path
- *         name: date
- *         schema:
- *           type: string
- *           example: 1970-01-01
- *         required: false
- *         description: Historic date, in a valid ISO 8601 format.
  *     responses:
  *       200:
  *         description: OK
@@ -516,10 +509,61 @@ apiRoutes.get('/party-db/urn/:urn', partyUrn.lookup);
  *           application/json:
  *             schema:
  *               $ref: '#/definitions/CurrencyExchangeRate'
+ *       400:
+ *         description: Bad Request - Invalid currency codes
  *       404:
  *         description: Not found
  */
 apiRoutes.get('/currency-exchange-rate/:source/:target', currencyExchangeRate.getExchangeRate);
+
+/**
+ * @openapi
+ * /currency-exchange-rate/:source/:target/:date:
+ *   get:
+ *     summary: Get the exchange rate for a specific date
+ *     tags: [Currency Exchange, APIM]
+ *     description: >-
+ *       Get the exchange rate for provided source and target currency codes on a specific date.
+ *       ISO 3 currency codes.
+ *       Note - the APIM API does not support XYZ to GBP conversion.
+ *       To handle this scenario - behind the scenes in our controller, the source and target are reversed.
+ *       In our response handler, we only return the `exchangeRate` (midPrice) field.
+ *     parameters:
+ *       - in: path
+ *         name: source
+ *         schema:
+ *           type: string
+ *           example: EUR
+ *         required: true
+ *         description: Currency Code to exchange from
+ *       - in: path
+ *         name: target
+ *         schema:
+ *           type: string
+ *           example: USD
+ *         required: true
+ *         description: Currency Code to exchange to
+ *       - in: path
+ *         name: date
+ *         schema:
+ *           type: string
+ *           format: date
+ *           example: 2026-12-02
+ *         required: true
+ *         description: Exchange rate date in ISO 8601 date format (YYYY-MM-DD)
+ *     responses:
+ *       200:
+ *         description: OK
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/definitions/CurrencyExchangeRate'
+ *       400:
+ *         description: Bad Request - Invalid currency codes or date format
+ *       404:
+ *         description: Not found
+ */
+apiRoutes.get('/currency-exchange-rate/:source/:target/:date', currencyExchangeRate.getExchangeRate);
 
 /**
  * @openapi
