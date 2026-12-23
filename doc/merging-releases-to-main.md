@@ -1,10 +1,13 @@
 # Merging releases back to main
 
-This guide covers merging release changes back to `main`, including the release
-commit that Release Please tagged. It also covers repairing missing release
+This guide covers merging release changes back to `main`, including the tagged
+release commit and its immutable `release-notes/vX.Y.Z.md` file. It also covers
+removing unwanted commits from release notes and repairing missing release
 ancestry when the file changes have already reached `main`.
 
 For environment deployment instructions, see [Deployments](./deployments.md).
+For how automated release notes PRs and versioning work, see
+[Automated Release Notes & Versioning](./release-notes-automation.md).
 
 ## Quick checklist: all steps in order
 
@@ -44,15 +47,32 @@ The explanations and troubleshooting below cover each step in more detail.
 
 4. **Resolve conflicts, review the result, and complete the merge commit.**
 
-   Using vscode, fix the merge conflicts and use the `+` to stage the files
-   into the commit. Then run the command below
+   If Git reports conflicts:
+
+   - **Code files**: resolve conflicts in VS Code (preserving both the release
+     fix and newer `main` changes) and stage them with `+`.
+   - **`release-notes/v4.0.0.md`**: always keep the incoming release notes file.
+   - **`CHANGELOG.md` and `package.json`**: if `main` is already ahead of this
+     release, keep `main`'s version (`CHANGELOG.md` will be regenerated from
+     `release-notes/` on the next release PR without losing history):
+
+     ```bash
+     git checkout --ours CHANGELOG.md package.json
+     git add CHANGELOG.md package.json
+     ```
+
+   - **`package-lock.json`**: if the release did not change dependencies, keep
+     `main`'s lockfile (`git restore --source=HEAD --staged --worktree -- package-lock.json`);
+     otherwise resolve `package.json` and regenerate the lockfile.
+
+   Once all conflicts are resolved and staged, complete the merge commit:
 
    ```bash
    git commit -m "chore(merge): merge release-4.0.0 to main"
    ```
 
-   **Do not push before this succeeds. The previous failed attempt had file
-   changes but no completed release merge commit.**
+   **Do not push before this commit succeeds**—pushing while a merge is paused
+   omits the merge commit and its release ancestry.
 
 5. **Verify the release ancestry and review the proposed changes.**
 
@@ -65,9 +85,9 @@ The explanations and troubleshooting below cover each step in more detail.
    ```
 
    The exit code printed immediately after the ancestry check must be **0**.
-   Otherwise stop: the repair is not verified. A newly created merge commit
+   Otherwise stop: the merge is not verified. A newly created merge commit
    should have two parents. If no merge was needed and the tag is already an
-   ancestor of `origin/main`, no ancestry repair PR is necessary.
+   ancestor of `origin/main`, no back-merge PR is necessary.
 
 6. **Push, open the PR to main, and select Create a merge commit.**
 
@@ -88,25 +108,27 @@ The explanations and troubleshooting below cover each step in more detail.
    ```
 
    The exit code must be **0**. Check the latest **Automated release** run and
-   the generated release PR. It must not propose the already published version
-   again. The next version depends on unreleased changes; it is not guaranteed
-   to be a patch release.
+   any generated release PR: it must not propose the already published version
+   again or duplicate already-released commits. If `main` has no unreleased
+   `feat`, `fix`, or breaking commits, the workflow will succeed without opening
+   a new release PR.
 
 ## Why the Git history matters
 
-Release Please needs to find the previous release commit in the history of its
-target branch. Having the same files or version number on `main` is not enough.
-The tagged commit itself must be an ancestor of `main`.
+The [Automated release workflow](../.github/workflows/publish.yml) stores each
+release's notes in its own immutable file (`release-notes/vX.Y.Z.md`) and
+deterministically regenerates `CHANGELOG.md` from those files sorted by SemVer
+descending. It also excludes commits reachable from any existing `v*` tag or
+already listed in `release-notes/v*.md` / `CHANGELOG.md`, so back-merging a
+hotfix release branch into `main` will not lose changelog history or duplicate
+already-released commits even if `CHANGELOG.md` conflicts or is resolved in
+favour of `main`.
 
-The [Automated release workflow](../.github/workflows/publish.yml) runs on both
-`main` and eligible release branches. A release created on a release branch
-therefore needs its tagged commit merged back to `main`.
+Merging the tagged release commit back to `main` with a real merge commit is
+still recommended to keep Git ancestry clean and ensure `release-notes/vX.Y.Z.md`
+is brought across to `main`.
 
-If that history is missing, Release Please can scan older commits again, include
-already released changes, and encounter an old `Release-As` override. This can
-produce a release PR for a version that already exists.
-
-### What happened with 4.0.0
+### Historical note: what happened with 4.0.0 (under Release Please)
 
 The PR [#5158](https://github.com/UK-Export-Finance/dtfs2/pull/5158) was merged
 using a merge commit, not squash and merge. Its source branch nevertheless did
@@ -212,6 +234,23 @@ git status
 ```
 
 Do not blindly select all incoming or all current changes.
+
+#### If `CHANGELOG.md`, `package.json`, or `release-notes/` conflicts
+
+- **`release-notes/vX.Y.Z.md`**: each release creates its own immutable file
+  (for example, `release-notes/v4.0.1.md`), so it will not conflict with
+  `main`'s releases. Always keep the incoming `release-notes/vX.Y.Z.md` file.
+- **`CHANGELOG.md` and `package.json`**: if `main` is already ahead of the
+  hotfix release (for example, `4.1.0` vs `4.0.1`), keep `main`'s versions:
+
+  ```bash
+  git checkout --ours CHANGELOG.md package.json
+  git add CHANGELOG.md package.json
+  ```
+
+  Keeping `main`'s `CHANGELOG.md` will **not** lose the hotfix's history: the
+  next release PR on `main` automatically regenerates `CHANGELOG.md` from all
+  files in `release-notes/` sorted by SemVer descending.
 
 #### If package-lock.json conflicts
 
@@ -323,6 +362,53 @@ However, a later release commit is not included in an earlier back-merge.
 **After the tag is created, repeat the completed-release procedure and verify
 that the actual tag is an ancestor of `main`.**
 
+## Removing unwanted commits from release notes
+
+If a PR was merged without squashing and left noisy intermediate `fix:` or
+`feat:` commits in the release notes, you can delete those lines either
+**before** or **after** merging the release PR.
+
+### Before merging the release PR
+
+> **Important:** Every new push to `main` (or `release-*`) force-updates the
+> `chore/release-notes--<branch>` PR branch from scratch, which overwrites any
+> manual edits on that PR branch. Wait until you are ready to merge the release
+> PR before cleaning it up.
+
+1. Check out the open release PR branch:
+
+   ```bash
+   git fetch origin
+   git switch chore/release-notes--main
+   ```
+
+   Replace `main` with your release branch name (for example, `release-4.0.1`)
+   if editing a release branch PR.
+
+2. Delete the unwanted bullet lines from both `release-notes/vX.Y.Z.md` and the
+   matching section of `CHANGELOG.md`.
+3. Commit and push directly to the release PR branch:
+
+   ```bash
+   git add release-notes/vX.Y.Z.md CHANGELOG.md
+   git commit -m "chore(release-notes): remove unwanted commits from vX.Y.Z notes"
+   git push origin chore/release-notes--main
+   ```
+
+4. **Merge the release PR immediately** (before another PR lands on the target
+   branch). The **Automated release** workflow will tag `vX.Y.Z` and publish the
+   GitHub Release using your edited `release-notes/vX.Y.Z.md`.
+
+### After the release PR has already been merged
+
+1. Open a normal PR to `main` with a `chore(...)` commit title (so it does not
+   trigger a new release) deleting the unwanted lines from
+   `release-notes/vX.Y.Z.md` and `CHANGELOG.md`.
+2. Merge the PR. Because future releases rebuild `CHANGELOG.md` from
+   `release-notes/v*.md`, the cleanup is preserved permanently.
+3. Optionally update the published GitHub Release description in the GitHub UI
+   to match the edited `release-notes/vX.Y.Z.md`.
+
 ## Troubleshooting
 
 ### GitHub says there is nothing to compare
@@ -345,15 +431,20 @@ ancestry-only change. Arrange an authorised maintainer merge through the
 repository's branch-protection process. Do not add dummy changes, bypass
 protections, or force-push `main`.
 
-### The release PR still proposes the old version
+### The release PR still proposes an unexpected version or duplicate commit
 
-Check the ancestry on the fetched `origin/main`, not just your local repair
-branch. A local repair does not affect Release Please until it reaches `main`.
+Check that the release tag (`vX.Y.Z`) exists on `origin` and that
+`release-notes/vX.Y.Z.md` is present on `origin/main`.
 
-Check that the latest Automated release run used the repaired `main` commit
-and completed successfully. Inspect its logs before changing release settings.
-Closing or renaming the generated PR alone does not repair missing ancestry.
+Check that the latest **Automated release** run used the latest `main` commit
+and completed successfully. You can preview what the automation will compute
+locally without making any changes:
 
-Do not manually change the release manifest to the desired next version, move
-the published tag, or add another `Release-As` override as a substitute for
-repairing the history.
+```bash
+node .github/scripts/release-notes/index.mjs --dry-run
+```
+
+Do not delete or move an already published tag to fix version numbering. If you
+explicitly need to jump to a different next version (for example, `5.0.0`), add
+a `Release-As: 5.0.0` footer to a commit body as described in
+[Automated Release Notes & Versioning](./release-notes-automation.md).
