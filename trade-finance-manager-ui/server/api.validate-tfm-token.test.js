@@ -1,5 +1,5 @@
 const { HttpStatusCode } = require('axios');
-const { API_ERROR_CODE } = require('@ukef/dtfs2-common');
+const { API_ERROR_CODE, TIMEOUT } = require('@ukef/dtfs2-common');
 const { axiosMock } = require('@ukef/dtfs2-common/test-helpers/axios-mock-adapter');
 const api = require('./api');
 
@@ -48,5 +48,17 @@ describe('validateTfmToken', () => {
     await expect(api.validateTfmToken('Bearer secret-token')).rejects.toThrow(
       `Failed to validate TFM user token (status: ${HttpStatusCode.InternalServerError})`,
     );
+  });
+
+  it('should apply a timeout and reject when token validation times out', async () => {
+    // Arrange
+    axiosMock.onGet(url).timeout();
+
+    // Act
+    const result = api.validateTfmToken('Bearer secret-token');
+
+    // Assert
+    await expect(result).rejects.toThrow('Failed to validate TFM user token (status: unavailable)');
+    expect(axiosMock.history.get[0].timeout).toBe(TIMEOUT.MEDIUM);
   });
 });

@@ -32,8 +32,11 @@ describe('GET /v1/validate', () => {
     jest.isolateModules(() => {
       // These modules read environment variables during initialization.
       const userController = jest.requireActual('./controllers/user/user.controller');
+
       findByUsername = jest.spyOn(userController, 'findByUsername').mockImplementation((_username, callback) => callback(null, user));
+
       const { generateApp } = jest.requireActual('../generateApp');
+
       app = generateApp();
     });
   });

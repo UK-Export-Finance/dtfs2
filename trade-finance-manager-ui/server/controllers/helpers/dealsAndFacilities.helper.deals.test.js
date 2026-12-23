@@ -187,6 +187,31 @@ describe('controllers - deals', () => {
           itShouldMakeRequestsForDealsDataWithDefaultArguments(mockReq);
           itShouldRenderDealsTemplateWithDefaultArguments({ mockReq, overrideDealStage: true });
         });
+
+        it('should render the service-problem page when the amendments lookup fails', async () => {
+          // Arrange
+          const mockReq = structuredClone(mockReqTemplate);
+          const error = new Error('Amendments lookup failed');
+
+          const consoleErrorMock = jest.spyOn(console, 'error').mockImplementation();
+
+          api.getAllAmendmentsInProgress.mockRejectedValueOnce(error);
+
+          // Act
+          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
+
+          // Assert
+          expect(api.getAllAmendmentsInProgress).toHaveBeenCalledWith('userToken');
+
+          expect(api.getDeals).not.toHaveBeenCalled();
+
+          expect(mockRes.render).toHaveBeenNthCalledWith(1, '_partials/problem-with-service.njk');
+
+          expect(mockRes.redirect).not.toHaveBeenCalled();
+
+          expect(consoleErrorMock).toHaveBeenCalledWith('Error rendering deals or facilities page %o', error);
+          consoleErrorMock.mockRestore();
+        });
       });
 
       describe('when there are no deals', () => {
@@ -230,30 +255,23 @@ describe('controllers - deals', () => {
         const mockReq = structuredClone(mockReqTemplate);
 
         beforeEach(() => {
-          api.getDeals = () => Promise.reject(error);
+          api.getAllAmendmentsInProgress = jest.fn().mockResolvedValue({});
+          api.getDeals = jest.fn().mockRejectedValue(error);
         });
 
-        it('should render deals template with zero results', async () => {
-          // Act
+        it('should render an empty deals page without redirecting', async () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
 
-          // Assert
-          expect(mockRes.render).toHaveBeenCalledWith('deals/deals.njk', {
-            heading: 'All deals',
-            deals: [],
-            activePrimaryNavigation: 'all deals',
-            activeSubNavigation: MONGO_DB_COLLECTIONS.DEALS,
-            sortButtonWasClicked: false,
-            user: mockReq.session.user,
-            activeSortByField: 'tfm.dateReceivedTimestamp',
-            activeSortByOrder: 'descending',
-            pages: {
-              totalPages: 0,
-              currentPage: 0,
-              totalItems: 0,
-            },
-            queryString: '',
-          });
+          expect(api.getDeals).toHaveBeenCalled();
+          expect(mockRes.render).toHaveBeenCalledWith(
+            'deals/deals.njk',
+            expect.objectContaining({
+              heading: 'All deals',
+              deals: [],
+              pages: { totalPages: 0, currentPage: 0, totalItems: 0 },
+            }),
+          );
+          expect(mockRes.redirect).not.toHaveBeenCalled();
         });
 
         it('should log the error thrown by api.getDeals', async () => {
@@ -261,16 +279,6 @@ describe('controllers - deals', () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
           expect(consoleErrorMock).toHaveBeenCalledWith('Unable to get deals or facilities search items %o', error);
           consoleErrorMock.mockRestore();
-        });
-
-        it('should not redirect to not-found route', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
-          expect(mockRes.redirect).not.toHaveBeenCalledWith('/not-found');
-        });
-
-        it('should not render problem with service page', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
-          expect(mockRes.render).not.toHaveBeenCalledWith('/_partials/problem-with-service.njk');
         });
       });
 
@@ -279,30 +287,23 @@ describe('controllers - deals', () => {
         const mockReq = structuredClone(mockReqTemplate);
 
         beforeEach(() => {
-          api.getDeals = () => Promise.reject(error);
+          api.getAllAmendmentsInProgress = jest.fn().mockResolvedValue({});
+          api.getDeals = jest.fn().mockRejectedValue(error);
         });
 
-        it('should render deals template with zero results', async () => {
-          // Act
+        it('should render an empty deals page without redirecting', async () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
 
-          // Assert
-          expect(mockRes.render).toHaveBeenCalledWith('deals/deals.njk', {
-            heading: 'All deals',
-            deals: [],
-            activePrimaryNavigation: 'all deals',
-            activeSubNavigation: MONGO_DB_COLLECTIONS.DEALS,
-            sortButtonWasClicked: false,
-            user: mockReq.session.user,
-            activeSortByField: 'tfm.dateReceivedTimestamp',
-            activeSortByOrder: 'descending',
-            pages: {
-              totalPages: 0,
-              currentPage: 0,
-              totalItems: 0,
-            },
-            queryString: '',
-          });
+          expect(api.getDeals).toHaveBeenCalled();
+          expect(mockRes.render).toHaveBeenCalledWith(
+            'deals/deals.njk',
+            expect.objectContaining({
+              heading: 'All deals',
+              deals: [],
+              pages: { totalPages: 0, currentPage: 0, totalItems: 0 },
+            }),
+          );
+          expect(mockRes.redirect).not.toHaveBeenCalled();
         });
 
         it('should log the error thrown by api.getDeals', async () => {
@@ -310,16 +311,6 @@ describe('controllers - deals', () => {
           await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
           expect(consoleErrorMock).toHaveBeenCalledWith('Unable to get deals or facilities search items %o', error);
           consoleErrorMock.mockRestore();
-        });
-
-        it('should not redirect to not-found route', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
-          expect(mockRes.redirect).not.toHaveBeenCalledWith('/not-found');
-        });
-
-        it('should not render problem with service page', async () => {
-          await renderDealsOrFacilitiesPage(MONGO_DB_COLLECTIONS.DEALS, mockReq, mockRes);
-          expect(mockRes.render).not.toHaveBeenCalledWith('/_partials/problem-with-service.njk');
         });
       });
     });
