@@ -36,7 +36,7 @@ export const redactSensitiveValues = (value: unknown): unknown => {
       return '[REDACTED]';
     }
 
-    // Redact arrays containing sensitive values.
+    // Redact non-plain objects (e.g. headers, buffers, streams) whose own keys are sensitive; otherwise return them unchanged without recursing.
     if (item !== null && typeof item === 'object' && !Array.isArray(item) && !isPlainObject(item)) {
       return Object.keys(item).some(containsSensitiveName) ? '[REDACTED]' : item;
     }
@@ -81,9 +81,9 @@ export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>) => {
 
 /**
  * Returns a logging projection for Axios errors without changing the original error.
- * if error is an Axios error, it returns a sanitized version of the error suitable for logging.
+ * if error is an Axios error, it returns a sanitised version of the error suitable for logging.
  * Otherwise, it returns the original error.
  * @param error The error to sanitise for logging.
- * @returns A sanitized version of the error if it is an Axios error, otherwise the origin al error.
+ * @returns A sanitised version of the error if it is an Axios error, otherwise the original error.
  */
 export const sanitiseErrorForLogging = (error: unknown): unknown => (axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
