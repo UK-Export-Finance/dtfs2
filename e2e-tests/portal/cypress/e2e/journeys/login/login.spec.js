@@ -10,7 +10,7 @@ context('Login', () => {
   beforeEach(() => {
     const { username } = BANK1_MAKER1;
     cy.getUserByUsername(username);
-    cy.resetPortalUserStatusAndNumberOfSignInLinks(username);
+    cy.resetPortalUserStatusAndNumberOfSignInOTPs(username);
     login.visit();
   });
 
@@ -61,9 +61,9 @@ context('Login', () => {
     cy.url().should('eq', relative('/login'));
   });
 
-  it('Entering a valid username and password takes the user to the /login/check-your-email page and does not give the user access to protected routes', () => {
+  it('Entering a valid username and password takes the user to the access code page and does not give the user access to protected routes', () => {
     cy.enterUsernameAndPassword(BANK1_MAKER1);
-    cy.url().should('eq', relative('/login/check-your-email'));
+    cy.url().should('eq', relative('/login/check-your-email-access-code'));
 
     beforeYouStart.visit();
     cy.url().should('eq', relative('/login'));

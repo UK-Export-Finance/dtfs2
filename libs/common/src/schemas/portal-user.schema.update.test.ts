@@ -90,14 +90,6 @@ describe('PORTAL_USER', () => {
           parameterPath: 'sessionIdentifier',
           type: 'string',
         },
-        {
-          parameterPath: 'signInLinkSendDate',
-          type: 'number',
-        },
-        {
-          parameterPath: 'signInLinkSendCount',
-          type: 'number',
-        },
       ],
     });
   });
@@ -127,7 +119,5 @@ function aValidPayload() {
     resetPwdToken: 'resetPwdToken',
     resetPwdTimestamp: 'resetPwdTimestamp',
     sessionIdentifier: 'sessionIdentifier',
-    signInLinkSendDate: 1620000000000,
-    signInLinkSendCount: 0,
   };
 }

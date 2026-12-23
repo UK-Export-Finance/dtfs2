@@ -5,9 +5,6 @@ import { landingPage } from './landingPage';
 
 module.exports = {
   login: require('./login'),
-  signInLink: require('./login/sign-in-link'),
-  signInLinkExpired: require('./login/sign-in-link-expired'),
-  checkYourEmail: require('./login/check-your-email'),
   checkYourEmailAccessCode: require('./login/check-your-email-access-code'),
   newAccessCode: require('./login/new-access-code'),
   resendAnotherAccessCode: require('./login/resend-another-access-code'),

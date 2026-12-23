@@ -19,13 +19,6 @@ const isValidMongoId = (mongoId) => (mongoId ? validator.isMongoId(String(mongoI
 const isValidUserId = (userId) => isValidMongoId(userId);
 
 /**
- * isValidSignInToken validates that a signInToken is a valid hex string.
- * @param {string} signInToken
- * @returns {boolean} True if the signInToken is a valid hex string, false otherwise.
- */
-const isValidSignInToken = (signInToken) => (signInToken ? validator.isHexadecimal(signInToken) : false);
-
-/**
  * isValidRegex
  * validates value conforms to passed regex rules
  * @param {string} regex
@@ -77,7 +70,6 @@ const isValidSqlId = (id) => isValidRegex(REGEX.DATE_YEAR_DIGITS, id);
 module.exports = {
   isValidMongoId,
   isValidUserId,
-  isValidSignInToken,
   isValidRegex,
   isValidResetPasswordToken,
   isValidDocumentType,

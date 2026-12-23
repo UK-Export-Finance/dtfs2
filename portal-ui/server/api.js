@@ -27,20 +27,6 @@ const login = async (username, password) => {
 };
 
 /**
- * Sends a new sign in link to a user
- * @param {string} token auth token
- * @returns {Promise<object>} Response object
- */
-const sendSignInLink = async (token) =>
-  axios({
-    method: 'post',
-    url: `${PORTAL_API_URL}/v1/users/me/sign-in-link`,
-    headers: {
-      Authorization: token,
-    },
-  });
-
-/**
  * Sends a new sign in OTP to a user
  * @param {string} token auth token
  * @returns {Promise<object>} Response object
@@ -53,29 +39,6 @@ const sendSignInOTP = async (token) =>
       Authorization: token,
     },
   });
-
-/**
- * Logs in a user using a sign in link
- * @param {object} parameters token, userId and signInToken
- * @returns {Promise<object>} loginStatus, token and user
- */
-const loginWithSignInLink = async ({ token: requestAuthToken, userId, signInToken }) => {
-  const response = await axios({
-    method: 'post',
-    url: `${PORTAL_API_URL}/v1/users/${userId}/sign-in-link/${signInToken}/login`,
-    headers: {
-      [HEADERS.CONTENT_TYPE.KEY]: HEADERS.CONTENT_TYPE.VALUES.JSON,
-      Authorization: requestAuthToken,
-    },
-  });
-
-  const { token, loginStatus, user } = response.data;
-  return {
-    loginStatus,
-    token,
-    user,
-  };
-};
 
 /**
  * Logs in a user using a sign in OTP
@@ -1293,9 +1256,7 @@ module.exports = {
   users,
   user,
   createUser,
-  sendSignInLink,
   sendSignInOTP,
-  loginWithSignInLink,
   loginWithSignInOtp,
   updateUser,
   getCurrencies,

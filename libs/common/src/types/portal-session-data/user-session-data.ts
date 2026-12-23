@@ -9,7 +9,7 @@ export type PartiallyLoggedInPortalSessionData = {
   userToken: string;
   loginStatus: 'Valid username and password';
   userEmail: string;
-  numberOfSignInLinkAttemptsRemaining: number;
+  numberOfSignInOtpAttemptsRemaining: number;
 };
 
 /**

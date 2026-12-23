@@ -7,6 +7,7 @@ const login =
     token,
     user: {
       email: 'email@example.com',
+      userId: 'mock-user-id',
     },
     loginStatus: PORTAL_LOGIN_STATUS.VALID_USERNAME_AND_PASSWORD,
   });

@@ -1,5 +1,5 @@
 import { HEADERS } from '@ukef/dtfs2-common';
-import { SIGN_IN_TOKENS } from '../../fixtures/constants';
+import { PORTAL_2FA_ACCESS_CODE } from '../../../../e2e-fixtures/portal-users.fixture';
 import { BANK1_CHECKER1_WITH_MOCK_ID } from '../../../../e2e-fixtures/portal-users.fixture';
 import { UNDERWRITER_1_WITH_MOCK_ID } from '../../../../e2e-fixtures/tfm-users.fixture';
 
@@ -19,41 +19,41 @@ const tfmApiUrl = () => {
   return url;
 };
 
-const completeLoginWithSignInLink = ({ token2fa, username }) => {
-  const signInToken = SIGN_IN_TOKENS.VALID_FORMAT_SIGN_IN_TOKEN_ONE;
-  cy.overridePortalUserSignInTokenWithValidTokenByUsername({ username, newSignInToken: signInToken });
-  cy.getUserByUsername(username).then(({ _id: userId }) =>
-    cy
-      .request({
-        url: `${portalApi}/users/${userId}/sign-in-link/${signInToken}/login`,
+const completeLoginWithOTP = ({ partialAuthToken, username, userId }) =>
+  cy
+    .task('overridePortalUserSignInOTPWithValidTokenByUsername', { username })
+    .then(() =>
+      cy.request({
+        url: `${portalApi}/users/${userId}/sign-in-otp/${PORTAL_2FA_ACCESS_CODE}/login`,
         method: 'POST',
         headers: {
           ...headers,
-          Authorization: token2fa,
+          Authorization: partialAuthToken,
         },
-      })
-      .then((signInLinkResponse) => {
-        expect(signInLinkResponse.status).to.equal(200);
-        return signInLinkResponse.body.token;
       }),
-  );
-};
-
-const login = ({ username, password }) => {
-  cy.resetPortalUserStatusAndNumberOfSignInLinks(username);
-  return cy
-    .request({
-      url: `${portalApi}/login`,
-      method: 'POST',
-      body: { username, password },
-      headers,
-    })
+    )
     .then((loginResponse) => {
       expect(loginResponse.status).to.equal(200);
+      return loginResponse.body.token;
+    });
 
-      return completeLoginWithSignInLink({
-        token2fa: loginResponse.body.token,
+const login = ({ username, password }) => {
+  return cy
+    .task('resetPortalUserStatusAndNumberOfSignInOTPs', username)
+    .then(() =>
+      cy.request({
+        url: `${portalApi}/login`,
+        method: 'POST',
+        body: { username, password },
+        headers,
+      }),
+    )
+    .then((loginResponse) => {
+      expect(loginResponse.status).to.equal(200);
+      return completeLoginWithOTP({
+        partialAuthToken: loginResponse.body.token,
         username,
+        userId: loginResponse.body.user.userId,
       });
     });
 };

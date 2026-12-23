@@ -4,9 +4,10 @@ jest.mock('@ukef/dtfs2-common', () => ({
 }));
 jest.mock('../server/api', () => ({
   login: jest.fn(),
-  sendSignInLink: jest.fn(),
-  loginWithSignInLink: jest.fn(),
-  validateToken: () => true,
+  sendSignInOTP: jest.fn(),
+  loginWithSignInOtp: jest.fn(),
+  validateToken: (token) => token === 'mock authenticated token',
+  validatePartialAuthToken: jest.fn().mockResolvedValue(undefined),
   updateUser: jest.fn(),
   banks: jest.fn(),
   user: jest.fn(),
@@ -18,28 +19,17 @@ const {
 } = require('@ukef/dtfs2-common');
 const { createApi } = require('@ukef/dtfs2-common/api-test');
 const app = require('../server/createApp');
-const mockLogin = require('./helpers/login');
-const extractSessionCookie = require('./helpers/extractSessionCookie');
-const { login, updateUser, loginWithSignInLink } = require('../server/api');
-const { withRoleValidationApiTests } = require('./common-tests/role-validation-api-tests');
-const loginWithSignInLinkAsRole = require('./helpers/loginWithSignInLinkAsRole');
-const { SIGN_IN_TOKEN_LINK_TOKEN } = require('./fixtures/sign-in-token-constants');
+const { updateUser } = require('../server/api');
+const { completeLoginWithOTP, withRoleValidationApiTests } = require('./common-tests/role-validation-api-tests');
 
-const email = 'mock email';
-const password = 'mock password';
 const _id = '64f736071f0fd6ecf617db8a';
-const token = SIGN_IN_TOKEN_LINK_TOKEN.EXAMPLE_ONE;
-const userId = '61e567d7db41bd65b00bd47a';
 let sessionCookie;
 
 const { get, post } = createApi(app);
 
 describe('user routes', () => {
   beforeEach(async () => {
-    login.mockImplementation(mockLogin());
-    loginWithSignInLink.mockImplementation(loginWithSignInLinkAsRole(ADMIN));
-    sessionCookie = await post({ email, password }).to('/login').then(extractSessionCookie);
-    await get('/login/sign-in-link', { t: token, u: userId }, { Cookie: [sessionCookie] });
+    sessionCookie = await completeLoginWithOTP(ADMIN);
     updateUser.mockImplementation(() => Promise.resolve({ status: 200 }));
   });
 

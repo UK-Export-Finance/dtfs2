@@ -35,13 +35,8 @@ Cypress.Commands.add('assertText', require('./utils/assertText'));
 Cypress.Commands.add('login', login);
 Cypress.Commands.add('loginOTP', loginOTP);
 
-Cypress.Commands.add(
-  'overridePortalUserSignInTokenWithValidTokenByUsername',
-  require('./commands/portal/overridePortalUserSignInTokenWithValidTokenByUsername'),
-);
 Cypress.Commands.add('overridePortalUserSignInOTPWithValidTokenByUsername', require('./commands/portal/overridePortalUserSignInOTPWithValidTokenByUsername'));
 Cypress.Commands.add('getUserByUsername', require('./commands/portal/getUserByUsername'));
-Cypress.Commands.add('resetPortalUserStatusAndNumberOfSignInLinks', require('./commands/portal/resetPortalUserStatusAndNumberOfSignInLinks'));
 Cypress.Commands.add('resetPortalUserStatusAndNumberOfSignInOTPs', require('./commands/portal/resetPortalUserStatusAndNumberOfSignInOTPs'));
 Cypress.Commands.add('enterUsernameAndPassword', require('./commands/portal/enterUsernameAndPassword'));
 Cypress.Commands.add('getDealIdFromUrl', getDealIdFromUrl);

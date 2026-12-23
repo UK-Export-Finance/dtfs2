@@ -44,7 +44,6 @@ const checkApiKey = require('./middleware/headers/check-api-key');
 
 const users = require('./users/routes');
 const gef = require('./gef/routes');
-const { SIGN_IN_LINK } = require('../constants');
 
 const partial2faTokenPassportStrategy = 'login-in-progress';
 
@@ -197,44 +196,6 @@ openRouter.route('/portal-bank-list').get(checkApiKey, getPortalBankList);
 
 /**
  * @openapi
- * /users/:userId/sign-in-link/:signInToken/login:
- *    post:
- *      summary: Login with sign in link
- *      description: Login a user using a sign in link
- *      tags: [Portal]
- *      parameters:
- *        - in: path
- *          name: userId
- *          schema:
- *            type: string
- *        - in: path
- *          name: signInToken
- *          schema:
- *            type: string
- *      responses:
- *        200:
- *          description: Login successful
- *        404:
- *          description: Not found
- *        403:
- *          description: Forbidden
- */
-openRouter
-  .route('/users/:userId/sign-in-link/:signInToken/login')
-  .post(
-    passport.authenticate(partial2faTokenPassportStrategy, { session: false }),
-    param('userId').isMongoId().withMessage('Value must be a valid MongoId'),
-    param('signInToken')
-      .isHexadecimal()
-      .withMessage('Value must be a hexadecimal string')
-      .isLength({ min: SIGN_IN_LINK.TOKEN_HEX_LENGTH, max: SIGN_IN_LINK.TOKEN_HEX_LENGTH })
-      .withMessage(`Value must be ${SIGN_IN_LINK.TOKEN_HEX_LENGTH} characters long`),
-    handleExpressValidatorResult,
-    users.loginWithSignInLink,
-  );
-
-/**
- * @openapi
  * /users/:userId/sign-in-otp/:signInOTP/login:
  *    post:
  *      summary: Login with sign in OTP
@@ -270,23 +231,6 @@ openRouter
     handleExpressValidatorResult,
     users.loginWithOTP,
   );
-
-/**
- * @openapi
- * /users/me/sign-in-link:
- *    post:
- *      summary: Create and email a sign-in link to the user
- *      tags: [Portal]
- *      description: Create and email a sign-in link to the user associated with the provided email address.
- *      responses:
- *        201:
- *          description: Sign-in link created and emailed successfully
- *        403:
- *          description: Forbidden
- *        500:
- *          description: Internal server error
- */
-openRouter.route('/users/me/sign-in-link').post(passport.authenticate(partial2faTokenPassportStrategy, { session: false }), users.createAndEmailSignInLink);
 
 /**
  * @openapi

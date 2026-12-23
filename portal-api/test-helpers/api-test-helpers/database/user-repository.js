@@ -46,17 +46,6 @@ function issueValid2faJWT(user, sessionIdentifier) {
   });
 }
 
-const overridePortalUserSignInTokenWithValidTokenByUsername = async ({ username, newSignInToken }) => {
-  const thirtyMinutesInMilliseconds = 30 * 60 * 1000;
-  const salt = crypto.randomBytes(64);
-  const hash = crypto.pbkdf2Sync(newSignInToken, salt, 210000, 64, 'sha512');
-  const saltHex = salt.toString('hex');
-  const hashHex = hash.toString('hex');
-  const expiry = Date.now() + thirtyMinutesInMilliseconds;
-  const userCollection = await db.getCollection('users');
-  return userCollection.updateOne({ username: { $eq: username } }, { $set: { signInTokens: [{ hashHex, saltHex, expiry }] } });
-};
-
 const createUserSessionWithLoggedInStatus = async ({ user, loginStatus }) => {
   try {
     const userCollection = await db.getCollection('users');
@@ -67,14 +56,7 @@ const createUserSessionWithLoggedInStatus = async ({ user, loginStatus }) => {
     if (loginStatus === PORTAL_LOGIN_STATUS.VALID_USERNAME_AND_PASSWORD) {
       const { token } = issueValidUsernameAndPasswordJWT(userFromDatabase, sessionIdentifier);
       await userCollection.updateOne({ _id: { $eq: userFromDatabase._id } }, { $set: { sessionIdentifier } });
-
-      const signInToken = crypto.randomBytes(32).toString('hex');
-      await overridePortalUserSignInTokenWithValidTokenByUsername({
-        username: user.username,
-        newSignInToken: signInToken,
-      });
-
-      return { userId: userFromDatabase._id.toString(), token, signInToken };
+      return { userId: userFromDatabase._id.toString(), token };
     }
 
     if (loginStatus === PORTAL_LOGIN_STATUS.VALID_2FA) {

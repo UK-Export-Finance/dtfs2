@@ -11,25 +11,12 @@ const { create, update, remove, list, findOne, disable } = require('./controller
 const { resetPassword, getUserByPasswordToken } = require('./reset-password.controller');
 const { sanitizeUser, sanitizeUsers } = require('./sanitizeUserData');
 const { applyCreateRules, applyUpdateRules } = require('./validation');
-const { SignInLinkController } = require('./sign-in-link.controller');
-const { SignInLinkService } = require('./sign-in-link.service');
-const { Pbkdf2Sha512HashStrategy } = require('../../crypto/pbkdf2-sha512-hash-strategy');
-const { CryptographicallyStrongGenerator } = require('../../crypto/cryptographically-strong-generator');
-const { Hasher } = require('../../crypto/hasher');
-const { UserRepository } = require('./repository');
+const { SignInOTPController } = require('./sign-in-otp.controller');
 const { UserService } = require('./user.service');
 const { ADMIN } = require('../roles/roles');
 
-const randomGenerator = new CryptographicallyStrongGenerator();
-
-const hashStrategy = new Pbkdf2Sha512HashStrategy(randomGenerator);
-const hasher = new Hasher(hashStrategy);
-
-const userRepository = new UserRepository();
 const userService = new UserService();
-
-const signInLinkService = new SignInLinkService(randomGenerator, hasher, userRepository, userService);
-const signInLinkController = new SignInLinkController(signInLinkService);
+const signInOTPController = new SignInOTPController();
 
 module.exports.list = (req, res, next) => {
   list((error, users) => {
@@ -215,19 +202,15 @@ module.exports.login = async (req, res, next) => {
   });
 };
 
-module.exports.createAndEmailSignInLink = (req, res) => signInLinkController.createAndEmailSignInLink(req, res);
-
 /**
  * Creates and emails a sign-in OTP to the user associated with the provided email address.
  */
-module.exports.createAndEmailSignInOTP = (req, res) => signInLinkController.createAndEmailSignInOTP(req, res);
-
-module.exports.loginWithSignInLink = (req, res) => signInLinkController.loginWithSignInLink(req, res);
+module.exports.createAndEmailSignInOTP = (req, res) => signInOTPController.createAndEmailSignInOTP(req, res);
 
 /**
  * Verifies and logs in a user using a sign-in OTP.
  */
-module.exports.loginWithOTP = (req, res) => signInLinkController.loginWithOTP(req, res);
+module.exports.loginWithOTP = (req, res) => signInOTPController.loginWithOTP(req, res);
 
 module.exports.resetPassword = async (req, res) => {
   const { email } = req.body;

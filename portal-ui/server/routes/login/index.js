@@ -4,16 +4,13 @@ const { postCheckYourEmailAccessCode } = require('../../controllers/login/post-c
 const api = require('../../api');
 const { requestParams, generateErrorSummary, errorHref, validationErrorHandler, getPortalBankListForLoginPage } = require('../../helpers');
 
-const { renderCheckYourEmailPage, sendNewSignInLink } = require('../../controllers/login/check-your-email');
 const { getCheckYourEmailAccessCodePage } = require('../../controllers/login/get-check-your-email-access-code');
 const { getResendAnotherAccessCodePage } = require('../../controllers/login/get-resend-another-access-code');
 const { getNewAccessCodePage } = require('../../controllers/login/get-new-access-code-page');
 const { postNewAccessCodePage } = require('../../controllers/login/post-new-access-code-page');
 const { postResendAnotherAccessCodePage } = require('../../controllers/login/post-resend-another-access-code-page');
-const { loginWithSignInLink } = require('../../controllers/login/login-with-sign-in-link');
 const { requestNewAccessCode } = require('../../controllers/login/get-request-new-access-code');
 const { validatePartialAuthToken } = require('../middleware/validate-partial-auth-token');
-const { validatePortal2FAEnabled } = require('../../middleware/feature-flags/portal-2fa');
 const { getAccessCodeExpiredPage } = require('../../controllers/login/get-access-code-expired-page');
 const { getAccountSuspendedPage } = require('../../controllers/login/get-account-suspended');
 const { postLogin } = require('../../controllers/login/post-login');
@@ -208,24 +205,6 @@ router.post('/reset-password/:pwdResetToken', async (req, res) => {
 
 /**
  * @openapi
- * /login/check-your-email:
- *   get:
- *     summary: Render check your email page
- *     tags: [Portal]
- *     description: Render check your email page
- *     responses:
- *       200:
- *         description: Ok
- *       400:
- *         description: Bad Request
- *       401:
- *         description: Unauthorised insertion
- *
- */
-router.get('/login/check-your-email', validatePartialAuthToken, renderCheckYourEmailPage);
-
-/**
- * @openapi
  * /login/check-your-email-access-code:
  *   post:
  *     summary: Submit the check your email access code form
@@ -241,82 +220,7 @@ router.get('/login/check-your-email', validatePartialAuthToken, renderCheckYourE
  *       500:
  *         description: Internal server error
  */
-router.post('/login/check-your-email-access-code', validatePortal2FAEnabled, validatePartialAuthToken, postCheckYourEmailAccessCode);
-
-/**
- * @openapi
- * /login/check-your-email:
- *   post:
- *     summary: Get new sign-in link
- *     tags: [Portal]
- *     description: Get new sign-in link
- *     responses:
- *       301:
- *         description: Resource moved permanently
- *       400:
- *         description: Bad Request
- *       401:
- *         description: Unauthorised insertion
- *
- */
-router.post('/login/check-your-email', validatePartialAuthToken, sendNewSignInLink);
-
-/**
- * @openapi
- * /login/sign-in-link-expired:
- *   get:
- *     summary: Render sign in link expired page
- *     tags: [Portal]
- *     description: Render sign in link expired page
- *     responses:
- *       200:
- *         description: Ok
- *       400:
- *         description: Bad Request
- *       401:
- *         description: Unauthorised insertion
- *
- *
- */
-router.get('/login/sign-in-link-expired', validatePartialAuthToken, (req, res) => {
-  res.render('login/sign-in-link-expired.njk');
-});
-
-/**
- * @openapi
- * /login/sign-in-link-expired:
- *   post:
- *     summary: Get new sign-in link
- *     tags: [Portal]
- *     description: Get new sign-in link
- *     responses:
- *       200:
- *         description: Ok
- *       400:
- *         description: Bad Request
- *       401:
- *         description: Unauthorised insertion
- */
-router.post('/login/sign-in-link-expired', validatePartialAuthToken, sendNewSignInLink);
-
-/**
- * @openapi
- * /login/sign-in-link:
- *   get:
- *     summary: Render post login redirect page
- *     tags: [Portal]
- *     description: Render post login redirect page
- *     responses:
- *       200:
- *         description: Ok
- *       400:
- *         description: Bad Request
- *       401:
- *         description: Unauthorised insertion
- *       500:
- *         description: Internal server error
- */
-router.get('/login/sign-in-link', loginWithSignInLink);
+router.post('/login/check-your-email-access-code', validatePartialAuthToken, postCheckYourEmailAccessCode);
 
 /**
  * @openapi
@@ -333,7 +237,7 @@ router.get('/login/sign-in-link', loginWithSignInLink);
  *       500:
  *         description: Internal server error
  */
-router.route('/login/check-your-email-access-code').get(validatePortal2FAEnabled, validatePartialAuthToken, getCheckYourEmailAccessCodePage);
+router.route('/login/check-your-email-access-code').get(validatePartialAuthToken, getCheckYourEmailAccessCodePage);
 
 /**
  * @openapi
@@ -350,7 +254,7 @@ router.route('/login/check-your-email-access-code').get(validatePortal2FAEnabled
  *       500:
  *         description: Internal server error
  */
-router.get('/login/new-access-code', validatePortal2FAEnabled, validatePartialAuthToken, getNewAccessCodePage);
+router.get('/login/new-access-code', validatePartialAuthToken, getNewAccessCodePage);
 
 /**
  * @openapi
@@ -365,7 +269,7 @@ router.get('/login/new-access-code', validatePortal2FAEnabled, validatePartialAu
  *       400:
  *         description: Bad Request
  */
-router.post('/login/new-access-code', validatePortal2FAEnabled, validatePartialAuthToken, postNewAccessCodePage);
+router.post('/login/new-access-code', validatePartialAuthToken, postNewAccessCodePage);
 
 /**
  * @openapi
@@ -382,7 +286,7 @@ router.post('/login/new-access-code', validatePortal2FAEnabled, validatePartialA
  *       500:
  *         description: Internal server error
  */
-router.get('/login/resend-another-access-code', validatePortal2FAEnabled, validatePartialAuthToken, getResendAnotherAccessCodePage);
+router.get('/login/resend-another-access-code', validatePartialAuthToken, getResendAnotherAccessCodePage);
 
 /**
  * @openapi
@@ -397,7 +301,7 @@ router.get('/login/resend-another-access-code', validatePortal2FAEnabled, valida
  *       400:
  *         description: Bad Request
  */
-router.post('/login/resend-another-access-code', validatePortal2FAEnabled, validatePartialAuthToken, postResendAnotherAccessCodePage);
+router.post('/login/resend-another-access-code', validatePartialAuthToken, postResendAnotherAccessCodePage);
 
 /**
  * @openapi
@@ -409,10 +313,8 @@ router.post('/login/resend-another-access-code', validatePortal2FAEnabled, valid
  *     responses:
  *       200:
  *         description: Ok
- *       302:
- *         description: Redirect to /not-found if feature flag is disabled
  */
-router.get('/login/temporarily-suspended-access-code', validatePortal2FAEnabled, getAccountSuspendedPage);
+router.get('/login/temporarily-suspended-access-code', getAccountSuspendedPage);
 
 /**
  * @openapi
@@ -427,7 +329,7 @@ router.get('/login/temporarily-suspended-access-code', validatePortal2FAEnabled,
  *       500:
  *         description: Internal server error
  */
-router.get('/login/request-new-access-code', validatePortal2FAEnabled, validatePartialAuthToken, requestNewAccessCode);
+router.get('/login/request-new-access-code', validatePartialAuthToken, requestNewAccessCode);
 
 /**
  * @openapi
@@ -440,8 +342,8 @@ router.get('/login/request-new-access-code', validatePortal2FAEnabled, validateP
  *       200:
  *         description: Ok
  *       302:
- *         description: Redirect to /login if partial auth token is invalid or to /not-found if feature flag is disabled
+ *         description: Redirect to /login if partial auth token is invalid
  */
-router.route('/login/access-code-expired').all([validatePortal2FAEnabled, validatePartialAuthToken]).get(getAccessCodeExpiredPage);
+router.route('/login/access-code-expired').all([validatePartialAuthToken]).get(getAccessCodeExpiredPage);
 
 module.exports = router;
