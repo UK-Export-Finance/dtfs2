@@ -22,7 +22,7 @@
     "dependencies": {
         "@faker-js/faker": "10.5.0",
         "@ukef/dtfs2-common": "1.0.0",
-        "axios": "1.21.1",
+        "axios": "1.23.0",
         "big.js": "6.2.2",
         "bson": "6.10.4",
         "chance": "1.1.13",
