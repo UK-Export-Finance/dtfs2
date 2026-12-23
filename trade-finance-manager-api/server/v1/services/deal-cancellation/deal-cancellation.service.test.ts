@@ -41,7 +41,7 @@ describe('deal cancellation service', () => {
       } as TfmDealCancellationResponse);
     });
 
-    it.each([false as const, { status: 400 }])('throws before submitting if the deal lookup returns %p', async (lookupResult) => {
+    it.each([false as const, { status: 400 }])('should throw before submitting if the deal lookup returns %p', async (lookupResult) => {
       // Arrange
       findOneDealMock.mockReturnValueOnce(lookupResult);
       const cancellation = { reason: 'a reason', bankRequestDate: today.valueOf(), effectiveFrom: today.valueOf() };
@@ -119,7 +119,7 @@ describe('deal cancellation service', () => {
   });
 
   describe('sendDealCancellationEmail', () => {
-    it('throws when a non-MIA deal has no effective date', async () => {
+    it('should throw when a non-MIA deal has no effective date', async () => {
       // Arrange
       const dealCancellation = { reason: 'a reason', bankRequestDate: today.valueOf() };
 
@@ -198,7 +198,7 @@ describe('deal cancellation service', () => {
     describe(`when the deal is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
       const aDealAbandonment = (): TfmDealCancellation => ({ reason: 'a reason', bankRequestDate: today.valueOf() });
 
-      it('calls sendTfmEmail with the abandonment template and no effective from date', async () => {
+      it('should call sendTfmEmail with the abandonment template and no effective from date', async () => {
         // Arrange
         const dealAbandonment = aDealAbandonment();
 

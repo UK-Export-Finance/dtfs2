@@ -43,7 +43,7 @@ const comment = {
 };
 
 describe('mapActivities', () => {
-  it('maps activities correctly', () => {
+  it('should map activities correctly', () => {
     // Arrange
     const activities: TfmActivity[] = [cancellation, activity, comment];
 
@@ -100,7 +100,7 @@ describe('mapActivities', () => {
     expect(result).toEqual(expected);
   });
 
-  it('maps an abandonment activity with the abandoned label and no effectiveFrom', () => {
+  it('should map an abandonment activity with the abandoned label and no effectiveFrom', () => {
     // Arrange
     const abandonment: TfmActivity = {
       type: ACTIVITY_TYPES.ABANDONMENT,

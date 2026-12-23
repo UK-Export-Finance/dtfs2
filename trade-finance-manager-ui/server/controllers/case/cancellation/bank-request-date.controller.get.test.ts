@@ -189,7 +189,7 @@ describe('getBankRequestDate', () => {
   });
 
   describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    it('renders the abandonment bank request date page', async () => {
+    it('should render the abandonment bank request date page', async () => {
       // Arrange
       jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
       jest.mocked(api.getDealCancellation).mockResolvedValue({ status: TFM_DEAL_CANCELLATION_STATUS.DRAFT });

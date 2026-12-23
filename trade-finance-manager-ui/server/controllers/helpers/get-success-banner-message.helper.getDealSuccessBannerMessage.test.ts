@@ -63,7 +63,7 @@ describe('getDealSuccessBannerMessage', () => {
       details: { ukefDealId },
     } as unknown as MappedDealSnapshot;
 
-    it('returns flashed message if there is no scheduled cancellation message', async () => {
+    it('should return flashed message if there is no scheduled cancellation message', async () => {
       // Arrange
       getDealCancellationMock.mockResolvedValue({});
 

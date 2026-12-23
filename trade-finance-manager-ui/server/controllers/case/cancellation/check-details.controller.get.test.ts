@@ -88,7 +88,7 @@ describe('getDealCancellationDetails', () => {
       expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
     });
 
-    it('renders the check details page with deal cancellation details', async () => {
+    it('should render the check details page with deal cancellation details', async () => {
       const reason = 'test reaspn';
       const bankRequestDate = new Date('2024-01-01').valueOf();
       const effectiveFrom = new Date('2024-03-03').valueOf();
@@ -125,7 +125,7 @@ describe('getDealCancellationDetails', () => {
   });
 
   describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    it('renders the check details page with deal abandonment details', async () => {
+    it('should render the check details page with deal abandonment details', async () => {
       // Arrange
       const reason = 'test reason';
       const bankRequestDate = new Date('2024-01-01').valueOf();

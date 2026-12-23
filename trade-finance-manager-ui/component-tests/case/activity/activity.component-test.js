@@ -39,19 +39,19 @@ describe(page, () => {
 
   it('should render an abandonment activity with an abandoned deal stage and details', () => {
     // Arrange
-    const abandonmentWrapper = render({
-      ...params,
-      activities: [
-        {
-          type: 'ABANDONMENT',
-          label: { text: 'Deal abandoned' },
-          datetime: { timestamp: new Date(), type: 'datetime' },
-          byline: { text: 'Ronald Stevenson' },
-          bankRequestDate: new Date(2026, 11, 1, 12).valueOf(),
-          reason: '',
-        },
-      ],
-    });
+    const activities = [
+      {
+        type: 'ABANDONMENT',
+        label: { text: 'Deal abandoned' },
+        datetime: { timestamp: new Date(), type: 'datetime' },
+        byline: { text: 'Ronald Stevenson' },
+        bankRequestDate: new Date(2026, 11, 1, 12).valueOf(),
+        reason: '',
+      },
+    ];
+
+    // Act
+    const abandonmentWrapper = render({ ...params, activities });
 
     // Assert
     abandonmentWrapper.expectText('[data-cy="activities-timeline"]').toContain('Deal abandoned');

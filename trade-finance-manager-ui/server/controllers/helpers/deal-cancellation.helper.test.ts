@@ -22,13 +22,13 @@ describe('isUserAllowedToCancelDeal', () => {
 });
 
 describe('canSubmissionTypeBeCancelled', () => {
-  it.each([AIN, MIN])('returns true when deal submission type is %s', (submissionType) => {
+  it.each([AIN, MIN])('should return true when deal submission type is %s', (submissionType) => {
     const result = canSubmissionTypeBeCancelled(submissionType);
 
     expect(result).toEqual(true);
   });
 
-  it(`returns true when deal submission type is ${MIA}`, () => {
+  it(`should return true when deal submission type is ${MIA}`, () => {
     const result = canSubmissionTypeBeCancelled(MIA);
 
     expect(result).toEqual(true);
@@ -36,25 +36,25 @@ describe('canSubmissionTypeBeCancelled', () => {
 });
 
 describe('canDealStillBeCancelled', () => {
-  it(`returns false when the cancellation status is ${COMPLETED}`, () => {
+  it(`should return false when the cancellation status is ${COMPLETED}`, () => {
     const result = canDealBeCancelled(COMPLETED);
 
     expect(result).toEqual(false);
   });
 
-  it(`returns false when the cancellation status is ${PENDING}`, () => {
+  it(`should return false when the cancellation status is ${PENDING}`, () => {
     const result = canDealBeCancelled(PENDING);
 
     expect(result).toEqual(false);
   });
 
-  it(`returns true when the cancellation status is ${DRAFT}`, () => {
+  it(`should return true when the cancellation status is ${DRAFT}`, () => {
     const result = canDealBeCancelled(DRAFT);
 
     expect(result).toEqual(true);
   });
 
-  it(`returns true when the cancellation status is undefined`, () => {
+  it(`should return true when the cancellation status is undefined`, () => {
     const result = canDealBeCancelled();
 
     expect(result).toEqual(true);
@@ -62,25 +62,25 @@ describe('canDealStillBeCancelled', () => {
 });
 
 describe('isDealCancellationInDraft', () => {
-  it(`returns false when the cancellation status is ${COMPLETED}`, () => {
+  it(`should return false when the cancellation status is ${COMPLETED}`, () => {
     const result = isDealCancellationInDraft(COMPLETED);
 
     expect(result).toEqual(false);
   });
 
-  it(`returns false when the cancellation status is ${PENDING}`, () => {
+  it(`should return false when the cancellation status is ${PENDING}`, () => {
     const result = isDealCancellationInDraft(PENDING);
 
     expect(result).toEqual(false);
   });
 
-  it(`returns true when the cancellation status is ${DRAFT}`, () => {
+  it(`should return true when the cancellation status is ${DRAFT}`, () => {
     const result = isDealCancellationInDraft(DRAFT);
 
     expect(result).toEqual(true);
   });
 
-  it(`returns false when the cancellation status is undefined`, () => {
+  it(`should return false when the cancellation status is undefined`, () => {
     const result = isDealCancellationInDraft();
 
     expect(result).toEqual(false);

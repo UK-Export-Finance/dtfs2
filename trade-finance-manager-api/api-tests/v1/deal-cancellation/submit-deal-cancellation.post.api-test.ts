@@ -221,7 +221,7 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
         findOneDealMock.mockReturnValue({ dealSnapshot: { submissionType: DEAL_SUBMISSION_TYPE.MIA } });
       });
 
-      it('returns 200 and submits the abandonment without an effectiveFrom date', async () => {
+      it(`should return ${HttpStatusCode.Ok} and submits the abandonment without an effectiveFrom date`, async () => {
         // Arrange
         const url = getSubmitTfmDealCancellationUrl({ id: validId });
         const abandonment = anAbandonmentPayload();
@@ -238,7 +238,7 @@ describe('POST /v1/deals/:id/cancellation/submit', () => {
         });
       });
 
-      it('sends the abandonment email without an effective from date', async () => {
+      it('should send the abandonment email without an effective from date', async () => {
         // Arrange
         const url = getSubmitTfmDealCancellationUrl({ id: validId });
         const abandonment = anAbandonmentPayload();

@@ -52,7 +52,7 @@ describe('getReasonForCancelling', () => {
   });
 
   describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
-    it('renders the reason for cancelling page', async () => {
+    it('should render the reason for cancelling page', async () => {
       // Arrange
       const reason = 'Existing reason';
       jest.mocked(api.getDealCancellation).mockResolvedValue({ reason });
@@ -83,7 +83,7 @@ describe('getReasonForCancelling', () => {
       });
     });
 
-    it('renders the page with the back URL as the check details page when "change" is passed in as a query parameter', async () => {
+    it('should render the page with the back URL as the check details page when "change" is passed in as a query parameter', async () => {
       // Arrange
       const reason = 'Existing reason';
       jest.mocked(api.getDealCancellation).mockResolvedValue({ reason });
@@ -117,7 +117,7 @@ describe('getReasonForCancelling', () => {
   });
 
   describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    it('renders the reason for abandoning page', async () => {
+    it('should render the reason for abandoning page', async () => {
       // Arrange
       const reason = 'Existing reason';
       jest.mocked(api.getDealCancellation).mockResolvedValue({ reason });
