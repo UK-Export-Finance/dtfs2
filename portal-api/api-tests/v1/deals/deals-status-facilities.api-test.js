@@ -142,7 +142,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some bonds to test against
-            expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
             issuedBondsThatShouldBeUpdated.forEach((bond) => {
               const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -164,7 +164,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some loans to test against
-            expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
             issuedLoansThatShouldBeUpdated.forEach((loan) => {
               const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -188,7 +188,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some bonds to test against
-            expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
             issuedBondsThatShouldBeUpdated.forEach((bond) => {
               const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -210,7 +210,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some loans to test against
-            expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
             issuedLoansThatShouldBeUpdated.forEach((loan) => {
               const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -272,7 +272,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some bonds to test against
-            expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
             issuedBondsThatShouldBeUpdated.forEach((bond) => {
               const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -294,7 +294,7 @@ describe('/v1/deals/:id/status - facilities', () => {
             );
 
             // make sure we have some loans to test against
-            expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+            expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
             issuedLoansThatShouldBeUpdated.forEach((loan) => {
               const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -367,7 +367,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some bonds to test against
-          expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
           issuedBondsThatShouldBeUpdated.forEach((bond) => {
             const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -389,7 +389,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some loans to test against
-          expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
           issuedLoansThatShouldBeUpdated.forEach((loan) => {
             const updatedLoan = body.deal.loanTransactions.items.find((loanItem) => loanItem._id === loan._id);
@@ -715,7 +715,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some loans to test against
-          expect(unconditionalLoansThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!unconditionalLoansThatShouldBeUpdated.length).toEqual(true);
 
           unconditionalLoansThatShouldBeUpdated.forEach((loan) => {
             const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -741,7 +741,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some bonds to test against
-          expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
           issuedBondsThatShouldBeUpdated.forEach((bond) => {
             const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -767,7 +767,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some loans to test against
-          expect(unconditionalLoansThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!unconditionalLoansThatShouldBeUpdated.length).toEqual(true);
 
           unconditionalLoansThatShouldBeUpdated.forEach((loan) => {
             const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -790,7 +790,7 @@ describe('/v1/deals/:id/status - facilities', () => {
           );
 
           // make sure we have some bonds to test against
-          expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+          expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
           issuedBondsThatShouldBeUpdated.forEach((bond) => {
             const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);

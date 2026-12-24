@@ -196,7 +196,7 @@ const checkCoverDateConfirmed = async (app, auditDetails) => {
     try {
       const facilities = await getAllFacilitiesByDealId(app._id);
       const notYetSubmittedToUKEF = !app.submissionCount;
-      const haveFacilities = facilities?.length > 0;
+      const haveFacilities = !!facilities?.length;
       const isAIN = app.submissionType === CONSTANTS.DEAL.SUBMISSION_TYPE.AIN;
 
       if (notYetSubmittedToUKEF && haveFacilities) {

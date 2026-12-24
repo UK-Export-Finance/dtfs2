@@ -266,7 +266,7 @@ class SignInLinkService {
    * @returns {boolean} - Whether the user has saved sign-in tokens.
    */
   #doesUserHaveSavedSignInTokens(user) {
-    return user.signInTokens !== undefined && user.signInTokens.length > 0;
+    return user.signInTokens !== undefined && !!user.signInTokens.length;
   }
 }
 

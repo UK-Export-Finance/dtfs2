@@ -2,7 +2,7 @@ const { TFM_AMENDMENT_STATUS } = require('@ukef/dtfs2-common');
 
 const overrideFacilitiesIfAmendmentsInProgress = (facilities, amendments) => {
   // set each facility's hasAmendmentInProgressSubmittedFromPim to true if it has an amendment in progress
-  if (Array.isArray(amendments) && amendments?.length > 0) {
+  if (Array.isArray(amendments) && amendments?.length) {
     return facilities.map((facility) => {
       const modifiedFacility = facility;
 

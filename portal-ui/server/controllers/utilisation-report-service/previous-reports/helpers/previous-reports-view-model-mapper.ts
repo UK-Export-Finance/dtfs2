@@ -40,7 +40,7 @@ export const mapToPreviousReportsViewModel = (
   user: PortalSessionUser,
   previousReportsByBank: PreviousUtilisationReportsResponseBody,
 ): PreviousReportsViewModel => {
-  if (previousReportsByBank.length === 0) {
+  if (!previousReportsByBank.length) {
     return {
       user,
       primaryNav: PRIMARY_NAV_KEY.PREVIOUS_REPORTS,

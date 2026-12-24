@@ -14,8 +14,8 @@ const dealProduct = (deal) => {
     const bonds = facilities.filter((facility) => facility.type === FACILITY_TYPE.BOND);
     const loans = facilities.filter((facility) => facility.type === FACILITY_TYPE.LOAN);
 
-    const hasBonds = bonds.length > 0;
-    const hasLoans = loans.length > 0;
+    const hasBonds = !!bonds.length;
+    const hasLoans = !!loans.length;
 
     if (hasBonds && hasLoans) {
       return `${CONSTANTS.FACILITIES.FACILITY_PRODUCT_CODE.BOND} & ${CONSTANTS.FACILITIES.FACILITY_PRODUCT_CODE.LOAN}`;

@@ -64,8 +64,8 @@ export const addAmendmentParamsToFacility = ({
     furtherMakersInputAmendmentDetailsUrlAndText.push(toAdd);
   }
 
-  const hasReadyForCheckerAmendments = readyForCheckerAmendmentDetailsUrlAndText.length > 0;
-  const hasFurtherMakersInputAmendments = furtherMakersInputAmendmentDetailsUrlAndText.length > 0;
+  const hasReadyForCheckerAmendments = !!readyForCheckerAmendmentDetailsUrlAndText.length;
+  const hasFurtherMakersInputAmendments = !!furtherMakersInputAmendmentDetailsUrlAndText.length;
 
   const facilityToReturn = {
     ...facility,

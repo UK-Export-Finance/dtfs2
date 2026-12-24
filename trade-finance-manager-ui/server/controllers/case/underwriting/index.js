@@ -52,7 +52,7 @@ const getUnderwriterPage = async (req, res) => {
   amendments = amendments.filter(({ submittedByPim, requireUkefApproval }) => submittedByPim && requireUkefApproval);
 
   const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-  const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+  const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
   if (hasAmendmentInProgressSubmittedFromPim) {
     deal.tfm.stage = CONSTANTS.DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;

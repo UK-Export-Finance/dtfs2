@@ -152,7 +152,7 @@ const validateAndUpdateAboutFacility = async (req, res) => {
     isFacilityEndDateEnabled: isFacilityEndDateEnabledOnGefVersion(parseDealVersion(deal.version)),
   });
 
-  if (aboutFacilityErrors.length > 0) {
+  if (aboutFacilityErrors.length) {
     return res.render('partials/about-facility.njk', {
       errors: validationErrorHandler(aboutFacilityErrors),
       facilityName,

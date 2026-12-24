@@ -34,7 +34,7 @@ const shouldReturnRequiredValidation = (fields, fieldValues) => {
 
   const totalFieldValues = Object.keys(fieldValues).filter((fieldName) => allFields.includes(fieldName));
 
-  if (totalFieldValues.length > 0) {
+  if (totalFieldValues.length) {
     return true;
   }
 
@@ -62,12 +62,12 @@ const mapRequiredValidationErrors = (validationErrors, fields) => {
 const hasSubmittedAlwaysShowErrorFields = (allFields, submittedFields) => {
   const { ALWAYS_SHOW_ERROR_FIELDS } = allFields;
 
-  const hasAlwaysShowFields = ALWAYS_SHOW_ERROR_FIELDS && ALWAYS_SHOW_ERROR_FIELDS.length > 0;
+  const hasAlwaysShowFields = ALWAYS_SHOW_ERROR_FIELDS && !!ALWAYS_SHOW_ERROR_FIELDS.length;
 
   if (hasAlwaysShowFields) {
     const pageFields = Object.keys(submittedFields).filter((fieldName) => ALWAYS_SHOW_ERROR_FIELDS.includes(fieldName));
 
-    if (pageFields.length > 0) {
+    if (pageFields.length) {
       return true;
     }
   }

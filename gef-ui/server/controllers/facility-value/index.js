@@ -96,7 +96,7 @@ const updateFacilityValue = async (req, res) => {
     facilityValueErrors.push(...validateFacilityValue(body, saveAndReturn));
 
     //  save the updated values
-    if (facilityValueErrors.length > 0) {
+    if (facilityValueErrors.length) {
       return res.render('partials/facility-value.njk', {
         errors: validationErrorHandler(facilityValueErrors),
         currency,
@@ -116,7 +116,7 @@ const updateFacilityValue = async (req, res) => {
 
   facilityValueErrors.push(...validateFacilityValue(body));
 
-  if (facilityValueErrors.length > 0) {
+  if (facilityValueErrors.length) {
     return res.render('partials/facility-value.njk', {
       errors: validationErrorHandler(facilityValueErrors),
       currency,

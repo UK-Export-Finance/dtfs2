@@ -10,7 +10,7 @@ import { URL_WITH_PARAMS_MAX_LENGTH } from '@ukef/dtfs2-common';
 export const getLinkToPremiumPaymentsTab = (reportId: string, selectedFeeRecordIds: number[]): string => {
   const urlWithoutParams = `/utilisation-reports/${reportId}`;
 
-  if (selectedFeeRecordIds.length === 0) {
+  if (!selectedFeeRecordIds.length) {
     return urlWithoutParams;
   }
 

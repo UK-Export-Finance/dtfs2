@@ -85,7 +85,7 @@ const validateProvidedFacility = async (req, res) => {
     }
   }
 
-  if (providedFacilityErrors.length > 0) {
+  if (providedFacilityErrors.length) {
     return res.render('partials/provided-facility.njk', {
       errors: validationErrorHandler(providedFacilityErrors),
       details,

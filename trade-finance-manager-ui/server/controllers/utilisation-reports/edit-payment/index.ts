@@ -84,7 +84,7 @@ export const postEditPayment = async (req: PostEditPaymentRequest, res: Response
     const formValues = extractEditPaymentFormValues(req.body);
     const editPaymentErrors = validateEditPaymentRequestFormValues(formValues);
 
-    const formHasErrors = editPaymentErrors.errorSummary.length !== 0;
+    const formHasErrors = !!editPaymentErrors.errorSummary.length;
 
     if (!formHasErrors) {
       const parsedEditPaymentFormValues = parseValidatedEditPaymentFormValues(formValues as ValidatedEditPaymentFormValues);

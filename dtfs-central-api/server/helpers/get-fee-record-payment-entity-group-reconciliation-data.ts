@@ -17,7 +17,7 @@ export const getFeeRecordPaymentEntityGroupReconciliationData = async (
   reconciledByUser?: FeeRecordReconciledByUser;
   dateReconciled?: Date;
 }> => {
-  if (group.feeRecords.length === 0) {
+  if (!group.feeRecords.length) {
     throw new Error('Fee record payment entity group cannot have an empty fee records array');
   }
 
@@ -30,7 +30,7 @@ export const getFeeRecordPaymentEntityGroupReconciliationData = async (
   const anyReconciledFeeRecordIsMissingDateReconciled = group.feeRecords.some(({ dateReconciled }) => dateReconciled === null);
 
   if (anyReconciledFeeRecordIsMissingDateReconciled) {
-    if (group.payments.length === 0) {
+    if (!group.payments.length) {
       return {};
     }
 

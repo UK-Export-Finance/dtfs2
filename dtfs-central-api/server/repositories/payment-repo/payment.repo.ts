@@ -68,7 +68,7 @@ export const PaymentRepo = SqlDbDataSource.getRepository(PaymentEntity).extend({
       throw new NotFoundError(`Failed to find payment with id ${paymentId}.`);
     }
 
-    if (payment.feeRecords.length === 0) {
+    if (!payment.feeRecords.length) {
       throw new Error(`Payment with id ${paymentId} has no fee records.`);
     }
 

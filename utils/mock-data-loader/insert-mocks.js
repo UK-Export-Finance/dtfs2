@@ -25,7 +25,7 @@ const insertMocks = async (mockDataLoaderToken, e2e, params) => {
   await portalBankListCollection.createIndex({ name: 1 }, { unique: true });
   await portalBankListCollection.createIndex({ order: 1 }, { unique: true });
 
-  if (MOCK_PORTAL_BANK_LIST.length > 0) {
+  if (MOCK_PORTAL_BANK_LIST.length) {
     await portalBankListCollection.insertMany(MOCK_PORTAL_BANK_LIST);
   }
 

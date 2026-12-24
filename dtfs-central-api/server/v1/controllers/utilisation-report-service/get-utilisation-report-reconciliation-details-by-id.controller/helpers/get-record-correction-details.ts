@@ -10,7 +10,7 @@ import { getRecordCorrectionFields } from '../../helpers/get-record-correction-f
  */
 export const getRecordCorrectionDetails = (feeRecords: FeeRecordEntity[]): FeeRecordCorrectionSummary[] => {
   return feeRecords.flatMap((feeRecord) => {
-    if (!feeRecord.corrections || feeRecord.corrections.length === 0) {
+    if (!feeRecord.corrections || !feeRecord.corrections.length) {
       return [];
     }
 

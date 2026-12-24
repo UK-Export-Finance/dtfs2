@@ -9,5 +9,5 @@ export const objectIsEmpty = (input: object): boolean => {
     return true;
   }
 
-  return Object.keys(input).length === 0;
+  return !Object.keys(input).length;
 };

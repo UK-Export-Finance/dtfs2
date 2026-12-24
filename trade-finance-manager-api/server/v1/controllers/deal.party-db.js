@@ -197,7 +197,7 @@ const addPartyUrns = async (deal, auditDetails) => {
   const isGefDeal = dealType === DEAL_TYPE.GEF;
 
   const existingExporterPartyUrn = deal.tfm?.parties?.exporter?.partyUrn;
-  const hasExistingExporterPartyUrn = existingExporterPartyUrn && existingExporterPartyUrn.trim().length > 0;
+  const hasExistingExporterPartyUrn = existingExporterPartyUrn && !!existingExporterPartyUrn.trim().length;
 
   const newPartyUrnCreated = Boolean(exporterPartyUrn) && !exporterPartyExistedBeforeCreate && (!isGefDeal || !hasExistingExporterPartyUrn);
 

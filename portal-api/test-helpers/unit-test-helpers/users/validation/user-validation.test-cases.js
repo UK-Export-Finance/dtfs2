@@ -56,7 +56,7 @@ const whenApplyingRulesItAppliesOnlyTheExpectedRules = ({ makeApplyRulesCall, al
       mockRulesToNotReturnAnErrorSynchronously({ rules: allRules });
     });
 
-    if (expectedRulesTestCases.length !== 0) {
+    if (expectedRulesTestCases.length) {
       it.each(expectedRulesTestCases)('applies the $description rule', async ({ rule }) => {
         await makeApplyRulesCall();
 
@@ -65,7 +65,7 @@ const whenApplyingRulesItAppliesOnlyTheExpectedRules = ({ makeApplyRulesCall, al
       });
     }
 
-    if (otherRulesTestCases.length !== 0) {
+    if (otherRulesTestCases.length) {
       it.each(otherRulesTestCases)('does not apply the $description rule', async ({ rule }) => {
         mockRulesToNotReturnAnErrorSynchronously({ rules: allRules });
 

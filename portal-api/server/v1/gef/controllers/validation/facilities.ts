@@ -123,7 +123,7 @@ export const facilitiesOverallStatus = (facilities: FacilityInfo[]): DealStatus 
   });
   const uniqueStatus = uniq(allStatus);
 
-  if (uniqueStatus.length === 0) {
+  if (!uniqueStatus.length) {
     return DEAL_STATUS.NOT_STARTED;
   }
 
@@ -147,7 +147,7 @@ export const facilitiesCheckEnums = (facility: Facility) => {
       break;
   }
 
-  return enumErrors.length === 0 ? null : enumErrors;
+  return !enumErrors.length ? null : enumErrors;
 };
 
 export const facilitiesValidation = (facility: Facility, dealVersion: number) => ({

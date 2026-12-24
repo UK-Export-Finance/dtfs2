@@ -88,7 +88,7 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
         );
 
         // make sure we have some bonds to test against
-        expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
         issuedBondsThatShouldBeUpdated.forEach((bond) => {
           const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -111,7 +111,7 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
         );
 
         // make sure we have some loans to test against
-        expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
         issuedLoansThatShouldBeUpdated.forEach((loan) => {
           const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -172,7 +172,7 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
         );
 
         // make sure we have some bonds to test against
-        expect(issuedBondsThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!issuedBondsThatShouldBeUpdated.length).toEqual(true);
 
         issuedBondsThatShouldBeUpdated.forEach((bond) => {
           const updatedBond = body.deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -194,7 +194,7 @@ describe('PUT /v1/deals/:id/status - from `Accepted by UKEF` - facility cover st
         );
 
         // make sure we have some loans to test against
-        expect(issuedLoansThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!issuedLoansThatShouldBeUpdated.length).toEqual(true);
 
         issuedLoansThatShouldBeUpdated.forEach((loan) => {
           const updatedLoan = body.deal.loanTransactions.items.find((item) => item._id === loan._id);

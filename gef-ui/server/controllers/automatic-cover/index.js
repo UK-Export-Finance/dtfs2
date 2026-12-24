@@ -60,7 +60,7 @@ const validateAutomaticCover = async (req, res, next) => {
     const automaticCoverErrors = getValidationErrors(body, eligibility.criteria);
     const coverType = deriveCoverType(body, eligibility.criteria);
 
-    if (!saveAndReturn && automaticCoverErrors.length > 0) {
+    if (!saveAndReturn && automaticCoverErrors.length) {
       const mappedCriteria = eligibility.criteria.map((answerObj) => {
         const submittedAnswer = body[String(answerObj.id)];
 

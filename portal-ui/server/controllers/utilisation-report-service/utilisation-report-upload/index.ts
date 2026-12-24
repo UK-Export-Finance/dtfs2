@@ -91,7 +91,7 @@ export const getUtilisationReportUpload = async (req: Request, res: Response) =>
 
     const dueReportPeriods = await getDueReportPeriodsByBankId(userToken, bankId);
 
-    if (dueReportPeriods.length > 0) {
+    if (dueReportPeriods.length) {
       const nextDueReportPeriod = dueReportPeriods[0];
       setSessionUtilisationReport(req, nextDueReportPeriod);
       const reportPeriodEndDate = new Date(nextDueReportPeriod.end.year, nextDueReportPeriod.end.month - 1);
@@ -193,7 +193,7 @@ export const postUtilisationReportUpload = async (req: Request, res: Response) =
 
     const { csvValidationErrors } = await api.generateValidationErrorsForUtilisationReportData(filteredCsvJson, bankId, userToken);
 
-    if (csvValidationErrors.length > 0) {
+    if (csvValidationErrors.length) {
       const errorSummary: ErrorSummaryViewModel[] = [
         {
           text: 'You must correct these errors before you can upload the report',

@@ -13,7 +13,7 @@ export const generateValidationErrors = (formBody: Record<string, unknown>): Val
     errors = rule(formBody, errors);
   });
 
-  const hasErrors = Object.keys(errors).length > 0;
+  const hasErrors = !!Object.keys(errors).length;
 
   return hasErrors ? errors : null;
 };

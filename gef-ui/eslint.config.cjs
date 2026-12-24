@@ -230,6 +230,7 @@ module.exports = defineConfig([
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
       'local-rules/require-regex-documentation': 'error',
+      'local-rules/no-zero-length-comparison': 'error',
     },
   },
 

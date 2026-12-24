@@ -78,7 +78,7 @@ describe(component, () => {
     params.eligibilityCriteria.forEach((criterion) => {
       const criterionIdSelector = `criterion-${criterion.id}`;
 
-      if (criterion.textList.length > 0) {
+      if (criterion.textList.length) {
         criterion.textList.forEach((textList, index) => {
           const selector = `[data-cy="${criterionIdSelector}-textList-${index + 1}"]`;
           wrapper.expectText(selector).toRead(criterion.textList[index]);

@@ -37,7 +37,7 @@ type ValidationResult =
  * selections are valid.
  */
 export const validateRecordCorrectionRequestFeeSelections = (checkedCheckboxIds: PremiumPaymentsTableCheckboxId[]): ValidationResult => {
-  if (checkedCheckboxIds.length === 0) {
+  if (!checkedCheckboxIds.length) {
     return { errorKey: INITIATE_RECORD_CORRECTION_ERROR_KEY.NO_FEE_RECORDS_SELECTED, selectedFeeRecordId: null };
   }
 

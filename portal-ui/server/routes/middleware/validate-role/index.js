@@ -6,7 +6,7 @@
  *
  */
 const userRoleIsValid = (requiredRoles, user) => {
-  if (!requiredRoles || requiredRoles.length === 0) {
+  if (!requiredRoles || !requiredRoles.length) {
     return true;
   }
 

@@ -1,5 +1,5 @@
 const formatAsDecimal = (str) => {
-  const isEmpty = !(str && str.trim().length > 0);
+  const isEmpty = !(str && str.trim().length);
   let amount = 0;
 
   if (!isEmpty) {

@@ -39,12 +39,12 @@ const updateDeal = async ({ dealId, dealUpdate, existingDeal, auditDetails }) =>
    * Ensure that if a tfmUpdate with activities is an empty object,
    * we do not make activities an empty object.
    */
-  if (dealTfmUpdate.tfm.activities && Object.keys(dealTfmUpdate.tfm.activities).length === 0) {
+  if (dealTfmUpdate.tfm.activities && !Object.keys(dealTfmUpdate.tfm.activities).length) {
     dealTfmUpdate.tfm.activities = [];
   }
 
   const existingDealActivities = existingDeal?.tfm?.activities;
-  const tfmUpdateHasActivities = dealTfmUpdate.tfm.activities && Object.keys(dealTfmUpdate.tfm.activities).length > 0;
+  const tfmUpdateHasActivities = dealTfmUpdate.tfm.activities && !!Object.keys(dealTfmUpdate.tfm.activities).length;
 
   /**
    * ACBS activities update is an array whereas TFM activity update is an object

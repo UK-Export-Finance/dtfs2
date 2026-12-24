@@ -109,7 +109,7 @@ const validateAboutExporter = async (req, res) => {
 
     const industries = mappedIndustries(exporter.industries, body.selectedIndustry || exporter.selectedIndustry);
 
-    if (aboutExporterErrors.length > 0) {
+    if (aboutExporterErrors.length) {
       return res.render('partials/about-exporter.njk', {
         errors: validationErrorHandler(aboutExporterErrors),
         smeType: body.smeType,

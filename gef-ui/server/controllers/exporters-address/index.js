@@ -72,7 +72,7 @@ const validateExportersAddress = async (req, res) => {
     }
 
     // Only fetch addresses if there are no validation errors
-    if (correspondenceError.length === 0) {
+    if (!correspondenceError.length) {
       try {
         addresses = await api.getAddressesByPostcode({ postcode, userToken });
       } catch (error) {
@@ -90,7 +90,7 @@ const validateExportersAddress = async (req, res) => {
       });
     }
 
-    if (correspondenceError.length > 0) {
+    if (correspondenceError.length) {
       return res.render('partials/exporters-address.njk', {
         errors: validationErrorHandler(correspondenceError),
         companyName,

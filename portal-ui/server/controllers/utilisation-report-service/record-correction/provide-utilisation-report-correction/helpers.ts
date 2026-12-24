@@ -73,7 +73,7 @@ export const optionalAdditionalCommentsFieldLabels: AdditionalCommentsFieldLabel
  * @returns The additional comments labels, dependent on the correction reasons.
  */
 export const getAdditionalCommentsFieldLabels = (correctionReasons: RecordCorrectionReason[]): AdditionalCommentsFieldLabels => {
-  if (correctionReasons.length === 0) {
+  if (!correctionReasons.length) {
     throw new Error('Corrections must have at least one reason');
   }
 

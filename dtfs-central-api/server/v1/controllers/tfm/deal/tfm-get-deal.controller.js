@@ -31,7 +31,7 @@ const findOneDeal = async (_id, callback) => {
           facilityIds = deal.dealSnapshot.facilities.map((facility) => ObjectId(facility._id));
         }
 
-        if (facilityIds?.length > 0) {
+        if (facilityIds?.length) {
           console.info('findOneDeal: Processing %d facility IDs for deal %s', facilityIds.length, _id);
           const mappedDeal = deal.dealSnapshot;
           const mappedBonds = [];

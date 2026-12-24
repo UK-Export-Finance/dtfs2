@@ -62,7 +62,7 @@ export const getFeeRecordPaymentEntityGroups = (feeRecords: FeeRecordEntity[]): 
       // If the fee record has no payments, we generate a unique integer key.
       // If the fee record has payments, we generate a key based on the payment ids,
       // unique to the list of payments, up to reordering.
-      const paymentIdKey = feeRecord.payments.length === 0 ? keyGenerator.next().value : getPaymentIdKeyFromPaymentEntities(feeRecord.payments);
+      const paymentIdKey = !feeRecord.payments.length ? keyGenerator.next().value : getPaymentIdKeyFromPaymentEntities(feeRecord.payments);
 
       // If the key already exists in the map, we add the fee record to that group.
       if (map[paymentIdKey]) {

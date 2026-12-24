@@ -43,7 +43,7 @@ const mapAndFilter = (tasks, argsFunc, FILTER_VALUE) => {
       return task;
     });
 
-    if (filteredGroup.groupTasks.length > 0) {
+    if (filteredGroup.groupTasks.length) {
       filteredTasks.push(filteredGroup);
       return filteredGroup;
     }

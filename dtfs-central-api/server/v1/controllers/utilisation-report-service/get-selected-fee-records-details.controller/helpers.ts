@@ -26,7 +26,7 @@ import { FeeRecordRepo } from '../../../../repositories/fee-record-repo';
  */
 const mapToSelectedFeeRecordsAvailablePaymentGroups = (feeRecordPaymentGroups: FeeRecordPaymentEntityGroup[]): SelectedFeeRecordsAvailablePaymentGroups => {
   return feeRecordPaymentGroups
-    .filter((group) => group.payments.length !== 0)
+    .filter((group) => !!group.payments.length)
     .map((group) =>
       group.payments.map((groupPayment) => ({
         id: groupPayment.id,
@@ -82,7 +82,7 @@ const getTotalReportedPayments = (feeRecords: SelectedFeeRecordDetails[]): Curre
  * false otherwise.
  */
 export const canFeeRecordsBeAddedToExistingPayment = async (reportId: string, feeRecords: FeeRecordEntity[]): Promise<boolean> => {
-  if (feeRecords.length === 0) {
+  if (!feeRecords.length) {
     return false;
   }
 

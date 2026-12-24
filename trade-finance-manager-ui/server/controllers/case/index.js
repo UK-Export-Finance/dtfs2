@@ -65,7 +65,7 @@ const getCaseDeal = async (req, res) => {
     }
 
     const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-    const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+    const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
     if (hasAmendmentInProgressSubmittedFromPim) {
       deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
@@ -146,13 +146,13 @@ const getCaseTasks = async (req, res) => {
   }
 
   const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-  const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+  const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
   if (hasAmendmentInProgressSubmittedFromPim) {
     deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
   }
 
-  if (Array.isArray(amendments) && amendments.length > 0) {
+  if (Array.isArray(amendments) && amendments.length) {
     amendments.map((amend) => {
       const amendment = amend;
       amendment.tasks = filterTasks(amendment.tasks, tasksFilters);
@@ -220,13 +220,13 @@ const filterCaseTasks = async (req, res) => {
   }
 
   const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-  const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+  const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
   if (hasAmendmentInProgressSubmittedFromPim) {
     deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
   }
 
-  if (Array.isArray(amendments) && amendments.length > 0) {
+  if (Array.isArray(amendments) && amendments.length) {
     amendments.map((amend) => {
       const amendment = amend;
       amendment.tasks = filterTasks(amendment.tasks, tasksFilters);
@@ -446,7 +446,7 @@ const getCaseFacility = async (req, res) => {
     }
 
     const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-    const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+    const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
     const {
       hasInProgressAllAmendments,
@@ -548,7 +548,7 @@ const getCaseDocuments = async (req, res) => {
     }
 
     const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-    const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+    const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
     if (hasAmendmentInProgressSubmittedFromPim) {
       deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;

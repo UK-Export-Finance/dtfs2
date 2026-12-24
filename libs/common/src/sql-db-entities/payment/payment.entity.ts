@@ -90,7 +90,7 @@ export class PaymentEntity extends AuditableBaseEntity {
     const existingIds = new Set(this.feeRecords.map((record) => record.id));
     const duplicateIds = additionalFeeRecords.filter((record) => existingIds.has(record.id));
 
-    if (duplicateIds.length > 0) {
+    if (duplicateIds.length) {
       throw new Error(`Fee record(s) with id(s) ${duplicateIds.map((record) => record.id).join(', ')} are already attached to this payment.`);
     }
 

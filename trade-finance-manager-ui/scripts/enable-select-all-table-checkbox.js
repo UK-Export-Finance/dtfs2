@@ -49,7 +49,7 @@ allTablesWithSelectAllCheckbox.forEach(($table) => {
       }
     });
 
-    if (allOtherTableCellCheckboxes.length !== 0 && areAllOtherTableCellCheckboxesChecked()) {
+    if (allOtherTableCellCheckboxes.length && areAllOtherTableCellCheckboxesChecked()) {
       selectAllTableCellCheckbox.checked = true;
     }
 

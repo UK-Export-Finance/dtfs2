@@ -92,5 +92,5 @@ export const mapToPendingCorrectionsViewModel = (
 export const isNonEmptyPendingCorrectionsResponseBody = (
   responseBody: UtilisationReportPendingCorrectionsResponseBody,
 ): responseBody is NonEmptyPendingCorrectionsResponseBody => {
-  return Object.keys(responseBody).length > 0;
+  return !!Object.keys(responseBody).length;
 };

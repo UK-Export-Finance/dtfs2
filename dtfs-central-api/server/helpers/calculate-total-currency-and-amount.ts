@@ -12,7 +12,7 @@ import Big from 'big.js';
  * @throws {Error} If the supplied list does not have a consistent currency
  */
 export const calculateTotalCurrencyAndAmount = (currencyAndAmountList: CurrencyAndAmount[]): CurrencyAndAmount => {
-  if (currencyAndAmountList.length === 0) {
+  if (!currencyAndAmountList.length) {
     throw new Error('Supplied currency and amount list is empty');
   }
 

@@ -5,7 +5,7 @@ const dashIfEmpty = (text) => {
 
   const textStr = String(text);
 
-  const isEmpty = !(textStr && textStr.trim().length > 0 && textStr !== 'NaN');
+  const isEmpty = !(textStr && textStr.trim().length && textStr !== 'NaN');
   return isEmpty ? '-' : textStr;
 };
 

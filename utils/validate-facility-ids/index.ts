@@ -16,7 +16,7 @@ const run = async (): Promise<void> => {
 
     const feeRecordFacilityIdsNotInTfmFacilities = difference(feeRecordFacilityIds, tfmFacilitiesUkefFacilityIds);
 
-    if (feeRecordFacilityIdsNotInTfmFacilities.length === 0) {
+    if (!feeRecordFacilityIdsNotInTfmFacilities.length) {
       console.info('All fee record facility ids exist in the tfm facilities collection');
       return;
     }

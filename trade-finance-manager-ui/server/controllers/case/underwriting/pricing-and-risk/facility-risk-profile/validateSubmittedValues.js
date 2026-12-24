@@ -14,7 +14,7 @@ const validateSubmittedValues = (submittedValues) => {
     validationErrors = generateValidationErrors('riskProfile', 'Select a risk profile', errorsCount, validationErrors);
   }
 
-  if (Object.keys(validationErrors).length > 0) {
+  if (Object.keys(validationErrors).length) {
     return validationErrors;
   }
 

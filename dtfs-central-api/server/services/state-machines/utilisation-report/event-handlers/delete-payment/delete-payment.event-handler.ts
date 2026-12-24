@@ -35,7 +35,7 @@ export const handleUtilisationReportDeletePaymentEvent = async (
 
   const linkedFeeRecords = payment.feeRecords;
 
-  if (linkedFeeRecords.length === 0) {
+  if (!linkedFeeRecords.length) {
     await transactionEntityManager.remove(payment);
     return report;
   }
@@ -55,12 +55,12 @@ export const handleUtilisationReportDeletePaymentEvent = async (
 
   const feesAndPaymentsMatch = await feeRecordsAndPaymentsMatch(linkedFeeRecords, remainingLinkedPayments, transactionEntityManager);
 
-  const hasAttachedPayments = remainingLinkedPayments.length > 0;
+  const hasAttachedPayments = !!remainingLinkedPayments.length;
 
   for (const feeRecord of linkedFeeRecords) {
     const stateMachine = FeeRecordStateMachine.forFeeRecord(feeRecord);
 
-    const hasCorrections = feeRecord.corrections.length > 0;
+    const hasCorrections = !!feeRecord.corrections.length;
 
     await stateMachine.handleEvent({
       type: 'PAYMENT_DELETED',

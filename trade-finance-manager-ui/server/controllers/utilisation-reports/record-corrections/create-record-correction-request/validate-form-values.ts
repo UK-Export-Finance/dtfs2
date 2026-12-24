@@ -18,7 +18,7 @@ type ValidationResponse =
  * @returns An error message if validation fails, undefined otherwise.
  */
 export const getRecordCorrectionReasonsValidationError = (reasons?: RecordCorrectionReason[]): string | undefined => {
-  if (!reasons || reasons?.length === 0) {
+  if (!reasons || !reasons?.length) {
     return 'You must select a reason for the record correction request';
   }
 
@@ -80,7 +80,7 @@ export const getCreateRecordCorrectionRequestFormErrors = ({
 export const validateCreateRecordCorrectionRequestFormValues = ({ reasons, additionalInfo }: CreateRecordCorrectionRequestFormValues): ValidationResponse => {
   const errors = getCreateRecordCorrectionRequestFormErrors({ reasons, additionalInfo });
 
-  if (errors.errorSummary.length > 0) {
+  if (errors.errorSummary.length) {
     return {
       errors,
       validatedFormValues: null,

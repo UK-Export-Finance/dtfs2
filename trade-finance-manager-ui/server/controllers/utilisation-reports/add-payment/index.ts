@@ -50,7 +50,7 @@ export const addPayment = async (req: AddPaymentRequest, res: Response) => {
     const feeRecordIds = getFeeRecordIdsFromPremiumPaymentsCheckboxIds(checkedCheckboxIds);
 
     const { isAddingPayment, errors, formValues } = extractAddPaymentFormValuesAndValidateIfPresent(req.body, feeRecordPaymentCurrency);
-    const formHasErrors = errors.errorSummary.length !== 0;
+    const formHasErrors = !!errors.errorSummary.length;
 
     if (isAddingPayment && !formHasErrors) {
       const { addAnotherPayment, ...paymentFormValues } = formValues as ValidatedAddPaymentFormValues;

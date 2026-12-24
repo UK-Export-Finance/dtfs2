@@ -27,7 +27,7 @@ export const addPaymentToUtilisationReport = async (
 
   const feeRecords = await FeeRecordRepo.findBy({ id: In(feeRecordIds) });
 
-  if (feeRecords.length === 0) {
+  if (!feeRecords.length) {
     throw new NotFoundError(`No fee records found for report with id ${reportId}`);
   }
 

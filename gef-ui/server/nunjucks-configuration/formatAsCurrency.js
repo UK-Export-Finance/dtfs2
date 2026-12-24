@@ -1,7 +1,7 @@
 const { REGEX } = require('@ukef/dtfs2-common');
 
 const formatAsCurrency = (str) => {
-  const isEmpty = !(str && str.trim().length > 0);
+  const isEmpty = !(str && str.trim().length);
   let amount = 0;
 
   if (!isEmpty) {

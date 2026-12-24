@@ -38,7 +38,7 @@ export const getSelectedFeeRecordDetails = async (req: GetSelectedFeeRecordDetai
   const selectedFeeRecordIds = req.body.feeRecordIds;
 
   try {
-    if (selectedFeeRecordIds.length === 0) {
+    if (!selectedFeeRecordIds.length) {
       throw new InvalidPayloadError('No fee records selected');
     }
 

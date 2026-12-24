@@ -55,7 +55,7 @@ const getBanksWithMissingReports = async (): Promise<Bank[]> => {
 const createUtilisationReportForBanks = async (): Promise<void> => {
   const banksWithMissingReports = await getBanksWithMissingReports();
 
-  if (banksWithMissingReports.length === 0) {
+  if (!banksWithMissingReports.length) {
     return;
   }
 
