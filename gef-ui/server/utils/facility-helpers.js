@@ -40,7 +40,7 @@ const summaryIssuedUnchanged = (params) => {
     acceptableStatus.includes(app.status) &&
     user.roles.some((role) => acceptableRole.includes(role)) &&
     Boolean(!data.details.hasBeenIssued) &&
-    facilitiesChanged.length !== 0
+    !!facilitiesChanged.length
   );
 };
 
@@ -179,7 +179,7 @@ const getFacilityCoverStartDate = (facility) => {
 };
 
 const coverDatesConfirmed = (facilities) => {
-  if (facilities.items.filter(({ details }) => details.hasBeenIssued).length > 0) {
+  if (facilities.items.filter(({ details }) => details.hasBeenIssued).length) {
     return (
       facilities.items.filter(({ details }) => details.hasBeenIssued).length === facilities.items.filter(({ details }) => details.coverDateConfirmed).length
     );
@@ -194,7 +194,7 @@ const coverDatesConfirmed = (facilities) => {
  * @param {object} application - The application object containing facility data.
  * @returns {boolean} Returns `true` if one or more facilities have been issued, otherwise `false`.
  */
-const isFacilityResubmissionAvailable = (application) => canResubmitIssuedFacilities(application).length > 0;
+const isFacilityResubmissionAvailable = (application) => !!canResubmitIssuedFacilities(application).length;
 
 /**
  * Helper function ascertain whether the facility confirmation message should appear or not.

@@ -85,7 +85,7 @@ export const getFindReportsByYear = async (req: Request, res: Response) => {
       validBankIds,
     });
 
-    if (errorSummary.length !== 0) {
+    if (errorSummary.length) {
       const viewModel: FindUtilisationReportsByYearViewModel = {
         user,
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.UTILISATION_REPORTS,

@@ -46,7 +46,7 @@ const nextDocument = (application, dealId, fieldName) => {
   let supportingDocument = 'manual-inclusion-questionnaire'; // default page
   let currentIndex = 0;
 
-  if (application.supportingInformation?.requiredFields?.length > 0) {
+  if (application.supportingInformation?.requiredFields?.length) {
     // append the security details to the requiredFields
     application.supportingInformation.requiredFields.push('securityDetails');
     currentIndex = application.supportingInformation?.requiredFields?.indexOf(fieldName);

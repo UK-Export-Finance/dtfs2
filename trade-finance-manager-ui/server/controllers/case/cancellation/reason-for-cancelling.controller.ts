@@ -77,7 +77,7 @@ export const postReasonForCancelling = async (req: PostReasonForCancellingReques
 
     const validationErrors = validateReasonForCancelling(reason);
 
-    const formHasErrors = validationErrors.errorSummary.length !== 0;
+    const formHasErrors = !!validationErrors.errorSummary.length;
 
     if (formHasErrors) {
       const reasonForCancellingViewModel: ReasonForCancellingViewModel = {

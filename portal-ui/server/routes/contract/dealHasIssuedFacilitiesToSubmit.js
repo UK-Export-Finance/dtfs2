@@ -20,7 +20,7 @@ const dealHasIssuedFacilitiesToSubmit = (deal) => {
     return null;
   });
 
-  if (facilitiesToSubmit.length > 0) {
+  if (facilitiesToSubmit.length) {
     return true;
   }
 

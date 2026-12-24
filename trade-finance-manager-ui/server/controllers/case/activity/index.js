@@ -38,7 +38,7 @@ const getActivity = async (req, res) => {
   }
 
   const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-  const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+  const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
   if (hasAmendmentInProgressSubmittedFromPim) {
     deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
@@ -96,7 +96,7 @@ const filterActivities = async (req, res) => {
   }
 
   const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-  const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+  const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
   if (hasAmendmentInProgressSubmittedFromPim) {
     deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
@@ -185,7 +185,7 @@ const postComment = async (req, res) => {
       });
     }
 
-    if (normalizedComment.length > 0) {
+    if (normalizedComment.length) {
       const shortUser = {
         firstName: user.firstName,
         lastName: user.lastName,

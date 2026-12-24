@@ -133,8 +133,8 @@ const getAmendmentsInProgress = ({ amendments, deal, teams }) => {
 
     const dealIsCancelled = isDealCancelled(deal.tfm);
 
-    const hasInProgressPortalAmendments = getPortalAmendmentsInProgress.length > 0 && !dealIsCancelled ? getPortalAmendmentsInProgress : false;
-    const hasFutureEffectiveDatePortalAmendments = futureEffectiveDatePortalAmendments.length > 0 && !dealIsCancelled;
+    const hasInProgressPortalAmendments = getPortalAmendmentsInProgress.length && !dealIsCancelled ? getPortalAmendmentsInProgress : false;
+    const hasFutureEffectiveDatePortalAmendments = !!futureEffectiveDatePortalAmendments.length && !dealIsCancelled;
 
     let formattedFutureEffectiveDatePortalAmendments = [];
 
@@ -152,7 +152,7 @@ const getAmendmentsInProgress = ({ amendments, deal, teams }) => {
 
     const combinedInProgressAmendments = [...unsubmittedTFMAmendments, ...getPortalAmendmentsInProgress];
     // Return either false when none exist or the array when they exist
-    const hasInProgressAllAmendments = combinedInProgressAmendments.length > 0 ? combinedInProgressAmendments : false;
+    const hasInProgressAllAmendments = combinedInProgressAmendments.length ? combinedInProgressAmendments : false;
 
     // If any TFM amendments which are in progress have been submitted by PIM
     const hasAmendmentSubmittedByPim = unsubmittedTFMAmendments.some(({ submittedByPim }) => submittedByPim);

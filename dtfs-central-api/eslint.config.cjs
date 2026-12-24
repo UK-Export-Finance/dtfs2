@@ -223,6 +223,7 @@ module.exports = defineConfig([
       'import-x/no-useless-path-segments': 'off',
 
       'local-rules/require-regex-documentation': 'error',
+      'local-rules/no-zero-length-comparison': 'error',
     },
   },
 

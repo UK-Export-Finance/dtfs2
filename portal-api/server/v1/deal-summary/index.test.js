@@ -207,7 +207,7 @@ describe('deal-summary', () => {
 
         it('should be returned', () => {
           expect(result.totalValue).toBeDefined();
-          expect(Object.keys(result.totalValue).length > 0).toEqual(true);
+          expect(!!Object.keys(result.totalValue).length).toEqual(true);
         });
 
         it('should have correct, formatted dealInDealCurrency calculation', () => {
@@ -390,7 +390,7 @@ describe('deal-summary', () => {
 
         it('should be returned', () => {
           expect(result.totalUkefExposure).toBeDefined();
-          expect(Object.keys(result.totalUkefExposure).length > 0).toEqual(true);
+          expect(!!Object.keys(result.totalUkefExposure).length).toEqual(true);
         });
 
         it('should have correct, formatted dealInDealCurrency calculation', () => {

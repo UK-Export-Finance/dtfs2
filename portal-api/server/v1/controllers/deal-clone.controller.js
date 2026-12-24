@@ -121,8 +121,8 @@ exports.clone = async (req, res) => {
     const createdDealId = createdDeal._id;
 
     if (cloneTransactions === 'true') {
-      const hasBonds = existingDeal.bondTransactions.items.length > 0;
-      const hasLoans = existingDeal.loanTransactions.items.length > 0;
+      const hasBonds = !!existingDeal.bondTransactions.items.length;
+      const hasLoans = !!existingDeal.loanTransactions.items.length;
 
       if (hasBonds || hasLoans) {
         const facilities = [...existingDeal.bondTransactions.items, ...existingDeal.loanTransactions.items];

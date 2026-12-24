@@ -69,7 +69,7 @@ const deriveSupportingInfoStatus = (application) => {
   let state = DEAL_STATUS.NOT_STARTED;
   state = availableFields.length === requiredFields.length ? DEAL_STATUS.COMPLETED : state;
   state = availableFields.length < requiredFields.length ? DEAL_STATUS.IN_PROGRESS : state;
-  state = availableFields.length === 0 ? DEAL_STATUS.NOT_STARTED : state;
+  state = !availableFields.length ? DEAL_STATUS.NOT_STARTED : state;
 
   return status[state];
 };
@@ -89,7 +89,7 @@ const applicationCanResubmitAsNotice = (application) =>
   (application.submissionType === DEAL_SUBMISSION_TYPE.AIN || application.submissionType === DEAL_SUBMISSION_TYPE.MIN) &&
   application.submissionCount > 0 &&
   [DEAL_STATUS.CHANGES_REQUIRED].includes(application.status) &&
-  canResubmitIssuedFacilities(application).length > 0 &&
+  !!canResubmitIssuedFacilities(application).length &&
   application.facilitiesStatus.code === DEAL_STATUS.COMPLETED;
 
 // Can only submit when all section statuses are set to complete

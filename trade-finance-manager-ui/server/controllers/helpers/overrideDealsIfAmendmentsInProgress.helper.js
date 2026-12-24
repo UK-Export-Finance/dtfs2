@@ -9,14 +9,14 @@ const { DEAL } = require('../../constants');
  * @returns {import('@ukef/dtfs2-common').TfmDeal[]} the deals with deal stage overwritten if there is an amendment in progress
  */
 const overrideDealsIfAmendmentsInProgress = (deals, amendments) => {
-  if (Array.isArray(amendments) && amendments?.length > 0) {
+  if (Array.isArray(amendments) && amendments?.length) {
     return deals.map((deal) => {
       const modifiedDeal = cloneDeep(deal);
 
       const amendmentsForDeal = amendments.filter(({ dealId }) => dealId === deal._id);
       const amendmentInProgressOnDeal = getAmendmentsInProgressSubmittedFromPim({ amendments: amendmentsForDeal, deal });
 
-      if (amendmentInProgressOnDeal.length > 0) {
+      if (amendmentInProgressOnDeal.length) {
         modifiedDeal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;
       }
 

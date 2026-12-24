@@ -64,7 +64,7 @@ export const mapToPremiumPaymentsGroups = (feeRecordPaymentEntityGroups: FeeReco
   feeRecordPaymentEntityGroups.map((group) => {
     const groupStatus = getFeeRecordPaymentEntityGroupStatus(group);
 
-    if (group.payments.length === 0) {
+    if (!group.payments.length) {
       return mapGroupWithNoPaymentsToPremiumPaymentsGroup(group, groupStatus);
     }
 

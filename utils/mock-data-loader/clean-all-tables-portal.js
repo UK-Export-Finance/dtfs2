@@ -9,7 +9,7 @@ const cleanBanks = async (token) => {
   console.info('Removing Banks');
   const banks = await api.listBanks(token);
 
-  if (banks.length > 0) {
+  if (banks.length) {
     for (const bank of banks) {
       await api.deleteBank(bank, token);
     }

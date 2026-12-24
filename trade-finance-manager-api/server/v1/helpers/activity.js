@@ -41,7 +41,7 @@ const getComments = (role, deal) => {
   if (deal.dealSnapshot.dealType === CONSTANTS.DEALS.DEAL_TYPE.BSS_EWCS && deal.dealSnapshot.comments) {
     const comments = deal.dealSnapshot.comments.filter((comment) => comment.user.roles.includes(role));
 
-    if (comments.length > 0) {
+    if (comments.length) {
       return comments[comments.length - 1].text;
     }
   }
@@ -49,7 +49,7 @@ const getComments = (role, deal) => {
   if (deal.dealSnapshot.dealType === CONSTANTS.DEALS.DEAL_TYPE.GEF && deal.dealSnapshot.comments) {
     const comments = deal.dealSnapshot.comments.filter((comment) => comment.roles.includes(role));
 
-    if (comments.length > 0) {
+    if (comments.length) {
       return comments[comments.length - 1].comment;
     }
   }
@@ -120,7 +120,7 @@ const getActivities = (deal) => {
     }
 
     // Add facility(ies) object(s) to the array
-    if (acbsResponse.facilities.length > 0) {
+    if (acbsResponse.facilities.length) {
       acbsResponse.facilities.forEach((facility) => {
         if (facility.facilityMaster) {
           activities.push(getObject(facility.facilityMaster, deal));

@@ -1,5 +1,5 @@
 exports.orderNumber = (errorList) => {
-  const hasErrors = Object.keys(errorList).length > 0;
+  const hasErrors = !!Object.keys(errorList).length;
 
   if (hasErrors) {
     const lastFieldName = Object.keys(errorList)[Object.keys(errorList).length - 1];

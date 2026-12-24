@@ -34,7 +34,7 @@ const extendDealWithFacilities = async (deal) => {
     }
   });
 
-  if (facilityIds && facilityIds.length > 0) {
+  if (facilityIds && facilityIds.length) {
     mappedDeal.bondTransactions = {
       items: mappedBonds,
     };
@@ -59,7 +59,7 @@ const findOneDeal = async (_id, callback) => {
   if (deal?.facilities) {
     const facilityIds = deal.facilities;
 
-    if (facilityIds && facilityIds.length > 0) {
+    if (facilityIds && facilityIds.length) {
       const extendedDeal = await extendDealWithFacilities(deal);
 
       if (callback) {

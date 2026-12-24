@@ -51,7 +51,7 @@ export const validatePostRemoveFeesFromPaymentRequestBody = (req: PostRemoveFees
 
   const checkedCheckboxIds = getEditPaymentsCheckboxIdsFromObjectKeys(body);
 
-  if (checkedCheckboxIds.length === 0) {
+  if (!checkedCheckboxIds.length) {
     return redirectWithError(req, res, reportId, paymentId, 'no-fee-records-selected');
   }
 

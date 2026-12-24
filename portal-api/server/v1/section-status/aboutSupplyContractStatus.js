@@ -5,7 +5,7 @@ module.exports = (submissionDetails, validationErrors) => {
     return 'Not started';
   }
 
-  if (validationErrors && Object.keys(validationErrors).length > 0) {
+  if (validationErrors && Object.keys(validationErrors).length) {
     return 'Incomplete';
   }
 

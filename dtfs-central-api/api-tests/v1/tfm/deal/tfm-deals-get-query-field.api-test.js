@@ -122,7 +122,7 @@ describe('/v1/tfm/deals', () => {
         const deals = await createAndSubmitDeals([ainDealToday, ainDealPast, ainDealNone]);
 
         // Update created mock deals
-        if (deals.length > 0) {
+        if (deals.length) {
           await updateDealsTfm(
             [
               {
@@ -149,7 +149,7 @@ describe('/v1/tfm/deals', () => {
         expect(status).toEqual(200);
         expect(body.deals.length).toEqual(2);
 
-        if (body.deals.length > 0) {
+        if (body.deals.length) {
           expect(body.deals[0].tfm.lastUpdated).toEqual(expect.any(Number));
           expect(body.deals[1].tfm.lastUpdated).toEqual(expect.any(Number));
         }

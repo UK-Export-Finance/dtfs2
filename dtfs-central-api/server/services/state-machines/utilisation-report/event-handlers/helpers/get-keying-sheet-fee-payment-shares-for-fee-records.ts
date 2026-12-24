@@ -64,7 +64,7 @@ const splitPaymentsIntoKeyingSheetFeePaymentShares = (
   // match the fee record's reported payments.
   const feePayments: KeyingSheetFeePaymentShare[] = [];
 
-  while (paymentsSortedByAmountAscending.length !== 0) {
+  while (paymentsSortedByAmountAscending.length) {
     const largestPayment = paymentsSortedByAmountAscending.pop()!;
 
     // If the largest payment amount is greater than the remaining fee record

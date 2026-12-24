@@ -100,7 +100,7 @@ export class FeeRecordPaymentGroupSeeder {
       throw new Error(`Cannot save fee records with status '${this.status}' when report is manually reconciled`);
     }
 
-    if (this.feeRecords.length === 0) {
+    if (!this.feeRecords.length) {
       throw new Error('No fee records to save');
     }
 

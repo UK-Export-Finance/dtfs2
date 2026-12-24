@@ -151,7 +151,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
         const loansThatShouldBeUpdated = unsubmittedUnconditionalLoansNotProvidedIssueFacilityDetails;
 
         // make sure we have some loans to test against
-        expect(loansThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!loansThatShouldBeUpdated.length).toEqual(true);
 
         loansThatShouldBeUpdated.forEach((loan) => {
           const updatedLoan = deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -183,7 +183,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
         const bondsThatShouldBeUpdated = unsubmittedIssuedBondsNotProvidedIssueFacilityDetails;
 
         // make sure we have some bonds to test against
-        expect(bondsThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!bondsThatShouldBeUpdated.length).toEqual(true);
 
         bondsThatShouldBeUpdated.forEach((bond) => {
           const updatedBond = deal.bondTransactions.items.find((item) => item._id === bond._id);
@@ -219,7 +219,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
         const loansThatShouldBeUpdated = unsubmittedUnconditionalLoansProvidedIssueFacilityDetails;
 
         // make sure we have some loans to test against
-        expect(loansThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!loansThatShouldBeUpdated.length).toEqual(true);
 
         loansThatShouldBeUpdated.forEach((loan) => {
           const updatedLoan = deal.loanTransactions.items.find((item) => item._id === loan._id);
@@ -249,7 +249,7 @@ describe('PUT /v1/deals/:id/status - to `Submitted` - issued/unconditional facil
         const bondsThatShouldBeUpdated = unsubmittedIssuedBondsProvidedIssueFacilityDetails;
 
         // make sure we have some bonds to test against
-        expect(bondsThatShouldBeUpdated.length > 0).toEqual(true);
+        expect(!!bondsThatShouldBeUpdated.length).toEqual(true);
 
         bondsThatShouldBeUpdated.forEach((facility) => {
           const updatedBond = deal.bondTransactions.items.find((item) => item._id === facility._id);

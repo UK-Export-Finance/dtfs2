@@ -29,7 +29,7 @@ export const postTfmAmendment = async (req: PostTfmAmendmentRequest, res: PostTf
 
     const inProgressAmendments = await TfmFacilitiesRepo.findTfmAmendmentsByFacilityIdAndStatus(facilityId, TFM_AMENDMENT_STATUS.IN_PROGRESS);
 
-    if (inProgressAmendments.length !== 0) {
+    if (inProgressAmendments.length) {
       throw new ResourceAlreadyExistsError('The current facility already has an amendment in progress');
     }
 

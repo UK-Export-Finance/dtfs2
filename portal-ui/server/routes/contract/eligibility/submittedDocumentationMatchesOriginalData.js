@@ -13,7 +13,7 @@ const submittedDocumentationMatchesOriginalData = (formData, formFiles, savedDea
   }
 
   const originalSecurityField = savedDeal?.securityDetails?.exporter;
-  const filesSubmitted = formFiles.length > 0;
+  const filesSubmitted = !!formFiles.length;
 
   return originalSecurityField === formData?.security && !filesSubmitted;
 };

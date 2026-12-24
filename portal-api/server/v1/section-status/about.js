@@ -14,7 +14,7 @@ const aboutSupplyContractStatus = async (submissionDetails) => {
   }
 
   const validationErrors = await submissionDetailsRules(submissionDetails);
-  const isIncomplete = Object.keys(validationErrors).length > 0;
+  const isIncomplete = !!Object.keys(validationErrors).length;
 
   return isIncomplete ? FACILITIES.DEAL_STATUS.INCOMPLETE : FACILITIES.DEAL_STATUS.COMPLETED;
 };

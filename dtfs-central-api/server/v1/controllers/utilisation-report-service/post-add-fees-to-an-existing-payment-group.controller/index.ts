@@ -31,7 +31,7 @@ export const postAddFeesToAnExistingPaymentGroup = async (req: PostAddFeesToAnEx
   try {
     const payments = await PaymentRepo.findPaymentsInGroupByPaymentIdAndReportIdWithFeeRecords(requestedPaymentIds[0], Number(reportId));
 
-    if (payments.length === 0) {
+    if (!payments.length) {
       throw new NotFoundError('No payments found for the given payment IDs.');
     }
 
@@ -49,7 +49,7 @@ export const postAddFeesToAnExistingPaymentGroup = async (req: PostAddFeesToAnEx
       (record) => !existingPaymentGroupFeeRecords.some((paymentFeeRecord) => paymentFeeRecord.id === record.id),
     );
 
-    if (feeRecordsToAdd.length === 0) {
+    if (!feeRecordsToAdd.length) {
       throw new InvalidPayloadError('Cannot add fees to the payment group they are already in.');
     }
 

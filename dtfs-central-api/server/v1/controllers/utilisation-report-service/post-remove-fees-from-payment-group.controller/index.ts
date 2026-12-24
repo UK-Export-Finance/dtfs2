@@ -40,11 +40,11 @@ export const postRemoveFeesFromPaymentGroup = async (req: PostRemoveFeesFromPaym
     const feeRecordsToRemove = allFeeRecords.filter((record) => selectedFeeRecordIds.includes(record.id));
     const otherFeeRecordsInGroup = allFeeRecords.filter((record) => !selectedFeeRecordIds.includes(record.id));
 
-    if (feeRecordsToRemove.length === 0) {
+    if (!feeRecordsToRemove.length) {
       throw new InvalidPayloadError('No fee records selected that belong to the payment group.');
     }
 
-    if (otherFeeRecordsInGroup.length === 0) {
+    if (!otherFeeRecordsInGroup.length) {
       throw new InvalidPayloadError('Not all fee records can be selected.');
     }
 

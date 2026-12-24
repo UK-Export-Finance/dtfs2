@@ -49,7 +49,7 @@ export const postKeyingDataMarkAsDone = async (req: PostKeyingDataMarkAsRequest,
   try {
     const feeRecordsIdsToMarkAsDone = getFeeRecordIdsForKeyingSheetRowsWithStatusFromObjectKeys(req.body, 'TO_DO');
 
-    if (feeRecordsIdsToMarkAsDone.length > 0) {
+    if (feeRecordsIdsToMarkAsDone.length) {
       await api.markKeyingDataAsDone(reportId, feeRecordsIdsToMarkAsDone, user, userToken);
     }
 
@@ -67,7 +67,7 @@ export const postKeyingDataMarkAsToDo = async (req: PostKeyingDataMarkAsRequest,
   try {
     const feeRecordsIdsToMarkAsToDo = getFeeRecordIdsForKeyingSheetRowsWithStatusFromObjectKeys(req.body, 'DONE');
 
-    if (feeRecordsIdsToMarkAsToDo.length > 0) {
+    if (feeRecordsIdsToMarkAsToDo.length) {
       await api.markKeyingDataAsToDo(reportId, feeRecordsIdsToMarkAsToDo, user, userToken);
     }
 

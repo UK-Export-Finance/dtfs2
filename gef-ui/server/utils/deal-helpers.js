@@ -23,7 +23,7 @@ const status = {
 const isNotice = (type) => type.toLowerCase().includes('notice');
 
 const isUkefReviewAvailable = (applicationStatus, ukefDecision) => {
-  if (ukefDecision?.length > 0) {
+  if (ukefDecision?.length) {
     const acceptable = [
       CONSTANTS.DEAL_STATUS.UKEF_APPROVED_WITHOUT_CONDITIONS,
       CONSTANTS.DEAL_STATUS.UKEF_APPROVED_WITH_CONDITIONS,
@@ -36,7 +36,7 @@ const isUkefReviewAvailable = (applicationStatus, ukefDecision) => {
 };
 
 const isUkefReviewPositive = (applicationStatus, ukefDecision) => {
-  if (ukefDecision?.length > 0) {
+  if (ukefDecision?.length) {
     const acceptable = [CONSTANTS.DEAL_STATUS.UKEF_APPROVED_WITHOUT_CONDITIONS, CONSTANTS.DEAL_STATUS.UKEF_APPROVED_WITH_CONDITIONS];
     return acceptable.includes(applicationStatus) || acceptable.includes(ukefDecision[0].decision);
   }
@@ -57,7 +57,7 @@ const makerCanReSubmit = (maker, application) => {
     canResubmitIssuedFacilities = isFacilityResubmissionAvailable(application);
   }
 
-  const coverDateConfirmed = getIssuedFacilitiesAsArray(application.facilities).length > 0 ? coverDatesConfirmed(application.facilities) : true;
+  const coverDateConfirmed = getIssuedFacilitiesAsArray(application.facilities).length ? coverDatesConfirmed(application.facilities) : true;
   const ukefDecisionAccepted = application.submissionType === CONSTANTS.DEAL_SUBMISSION_TYPE.AIN ? true : application.ukefDecisionAccepted;
   const makerAuthorised = maker.roles.includes(MAKER) && maker.bank.id === application.bank.id;
   const facilitiesAreCompleted = application.facilitiesStatus.code === CONSTANTS.DEAL_STATUS.COMPLETED;

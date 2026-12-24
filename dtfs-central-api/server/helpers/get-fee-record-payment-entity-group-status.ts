@@ -9,7 +9,7 @@ import { FeeRecordPaymentEntityGroup } from '../types/fee-record-payment-entity-
  * @throws {Error} If the group fee record statuses are invalid
  */
 export const getFeeRecordPaymentEntityGroupStatus = (group: FeeRecordPaymentEntityGroup): FeeRecordStatus => {
-  if (group.feeRecords.length === 0) {
+  if (!group.feeRecords.length) {
     throw new Error('Fee record payment entity group cannot have an empty fee records array');
   }
 

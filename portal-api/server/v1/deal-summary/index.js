@@ -32,7 +32,7 @@ const calculateFacilitiesTotalInDealCurrency = (facilities) => {
   let totalValueInDealCurrency = 0;
   let totalUkefExposureInDealCurrency = 0;
 
-  if (facilities.length > 0) {
+  if (facilities.length) {
     facilities.forEach((facility) => {
       const { value, conversionRate, ukefExposure } = facility;
 

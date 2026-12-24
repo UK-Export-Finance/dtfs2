@@ -80,7 +80,7 @@ const validateSubmittedValues = (submittedValues) => {
     errorsCount = validatedInternalComments.errorsCount;
   }
 
-  if (Object.keys(validationErrors).length > 0) {
+  if (Object.keys(validationErrors).length) {
     return validationErrors;
   }
 

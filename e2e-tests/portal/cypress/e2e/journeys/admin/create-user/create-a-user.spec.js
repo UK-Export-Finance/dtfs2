@@ -135,7 +135,7 @@ context('Admin user creates a new user', () => {
        * should be undefined
        */
       cy.listAllUsers(AN_ADMIN).then((usersInDb) => {
-        const injectedUser = usersInDb.find((user) => Object.keys(user.email).length === 0);
+        const injectedUser = usersInDb.find((user) => !Object.keys(user.email).length);
 
         expect(injectedUser).to.be.an('undefined');
       });

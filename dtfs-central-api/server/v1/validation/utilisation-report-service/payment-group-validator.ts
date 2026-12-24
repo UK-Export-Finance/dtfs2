@@ -31,7 +31,7 @@ export const validateThatAllSelectedFeeRecordsAndPaymentGroupHaveSameCurrency = 
 export function validateThatPaymentGroupHasFeeRecords(
   paymentGroupFeeRecords: FeeRecordEntity[] | undefined,
 ): asserts paymentGroupFeeRecords is FeeRecordEntity[] {
-  if (!paymentGroupFeeRecords || paymentGroupFeeRecords.length === 0) {
+  if (!paymentGroupFeeRecords || !paymentGroupFeeRecords.length) {
     throw new InvalidPayloadError('The payment group has no fee records.');
   }
 }

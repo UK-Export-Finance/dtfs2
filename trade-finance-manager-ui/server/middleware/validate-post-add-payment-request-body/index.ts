@@ -87,7 +87,7 @@ export const validatePostAddPaymentRequestBody = (req: ValidatePostAddPaymentReq
 
   const checkedCheckboxIds = getPremiumPaymentsCheckboxIdsFromObjectKeys(body);
 
-  if (checkedCheckboxIds.length === 0) {
+  if (!checkedCheckboxIds.length) {
     return redirectWithError(req, res, reportId, ADD_PAYMENT_ERROR_KEY.NO_FEE_RECORDS_SELECTED);
   }
 

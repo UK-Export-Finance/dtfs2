@@ -39,12 +39,12 @@ export const addToAnExistingPayment = async (req: AddToAnExistingPaymentRequest,
     const selectedFeeRecordDetails = await api.getSelectedFeeRecordsDetailsWithAvailablePaymentGroups(reportId, feeRecordIds, userToken);
     const { availablePaymentGroups } = selectedFeeRecordDetails;
 
-    if (!availablePaymentGroups || availablePaymentGroups.length === 0) {
+    if (!availablePaymentGroups || !availablePaymentGroups.length) {
       throw new Error('No available payment groups attached to fee record details response.');
     }
 
     const { isAddingToAnExistingPayment, errors, paymentIds } = extractAddToAnExistingPaymentRadioPaymentIdsAndValidateIfPresent(req.body);
-    const formHasErrors = errors.errorSummary.length !== 0;
+    const formHasErrors = !!errors.errorSummary.length;
 
     if (isAddingToAnExistingPayment && !formHasErrors) {
       await api.addFeesToAnExistingPayment(reportId, feeRecordIds, paymentIds, user, userToken);

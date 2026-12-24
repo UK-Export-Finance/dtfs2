@@ -28,7 +28,7 @@ const getAllParties = async (req, res) => {
     }
 
     const amendmentsInProgressSubmittedFromPim = getAmendmentsInProgressSubmittedFromPim({ amendments, deal });
-    const hasAmendmentInProgressSubmittedFromPim = amendmentsInProgressSubmittedFromPim.length > 0;
+    const hasAmendmentInProgressSubmittedFromPim = !!amendmentsInProgressSubmittedFromPim.length;
 
     if (hasAmendmentInProgressSubmittedFromPim) {
       deal.tfm.stage = DEAL.DEAL_STAGE.AMENDMENT_IN_PROGRESS;

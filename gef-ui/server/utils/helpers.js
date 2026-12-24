@@ -546,7 +546,7 @@ const getEpoch = ({ day, month, year }) => Date.UTC(year, month - 1, day);
 
 const commentsPresent = (app) => {
   if (app.comments) {
-    return app.comments.length > 0;
+    return !!app.comments.length;
   }
 
   return false;

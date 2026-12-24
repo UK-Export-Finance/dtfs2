@@ -94,7 +94,7 @@ const updateFacilityCurrency = async (req, res) => {
     });
   }
 
-  if (facilityCurrencyErrors.length > 0) {
+  if (facilityCurrencyErrors.length) {
     return res.render('partials/facility-currency.njk', {
       errors: validationErrorHandler(facilityCurrencyErrors),
       currencyId,

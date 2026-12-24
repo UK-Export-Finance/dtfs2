@@ -46,7 +46,7 @@ describe('FeeRecordStateMachine', () => {
     const VALID_TO_DO_FEE_RECORD_EVENT_TYPES: FeeRecordEventType[] = [FEE_RECORD_EVENT_TYPE.PAYMENT_ADDED, FEE_RECORD_EVENT_TYPE.CORRECTION_REQUESTED];
     const INVALID_TO_DO_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_TO_DO_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_TO_DO_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_TO_DO_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_TO_DO_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {
@@ -107,7 +107,7 @@ describe('FeeRecordStateMachine', () => {
     const VALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES: FeeRecordEventType[] = [FEE_RECORD_EVENT_TYPE.CORRECTION_RECEIVED];
     const INVALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_PENDING_CORRECTION_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {
@@ -243,7 +243,7 @@ describe('FeeRecordStateMachine', () => {
     ];
     const INVALID_MATCH_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_MATCH_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_MATCH_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_MATCH_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_MATCH_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {
@@ -381,7 +381,7 @@ describe('FeeRecordStateMachine', () => {
 
     const INVALID_DOES_NOT_MATCH_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_DOES_NOT_MATCH_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_DOES_NOT_MATCH_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_DOES_NOT_MATCH_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_DOES_NOT_MATCH_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {
@@ -420,7 +420,7 @@ describe('FeeRecordStateMachine', () => {
     const VALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES: FeeRecordEventType[] = [FEE_RECORD_EVENT_TYPE.MARK_AS_RECONCILED];
     const INVALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_READY_TO_KEY_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {
@@ -458,7 +458,7 @@ describe('FeeRecordStateMachine', () => {
     const VALID_RECONCILED_FEE_RECORD_EVENT_TYPES: FeeRecordEventType[] = [FEE_RECORD_EVENT_TYPE.MARK_AS_READY_TO_KEY];
     const INVALID_RECONCILED_FEE_RECORD_EVENT_TYPES = difference(FEE_RECORD_EVENT_TYPES, VALID_RECONCILED_FEE_RECORD_EVENT_TYPES);
 
-    if (INVALID_RECONCILED_FEE_RECORD_EVENT_TYPES.length !== 0) {
+    if (INVALID_RECONCILED_FEE_RECORD_EVENT_TYPES.length) {
       it.each(INVALID_RECONCILED_FEE_RECORD_EVENT_TYPES)(
         "throws an 'InvalidStateMachineTransitionError' for event type %p",
         async (eventType: FeeRecordEventType) => {

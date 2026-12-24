@@ -23,7 +23,7 @@ export const getPaymentDetailsTabHref = (activeFilters: PaymentDetailsFilters, r
     activeFilterQueries.push(`paymentDetailsPaymentReference=${activeFilters.paymentReference}`);
   }
 
-  if (activeFilterQueries.length === 0) {
+  if (!activeFilterQueries.length) {
     return baseHref.concat(tab);
   }
 

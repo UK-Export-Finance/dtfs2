@@ -169,7 +169,7 @@ const postChangeUnissuedFacility = async (req, res) => {
       userToken,
     });
 
-    if (aboutFacilityErrors.length > 0) {
+    if (aboutFacilityErrors.length) {
       return res.render('partials/unissued-change-about-facility.njk', {
         errors: errorsObject.errors,
         facilityName: errorsObject.facilityName,
@@ -281,7 +281,7 @@ const postChangeUnissuedFacilityPreview = async (req, res) => {
       userToken,
     });
 
-    if (aboutFacilityErrors.length > 0) {
+    if (aboutFacilityErrors.length) {
       return res.render('partials/unissued-change-about-facility.njk', {
         errors: errorsObject.errors,
         facilityName: errorsObject.facilityName,

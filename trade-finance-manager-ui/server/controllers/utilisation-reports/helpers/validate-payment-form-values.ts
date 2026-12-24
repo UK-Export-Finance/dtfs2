@@ -83,7 +83,7 @@ const validatePaymentDateAndReturnErrorIfInvalid = (
 
   const missingFields = getMissingDateFields(day, month, year);
 
-  if (missingFields.length > 0) {
+  if (missingFields.length) {
     return getMissingDateFieldsError(fieldTitle, missingFields);
   }
 
@@ -192,7 +192,7 @@ export const validateEditPaymentRequestFormValues = (formValues: EditPaymentForm
 export const validateAddToAnExistingPaymentRequestFormValues = (paymentRadioIds: number[]): AddToAnExistingPaymentErrorsViewModel => {
   const errorSummary: ErrorSummaryViewModel[] = [];
 
-  const paymentGroupErrorMessage = paymentRadioIds.length > 0 ? undefined : 'Select a payment to add the fee or fees to';
+  const paymentGroupErrorMessage = paymentRadioIds.length ? undefined : 'Select a payment to add the fee or fees to';
 
   if (paymentGroupErrorMessage) {
     errorSummary.push({ text: paymentGroupErrorMessage, href: '#payment-groups' });

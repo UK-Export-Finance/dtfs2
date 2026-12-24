@@ -6,7 +6,7 @@ const { ERROR } = require('../../enums');
 const validateMandatoryField = (fieldName, fieldValue) => {
   const value = fieldValue ?? '';
 
-  if (value.length <= 0) {
+  if (!value.length) {
     return {
       status: 422,
       errCode: ERROR.MANDATORY_FIELD,
@@ -55,7 +55,7 @@ const validateApplicationReferences = (body = {}) => {
   }
 
   validationErrors = validationErrors.filter((el) => el !== null); // remove nulls
-  return validationErrors.length === 0 ? null : validationErrors;
+  return !validationErrors.length ? null : validationErrors;
 };
 
 const validatorStatusCheckEnums = (doc) => {
@@ -80,7 +80,7 @@ const validatorStatusCheckEnums = (doc) => {
       enumErrors.push({ status: 422, errCode: 'ENUM_ERROR', errMsg: 'Unrecognised enum', errRef: 'status' });
       break;
   }
-  return enumErrors.length === 0 ? null : enumErrors;
+  return !enumErrors.length ? null : enumErrors;
 };
 
 module.exports = {

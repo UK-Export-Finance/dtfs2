@@ -94,7 +94,7 @@ const validateEnterExportersCorrespondenceAddress = async (req, res) => {
       });
     }
 
-    if (addressErrors.length > 0) {
+    if (addressErrors.length) {
       return res.render('partials/enter-exporters-correspondence-address.njk', {
         errors: validationErrorHandler(addressErrors),
         addressForm: body,

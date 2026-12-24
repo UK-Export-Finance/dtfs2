@@ -49,7 +49,7 @@ const buildQueryStringFromQueryParameterValues = (search, sortfield, sortorder) 
 
   let queryString = '';
 
-  if (queryParameters.length > 0) {
+  if (queryParameters.length) {
     queryString = `?${queryParameters.join('&')}`;
   }
 

@@ -75,7 +75,7 @@ export const canSendDealFacilitiesToApimGift = async (deal: TfmDeal): Promise<Ca
     issuedFacilities = facilities.filter((facility) => Boolean(facility.facilitySnapshot?.hasBeenIssued));
   }
 
-  const validCoreChecks = validDealType && validSubmissionType && issuedFacilities.length > 0;
+  const validCoreChecks = validDealType && validSubmissionType && !!issuedFacilities.length;
 
   if (!validCoreChecks) {
     if (findFacilitiesByDealIdFailed) {
@@ -117,7 +117,7 @@ export const canSendDealFacilitiesToApimGift = async (deal: TfmDeal): Promise<Ca
     issuedTfmFacilities: issuedFacilities,
   });
 
-  if (facilitiesToSendToApimGift.length === 0) {
+  if (!facilitiesToSendToApimGift.length) {
     console.info('No issued facilities for deal %s can be sent to APIM GIFT - facilities already exist in GIFT', dealId);
   } else {
     const facilityIdsForLog = facilityIds ?? generateIssuedFacilitiesQueryString(facilitiesToSendToApimGift);
@@ -126,7 +126,7 @@ export const canSendDealFacilitiesToApimGift = async (deal: TfmDeal): Promise<Ca
   }
 
   return {
-    canSendFacilitiesToApimGift: facilitiesToSendToApimGift.length > 0,
+    canSendFacilitiesToApimGift: !!facilitiesToSendToApimGift.length,
     issuedFacilities: facilitiesToSendToApimGift,
     isBssEwcsDeal,
     isGefDeal,

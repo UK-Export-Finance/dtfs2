@@ -13,7 +13,7 @@ import { UtilisationReportRepo } from '../../../../../../repositories/utilisatio
 export const getNextDueReportPeriod = async (bank: Bank): Promise<ReportPeriod> => {
   const dueReports = await UtilisationReportRepo.findDueReportsByBankId(bank.id);
 
-  if (dueReports.length === 0) {
+  if (!dueReports.length) {
     return getNextReportPeriodForBankSchedule(bank.utilisationReportPeriodSchedule);
   }
 

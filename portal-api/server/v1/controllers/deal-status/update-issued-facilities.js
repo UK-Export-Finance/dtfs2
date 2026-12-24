@@ -89,7 +89,7 @@ const updateIssuedFacilities = async (user, fromStatus, deal, canUpdateIssuedFac
           fromStatus !== CONSTANTS.DEAL.DEAL_STATUS.DRAFT &&
           facility.status !== CONSTANTS.FACILITIES.DEAL_STATUS.ACKNOWLEDGED &&
           newStatus &&
-          newStatus.length > 0;
+          !!newStatus.length;
 
         if (shouldUpdateFacility(facility)) {
           shouldUpdateCount += 1;

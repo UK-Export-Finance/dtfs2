@@ -103,7 +103,7 @@ const updateFacilityGuarantee = async (req, res) => {
 
   facilityGuaranteeErrors.push(...validateFacilityGuarantee(body));
 
-  if (facilityGuaranteeErrors.length > 0) {
+  if (facilityGuaranteeErrors.length) {
     return res.render('partials/facility-guarantee.njk', {
       errors: validationErrorHandler(facilityGuaranteeErrors),
       feeType,

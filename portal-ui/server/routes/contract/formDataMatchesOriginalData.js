@@ -1,6 +1,6 @@
 const isEqual = require('lodash.isequal');
 
-const isObjectWithChildValues = (field) => Boolean(Object.keys(field).length && Object.keys(field).length > 0);
+const isObjectWithChildValues = (field) => Boolean(Object.keys(field).length && !!Object.keys(field).length);
 
 const stripEmptyValues = (obj, originalData) => {
   const stripped = {};

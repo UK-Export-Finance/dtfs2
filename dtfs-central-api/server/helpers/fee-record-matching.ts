@@ -13,7 +13,7 @@ export const feeRecordsAndPaymentsMatch = async (
   payments: PaymentEntity[],
   transactionEntityManager: EntityManager,
 ): Promise<boolean> => {
-  if (feeRecords.length === 0) {
+  if (!feeRecords.length) {
     throw new Error('Cannot determine match status for empty array of fee records');
   }
 
