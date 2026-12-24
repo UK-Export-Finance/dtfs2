@@ -193,7 +193,7 @@ const renderDealsOrFacilitiesPage = async (collectionName, req, res) => {
       queryString: buildQueryStringFromQueryParameterValues(search, sortfield, sortorder),
     });
   } catch (error) {
-    console.error('Error rendering deals or facilities page %o', error);
+    console.error('Error rendering deals or facilities page %o', sanitiseErrorForLogging(error));
 
     if (error instanceof PageOutOfBoundsError) {
       return res.redirect('/not-found');

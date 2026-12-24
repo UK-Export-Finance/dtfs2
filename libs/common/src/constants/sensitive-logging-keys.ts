@@ -7,6 +7,7 @@ export const SENSITIVE_LOGGING_KEYS = [
   'sessionidentifier',
   'securityCode',
   'authCodeResponse',
+  'originalAuthCodeUrlRequest',
   'signInLink',
   'hash',
   'salt',

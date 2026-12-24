@@ -109,7 +109,7 @@ describe('createRateLimit', () => {
     const threshold = 10;
     const originalUrl = '/v1/users/reset-password/credential';
     const rateLimitErrorReturnedMessage = 'Request threshold reached, please try again later.';
-    const rateLimitErrorLoggedMessageArgs = ['Rate limit threshold exceeded. Returning rate limit error message for request to %s.', '[route unavailable]'];
+    const rateLimitErrorLoggedMessageArgs = ['Rate limit threshold exceeded. Returning rate limit error message for request to %s.', 'POST /v1/users'];
 
     let rateLimitMiddleware;
 
@@ -126,7 +126,7 @@ describe('createRateLimit', () => {
       setRateLimitThresholdEnvVariableTo(threshold.toString());
       rateLimitMiddleware = createRateLimit();
 
-      req = { originalUrl };
+      req = { method: 'post', originalUrl };
       res = { status: jest.fn().mockReturnThis(), send: jest.fn(), setHeader: jest.fn() };
       next = jest.fn();
     });

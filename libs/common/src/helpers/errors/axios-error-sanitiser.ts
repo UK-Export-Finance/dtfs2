@@ -13,6 +13,40 @@ export const getSafeRoute = (req: { route: unknown }): string => {
 };
 
 /**
+ * Retrieves credential-free request context for application-wide middleware logs.
+ * Extracts the HTTP method and the first two path segments from the request URL.
+ * This helps ensure that sensitive information in query strings or fragments is not logged.
+ * @param req The Express request object.
+ * @returns HTTP method and up to two path segments, excluding query strings.
+ */
+export const getSafeRequestContext = (req: { method?: unknown; originalUrl?: unknown; url?: unknown }): string => {
+  // Determine the HTTP method, defaulting to 'UNKNOWN' if not available.
+  const method = typeof req.method === 'string' ? req.method.toUpperCase() : 'UNKNOWN';
+  // Determine the raw URL from originalUrl or url.
+  let rawUrl = '';
+
+  /**
+   * if originalUrl is available, use it; otherwise, fall back to url.
+   * this ensures that we use the most accurate URL available for logging purposes.
+   */
+  if (typeof req.originalUrl === 'string') {
+    rawUrl = req.originalUrl;
+  } else if (typeof req.url === 'string') {
+    rawUrl = req.url;
+  }
+
+  /**
+   * Extract the path portion of the URL, excluding query strings and fragments.
+   * This helps prevent logging sensitive query parameters or fragments.
+   */
+  const path = rawUrl.split(/[?#]/)[0] ?? '';
+  const segments = path.split('/').filter(Boolean).slice(0, 2);
+  const coarsePath = segments.length > 0 ? `/${segments.join('/')}` : '[unknown path]';
+
+  return `${method} ${coarsePath}`;
+};
+
+/**
  * Checks if a string contains any sensitive names defined in SENSITIVE_LOGGING_KEYS.
  * @param value The string value to check for sensitive names.
  * @returns True if the value contains any sensitive names, false otherwise.
@@ -51,7 +85,15 @@ export const redactSensitiveValues = (value: unknown): unknown => {
       return '[REDACTED]';
     }
 
-    // Redact non-plain objects (e.g. headers, buffers, streams) whose own keys are sensitive; otherwise return them unchanged without recursing.
+    /**
+     * avoid redacting ArrayBuffer views and ArrayBuffers themselves.
+     * this addresses performance concerns by avoiding unnecessary deep cloning of large binary data.
+     */
+    if (ArrayBuffer.isView(item) || item instanceof ArrayBuffer) {
+      return item;
+    }
+
+    // Redact non-plain objects (e.g. headers, streams) whose own keys are sensitive; otherwise return them unchanged without recursing.
     if (item !== null && typeof item === 'object' && !Array.isArray(item) && !isPlainObject(item)) {
       return Object.keys(item).some(containsSensitiveName) ? '[REDACTED]' : item;
     }

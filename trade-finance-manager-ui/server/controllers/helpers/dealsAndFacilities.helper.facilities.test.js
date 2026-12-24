@@ -1,4 +1,6 @@
 import { MONGO_DB_COLLECTIONS, TFM_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { AxiosError, AxiosHeaders } from 'axios';
+import { format } from 'node:util';
 import api from '../../api';
 import PageOutOfBoundsError from '../../errors/page-out-of-bounds.error';
 import { mockRes as generateMockRes } from '../../test-mocks';
@@ -184,7 +186,16 @@ describe('controllers - facilities', () => {
         it('should render the service-problem page when the amendments lookup fails', async () => {
           // Arrange
           const mockReq = structuredClone(mockReqTemplate);
-          const error = new Error('Amendments lookup failed');
+
+          const config = {
+            url: '/v1/amendments',
+            headers: new AxiosHeaders({ 'x-api-key': 'tfm-api-secret', Authorization: 'Bearer user-secret' }),
+          };
+
+          const response = { status: 401, statusText: 'Unauthorized', headers: {}, config, data: { token: 'response-secret' } };
+
+          const error = new AxiosError('Amendments lookup failed', 'ERR_BAD_REQUEST', config, undefined, response);
+
           const consoleErrorMock = jest.spyOn(console, 'error').mockImplementation();
           api.getAllAmendmentsInProgress.mockRejectedValueOnce(error);
 
@@ -200,7 +211,20 @@ describe('controllers - facilities', () => {
 
           expect(mockRes.redirect).not.toHaveBeenCalled();
 
-          expect(consoleErrorMock).toHaveBeenCalledWith('Error rendering deals or facilities page %o', error);
+          expect(consoleErrorMock).toHaveBeenCalledWith(
+            'Error rendering deals or facilities page %o',
+            expect.objectContaining({ responseStatus: 401, data: { token: '[REDACTED]' } }),
+          );
+
+          expect(format('%o', consoleErrorMock.mock.calls)).not.toContain('tfm-api-secret');
+          expect(format('%o', consoleErrorMock.mock.calls)).not.toContain('user-secret');
+          expect(format('%o', consoleErrorMock.mock.calls)).not.toContain('response-secret');
+
+          expect(error.config).toBe(config);
+          expect(error.response).toBe(response);
+          expect(config.headers.get('x-api-key')).toBe('tfm-api-secret');
+          expect(config.headers.get('Authorization')).toBe('Bearer user-secret');
+
           consoleErrorMock.mockRestore();
         });
       });

@@ -2,7 +2,7 @@ import { AxiosError, AxiosHeaders } from 'axios';
 import { Readable } from 'node:stream';
 import { format } from 'node:util';
 import httpMocks from 'node-mocks-http';
-import { axiosErrorSanitiser, getSafeRoute, redactSensitiveValues, sanitiseErrorForLogging } from './axios-error-sanitiser';
+import { axiosErrorSanitiser, getSafeRequestContext, getSafeRoute, redactSensitiveValues, sanitiseErrorForLogging } from './axios-error-sanitiser';
 
 describe('getSafeRoute', () => {
   it.each([
@@ -20,6 +20,34 @@ describe('getSafeRoute', () => {
 
     // Assert
     expect(result).toBe(expected);
+  });
+});
+
+describe('getSafeRequestContext', () => {
+  it('should include the method and first two path segments while omitting credentials and query strings', () => {
+    // Arrange
+    const request = {
+      method: 'post',
+      originalUrl: '/v1/users/reset-password/credential?token=query-credential',
+    };
+
+    // Act
+    const result = getSafeRequestContext(request);
+
+    // Assert
+    expect(result).toBe('POST /v1/users');
+    expect(format('%o', result)).not.toContain('credential');
+  });
+
+  it('should use the URL when originalUrl is unavailable', () => {
+    // Arrange
+    const request = { method: 'get', url: '/login/sign-in-link?t=credential' };
+
+    // Act
+    const result = getSafeRequestContext(request);
+
+    // Assert
+    expect(result).toBe('GET /login/sign-in-link');
   });
 });
 
@@ -93,6 +121,41 @@ describe('redactSensitiveValues', () => {
     expect(redactSensitiveValues('password=secret')).toBe('[REDACTED]');
     expect(redactSensitiveValues('{"password":')).toBe('[REDACTED]');
     expect(redactSensitiveValues('Unauthorized')).toBe('Unauthorized');
+  });
+
+  describe.each([
+    { name: 'Buffer', binary: Buffer.from('upload') },
+    { name: 'typed array', binary: new Uint8Array([1, 2, 3]) },
+    { name: 'DataView', binary: new DataView(new ArrayBuffer(8)) },
+    { name: 'ArrayBuffer', binary: new ArrayBuffer(8) },
+  ])('with a $name', ({ binary }) => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it('should preserve binary data without enumerating its keys', () => {
+      // Arrange
+      const keysSpy = jest.spyOn(Object, 'keys');
+
+      // Act
+      const result = redactSensitiveValues(binary);
+
+      // Assert
+      expect(result).toBe(binary);
+      expect(keysSpy).not.toHaveBeenCalledWith(binary);
+    });
+
+    it('should redact binary data under a sensitive key', () => {
+      // Arrange
+      const input = { file: binary, password: binary };
+
+      // Act
+      const result = redactSensitiveValues(input);
+
+      // Assert
+      expect(result).toEqual({ file: binary, password: '[REDACTED]' });
+      expect(input.password).toBe(binary);
+    });
   });
 
   it('should preserve missing and non-string scalar values', () => {
