@@ -32,7 +32,7 @@
 
   {% endif %}
 
-  {% if title === 'Deal cancelled' or title === 'Deal scheduled for cancellation' %}
+  {% if title === 'Deal cancelled' or title === 'Deal scheduled for cancellation' or title === 'Deal abandoned' %}
 
     <div class="moj-timeline__description">
       {{ dealCancelledActivity.render({
@@ -40,7 +40,8 @@
         dealId: dealId,
         ukefDealId: ukefDealId,
         previousStatus: previousStatus,
-        scheduledCancellation: scheduledCancellation
+        scheduledCancellation: scheduledCancellation,
+        abandoned: title === 'Deal abandoned'
       }) }}
     </div>
 

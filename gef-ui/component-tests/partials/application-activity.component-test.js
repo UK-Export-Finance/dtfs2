@@ -86,6 +86,11 @@ describe(page, () => {
     scheduledCancellation: true,
   };
 
+  const mockActivityDealAbandoned = {
+    ...portalActivities[1],
+    title: PORTAL_ACTIVITY_LABEL.DEAL_ABANDONED,
+  };
+
   const mockActivityAmendment = {
     ...portalActivities[2],
     title: amendmentTitle,
@@ -232,6 +237,28 @@ describe(page, () => {
       const expected = DEAL_STATUS.PENDING_CANCELLATION;
 
       wrapper.expectText(selector).toRead(expected);
+    });
+  });
+
+  describe(`when the title is ${PORTAL_ACTIVITY_LABEL.DEAL_ABANDONED}`, () => {
+    beforeAll(() => {
+      params.portalActivities = [mockActivityDealAbandoned];
+    });
+
+    it('should render a deal link', () => {
+      const selector = `[data-cy="deal-link-${params.dealId}"]`;
+      const expectedHref = `/gef/application-details/${params.dealId}`;
+      const expectedText = `Deal ID ${params.ukefDealId}`;
+
+      wrapper.expectLink(selector).toLinkTo(expectedHref, expectedText);
+    });
+
+    it('should render status change, previous tag', () => {
+      wrapper.expectText(`[data-cy="previous-status-tag-${params.dealId}"]`).toRead(params.previousStatus);
+    });
+
+    it('should render status change, new tag', () => {
+      wrapper.expectText(`[data-cy="new-status-tag-${params.dealId}"]`).toRead(DEAL_STATUS.ABANDONED);
     });
   });
 

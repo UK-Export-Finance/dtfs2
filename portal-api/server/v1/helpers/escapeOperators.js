@@ -97,8 +97,8 @@ const recursivelyReplaceEscapeOperators = (filters, result = {}) => {
         $eq: filters.hasBeenIssued,
       };
 
-      // When filtering by `hasBeenIssued`, want to exclude cases where `facilityStage` is 'Risk expired'
-      modifiedResult.facilityStage = { $ne: FACILITY_STAGE.RISK_EXPIRED };
+      // When filtering by `hasBeenIssued`, want to exclude cases where `facilityStage` is 'Risk expired' or 'Abandoned'
+      modifiedResult.facilityStage = { $nin: [FACILITY_STAGE.RISK_EXPIRED, FACILITY_STAGE.ABANDONED] };
     } else {
       modifiedResult[key] = {
         $eq: filters[key],

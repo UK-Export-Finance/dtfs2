@@ -14,7 +14,7 @@
 {% set items = [] %}
 
 {% for activity in activities %}
-  {% if activity.type === 'CANCELLATION' %}
+  {% if activity.type === 'CANCELLATION' or activity.type == 'ABANDONMENT' %}
     {{ items.push({
       label: activity.label,
       html: cancellationActivityHtml.render(activity),

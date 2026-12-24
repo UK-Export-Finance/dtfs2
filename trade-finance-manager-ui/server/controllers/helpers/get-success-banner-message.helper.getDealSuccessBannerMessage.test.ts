@@ -63,20 +63,16 @@ describe('getDealSuccessBannerMessage', () => {
       details: { ukefDealId },
     } as unknown as MappedDealSnapshot;
 
-    it('returns flashed message', async () => {
+    it('should return flashed message if there is no scheduled cancellation message', async () => {
+      // Arrange
+      getDealCancellationMock.mockResolvedValue({});
+
       // Act
       const response = await getDealSuccessBannerMessage({ userToken, dealSnapshot, flashedSuccessMessage });
 
       // Assert
       expect(response).toEqual(flashedSuccessMessage);
-    });
-
-    it('does not call getDealCancellation', async () => {
-      // Act
-      await getDealSuccessBannerMessage({ userToken, dealSnapshot, flashedSuccessMessage });
-
-      // Assert
-      expect(getDealCancellationMock).toHaveBeenCalledTimes(0);
+      expect(getDealCancellationMock).toHaveBeenCalledWith(dealId, userToken);
     });
   });
 });

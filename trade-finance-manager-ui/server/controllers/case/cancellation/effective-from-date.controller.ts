@@ -1,10 +1,10 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isDealMIA } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { EffectiveFromDateViewModel } from '@tfm-ui/types/view-models';
-import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
+import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import api from '@tfm-ui/api';
 import { validateEffectiveFromDate } from './validation/validate-effective-from-date';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';
@@ -36,7 +36,8 @@ export const getEffectiveFromDate = async (req: GetEffectiveFromDateRequest, res
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
+    // MIA deals are abandoned without an effective from date
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
       return res.redirect(`/case/${_id}/deal`);
     }
 
@@ -88,7 +89,7 @@ export const postEffectiveFromDate = async (req: PostEffectiveFromDateRequest, r
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
       return res.redirect(`/case/${_id}/deal`);
     }
 

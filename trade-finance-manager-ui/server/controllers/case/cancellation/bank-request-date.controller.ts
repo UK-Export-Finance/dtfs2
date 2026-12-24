@@ -1,11 +1,10 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isDealMIA } from '@ukef/dtfs2-common';
 import { format } from 'date-fns';
 import { PRIMARY_NAVIGATION_KEYS } from '@tfm-ui/constants';
 import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { BankRequestDateViewModel } from '@tfm-ui/types/view-models';
 import api from '@tfm-ui/api';
-import { canSubmissionTypeBeCancelled } from '@tfm-ui/controllers/helpers';
 import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';
 import { validateBankRequestDate } from './validation/validate-bank-request-date';
@@ -37,10 +36,6 @@ export const getBankRequestDate = async (req: GetBankRequestDateRequest, res: Re
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
-    }
-
     const cancellation = await api.getDealCancellation(_id, userToken);
 
     if (!isDealCancellationInDraft(cancellation.status)) {
@@ -53,7 +48,17 @@ export const getBankRequestDate = async (req: GetBankRequestDateRequest, res: Re
     const month = previouslyEnteredBankRequestDate ? format(previouslyEnteredBankRequestDate, 'M') : '';
     const year = previouslyEnteredBankRequestDate ? format(previouslyEnteredBankRequestDate, 'yyyy') : '';
 
+    let dealAction = 'Cancel deal';
+    let pageTitle = 'Cancellation - Bank request date';
+
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      dealAction = 'Abandon deal';
+      pageTitle = 'Abandonment - Bank request date';
+    }
+
     const bankRequestDateViewModel: BankRequestDateViewModel = {
+      dealAction,
+      pageTitle,
       activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
       user,
       ukefDealId: deal.dealSnapshot.details.ukefDealId,
@@ -89,14 +94,20 @@ export const postBankRequestDate = async (req: PostBankRequestDateRequest, res: 
       return res.redirect('/not-found');
     }
 
-    if (!canSubmissionTypeBeCancelled(deal.dealSnapshot.submissionType)) {
-      return res.redirect(`/case/${_id}/deal`);
-    }
-
     const { errors: validationErrors, bankRequestDate } = validateBankRequestDate({ day, month, year });
 
     if (validationErrors) {
+      let dealAction = 'Cancel deal';
+      let pageTitle = 'Cancellation - Bank request date';
+
+      if (isDealMIA(deal.dealSnapshot.submissionType)) {
+        dealAction = 'Abandon deal';
+        pageTitle = 'Abandonment - Bank request date';
+      }
+
       const bankRequestDateViewModel: BankRequestDateViewModel = {
+        dealAction,
+        pageTitle,
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user,
         ukefDealId: deal.dealSnapshot.details.ukefDealId,
@@ -111,6 +122,10 @@ export const postBankRequestDate = async (req: PostBankRequestDateRequest, res: 
     }
 
     await api.updateDealCancellation(_id, { bankRequestDate: bankRequestDate?.valueOf() }, userToken);
+
+    if (isDealMIA(deal.dealSnapshot.submissionType)) {
+      return res.redirect(`/case/${_id}/cancellation/check-details`);
+    }
 
     return res.redirect(`/case/${_id}/cancellation/effective-from-date`);
   } catch (error) {

@@ -6,6 +6,7 @@ const component = '../templates/case/activity/_macros/cancellation-activity-html
 const render = componentRenderer(component, false);
 
 const aCancellationActivity = () => ({
+  type: 'CANCELLATION',
   bankRequestDate: new Date().valueOf(),
   effectiveFrom: new Date().valueOf(),
   reason: 'This is the reason',
@@ -83,5 +84,22 @@ describe(component, () => {
     wrapper.expectText('[data-cy="deal-stage"]').toContain('Deal stage');
     wrapper.expectText('[data-cy="deal-stage"]').toContain('Cancelled');
     wrapper.expectElement('[data-cy="cancelled-tag"]').hasClass('govuk-tag--red');
+  });
+
+  it('should render abandoned deal stage', () => {
+    // Arrange
+    const activity = {
+      ...aCancellationActivity(),
+      type: 'ABANDONMENT',
+      effectiveFrom: undefined,
+    };
+
+    // Act
+    const wrapper = render(activity);
+
+    // Assert
+    wrapper.expectText('[data-cy="deal-stage"]').toContain('Abandoned');
+    wrapper.expectElement('[data-cy="cancelled-tag"]').hasClass('govuk-tag--yellow');
+    wrapper.expectText('[data-cy="date-effective-from"]').toRead('Date effective from: -');
   });
 });

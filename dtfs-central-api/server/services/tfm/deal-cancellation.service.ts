@@ -2,9 +2,11 @@ import {
   ACTIVITY_TYPES,
   AuditDetails,
   DEAL_STATUS,
+  DealSubmissionType,
   FACILITY_STAGE,
   getUkefDealId,
   InvalidAuditDetailsError,
+  isDealMIA,
   TfmActivity,
   TfmAuditDetails,
   TfmDeal,
@@ -37,10 +39,10 @@ export class DealCancellationService {
   ): Promise<TfmDealCancellationResponse> {
     console.info('Submitting deal cancellation for deal ID %s', dealId);
 
-    const effectiveFrom = toDate(cancellation.effectiveFrom);
+    const effectiveFrom = cancellation.effectiveFrom ? toDate(cancellation.effectiveFrom) : undefined;
     const endOfToday = endOfDay(new Date());
 
-    const cancellationIsInFuture = isAfter(effectiveFrom, endOfToday);
+    const cancellationIsInFuture = effectiveFrom && isAfter(effectiveFrom, endOfToday);
 
     const user = await TfmUsersRepo.findOneUserById(auditDetails.id);
 
@@ -54,8 +56,10 @@ export class DealCancellationService {
       _id: user._id.toString(),
     };
 
+    const deal = await TfmDealCancellationRepo.findDealById(dealId);
+
     const activity: TfmActivity = {
-      type: ACTIVITY_TYPES.CANCELLATION,
+      type: isDealMIA(deal.dealSnapshot.submissionType) ? ACTIVITY_TYPES.ABANDONMENT : ACTIVITY_TYPES.CANCELLATION,
       timestamp: getUnixTime(new Date()),
       author,
       ...cancellation,
@@ -93,24 +97,39 @@ export class DealCancellationService {
     }
 
     // If the deal cancellation effective date is either in past or present
-    const { cancelledDeal, riskExpiredFacilities } = await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation, activity, auditDetails });
+    const { cancelledDeal, riskExpiredFacilities } = await TfmDealCancellationRepo.submitDealCancellation({
+      dealId,
+      cancellation,
+      submissionType: deal.dealSnapshot.submissionType,
+      activity,
+      auditDetails,
+    });
 
     const {
-      dealSnapshot: { dealType },
+      dealSnapshot: { dealType, submissionType },
     } = cancelledDeal;
 
     await PortalDealService.updateStatus({
       dealId,
-      newStatus: DEAL_STATUS.CANCELLED,
+      newStatus: isDealMIA(submissionType) ? DEAL_STATUS.ABANDONED : DEAL_STATUS.CANCELLED,
       auditDetails,
       dealType,
     });
 
-    await PortalFacilityRepo.updateManyByDealId(dealId, { facilityStage: FACILITY_STAGE.RISK_EXPIRED }, auditDetails);
+    let facilityStage;
+
+    if (isDealMIA(submissionType)) {
+      facilityStage = FACILITY_STAGE.ABANDONED;
+    } else {
+      facilityStage = FACILITY_STAGE.RISK_EXPIRED;
+    }
+
+    await PortalFacilityRepo.updateManyByDealId(dealId, { facilityStage }, auditDetails);
 
     await PortalDealService.addGefDealCancelledActivity({
       dealId,
       dealType,
+      submissionType,
       author,
       auditDetails,
       effectiveFrom,
@@ -125,22 +144,29 @@ export class DealCancellationService {
    * @param dealId The deal id to be cancelled
    * @param cancellation - the cancellation
    * @param auditDetails - the users audit details
+   * @param dealSubmissionType - the deal submission type
    * @returns Tfm deal cancellation response
    */
   public static async processPendingCancellation(
     dealId: ObjectId | string,
     cancellation: TfmDealCancellation,
     auditDetails: AuditDetails,
+    dealSubmissionType: DealSubmissionType | null,
   ): Promise<TfmDealCancellationResponse> {
     console.info('Processing pending deal cancellation for deal ID %s', dealId);
 
-    const { cancelledDeal, riskExpiredFacilities } = await TfmDealCancellationRepo.submitDealCancellation({ dealId, cancellation, auditDetails });
+    const { cancelledDeal, riskExpiredFacilities } = await TfmDealCancellationRepo.submitDealCancellation({
+      dealId,
+      cancellation,
+      submissionType: dealSubmissionType,
+      auditDetails,
+    });
 
     const {
-      dealSnapshot: { dealType },
+      dealSnapshot: { dealType, submissionType },
     } = cancelledDeal;
 
-    const effectiveFrom = toDate(cancellation.effectiveFrom);
+    const effectiveFrom = cancellation.effectiveFrom ? toDate(cancellation.effectiveFrom) : undefined;
 
     await PortalDealService.updateStatus({
       dealId,
@@ -163,6 +189,7 @@ export class DealCancellationService {
     await PortalDealService.addGefDealCancelledActivity({
       dealId,
       dealType,
+      submissionType,
       author,
       auditDetails,
       effectiveFrom,

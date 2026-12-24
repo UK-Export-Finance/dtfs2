@@ -71,41 +71,7 @@ describe('postCancelCancellation', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    beforeEach(() => {
-      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-    });
-
-    it('redirects to deal summary page', async () => {
-      // Arrange
-      const { req, res } = createMocks<PostCancelCancellationRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await postCancelCancellation(req, res);
-
-      // Assert
-      expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-    });
-
-    it('does not delete the deal cancellation', async () => {
-      // Arrange
-      const { req, res } = createMocks<PostCancelCancellationRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await postCancelCancellation(req, res);
-
-      // Assert
-      expect(api.deleteDealCancellation).toHaveBeenCalledTimes(0);
-    });
-  });
-
-  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
+  describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN, DEAL_SUBMISSION_TYPE.MIA])('when the deal type is %s', (validDealType) => {
     it('calls deleteDealCancellation with the correct arguments', async () => {
       // Arrange
       jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });

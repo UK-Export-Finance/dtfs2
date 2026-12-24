@@ -4,16 +4,27 @@
   {% set bankRequestDate = activity.bankRequestDate | formatUnixTimestamp('d MMMM yyyy') | dashIfEmpty%}
   {% set effectiveFrom = activity.effectiveFrom | formatUnixTimestamp('d MMMM yyyy') | dashIfEmpty%}
   {% set reason = activity.reason | dashIfEmpty%}
+  {% set type = activity.type %}
 
   <p data-cy="deal-stage">
     Deal stage:
-    {{ govukTag({
-      text: "Cancelled",
-      classes: "govuk-tag--red",
-      attributes: {
-        'data-cy': 'cancelled-tag'
-      }
-    }) }}
+    {% if type === 'CANCELLATION' %}
+      {{ govukTag({
+        text: "Cancelled",
+        classes: "govuk-tag--red",
+        attributes: {
+          'data-cy': 'cancelled-tag'
+        }
+      }) }}
+    {% else %}
+      {{ govukTag({
+        text: "Abandoned",
+        classes: "govuk-tag--yellow",
+        attributes: {
+          'data-cy': 'cancelled-tag'
+        }
+      }) }}
+    {% endif %}
   </p>
   <p data-cy="bank-request-date">Bank request date: {{ bankRequestDate }}</p>
   <p data-cy="date-effective-from">Date effective from: {{ effectiveFrom }}</p>

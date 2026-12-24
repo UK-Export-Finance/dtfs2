@@ -51,40 +51,6 @@ describe('getCancelCancellation', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    beforeEach(() => {
-      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-    });
-
-    it('redirects to deal summary page', async () => {
-      // Arrange
-      const { req, res } = createMocks<GetCancelCancellationRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await getCancelCancellation(req, res);
-
-      // Assert
-      expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-    });
-
-    it('does not get the cancellation', async () => {
-      // Arrange
-      const { req, res } = createMocks<GetCancelCancellationRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await getCancelCancellation(req, res);
-
-      // Assert
-      expect(api.getDealCancellation).toHaveBeenCalledTimes(0);
-    });
-  });
-
   describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
     beforeEach(() => {
       jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
@@ -143,6 +109,41 @@ describe('getCancelCancellation', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/cancel.njk');
       expect(res._getRenderData() as CancelCancellationViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Reason for cancelling',
+        activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
+        user: session.user,
+        ukefDealId,
+        previousPage,
+      });
+    });
+  });
+
+  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+    it('renders the cancel abandonment page', async () => {
+      // Arrange
+      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+      jest.mocked(api.getDealCancellation).mockResolvedValue({ reason: 'reason', status: TFM_DEAL_CANCELLATION_STATUS.DRAFT });
+
+      const previousPage = 'previousPage';
+      const session = aRequestSession();
+
+      const { req, res } = createMocks<GetCancelCancellationRequest>({
+        params: { _id: dealId },
+        session,
+        headers: {
+          referer: previousPage,
+        },
+      });
+
+      // Act
+      await getCancelCancellation(req, res);
+
+      // Assert
+      expect(res._getRenderView()).toEqual('case/cancellation/cancel.njk');
+      expect(res._getRenderData() as CancelCancellationViewModel).toEqual({
+        dealAction: 'Abandon deal',
+        pageTitle: 'Abandonment - Reason for abandoning',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,

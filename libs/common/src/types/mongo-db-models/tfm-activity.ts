@@ -13,10 +13,10 @@ export type TfmActivity =
       amendmentId?: string;
     }
   | {
-      type: typeof ACTIVITY_TYPES.CANCELLATION;
+      type: typeof ACTIVITY_TYPES.CANCELLATION | typeof ACTIVITY_TYPES.ABANDONMENT;
       timestamp: UnixTimestampSeconds;
       author: ActivityAuthor;
       bankRequestDate: UnixTimestamp;
-      effectiveFrom: UnixTimestamp;
+      effectiveFrom?: UnixTimestamp;
       reason: string;
     };

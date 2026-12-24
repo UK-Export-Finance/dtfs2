@@ -8,6 +8,6 @@ export const DEAL_CANCELLATION = zod
   .object({
     reason: zod.string().max(MAX_CHARACTER_COUNT),
     bankRequestDate: zod.number(),
-    effectiveFrom: zod.number(),
+    effectiveFrom: zod.number().optional(),
   })
   .strict();

@@ -10,6 +10,7 @@ const {
   AMENDMENT_BANK_DECISION,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
   isFutureEffectiveDate,
+  isDealMIA,
 } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 const {
@@ -90,6 +91,12 @@ const getCaseDeal = async (req, res) => {
       hasDraftCancellation = isDealCancellationInDraft(cancellation.status);
     }
 
+    let dealCancelButtonText = hasDraftCancellation ? 'Continue with deal cancellation' : 'Cancel deal';
+
+    if (isDealMIA(dealSnapshot.submissionType)) {
+      dealCancelButtonText = hasDraftCancellation ? 'Continue with deal abandonment' : 'Abandon deal';
+    }
+
     const successMessage = await getDealSuccessBannerMessage({
       dealSnapshot,
       userToken,
@@ -108,6 +115,7 @@ const getCaseDeal = async (req, res) => {
       amendmentsInProgressSubmittedFromPim,
       hasAmendmentInProgressSubmittedFromPim,
       showDealCancelButton,
+      dealCancelButtonText,
       hasDraftCancellation,
       hasInProgressPortalAmendments,
       hasFutureEffectiveDatePortalAmendments,

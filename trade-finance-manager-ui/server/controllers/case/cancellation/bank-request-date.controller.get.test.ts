@@ -53,40 +53,6 @@ describe('getBankRequestDate', () => {
     expect(res._getRedirectUrl()).toEqual(`/not-found`);
   });
 
-  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
-    beforeEach(() => {
-      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
-    });
-
-    it('redirects to deal summary page', async () => {
-      // Arrange
-      const { req, res } = createMocks<GetBankRequestDateRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await getBankRequestDate(req, res);
-
-      // Assert
-      expect(res._getRedirectUrl()).toEqual(`/case/${dealId}/deal`);
-    });
-
-    it('does not get the cancellation', async () => {
-      // Arrange
-      const { req, res } = createMocks<GetBankRequestDateRequest>({
-        params: { _id: dealId },
-        session: aRequestSession(),
-      });
-
-      // Act
-      await getBankRequestDate(req, res);
-
-      // Assert
-      expect(api.getDealCancellation).toHaveBeenCalledTimes(0);
-    });
-  });
-
   describe.each([DEAL_SUBMISSION_TYPE.AIN, DEAL_SUBMISSION_TYPE.MIN])('when the deal type is %s', (validDealType) => {
     beforeEach(() => {
       jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: validDealType } });
@@ -141,6 +107,8 @@ describe('getBankRequestDate', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
       expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Bank request date',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,
@@ -172,6 +140,8 @@ describe('getBankRequestDate', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
       expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Bank request date',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,
@@ -204,6 +174,8 @@ describe('getBankRequestDate', () => {
       // Assert
       expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
       expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+        dealAction: 'Cancel deal',
+        pageTitle: 'Cancellation - Bank request date',
         activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
         user: session.user,
         ukefDealId,
@@ -212,6 +184,38 @@ describe('getBankRequestDate', () => {
         month: format(existingBankRequestDate, 'M'),
         year: format(existingBankRequestDate, 'yyyy'),
         previousPage: `/case/${dealId}/cancellation/check-details`,
+      });
+    });
+  });
+
+  describe(`when the deal type is ${DEAL_SUBMISSION_TYPE.MIA}`, () => {
+    it('should render the abandonment bank request date page', async () => {
+      // Arrange
+      jest.mocked(api.getDeal).mockResolvedValue({ dealSnapshot: { details: { ukefDealId }, submissionType: DEAL_SUBMISSION_TYPE.MIA } });
+      jest.mocked(api.getDealCancellation).mockResolvedValue({ status: TFM_DEAL_CANCELLATION_STATUS.DRAFT });
+
+      const session = aRequestSession();
+      const { req, res } = createMocks<GetBankRequestDateRequest>({
+        params: { _id: dealId },
+        session,
+      });
+
+      // Act
+      await getBankRequestDate(req, res);
+
+      // Assert
+      expect(res._getRenderView()).toEqual('case/cancellation/bank-request-date.njk');
+      expect(res._getRenderData() as BankRequestDateViewModel).toEqual({
+        dealAction: 'Abandon deal',
+        pageTitle: 'Abandonment - Bank request date',
+        activePrimaryNavigation: PRIMARY_NAVIGATION_KEYS.ALL_DEALS,
+        user: session.user,
+        ukefDealId,
+        dealId,
+        day: '',
+        month: '',
+        year: '',
+        previousPage,
       });
     });
   });

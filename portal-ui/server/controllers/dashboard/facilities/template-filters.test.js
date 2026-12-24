@@ -55,6 +55,10 @@ describe('controllers/dashboard/facilities - template-filters', () => {
           text: FACILITY_STAGE.RISK_EXPIRED,
           value: FACILITY_STAGE.RISK_EXPIRED,
         },
+        {
+          text: FACILITY_STAGE.ABANDONED,
+          value: FACILITY_STAGE.ABANDONED,
+        },
       ];
 
       const expected = generateFiltersArray(expectedFieldName, expectedFieldInputs, mockSubmittedFilters);

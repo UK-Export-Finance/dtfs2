@@ -42,6 +42,10 @@ const stageFilters = (submittedFilters) => {
       text: FACILITY_STAGE.RISK_EXPIRED,
       value: FACILITY_STAGE.RISK_EXPIRED,
     },
+    {
+      text: FACILITY_STAGE.ABANDONED,
+      value: FACILITY_STAGE.ABANDONED,
+    },
   ];
 
   return generateFiltersArray(fieldName, fieldInputs, submittedFilters);

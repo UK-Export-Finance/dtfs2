@@ -103,4 +103,22 @@ describe(page, () => {
     // Assert
     wrapper.expectElement('[data-cy="reason-for-cancelling-text-box"]').toExist();
   });
+
+  it('should render the abandonment wording for an MIA deal', () => {
+    // Arrange
+    const reasonForCancellingViewModel: ReasonForCancellingViewModel = {
+      ...aReasonForCancellingViewModel(),
+      dealAction: 'Abandon deal',
+      pageTitle: 'Abandonment - Reason for abandoning',
+      reasonHeading: 'Reason for abandoning deal (optional)',
+    };
+
+    // Act
+    const wrapper = render(reasonForCancellingViewModel);
+
+    // Assert
+    wrapper.expectPageTitle().toRead('Abandonment - Reason for abandoning');
+    wrapper.expectText('.govuk-caption-l').toRead(`Abandon deal ${reasonForCancellingViewModel.ukefDealId}`);
+    wrapper.expectText('h1 > label[for="reason-for-cancelling"]').toRead('Reason for abandoning deal (optional)');
+  });
 });
