@@ -113,7 +113,7 @@ const resetPassword = async (email) => {
   return { success: response.status === 200 };
 };
 
-const resetPasswordFromToken = async (resetPwdToken, formData) => {
+const resetPasswordFromToken = async (resetPwdToken, formData, route = '[route unavailable]') => {
   if (!isValidResetPasswordToken(resetPwdToken)) {
     console.error('Reset password from token API call failed for token');
     return false;
@@ -131,7 +131,7 @@ const resetPasswordFromToken = async (resetPwdToken, formData) => {
       data: response.data,
     };
   } catch (error) {
-    console.error('Reset password failed %o', sanitiseErrorForLogging(error));
+    console.error('Reset password failed %o', sanitiseErrorForLogging(error, route));
     return {
       status: error?.response?.status || 500,
       data: error?.response?.data,

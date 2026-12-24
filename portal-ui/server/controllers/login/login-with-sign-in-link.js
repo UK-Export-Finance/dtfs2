@@ -1,4 +1,4 @@
-const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
+const { sanitiseErrorForLogging, getSafeRoute } = require('@ukef/dtfs2-common');
 const { isValidUserId, isValidSignInToken } = require('../../validation/validate-ids');
 const api = require('../../api');
 const { DASHBOARD, LANDING_PAGES, HTTP_ERROR_CAUSES } = require('../../constants');
@@ -63,7 +63,7 @@ module.exports.loginWithSignInLink = async (req, res) => {
       redirectUrl,
     });
   } catch (error) {
-    console.error('Error validating sign in link %o', sanitiseErrorForLogging(error));
+    console.error('Error validating sign in link %o', sanitiseErrorForLogging(error, getSafeRoute(req)));
 
     /**
      * These are known error codes -- user has not got correct active session

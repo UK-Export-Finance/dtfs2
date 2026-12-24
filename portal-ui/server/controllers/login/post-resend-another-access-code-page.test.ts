@@ -1,4 +1,4 @@
-import { HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { Response } from 'express';
 import { PORTAL_LOGIN_STATUS } from '@ukef/dtfs2-common';
 
@@ -39,6 +39,33 @@ describe('postResendAnotherAccessCodePage', () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it('should omit the access code from the logged Axios URL', async () => {
+    // Arrange
+    const req = {
+      body: { sixDigitAccessCode: '654321' },
+      route: { path: '/login/resend-another-access-code' },
+      session: { userToken: 'partial-token', userId: 'user-abc', numberOfSignInOtpAttemptsRemaining: 0 },
+    } as unknown as PostResendAnotherAccessCodePageRequest;
+
+    const error = new AxiosError('Network error', 'ERR_NETWORK', {
+      headers: new AxiosHeaders(),
+      url: '/v1/users/user-abc/sign-in-otp/654321/login',
+    });
+
+    mockLoginWithSignInOtp.mockRejectedValue(error);
+
+    // Act
+    await postResendAnotherAccessCodePage(req, res);
+
+    // Assert
+    expect(console.error).toHaveBeenCalledWith(
+      'Error submitting access code %o',
+      expect.objectContaining({ url: '/login/resend-another-access-code', code: 'ERR_NETWORK' }),
+    );
+    expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('654321');
+    expect(renderMock).toHaveBeenCalledWith('_partials/problem-with-service.njk');
   });
 
   describe('when login status is not VALID_2FA', () => {

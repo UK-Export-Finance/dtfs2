@@ -1514,7 +1514,7 @@ const getFunctionsAPI = async (url = '') => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to getFunctionsAPI for %s %o', modifiedUrl, sanitiseErrorForLogging(error));
+    console.error('Unable to getFunctionsAPI %o', sanitiseErrorForLogging(error, '[URL omitted]'));
     return { status: error?.code || 500, data: 'Failed to get functions API' };
   }
 };

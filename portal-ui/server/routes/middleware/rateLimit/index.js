@@ -1,5 +1,5 @@
 const limiter = require('express-rate-limit');
-const { InvalidEnvironmentVariableError } = require('@ukef/dtfs2-common');
+const { InvalidEnvironmentVariableError, getSafeRoute } = require('@ukef/dtfs2-common');
 
 const ONE_MINUTE_IN_MILLISECONDS = 60 * 1000;
 
@@ -36,7 +36,7 @@ const createRateLimit = () => {
     requestPropertyName: 'threshold',
     // Render the problem with service page when the threshold is exceeded.
     handler: (req, res, next, options) => {
-      console.error('Rate limit threshold exceeded. Rendering error page for request to %s.', req.originalUrl);
+      console.error('Rate limit threshold exceeded. Rendering error page for request to %s.', getSafeRoute(req));
       return res.status(options.statusCode).render('_partials/problem-with-service.njk');
     },
   });

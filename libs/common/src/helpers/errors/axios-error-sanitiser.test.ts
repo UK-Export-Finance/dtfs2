@@ -1,7 +1,27 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 import { Readable } from 'node:stream';
 import { format } from 'node:util';
-import { axiosErrorSanitiser, redactSensitiveValues, sanitiseErrorForLogging } from './axios-error-sanitiser';
+import httpMocks from 'node-mocks-http';
+import { axiosErrorSanitiser, getSafeRoute, redactSensitiveValues, sanitiseErrorForLogging } from './axios-error-sanitiser';
+
+describe('getSafeRoute', () => {
+  it.each([
+    { route: { path: '/reset-password/:token' }, expected: '/reset-password/:token' },
+    { route: undefined, expected: '[route unavailable]' },
+    { route: null, expected: '[route unavailable]' },
+    { route: { path: /reset-password/ }, expected: '[route unavailable]' },
+  ])('should return the route template or a safe fallback', ({ route, expected }) => {
+    // Arrange
+    const { req } = httpMocks.createMocks({ url: '/reset-password/credential?token=credential' });
+    req.route = route;
+
+    // Act
+    const result = getSafeRoute(req);
+
+    // Assert
+    expect(result).toBe(expected);
+  });
+});
 
 describe('redactSensitiveValues', () => {
   it('should redact keys containing a sensitive name regardless of case without modifying the original', () => {

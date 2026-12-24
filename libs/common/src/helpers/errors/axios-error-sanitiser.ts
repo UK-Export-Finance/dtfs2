@@ -2,6 +2,21 @@ import axios, { AxiosError } from 'axios';
 import { cloneDeepWith, isPlainObject } from 'lodash';
 import { SENSITIVE_LOGGING_KEYS } from '../../constants';
 
+/**
+ * Retrieves the safe route path from an Express request object.
+ * @param req The Express request object.
+ * @returns The safe route path if available, otherwise '[route unavailable]'.
+ */
+export const getSafeRoute = (req: { route: unknown }): string => {
+  const { route } = req;
+  return route !== null && typeof route === 'object' && 'path' in route && typeof route.path === 'string' ? route.path : '[route unavailable]';
+};
+
+/**
+ * Checks if a string contains any sensitive names defined in SENSITIVE_LOGGING_KEYS.
+ * @param value The string value to check for sensitive names.
+ * @returns True if the value contains any sensitive names, false otherwise.
+ */
 const containsSensitiveName = (value: string): boolean =>
   SENSITIVE_LOGGING_KEYS.some((sensitiveKey) => value.toLowerCase().includes(sensitiveKey.toLowerCase()));
 
@@ -61,14 +76,15 @@ export const redactSensitiveValues = (value: unknown): unknown => {
  * - HTTP status codes
  * - error code
  * @param error The Axios error to sanitise.
+ * @param route Optional route string to override the URL and baseURL in the sanitised output.
  * @returns An object containing selected Axios error fields for logging.
  */
-export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>) => {
+export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>, route?: string) => {
   const params: unknown = error.config?.params;
 
   return {
-    url: error?.config?.url,
-    baseURL: error?.config?.baseURL,
+    url: route ?? error?.config?.url,
+    baseURL: route ?? error?.config?.baseURL,
     params: redactSensitiveValues(params),
     method: error?.config?.method,
     requestData: redactSensitiveValues(error?.config?.data),
@@ -86,4 +102,4 @@ export const axiosErrorSanitiser = <T, D, P>(error: AxiosError<T, D, P>) => {
  * @param error The error to sanitise for logging.
  * @returns A sanitised version of the error if it is an Axios error, otherwise the original error.
  */
-export const sanitiseErrorForLogging = (error: unknown): unknown => (axios.isAxiosError(error) ? axiosErrorSanitiser(error) : error);
+export const sanitiseErrorForLogging = (error: unknown, route?: string): unknown => (axios.isAxiosError(error) ? axiosErrorSanitiser(error, route) : error);
