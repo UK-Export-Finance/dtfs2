@@ -1,4 +1,4 @@
-import { CustomExpressRequest, CUSTOMER_TYPE, HEADERS, isValidCompanyRegistrationNumber, SalesForceParty } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, CUSTOMER_TYPE, HEADERS, isValidCompanyRegistrationNumber, SalesForceParty, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import axios, { AxiosError, HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
@@ -32,7 +32,8 @@ export const lookup = async (req: PartyDbLookupRequest, res: Response) => {
     const { status, data } = response;
     return res.status(status).send(data);
   } catch (error) {
-    console.error('Error calling Party DB API %o', error);
+    console.error('Error calling Party DB API %o', sanitiseErrorForLogging(error));
+
     if (error instanceof AxiosError) {
       return res.status(error?.response?.status || HttpStatusCode.InternalServerError).send('Error calling Party DB API');
     }
@@ -112,8 +113,9 @@ export const getOrCreateParty = async (
 
     return res.status(status).send(data);
   } catch (error) {
-    console.error('Error calling Party DB API %o', error);
-    if (error instanceof AxiosError) {
+    console.error('Error calling Party DB API %o', sanitiseErrorForLogging(error));
+
+    if (axios.isAxiosError(error)) {
       return res.status(error?.response?.status || HttpStatusCode.InternalServerError).send('Error calling Party DB API');
     }
     return res.status(HttpStatusCode.InternalServerError).send({ status: HttpStatusCode.InternalServerError, message: 'An unknown error occurred' });

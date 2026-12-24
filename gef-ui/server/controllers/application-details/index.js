@@ -10,6 +10,7 @@ const {
   now,
   DATE_FORMATS,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
+  sanitiseErrorForLogging,
 } = require('@ukef/dtfs2-common');
 const { format, fromUnixTime } = require('date-fns');
 const { getTfmDeal, getPortalAmendmentsOnDeal, getFacilities, getFacility } = require('../../services/api');
@@ -455,7 +456,7 @@ const applicationDetails = async (req, res, next) => {
 
     return res.render(`partials/${partial}.njk`, updatedParams);
   } catch (error) {
-    console.error('Unable to build GEF application details %o', error);
+    console.error('Unable to build GEF application details %o', sanitiseErrorForLogging(error));
     return next(error);
   }
 };

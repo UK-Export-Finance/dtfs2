@@ -1,3 +1,4 @@
+const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const stream = require('stream');
 const api = require('../../../api');
 
@@ -19,7 +20,7 @@ const getReportDownload = async (req, res) => {
     const readStream = new stream.PassThrough();
     data.pipe(readStream).pipe(res);
   } catch (error) {
-    console.error('Failed to download utilisation report', error);
+    console.error('Failed to download utilisation report', sanitiseErrorForLogging(error));
     res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

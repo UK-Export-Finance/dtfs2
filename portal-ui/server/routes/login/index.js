@@ -1,4 +1,5 @@
 const express = require('express');
+const { getSafeRoute } = require('@ukef/dtfs2-common');
 const { postCheckYourEmailAccessCode } = require('../../controllers/login/post-check-your-email-access-code');
 const api = require('../../api');
 const { requestParams, generateErrorSummary, errorHref, validationErrorHandler, getPortalBankListForLoginPage } = require('../../helpers');
@@ -180,7 +181,7 @@ router.get('/reset-password/:pwdResetToken', (req, res) => {
  */
 router.post('/reset-password/:pwdResetToken', async (req, res) => {
   const { pwdResetToken } = requestParams(req);
-  const { data } = await api.resetPasswordFromToken(pwdResetToken, req.body);
+  const { data } = await api.resetPasswordFromToken(pwdResetToken, req.body, getSafeRoute(req));
 
   const formattedValidationErrors = generateErrorSummary(data.errors, errorHref);
 

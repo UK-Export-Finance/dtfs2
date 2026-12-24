@@ -1,4 +1,4 @@
-import { CURRENCY, CustomExpressRequest, getMonetaryValueAsNumber, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CURRENCY, CustomExpressRequest, getMonetaryValueAsNumber, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { FacilityValueViewModel } from '../../../types/view-models/amendments/facility-value-view-model';
@@ -96,7 +96,7 @@ export const postFacilityValue = async (req: PostFacilityValueRequest, res: Resp
 
     return res.redirect(nextPage);
   } catch (error) {
-    console.error('Error posting amendments facility value page %o', error);
+    console.error('Error posting amendments facility value page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

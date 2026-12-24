@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest, PortalAmendmentStatus } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, PortalAmendmentStatus, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../api';
 
 export type GetAllFacilityAmendmentsRequest = CustomExpressRequest<{
@@ -23,7 +23,7 @@ export const getAllFacilityAmendments = async (req: GetAllFacilityAmendmentsRequ
     return res.status(HttpStatusCode.Ok).send(amendments);
   } catch (error) {
     const errorMessage = 'Failed to get all portal amendments';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

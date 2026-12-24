@@ -1,4 +1,4 @@
-const { getFormattedReportPeriodWithLongMonth } = require('@ukef/dtfs2-common');
+const { getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { saveUtilisationReportFileToAzure } = require('../../services/utilisation-report/azure-file-service');
 const {
   sendUtilisationReportUploadNotificationEmailToUkefGefReportingTeam,
@@ -65,7 +65,7 @@ const uploadReportAndSendNotification = async (req, res) => {
     if (error instanceof InvalidReportStatusError) {
       return res.status(error.status).send(error.message);
     }
-    console.error('Failed to save utilisation report: %o', error);
+    console.error('Failed to save utilisation report: %o', sanitiseErrorForLogging(error));
     return res.status(error.response?.status ?? 500).send('Failed to save utilisation report');
   }
 };

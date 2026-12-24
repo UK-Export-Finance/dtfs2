@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -59,7 +59,7 @@ export const getReturnAmendmentToMaker = async (req: GetReturnToMakerRequest, re
 
     return res.render('partials/return-to-maker.njk', viewModel);
   } catch (error) {
-    console.error('Error getting return to maker facility amendment page %o', error);
+    console.error('Error getting return to maker facility amendment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

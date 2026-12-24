@@ -1,4 +1,5 @@
 const { when } = require('jest-when');
+const { AxiosError, AxiosHeaders } = require('axios');
 const { ROLES, PORTAL_LOGIN_STATUS } = require('@ukef/dtfs2-common');
 const { loginWithSignInLink } = require('./login-with-sign-in-link');
 const CONSTANTS = require('../../constants');
@@ -115,6 +116,30 @@ describe('loginWithSignInLink', () => {
     await loginWithSignInLink(req, res);
 
     expect(res.redirect).toHaveBeenCalledWith('/login');
+  });
+
+  it('should sanitise an Axios error while preserving the login redirect', async () => {
+    // Arrange
+    const logSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    req.route = { path: '/login/sign-in-link' };
+    const config = { url: `/users/${userId}/sign-in-link/${signInToken}/login`, headers: new AxiosHeaders({ Authorization: 'session-secret' }) };
+    const response = { status: 401, statusText: 'Unauthorized', headers: {}, config, data: { token: 'response-secret' } };
+    const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', config, undefined, response);
+    mockLoginApiCallToRejectWith(error);
+
+    // Act
+    await loginWithSignInLink(req, res);
+
+    // Assert
+    expect(res.redirect).toHaveBeenCalledWith('/login');
+    expect(logSpy).toHaveBeenCalledWith(
+      'Error validating sign in link %o',
+      expect.objectContaining({ url: '/login/sign-in-link', responseStatus: 401, data: { token: '[REDACTED]' } }),
+    );
+    expect(JSON.stringify(logSpy.mock.calls)).not.toContain('session-secret');
+    expect(JSON.stringify(logSpy.mock.calls)).not.toContain('response-secret');
+    expect(JSON.stringify(logSpy.mock.calls)).not.toContain(signInToken);
+    logSpy.mockRestore();
   });
 
   it('returns a redirect to the log in page if the login attempt returns a 404 error', async () => {

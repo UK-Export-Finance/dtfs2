@@ -107,9 +107,9 @@ describe('createRateLimit', () => {
 
   describe('the created rate limit middleware', () => {
     const threshold = 10;
-    const originalUrl = '/some/url';
+    const originalUrl = '/v1/users/reset-password/credential';
     const rateLimitErrorReturnedMessage = 'Request threshold reached, please try again later.';
-    const rateLimitErrorLoggedMessageArgs = ['Rate limit threshold exceeded. Returning rate limit error message for request to %s.', originalUrl];
+    const rateLimitErrorLoggedMessageArgs = ['Rate limit threshold exceeded. Returning rate limit error message for request to %s.', 'POST /v1/users'];
 
     let rateLimitMiddleware;
 
@@ -126,7 +126,7 @@ describe('createRateLimit', () => {
       setRateLimitThresholdEnvVariableTo(threshold.toString());
       rateLimitMiddleware = createRateLimit();
 
-      req = { originalUrl };
+      req = { method: 'post', originalUrl };
       res = { status: jest.fn().mockReturnThis(), send: jest.fn(), setHeader: jest.fn() };
       next = jest.fn();
     });
@@ -182,13 +182,17 @@ describe('createRateLimit', () => {
     });
 
     it('logs a rate limiting error message for a request that happens immediately after the threshold is reached', async () => {
+      // Arrange
       const numberOfRequestsToSendEqualToThreshold = threshold;
       await handleRequestTimes(numberOfRequestsToSendEqualToThreshold);
       console.error.mockClear();
 
+      // Act
       await handleRequestTimes(1);
 
+      // Assert
       expect(console.error).toHaveBeenCalledWith(...rateLimitErrorLoggedMessageArgs);
+      expect(JSON.stringify(console.error.mock.calls)).not.toContain('credential');
     });
 
     it('does not call next for a request that happens 59 seconds after the threshold is reached', async () => {

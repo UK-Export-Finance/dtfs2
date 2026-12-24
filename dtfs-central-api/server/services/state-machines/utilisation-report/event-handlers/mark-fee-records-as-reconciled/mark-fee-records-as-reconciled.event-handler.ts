@@ -1,5 +1,12 @@
 import { EntityManager } from 'typeorm';
-import { DbRequestSource, FEE_RECORD_STATUS, FeeRecordEntity, RECONCILIATION_COMPLETED, UtilisationReportEntity } from '@ukef/dtfs2-common';
+import {
+  DbRequestSource,
+  FEE_RECORD_STATUS,
+  FeeRecordEntity,
+  RECONCILIATION_COMPLETED,
+  UtilisationReportEntity,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { BaseUtilisationReportEvent } from '../../event/base-utilisation-report.event';
 import { FeeRecordStateMachine } from '../../../fee-record/fee-record.state-machine';
 import { SendReportReconciledEmail } from '../helpers/send-report-reconciled-email';
@@ -59,7 +66,7 @@ export const handleUtilisationReportMarkFeeRecordsAsReconciledEvent = async (
 
     return report;
   } catch (error) {
-    console.error(`Failed to mark fee records as reconciled - handleUtilisationReportMarkFeeRecordsAsReconciledEvent %o`, error);
+    console.error(`Failed to mark fee records as reconciled - handleUtilisationReportMarkFeeRecordsAsReconciledEvent %o`, sanitiseErrorForLogging(error));
 
     throw error;
   }

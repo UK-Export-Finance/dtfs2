@@ -1,4 +1,4 @@
-import { CustomExpressRequest, UtilisationReportCsvCellData } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, UtilisationReportCsvCellData, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import api from '../../api';
@@ -26,7 +26,7 @@ export const validateUtilisationReportData = async (req: ValidateUtilisationRepo
   } catch (error) {
     const errorMessage = 'Failed to validate utilisation report data';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 

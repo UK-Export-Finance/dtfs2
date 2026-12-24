@@ -1,4 +1,4 @@
-import { ApiError, AUDIT_USER_TYPES, AmendmentNotFoundError, CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { ApiError, AUDIT_USER_TYPES, AmendmentNotFoundError, CustomExpressRequest, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { HttpStatusCode } from 'axios';
 import { ObjectId } from 'mongodb';
 import { Response } from 'express';
@@ -54,7 +54,7 @@ export const deletePortalAmendment = async (req: DeletePortalAmendmentRequest, r
       return res.status(status).send({ status, message, code });
     }
 
-    console.error('Error deleting amendment on facilityId %s: %o', facilityId, error);
+    console.error('Error deleting amendment on facilityId %s: %o', facilityId, sanitiseErrorForLogging(error));
 
     return res.status(HttpStatusCode.InternalServerError).send({
       status: HttpStatusCode.InternalServerError,

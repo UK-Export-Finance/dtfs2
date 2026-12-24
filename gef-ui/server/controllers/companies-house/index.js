@@ -1,4 +1,4 @@
-const { UNITED_KINGDOM } = require('@ukef/dtfs2-common');
+const { UNITED_KINGDOM, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const api = require('../../services/api');
 const { validationErrorHandler } = require('../../utils/helpers');
 
@@ -98,7 +98,7 @@ const validateCompaniesHouse = async (req, res) => {
 
     return res.redirect('exporters-address');
   } catch (error) {
-    console.error('GEF-UI - Error validating companies house page %o', error);
+    console.error('GEF-UI - Error validating companies house page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

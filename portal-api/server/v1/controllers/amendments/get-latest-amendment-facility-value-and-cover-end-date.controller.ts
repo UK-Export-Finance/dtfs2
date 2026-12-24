@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../api';
 
 export type GetLatestAmendmentFacilityValueAndCoverEndDateRequest = CustomExpressRequest<{
@@ -30,7 +30,7 @@ export const getLatestAmendmentFacilityValueAndCoverEndDate = async (req: GetLat
     return res.status(HttpStatusCode.Ok).send(valueAndCoverEndDate);
   } catch (error) {
     const errorMessage = 'Failed to get the latest facility amendment value and cover end date';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

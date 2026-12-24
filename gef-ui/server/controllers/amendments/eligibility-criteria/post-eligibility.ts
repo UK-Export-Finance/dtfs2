@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { isEqual } from 'lodash';
 import * as api from '../../../services/api';
@@ -86,7 +86,7 @@ export const postEligibility = async (req: PostEligibilityRequest, res: Response
 
     return res.redirect(nextPage);
   } catch (error) {
-    console.error('Error posting amendments eligibility page %o', error);
+    console.error('Error posting amendments eligibility page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

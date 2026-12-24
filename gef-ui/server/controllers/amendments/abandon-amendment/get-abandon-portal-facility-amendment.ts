@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { AbandonAmendmentViewModel } from '../../../types/view-models/amendments/abandon-amendment-view-model';
@@ -61,7 +61,7 @@ export const getAbandonPortalFacilityAmendment = async (req: GetAbandonPortalFac
 
     return res.render('partials/amendments/abandon.njk', viewModel);
   } catch (error) {
-    console.error('Error getting abandon portal facility amendment page %o', error);
+    console.error('Error getting abandon portal facility amendment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

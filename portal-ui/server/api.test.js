@@ -91,6 +91,36 @@ describe('api.loginWithSignInLink', () => {
   });
 });
 
+describe('api.resetPasswordFromToken', () => {
+  it.each([
+    { route: '/reset-password/:pwdResetToken', expectedRoute: '/reset-password/:pwdResetToken' },
+    { route: undefined, expectedRoute: '[route unavailable]' },
+  ])('should omit the reset token from the logged Axios URL', async ({ route, expectedRoute }) => {
+    // Arrange
+    const resetToken = 'abcdef123456';
+
+    const error = {
+      isAxiosError: true,
+      config: { url: `/v1/users/reset-password/${resetToken}` },
+      response: { status: 500, data: { errors: [] } },
+    };
+
+    const logSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    axios.isAxiosError.mockReturnValueOnce(true);
+    axios.mockRejectedValueOnce(error);
+
+    // Act
+    const result = await api.resetPasswordFromToken(resetToken, {}, route);
+
+    // Assert
+    expect(logSpy).toHaveBeenCalledWith('Reset password failed %o', expect.objectContaining({ url: expectedRoute }));
+    expect(JSON.stringify(logSpy.mock.calls)).not.toContain(resetToken);
+    expect(result).toEqual({ status: 500, data: error.response.data });
+    logSpy.mockRestore();
+  });
+});
+
 describe('api.getAllAmendments', () => {
   const userToken = 'test-token';
   const mockResponseData = [

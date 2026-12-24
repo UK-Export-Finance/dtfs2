@@ -1,4 +1,4 @@
-const { MONGO_DB_COLLECTIONS } = require('@ukef/dtfs2-common');
+const { MONGO_DB_COLLECTIONS, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 const CONSTANTS = require('../../constants');
 const PageOutOfBoundsError = require('../../errors/page-out-of-bounds.error');
@@ -127,7 +127,7 @@ const getDealsOrFacilitiesItems = async (collectionName, queryParams, userToken,
       }
     }
   } catch (error) {
-    console.error('Unable to get deals or facilities search items %o', error);
+    console.error('Unable to get deals or facilities search items %o', sanitiseErrorForLogging(error));
   }
 
   return { items, pagination };
@@ -193,7 +193,7 @@ const renderDealsOrFacilitiesPage = async (collectionName, req, res) => {
       queryString: buildQueryStringFromQueryParameterValues(search, sortfield, sortorder),
     });
   } catch (error) {
-    console.error('Error rendering deals or facilities page %o', error);
+    console.error('Error rendering deals or facilities page %o', sanitiseErrorForLogging(error));
 
     if (error instanceof PageOutOfBoundsError) {
       return res.redirect('/not-found');

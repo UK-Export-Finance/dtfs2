@@ -1,4 +1,10 @@
-import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  DayMonthYearInput,
+  PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES,
+  PORTAL_AMENDMENT_STATUS,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { fromUnixTime } from 'date-fns';
 import * as api from '../../../services/api.js';
@@ -66,7 +72,7 @@ export const getEffectiveDate = async (req: GetEffectiveDateRequest, res: Respon
 
     return res.render('partials/amendments/effective-date.njk', viewModel);
   } catch (error) {
-    console.error('Error getting amendments effective date page %o', error);
+    console.error('Error getting amendments effective date page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

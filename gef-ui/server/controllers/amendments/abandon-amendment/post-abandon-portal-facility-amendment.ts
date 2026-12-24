@@ -1,4 +1,4 @@
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { AbandonedViewModel } from '../../../types/view-models/amendments/abandoned-view-model';
@@ -47,7 +47,7 @@ export const postAbandonPortalFacilityAmendment = async (req: PostAbandonPortalF
 
     return res.render('partials/amendments/submitted-page.njk', viewModel);
   } catch (error) {
-    console.error('Error posting to facility amendment abandonment page %o', error);
+    console.error('Error posting to facility amendment abandonment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

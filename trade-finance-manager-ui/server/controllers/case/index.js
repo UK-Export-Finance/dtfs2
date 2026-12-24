@@ -10,6 +10,7 @@ const {
   AMENDMENT_BANK_DECISION,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
   isFutureEffectiveDate,
+  sanitiseErrorForLogging,
 } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 const {
@@ -113,7 +114,7 @@ const getCaseDeal = async (req, res) => {
       formattedFutureEffectiveDatePortalAmendments,
     });
   } catch (error) {
-    console.error('Unable to render deal %o', error);
+    console.error('Unable to render deal %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

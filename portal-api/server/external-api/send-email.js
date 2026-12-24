@@ -1,6 +1,6 @@
 const axios = require('axios');
 const dotenv = require('dotenv');
-const { HEADERS } = require('@ukef/dtfs2-common');
+const { HEADERS, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 
 dotenv.config({ quiet: true });
 
@@ -23,7 +23,7 @@ const sendEmail = async (templateId, sendToEmailAddress, emailVariables) => {
     });
     return data;
   } catch (error) {
-    console.error('Error sending email to %s %o', sendToEmailAddress, error);
+    console.error('Error sending email to %s %o', sendToEmailAddress, sanitiseErrorForLogging(error));
     return false;
   }
 };

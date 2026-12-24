@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
 
@@ -25,7 +25,7 @@ export const getReportDownload = async (req: GetReportDownloadRequest, res: Resp
 
     data.pipe(res);
   } catch (error) {
-    console.error('Failed to download utilisation report', error);
+    console.error('Failed to download utilisation report', sanitiseErrorForLogging(error));
     res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

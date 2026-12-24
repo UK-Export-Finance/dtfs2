@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { AxiosError } from 'axios';
 import { Request, Response } from 'express';
 import orderBy from 'lodash/orderBy';
@@ -81,7 +82,7 @@ export const getPreviousReportsByBankId = async (req: GetPreviousReportsByBankId
 
     return res.status(200).send(sortedReports);
   } catch (error) {
-    console.error('Unable to get previous reports %O', error);
+    console.error('Unable to get previous reports %O', sanitiseErrorForLogging(error));
     if (error instanceof AxiosError) {
       return res.status(error.response?.status ?? 500).send({ message: 'Failed to get previous reports' });
     }

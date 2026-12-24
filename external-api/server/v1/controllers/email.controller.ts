@@ -4,7 +4,7 @@
 import * as dotenv from 'dotenv';
 import axios, { AxiosError, HttpStatusCode } from 'axios';
 import { Request, Response } from 'express';
-import { HEADERS, isGovNotifyMocked } from '@ukef/dtfs2-common';
+import { HEADERS, isGovNotifyMocked, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { MDM } from '../../constants';
 import { getNowAsEpoch } from '../../helpers/date';
 
@@ -53,7 +53,7 @@ export const emailNotification = async (req: Request, res: Response) => {
       personalisation,
     },
   }).catch((error: AxiosError) => {
-    console.error('Error calling APIM MDM GovNotify API %o', error);
+    console.error('Error calling APIM MDM GovNotify API %o', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || HttpStatusCode.UnprocessableEntity, data: 'Failed to call MDM GovNotify API' };
   });
 
@@ -88,7 +88,7 @@ export const sendEmail = async (templateId: string, sendToEmailAddress: string, 
     });
     return data;
   } catch (error) {
-    console.error('Unable to send the email %o', error);
+    console.error('Unable to send the email %o', sanitiseErrorForLogging(error));
     return null;
   }
 };

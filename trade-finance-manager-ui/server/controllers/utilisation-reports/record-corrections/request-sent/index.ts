@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { RecordCorrectionRequestSentViewModel } from '../../../../types/view-models';
 import { asUserSession } from '../../../../helpers/express-session';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../../constants';
@@ -51,7 +51,7 @@ export const getRecordCorrectionRequestSent = async (req: GetRecordCorrectionReq
 
     return res.render('utilisation-reports/record-corrections/request-sent.njk', viewModel);
   } catch (error) {
-    console.error('Failed to render create record correction request - "request sent" page %o', error);
+    console.error('Failed to render create record correction request - "request sent" page %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

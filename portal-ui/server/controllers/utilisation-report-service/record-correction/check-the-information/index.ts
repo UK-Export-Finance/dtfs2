@@ -1,5 +1,5 @@
 import { Response, Request } from 'express';
-import { getFormattedMonetaryValue, mapReasonsToDisplayValues } from '@ukef/dtfs2-common';
+import { getFormattedMonetaryValue, mapReasonsToDisplayValues, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../../api';
 import { asLoggedInUserSession, LoggedInUserSession } from '../../../../helpers/express-session';
 import { PRIMARY_NAV_KEY } from '../../../../constants';
@@ -63,7 +63,7 @@ export const getUtilisationReportCorrectionReview = async (req: UtilisationRepor
 
     return res.render('utilisation-report-service/record-correction/check-the-information.njk', viewModel);
   } catch (error) {
-    console.error('Failed to render utilisation report correction - "check the information" page: %o', error);
+    console.error('Failed to render utilisation report correction - "check the information" page: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -92,7 +92,7 @@ export const postUtilisationReportCorrectionReview = async (req: UtilisationRepo
 
     return res.redirect('/utilisation-reports/correction-sent');
   } catch (error) {
-    console.error('Failed to save fee record correction: %o', error);
+    console.error('Failed to save fee record correction: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

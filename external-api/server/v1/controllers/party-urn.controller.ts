@@ -5,7 +5,7 @@
 import axios from 'axios';
 import * as dotenv from 'dotenv';
 import { Response } from 'express';
-import { CustomExpressRequest, HEADERS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, HEADERS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { isValidPartyUrn } from '../../helpers';
 
 dotenv.config({ quiet: true });
@@ -38,7 +38,7 @@ export const lookup = async (req: PartyUrnLookupRequest, res: Response) => {
       url: `${APIM_MDM_URL}v1/customers?partyUrn=${urn}`,
       headers,
     }).catch((error: any) => {
-      console.error('Error calling Party URN lookup %o', error);
+      console.error('Error calling Party URN lookup %o', sanitiseErrorForLogging(error));
       return { data: 'Failed to lookup for company from party URN', status: error?.response?.status || 500 };
     });
 
@@ -46,7 +46,7 @@ export const lookup = async (req: PartyUrnLookupRequest, res: Response) => {
 
     return res.status(status).send(data);
   } catch (error) {
-    console.error('Unable to lookup for company from party URN %o', error);
+    console.error('Unable to lookup for company from party URN %o', sanitiseErrorForLogging(error));
     return res.status(400);
   }
 };

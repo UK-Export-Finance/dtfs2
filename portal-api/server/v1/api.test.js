@@ -1,7 +1,7 @@
 import axios, { HttpStatusCode } from 'axios';
 import { HEADERS, ROLES, ALL_TEAM_IDS, ALL_AMENDMENT_SUBMITTED_STATUSES, PORTAL_AMENDMENT_STATUS, TFM_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
 import { ObjectId } from 'mongodb';
-import { getTfmDeal, getTfmTeam, getFacilityAmendmentsOnDeal, findGefFacilitiesByDealId } from './api';
+import { getTfmDeal, getTfmTeam, getFacilityAmendmentsOnDeal, findGefFacilitiesByDealId, verifySignInOTPCode } from './api';
 
 const { DTFS_CENTRAL_API_URL, DTFS_CENTRAL_API_KEY } = process.env;
 const headers = {
@@ -11,6 +11,24 @@ const headers = {
 
 console.error = jest.fn();
 jest.mock('axios');
+
+describe('verifySignInOTPCode', () => {
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
+  it('should log a null rejection without throwing', async () => {
+    // Arrange
+    axios.mockRejectedValueOnce(null);
+
+    // Act
+    const response = await verifySignInOTPCode('user-id', 'code', {});
+
+    // Assert
+    expect(console.error).toHaveBeenCalledWith('Error verifying sign in OTP code: %o', null);
+    expect(response).toBeUndefined();
+  });
+});
 
 describe('getTfmTeam', () => {
   const invalidTeamIds = [
@@ -166,6 +184,32 @@ describe('getTfmTeam', () => {
       jest.restoreAllMocks();
     });
 
+    it('should log sanitised Axios error details', async () => {
+      // Arrange
+      const teamId = ALL_TEAM_IDS[0];
+
+      const error = {
+        isAxiosError: true,
+        code: HttpStatusCode.BadGateway,
+        response: { status: HttpStatusCode.BadGateway, data: 'Upstream error' },
+      };
+
+      axios.mockRejectedValueOnce(error);
+      axios.isAxiosError.mockReturnValueOnce(true);
+
+      // Act
+      const response = await getTfmTeam(teamId);
+
+      // Assert
+      expect(console.error).toHaveBeenCalledWith(
+        'Unable to get the TFM team with ID %s %o',
+        teamId,
+        expect.objectContaining({ code: error.code, responseStatus: error.response.status, data: error.response.data }),
+      );
+
+      expect(response.status).toBe(HttpStatusCode.BadGateway);
+    });
+
     it('should catch an error if an exception has occurred during an API call', async () => {
       // Arrange
       const expectedResponse = {
@@ -206,7 +250,7 @@ describe('getTfmTeam', () => {
 
       // Assert
       expect(axios).toHaveBeenCalledWith({ method: 'get', url: `${DTFS_CENTRAL_API_URL}/v1/tfm/teams/${pim}`, headers });
-      expect(console.error).toHaveBeenCalledWith('Unable to get the TFM team with ID %s %o', pim, error);
+      expect(console.error).toHaveBeenCalledWith('Unable to get the TFM team with ID %s %o', pim, expect.objectContaining({ code: error.code }));
       expect(console.error).toHaveBeenCalledTimes(1);
       expect(response).toStrictEqual(expectedResponse);
     });
@@ -384,7 +428,7 @@ describe('getTfmDeal', () => {
 
       // Assert
       expect(axios).toHaveBeenCalledWith({ method: 'get', url: `${DTFS_CENTRAL_API_URL}/v1/tfm/deals/${dealId}`, headers });
-      expect(console.error).toHaveBeenCalledWith('Unable to get the TFM deal with ID %s %o', dealId, error);
+      expect(console.error).toHaveBeenCalledWith('Unable to get the TFM deal with ID %s %o', dealId, expect.objectContaining({ code: error.code }));
       expect(console.error).toHaveBeenCalledTimes(1);
       expect(response).toStrictEqual(expectedResponse);
     });

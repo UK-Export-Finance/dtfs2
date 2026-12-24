@@ -10,7 +10,7 @@
 
 import axios from 'axios';
 import * as dotenv from 'dotenv';
-import { HEADERS, ENTITY_TYPE } from '@ukef/dtfs2-common';
+import { HEADERS, ENTITY_TYPE, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import { Amendment } from '../../interfaces';
 import { UNDERWRITER_MANAGER_DECISIONS } from '../../constants';
@@ -121,7 +121,7 @@ const createAcbsRecord = async (deal: any, bank: any) => {
         bank,
       },
     }).catch((error: any) => {
-      console.error('Error creating ACBS record %o', error);
+      console.error('Error creating ACBS record %o', sanitiseErrorForLogging(error));
       return error;
     });
 
@@ -149,7 +149,7 @@ export const createAcbsRecordPOST = async (req: Request, res: Response) => {
       return res.status(status).send(data);
     }
   } catch (error: unknown) {
-    console.error('ACBS create POST failed %o', error);
+    console.error('ACBS create POST failed %o', sanitiseErrorForLogging(error));
     return res.status(400).send();
   }
 
@@ -176,7 +176,7 @@ const issueAcbsFacility = async (id: any, facility: object, deal: object) => {
         deal,
       },
     }).catch((error) => {
-      console.error('ACBS issue facility POST failed %o', error);
+      console.error('ACBS issue facility POST failed %o', sanitiseErrorForLogging(error));
       return error;
     });
 
@@ -205,7 +205,7 @@ export const issueAcbsFacilityPOST = async (req: Request, res: Response) => {
       return res.status(status).send(data);
     }
   } catch (error) {
-    console.error('Error during ACBS facility issue POST %o', error);
+    console.error('Error during ACBS facility issue POST %o', sanitiseErrorForLogging(error));
     return res.status(400).send();
   }
 
@@ -230,7 +230,7 @@ const amendAcbsFacility = async (amendment: Amendment) => {
         amendment,
       },
     }).catch((error: any) => {
-      console.error('Error amending ACBS facility %o', error);
+      console.error('Error amending ACBS facility %o', sanitiseErrorForLogging(error));
       return error;
     });
 
@@ -291,7 +291,7 @@ export const amendAcbsFacilityPost = async (req: Request, res: Response) => {
       return res.status(status).send(data);
     }
   } catch (error) {
-    console.error('Error executing ACBS Facility POST %o', error);
+    console.error('Error executing ACBS Facility POST %o', sanitiseErrorForLogging(error));
 
     return res.status(400).send();
   }

@@ -1,6 +1,6 @@
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { HEADERS, InvalidDealIdError } = require('@ukef/dtfs2-common');
+const { HEADERS, InvalidDealIdError, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { hasValidUri } = require('./helpers/hasValidUri.helper');
 const { isValidMongoId, isValidPartyUrn, isValidNumericId, isValidCurrencyCode, sanitizeUsername, isValidTeamId } = require('./validation/validateIds');
 require('dotenv').config({ quiet: true });
@@ -172,8 +172,8 @@ const updatePortalFacilityStatus = async (facilityId, status, auditDetails) => {
     });
 
     return response.data;
-  } catch ({ response }) {
-    console.error('TFM API - error updating BSS facility status %s', facilityId, response);
+  } catch (error) {
+    console.error('TFM API - error updating BSS facility status %s', facilityId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -203,8 +203,8 @@ const updatePortalFacility = async (facilityId, update, auditDetails) => {
     });
 
     return response.data;
-  } catch ({ response }) {
-    console.error('TFM API - error updating BSS facility %s', facilityId);
+  } catch (error) {
+    console.error('TFM API - error updating BSS facility %s', facilityId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -229,8 +229,8 @@ const findOneDeal = async (dealId) => {
       headers: headers.central,
     });
     return response.data.deal;
-  } catch ({ response }) {
-    console.error('Unable to find the deal %s', dealId);
+  } catch (error) {
+    console.error('Unable to find the deal %s', dealId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -270,7 +270,7 @@ const updateDeal = async ({ dealId, dealUpdate, auditDetails, onError = ({ statu
 
     return response.data;
   } catch (error) {
-    console.error('updateDeal: Failed to update deal %o', error);
+    console.error('updateDeal: Failed to update deal %o', sanitiseErrorForLogging(error));
     return onError({ status: error?.code || 500, message: 'Error when updating deal' });
   }
 };
@@ -304,7 +304,7 @@ const updateDealSnapshot = async (dealId, snapshotUpdate, auditDetails) => {
 
     return response.data;
   } catch (error) {
-    console.error('updateDealSnapshot: Failed to update deal snapshot %o', error);
+    console.error('updateDealSnapshot: Failed to update deal snapshot %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to update deal snapshot' };
   }
 };
@@ -332,7 +332,7 @@ const submitDeal = async (dealType, dealId, auditDetails) => {
 
     return response.data;
   } catch (error) {
-    console.error('submitDeal: Failed to submit deal %o', error);
+    console.error('submitDeal: Failed to submit deal %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Error when submitting deal' };
   }
 };
@@ -365,7 +365,7 @@ const updateDealCancellation = async ({ dealId, dealCancellationUpdate, auditDet
 
     return response.data;
   } catch (error) {
-    console.error(error);
+    console.error('updateDealCancellation: Failed to update deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -391,7 +391,7 @@ const getDealCancellation = async (dealId) => {
 
     return response.data;
   } catch (error) {
-    console.error(error);
+    console.error('getDealCancellation: Failed to get deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -420,7 +420,7 @@ const deleteDealCancellation = async ({ dealId, auditDetails }) => {
       },
     });
   } catch (error) {
-    console.error(error);
+    console.error('deleteDealCancellation: Failed to delete deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -453,7 +453,7 @@ const submitDealCancellation = async ({ dealId, cancellation, auditDetails }) =>
 
     return response.data;
   } catch (error) {
-    console.error(error);
+    console.error('submitDealCancellation: Failed to submit deal cancellation %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -480,7 +480,7 @@ const findOneFacility = async (facilityId) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM API - error finding BSS facility %s', facilityId);
+    console.error('TFM API - error finding BSS facility %s %o', facilityId, sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Error finding BSS facility' };
   }
 };
@@ -507,7 +507,7 @@ const findFacilitiesByDealId = async (dealId) => {
 
     return response.data;
   } catch (error) {
-    console.error('findFacilitiesByDealId: Failed to find facilities by deal id %o', error);
+    console.error('findFacilitiesByDealId: Failed to find facilities by deal id %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to find facilities by deal id' };
   }
 };
@@ -534,7 +534,7 @@ const getApprovedAmendments = async (dealId) => {
 
       return { status: HttpStatusCode.Ok, data: response.data };
     } catch (error) {
-      console.error('Unable to get the approved amendments %o', error);
+      console.error('Unable to get the approved amendments %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || HttpStatusCode.InternalServerError, data: 'Failed to get the approved amendments' };
     }
   } else {
@@ -573,7 +573,7 @@ const updateFacility = async ({ facilityId, tfmUpdate, auditDetails }) => {
 
     return response.data;
   } catch (error) {
-    console.error('updateFacility: Failed to update facility %o', error);
+    console.error('updateFacility: Failed to update facility %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to update facility' };
   }
 };
@@ -598,7 +598,7 @@ const createFacilityAmendment = async (facilityId, auditDetails) => {
 
       return response.data;
     } catch (error) {
-      console.error('Error creating facility amendment %o', error);
+      console.error('Error creating facility amendment %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to create facility amendment' };
     }
   } else {
@@ -631,7 +631,7 @@ const updateFacilityAmendment = async (facilityId, amendmentId, payload, auditDe
 
       return response.data;
     } catch (error) {
-      console.error('Error updating facility amendment %o', error);
+      console.error('Error updating facility amendment %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to update facility amendment' };
     }
   } else {
@@ -657,7 +657,7 @@ const getAmendmentInProgress = async (facilityId) => {
 
       return { status: 200, data: response.data };
     } catch (error) {
-      console.error('Unable to get the amendment in progress %o', error);
+      console.error('Unable to get the amendment in progress %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the amendment in progress' };
     }
   } else {
@@ -683,7 +683,7 @@ const getCompletedAmendment = async (facilityId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the completed amendment %o', error);
+      console.error('Unable to get the completed amendment %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the completed amendment' };
     }
   } else {
@@ -709,7 +709,7 @@ const getLatestCompletedAmendmentValue = async (facilityId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the latest completed value amendment %o', error);
+      console.error('Unable to get the latest completed value amendment %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the latest completed value amendment' };
     }
   } else {
@@ -735,7 +735,7 @@ const getLatestCompletedAmendmentDate = async (facilityId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the latest completed coverEndDate amendment %o', error);
+      console.error('Unable to get the latest completed coverEndDate amendment %o', sanitiseErrorForLogging(error));
       return {
         status: error?.response?.status || 500,
         data: 'Failed to get the latest completed coverEndDate amendment',
@@ -767,7 +767,7 @@ const getLatestCompletedAmendmentFacilityEndDate = async (facilityId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get the latest completed facility end date amendment %o', error);
+    console.error('Unable to get the latest completed facility end date amendment %o', sanitiseErrorForLogging(error));
     return {
       status: error?.response?.status || 500,
       data: 'Failed to get the latest completed facility end date amendment',
@@ -793,7 +793,7 @@ const getAmendmentById = async (facilityId, amendmentId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the amendment %o', error);
+      console.error('Unable to get the amendment %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the amendment' };
     }
   } else {
@@ -819,7 +819,7 @@ const getAmendmentByFacilityId = async (facilityId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the amendment by facility Id %o', error);
+      console.error('Unable to get the amendment by facility Id %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the amendment by facilityId' };
     }
   } else {
@@ -845,7 +845,7 @@ const getAmendmentsByDealId = async (dealId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the amendments by deal Id %o', error);
+      console.error('Unable to get the amendments by deal Id %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the amendments by dealId' };
     }
   } else {
@@ -871,7 +871,7 @@ const getAmendmentInProgressByDealId = async (dealId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the amendment in progress by deal Id %o', error);
+      console.error('Unable to get the amendment in progress by deal Id %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the amendment in progress by dealId' };
     }
   } else {
@@ -897,7 +897,7 @@ const getCompletedAmendmentByDealId = async (dealId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the completed amendment by deal Id %o', error);
+      console.error('Unable to get the completed amendment by deal Id %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the completed amendment by dealId' };
     }
   } else {
@@ -923,7 +923,7 @@ const getLatestCompletedAmendmentByDealId = async (dealId) => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get the latest completed amendment by deal Id %o', error);
+      console.error('Unable to get the latest completed amendment by deal Id %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get the latest completed amendment by dealId' };
     }
   } else {
@@ -948,7 +948,7 @@ const getAllAmendmentsInProgress = async () => {
 
       return response.data;
     } catch (error) {
-      console.error('Unable to get all amendments in progress %o', error);
+      console.error('Unable to get all amendments in progress %o', sanitiseErrorForLogging(error));
       return { status: error?.response?.status || 500, data: 'Failed to get all amendments in progress' };
     }
   } else {
@@ -983,7 +983,7 @@ const updateGefFacility = async ({ facilityId, facilityUpdate, auditDetails }) =
 
     return response.data;
   } catch (error) {
-    console.error('Unable to update facility %o', error);
+    console.error('Unable to update facility %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Unable to update facility' };
   }
 };
@@ -1007,7 +1007,7 @@ const queryDeals = async ({ queryParams }) => {
 
     return response.data;
   } catch (error) {
-    console.error('queryDeals: Failed to get deals %o', error);
+    console.error('queryDeals: Failed to get deals %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to get deals' };
   }
 };
@@ -1027,7 +1027,7 @@ const getPartyDbInfo = async ({ companyRegNo }) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get party DB info %o', error);
+    console.error('Unable to get party DB info %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1060,7 +1060,7 @@ const getOrCreatePartyDbInfo = async ({ code, companyRegNo, companyName, custome
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get or create party %o', error);
+    console.error('Unable to get or create party %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1087,7 +1087,7 @@ const getCompanyInfo = async (partyUrn) => {
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get company information from PartyURN %o', error);
+    console.error('Unable to get company information from PartyURN %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1108,7 +1108,7 @@ const getCreditRiskRatings = async () => {
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get credit risk ratings %o', error);
+    console.error('Unable to get credit risk ratings %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1129,7 +1129,7 @@ const getFacilityCategories = async () => {
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get facility categories %o', error);
+    console.error('Unable to get facility categories %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1150,7 +1150,7 @@ const getObligationSubtypes = async () => {
 
     return response?.data;
   } catch (error) {
-    console.error('Unable to get obligation subtypes %o', error);
+    console.error('Unable to get obligation subtypes %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1171,7 +1171,7 @@ const getUkefIndustryCodeByCompaniesHouseIndustryCode = async (industryCode) => 
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get UKEF industry code by Companies House industry code %s %o', industryCode, error);
+    console.error('Unable to get UKEF industry code by Companies House industry code %s %o', industryCode, sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1193,7 +1193,7 @@ const findUser = async (username) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to find TFM user %s %o', username, error);
+    console.error('Unable to find TFM user %s %o', username, sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1220,7 +1220,7 @@ const findUserById = async (userId) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to find user by id %o', error);
+    console.error('Unable to find user by id %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1247,7 +1247,7 @@ const findPortalUserById = async (userId) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Error finding portal user %o', error);
+    console.error('Error finding portal user %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1277,7 +1277,7 @@ const updateUserTasks = async (userId, updatedTasks) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to update user tasks %o', error);
+    console.error('Unable to update user tasks %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1308,7 +1308,7 @@ const findOneTeam = async (teamId) => {
 
     return response.data?.team;
   } catch (error) {
-    console.error('Unable to get the TFM team with ID %s %o', teamId, error);
+    console.error('Unable to get the TFM team with ID %s %o', teamId, sanitiseErrorForLogging(error));
     return { status: error?.code || axios.HttpStatusCode.InternalServerError, data: 'Failed to find team' };
   }
 };
@@ -1335,7 +1335,7 @@ const findTeamMembers = async (teamId) => {
 
     return response.data;
   } catch (error) {
-    console.error('findTeamMembers: Failed to find team members %o', error);
+    console.error('findTeamMembers: Failed to find team members %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to find team members' };
   }
 };
@@ -1363,7 +1363,7 @@ const getCurrencyExchangeRate = async (source, target) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get currency exchange rate %o', error);
+    console.error('Unable to get currency exchange rate %o', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || 500, data: 'Failed to get currency exchange rate' };
   }
 };
@@ -1385,7 +1385,7 @@ const getFacilityExposurePeriod = async (startDate, endDate, type) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM-API - Failed api call to getFacilityExposurePeriod %o', error);
+    console.error('TFM-API - Failed api call to getFacilityExposurePeriod %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to get facility exposure period' };
   }
 };
@@ -1409,7 +1409,7 @@ const getPremiumSchedule = async (premiumScheduleParameters) => {
     }
     return null;
   } catch (error) {
-    console.error('TFM-API error calling premium schedule %o', error);
+    console.error('TFM-API error calling premium schedule %o', sanitiseErrorForLogging(error));
     return null;
   }
 };
@@ -1434,7 +1434,7 @@ const createACBS = async (deal, bank) => {
       });
       return response.data;
     } catch (error) {
-      console.error('ACBS create error\n\r %o', error);
+      console.error('ACBS create error\n\r %o', sanitiseErrorForLogging(error));
       return false;
     }
   }
@@ -1461,7 +1461,7 @@ const issueACBSfacility = async (facility, deal) => {
       });
       return response.data;
     } catch (error) {
-      console.error('TFM-API Facility update error %o', error);
+      console.error('TFM-API Facility update error %o', sanitiseErrorForLogging(error));
       return { status: error?.code || 500, data: 'Failed to update ACBS facility' };
     }
   }
@@ -1487,7 +1487,7 @@ const amendACBSfacility = async (amendments, facility, deal) => {
         facility,
       },
     }).catch((error) => {
-      console.error('TFM-API Facility amend error %o', error);
+      console.error('TFM-API Facility amend error %o', sanitiseErrorForLogging(error));
 
       return null;
     });
@@ -1514,7 +1514,7 @@ const getFunctionsAPI = async (url = '') => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to getFunctionsAPI for %s %o', modifiedUrl, error);
+    console.error('Unable to getFunctionsAPI %o', sanitiseErrorForLogging(error, '[URL omitted]'));
     return { status: error?.code || 500, data: 'Failed to get functions API' };
   }
 };
@@ -1537,7 +1537,7 @@ const createEstoreSite = async (data) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to create eStore site %o', error);
+    console.error('Unable to create eStore site %o', sanitiseErrorForLogging(error));
     return {};
   }
 };
@@ -1563,7 +1563,7 @@ const sendEmail = async (templateId, sendToEmailAddress, emailVariables) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to send email %o', error);
+    console.error('Unable to send email %o', sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -1590,7 +1590,7 @@ const findOneGefDeal = async (dealId) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM API - error finding GEF deal %s', dealId);
+    console.error('TFM API - error finding GEF deal %s %o', dealId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -1626,7 +1626,7 @@ const updatePortalGefDealStatus = async ({ dealId, status, auditDetails }) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM API - error updating GEF deal status %s', dealId);
+    console.error('TFM API - error updating GEF deal status %s %o', dealId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -1661,7 +1661,7 @@ const updatePortalGefDeal = async ({ dealId, dealUpdate, auditDetails }) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM API - error updating GEF deal %s, %o', dealId, error);
+    console.error('TFM API - error updating GEF deal %s, %o', dealId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -1694,7 +1694,7 @@ const updateGefMINActivity = async ({ dealId, auditDetails }) => {
 
     return response.data;
   } catch (error) {
-    console.error('TFM API - error updating GEF deal MIN activity %s, %o', dealId, error);
+    console.error('TFM API - error updating GEF deal MIN activity %s, %o', dealId, sanitiseErrorForLogging(error));
 
     return false;
   }
@@ -1744,7 +1744,7 @@ const getAllFacilities = async ({ queryParams }) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get all facilities %o', error);
+    console.error('Unable to get all facilities %o', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || 500, data: 'Failed to get all facilities' };
   }
 };
@@ -1770,7 +1770,7 @@ const findBankById = async (bankId) => {
     });
     return response.data;
   } catch (error) {
-    console.error('Unable to get bank by id:', error);
+    console.error('Unable to get bank by id: %o', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || 500, data: 'Failed to find bank by id' };
   }
 };
@@ -1817,7 +1817,7 @@ const getGefMandatoryCriteriaByVersion = async (version) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get the mandatory criteria by version for GEF deals %o', error);
+    console.error('Unable to get the mandatory criteria by version for GEF deals %o', sanitiseErrorForLogging(error));
     return { status: error?.code || 500, data: 'Failed to get mandatory criteria by version for GEF deals' };
   }
 };
@@ -2259,7 +2259,7 @@ const createGiftFacility = async (facilityData) => {
       dealId,
       status,
       responseBody,
-      error,
+      sanitiseErrorForLogging(error),
     );
 
     return false;
@@ -2303,7 +2303,7 @@ const findGiftFacilitiesByIds = async (facilityIdsQueryString) => {
       facilityIdsQueryString,
       status,
       responseBody,
-      error,
+      sanitiseErrorForLogging(error),
     );
 
     return false;
@@ -2337,7 +2337,7 @@ const amendGiftFacility = async (facilityAmendmentData, facilityId) => {
       facilityId,
       status,
       responseBody,
-      error,
+      sanitiseErrorForLogging(error),
     );
 
     return false;
@@ -2371,7 +2371,7 @@ const multipleGiftFacilityAmendments = async (facilityAmendmentsData, facilityId
       facilityId,
       status,
       responseBody,
-      error,
+      sanitiseErrorForLogging(error),
     );
 
     return false;

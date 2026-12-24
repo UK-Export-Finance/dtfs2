@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, getFormattedCurrencyAndAmount, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, getFormattedCurrencyAndAmount, getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { FeeRecordToKey } from '../../../api-response-types';
 import { asUserSession } from '../../../helpers/express-session';
 import api from '../../../api';
@@ -67,7 +67,7 @@ export const postCheckKeyingData = async (req: PostCheckKeyingDataRequest, res: 
 
     return res.render('utilisation-reports/check-keying-data.njk', viewModel);
   } catch (error) {
-    console.error('Failed to add payment: %o', error);
+    console.error('Failed to add payment: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

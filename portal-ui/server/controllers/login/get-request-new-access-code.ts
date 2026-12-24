@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import * as api from '../../api';
 import { getNextAccessCodePage } from '../../helpers/getNextAccessCodePage';
 
@@ -37,7 +37,7 @@ export const requestNewAccessCode = async (req: GetNewAccessCodePageRequest, res
 
     return res.render('_partials/problem-with-service.njk');
   } catch (error) {
-    console.error('Error requesting new access code: %o', error);
+    console.error('Error requesting new access code: %o', sanitiseErrorForLogging(error));
 
     return res.render('_partials/problem-with-service.njk');
   }

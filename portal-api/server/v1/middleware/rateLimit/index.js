@@ -1,5 +1,5 @@
 const limiter = require('express-rate-limit');
-const { InvalidEnvironmentVariableError } = require('@ukef/dtfs2-common');
+const { InvalidEnvironmentVariableError, getSafeRequestContext } = require('@ukef/dtfs2-common');
 
 const ONE_MINUTE_IN_MILLISECONDS = 60 * 1000;
 
@@ -38,7 +38,7 @@ const createRateLimit = () => {
     message: 'Request threshold reached, please try again later.',
     // Log an error message and return an error response when the threshold is exceeded.
     handler: (req, res, next, options) => {
-      console.error('Rate limit threshold exceeded. Returning rate limit error message for request to %s.', req.originalUrl);
+      console.error('Rate limit threshold exceeded. Returning rate limit error message for request to %s.', getSafeRequestContext(req));
       return res.status(options.statusCode).send(options.message);
     },
   });

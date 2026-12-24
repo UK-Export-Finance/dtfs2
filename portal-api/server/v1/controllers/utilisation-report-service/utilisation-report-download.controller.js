@@ -1,3 +1,4 @@
+const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const stream = require('stream');
 const fileshare = require('../../../drivers/fileshare');
 const api = require('../../api');
@@ -58,7 +59,7 @@ const getReportDownload = async (req, res) => {
   } catch (error) {
     const errorMessage = `Failed to get utilisation report for download with id '${id}'`;
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
     return res.status(error.response?.status ?? 500).send({ message: errorMessage });
   }
 };

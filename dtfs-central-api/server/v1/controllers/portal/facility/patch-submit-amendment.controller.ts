@@ -1,4 +1,12 @@
-import { ApiError, AUDIT_USER_TYPES, CustomExpressRequest, InvalidPayloadError, PORTAL_AMENDMENT_STATUS, DEAL_TYPE } from '@ukef/dtfs2-common';
+import {
+  ApiError,
+  AUDIT_USER_TYPES,
+  CustomExpressRequest,
+  InvalidPayloadError,
+  PORTAL_AMENDMENT_STATUS,
+  DEAL_TYPE,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
 import { validateAuditDetailsAndUserType } from '@ukef/dtfs2-common/change-stream';
@@ -78,7 +86,7 @@ export const patchSubmitAmendment = async (req: PatchSubmitAmendmentToUkefReques
     }
   } catch (error) {
     const errorMessage = 'Error updating portal amendment on submit';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       const { status, message, code } = error;
