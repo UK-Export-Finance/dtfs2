@@ -1,5 +1,12 @@
 const FormData = require('form-data');
-const { isValidCompanyRegistrationNumber, InvalidFacilityIdError, InvalidDealIdError, TIMEOUT, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
+const {
+  isValidCompanyRegistrationNumber,
+  InvalidFacilityIdError,
+  InvalidDealIdError,
+  TIMEOUT,
+  sanitiseErrorForLogging,
+  redactSensitiveValues,
+} = require('@ukef/dtfs2-common');
 const { PORTAL_FACILITY_AMENDMENT_WITH_UKEF_ID } = require('@ukef/dtfs2-common/schemas');
 const { HttpStatusCode } = require('axios');
 const { portalApi, externalApi } = require('./axios');
@@ -345,7 +352,11 @@ const uploadFile = async ({ files, id, userToken, maxSize: maxFileSize, document
 
     return data;
   } catch (error) {
-    console.error('GEF-UI - Error uploading file %o', sanitiseErrorForLogging(error));
+    console.error(
+      'GEF-UI - Error uploading file %o. Upload fields %o',
+      sanitiseErrorForLogging(error),
+      redactSensitiveValues({ parentId: id, maxSize: maxFileSize, documentPath }),
+    );
 
     return apiErrorHandler(error);
   }

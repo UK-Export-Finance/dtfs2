@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { cloneDeepWith, isPlainObject } from 'lodash';
+import { Stream } from 'node:stream';
 import { SENSITIVE_LOGGING_KEYS } from '../../constants';
 
 /**
@@ -14,10 +15,10 @@ export const getSafeRoute = (req: { route: unknown }): string => {
 
 /**
  * Retrieves credential-free request context for application-wide middleware logs.
- * Extracts the HTTP method and the first two path segments from the request URL.
+ * Extracts the HTTP method and up to two path segments, omitting root-level password-reset tokens.
  * This helps ensure that sensitive information in query strings or fragments is not logged.
  * @param req The Express request object.
- * @returns HTTP method and up to two path segments, excluding query strings.
+ * @returns HTTP method and up to two path segments, excluding reset tokens, query strings and fragments.
  */
 export const getSafeRequestContext = (req: { method?: unknown; originalUrl?: unknown; url?: unknown }): string => {
   // Determine the HTTP method, defaulting to 'UNKNOWN' if not available.
@@ -40,7 +41,8 @@ export const getSafeRequestContext = (req: { method?: unknown; originalUrl?: unk
    * This helps prevent logging sensitive query parameters or fragments.
    */
   const path = rawUrl.split(/[?#]/)[0] ?? '';
-  const segments = path.split('/').filter(Boolean).slice(0, 2);
+  const pathSegments = path.split('/').filter(Boolean);
+  const segments = pathSegments.slice(0, pathSegments[0] === 'reset-password' ? 1 : 2);
   const coarsePath = segments.length > 0 ? `/${segments.join('/')}` : '[unknown path]';
 
   return `${method} ${coarsePath}`;
@@ -56,7 +58,7 @@ const containsSensitiveName = (value: string): boolean =>
 
 /**
  * Redacts sensitive names in structured values and obvious unstructured text.
- * Unstructured text and non-plain objects may still contain undiscovered secrets.
+ * Multipart and stream objects are omitted. Unstructured text and other non-plain objects may still contain undiscovered secrets.
  * @param value The value containing potentially sensitive fields.
  * @returns A redacted logging projection.
  */
@@ -93,7 +95,11 @@ export const redactSensitiveValues = (value: unknown): unknown => {
       return item;
     }
 
-    // Redact non-plain objects (e.g. headers, streams) whose own keys are sensitive; otherwise return them unchanged without recursing.
+    if (item instanceof Stream || item instanceof FormData) {
+      return '[REDACTED]';
+    }
+
+    // Redact non-plain objects whose own keys are sensitive; otherwise return them unchanged without recursing.
     if (item !== null && typeof item === 'object' && !Array.isArray(item) && !isPlainObject(item)) {
       return Object.keys(item).some(containsSensitiveName) ? '[REDACTED]' : item;
     }

@@ -1,5 +1,6 @@
 import { MOCK_COMPANY_REGISTRATION_NUMBERS } from '@ukef/dtfs2-common/test-helpers';
 import { AxiosError, HttpStatusCode } from 'axios';
+import { format } from 'node:util';
 import {
   InvalidDealIdError,
   InvalidFacilityIdError,
@@ -23,6 +24,39 @@ afterEach(() => {
 const validMongoId = 'ABCDEF123456789000000000';
 const invalidMongoIdTestCases = ['../../../etc/passwd/', 'localhost', '{}', '[]', ''];
 const userToken = 'test-token';
+
+describe('uploadFile()', () => {
+  it('should log non-sensitive multipart fields without file contents or credentials when an upload fails', async () => {
+    // Arrange
+    const files = [{ fieldname: 'file', buffer: Buffer.from('private file contents'), originalname: 'private-document.pdf' }];
+
+    const documentPath = 'supportingInformation';
+    const maxSize = 1024;
+
+    portalApi.post.mockImplementationOnce(async (url, data, config) => {
+      const requestConfig = { ...config, url, data };
+      const response = { status: HttpStatusCode.BadRequest, statusText: 'Bad Request', data: {}, headers: {}, config: requestConfig };
+      throw new AxiosError('Upload failed', 'ERR_BAD_REQUEST', requestConfig, undefined, response);
+    });
+
+    // Act
+    const response = await api.uploadFile({ files, id: validMongoId, userToken, maxSize, documentPath });
+
+    // Assert
+    expect(response.status).toBe(HttpStatusCode.BadRequest);
+
+    expect(console.error).toHaveBeenCalledWith(
+      'GEF-UI - Error uploading file %o. Upload fields %o',
+      expect.objectContaining({ requestData: '[REDACTED]', responseStatus: HttpStatusCode.BadRequest }),
+      { parentId: validMongoId, maxSize, documentPath },
+    );
+
+    const logs = format('%o', console.error.mock.calls);
+    expect(logs).not.toContain('private file contents');
+    expect(logs).not.toContain('private-document.pdf');
+    expect(logs).not.toContain(userToken);
+  });
+});
 
 describe('validateToken()', () => {
   it('returns `true` if token is valid', async () => {

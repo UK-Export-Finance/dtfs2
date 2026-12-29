@@ -49,6 +49,21 @@ describe('getSafeRequestContext', () => {
     // Assert
     expect(result).toBe('GET /login/sign-in-link');
   });
+
+  it.each([
+    { method: 'get', originalUrl: '/reset-password/reset-credential?token=query-credential#fragment-credential' },
+    { method: 'post', url: '/reset-password/reset-credential' },
+  ])('should omit the Portal UI reset token for $method requests', (request) => {
+    // Arrange
+    const expected = `${request.method.toUpperCase()} /reset-password`;
+
+    // Act
+    const result = getSafeRequestContext(request);
+
+    // Assert
+    expect(result).toBe(expected);
+    expect(format('%o', result)).not.toContain('credential');
+  });
 });
 
 describe('redactSensitiveValues', () => {
@@ -172,6 +187,42 @@ describe('redactSensitiveValues', () => {
 });
 
 describe('axiosErrorSanitiser', () => {
+  it('should omit multipart payloads from failed file uploads without modifying the request', () => {
+    // Arrange
+    const formData = new FormData();
+    formData.append('file', new Blob(['private file contents']), 'private-document.pdf');
+    formData.append('description', 'private multipart field');
+    const config = { headers: new AxiosHeaders(), data: formData };
+    const error = new AxiosError('Upload failed', 'ERR_NETWORK', config);
+
+    // Act
+    const result = axiosErrorSanitiser(error);
+
+    // Assert
+    expect(result.requestData).toBe('[REDACTED]');
+    expect(format('%o', result)).not.toContain('private');
+
+    expect(error.config?.data).toBe(formData);
+    expect(formData.get('description')).toBe('private multipart field');
+  });
+
+  it('should omit stream request payloads without modifying the request', () => {
+    // Arrange
+    const stream = Readable.from(['private stream contents']);
+    const config = { headers: new AxiosHeaders(), data: stream };
+    const error = new AxiosError('Upload failed', 'ERR_NETWORK', config);
+
+    // Act
+    const result = axiosErrorSanitiser(error);
+
+    // Assert
+    expect(result.requestData).toBe('[REDACTED]');
+    expect(format('%o', result)).not.toContain('private stream contents');
+
+    expect(error.config?.data).toBe(stream);
+    expect(stream.destroyed).toBe(false);
+  });
+
   it('should redact serialised request data and nested response fields', () => {
     // Arrange
     const config = {
