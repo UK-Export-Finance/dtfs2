@@ -3,6 +3,7 @@ import * as dotenv from 'dotenv';
 import { HEADERS } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import httpMocks, { MockRequest, MockResponse, RequestOptions } from 'node-mocks-http';
+import { format } from 'node:util';
 import { amend, create, get, getMany, GiftFacilityRequest, multipleAmendments } from './gift-facility.controller';
 
 dotenv.config({ quiet: true });
@@ -103,10 +104,9 @@ describe('get', () => {
       // Assert
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         HttpStatusCode.InternalServerError,
-        mockResponseBody,
         expect.objectContaining({ responseStatus: undefined, data: mockResponseBody }),
       );
 
@@ -139,10 +139,9 @@ describe('get', () => {
       // Assert
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         mockAxiosError.response.status,
-        mockAxiosError.response.data,
         expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
       );
 
@@ -234,10 +233,9 @@ describe('getMany', () => {
       // Assert
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s error %o',
         ids,
         HttpStatusCode.InternalServerError,
-        mockResponseBody,
         expect.objectContaining({ responseStatus: undefined, data: mockResponseBody }),
       );
 
@@ -300,10 +298,9 @@ describe('getMany', () => {
       // Assert
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s error %o',
         ids,
         mockAxiosError.response.status,
-        mockAxiosError.response.data,
         expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
       );
 
@@ -405,7 +402,6 @@ describe('create', () => {
     // Arrange
     const mockError = Object.assign(new Error('Mock network error'), { isAxiosError: true });
     const mockFacilityId = 'mock-facility-id';
-    const expectedResponseBody = { message: 'No response received from APIM TFS GIFT - create facility endpoint' };
 
     jest.mocked(axios).mockRejectedValueOnce(mockError);
 
@@ -422,10 +418,9 @@ describe('create', () => {
     expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - create facility endpoint %s', mockFacilityId);
     expect(console.error).toHaveBeenNthCalledWith(
       1,
-      'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s responseBody %o error %o',
+      'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s error %o',
       mockFacilityId,
       HttpStatusCode.InternalServerError,
-      expectedResponseBody,
       expect.objectContaining({ responseStatus: undefined, data: undefined }),
     );
 
@@ -463,10 +458,9 @@ describe('create', () => {
       expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - create facility endpoint %s', mockFacilityId);
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         mockAxiosError.response.status,
-        mockAxiosError.response.data,
         expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
       );
 
@@ -527,7 +521,6 @@ describe('amend', () => {
     it(`should fallback to ${HttpStatusCode.InternalServerError}`, async () => {
       // Arrange
       const mockError = Object.assign(new Error('Mock network error'), { isAxiosError: true });
-      const expectedResponseBody = { message: 'No response received from APIM TFS GIFT - amend facility endpoint' };
 
       const { req, res } = createHttpMocks({ params: { facilityId: mockFacilityId } });
 
@@ -547,10 +540,9 @@ describe('amend', () => {
       expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - amend facility endpoint %s', mockFacilityId);
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         HttpStatusCode.InternalServerError,
-        expectedResponseBody,
         expect.objectContaining({ responseStatus: undefined, data: undefined }),
       );
 
@@ -591,10 +583,9 @@ describe('amend', () => {
       expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - amend facility endpoint %s', mockFacilityId);
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         mockAxiosError.response.status,
-        mockAxiosError.response.data,
         expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
       );
 
@@ -660,7 +651,6 @@ describe('multipleAmendments', () => {
     it(`should fallback to ${HttpStatusCode.InternalServerError}`, async () => {
       // Arrange
       const mockError = Object.assign(new Error('Mock network error'), { isAxiosError: true });
-      const expectedResponseBody = { message: 'No response received from APIM TFS GIFT - multiple amendments endpoint' };
 
       const { req, res } = createHttpMocks({ params: { facilityId: mockFacilityId } });
 
@@ -680,10 +670,9 @@ describe('multipleAmendments', () => {
       expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - multiple amendments endpoint %s', mockFacilityId);
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         HttpStatusCode.InternalServerError,
-        expectedResponseBody,
         expect.objectContaining({ responseStatus: undefined, data: undefined }),
       );
 
@@ -735,15 +724,63 @@ describe('multipleAmendments', () => {
       expect(console.info).toHaveBeenNthCalledWith(1, '⚡️ Invoking APIM TFS GIFT - multiple amendments endpoint %s', mockFacilityId);
       expect(console.error).toHaveBeenNthCalledWith(
         1,
-        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s error %o',
         mockFacilityId,
         mockAxiosError.response.status,
-        mockAxiosError.response.data,
         expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
       );
 
       expect(res._getStatusCode()).toEqual(mockAxiosError.response.status);
       expect(res._getData()).toEqual('Bad Gateway');
     });
+  });
+});
+
+describe.each([
+  { name: 'get', handler: get },
+  { name: 'getMany', handler: getMany },
+  { name: 'create', handler: create },
+  { name: 'amend', handler: amend },
+  { name: 'multipleAmendments', handler: multipleAmendments },
+])('$name error logging', ({ handler }) => {
+  beforeEach(() => {
+    console.info = jest.fn();
+    console.error = jest.fn();
+  });
+
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
+  it('should log the redacted response body once without modifying the original payload', async () => {
+    // Arrange
+    const responseBody = { message: 'Upstream failure', details: { password: 'response-credential', name: 'example' } };
+
+    const error = { isAxiosError: true, response: { status: HttpStatusCode.BadGateway, data: responseBody } };
+
+    const { req, res } = createHttpMocks({
+      params: { facilityId: 'mock-facility-id' },
+      query: { ids: 'mock-facility-id' },
+      body: { overview: { facilityId: 'mock-facility-id' } },
+    });
+
+    jest.mocked(axios).mockRejectedValueOnce(error);
+
+    // Act
+    await handler(req, res);
+
+    // Assert
+    expect(console.error).toHaveBeenNthCalledWith(
+      1,
+      expect.any(String),
+      'mock-facility-id',
+      HttpStatusCode.BadGateway,
+      expect.objectContaining({ data: { message: 'Upstream failure', details: { password: '[REDACTED]', name: 'example' } } }),
+    );
+
+    expect(format('%o', jest.mocked(console.error).mock.calls)).not.toContain('response-credential');
+
+    expect(responseBody.details.password).toBe('response-credential');
+    expect(res._getStatusCode()).toBe(HttpStatusCode.BadGateway);
   });
 });

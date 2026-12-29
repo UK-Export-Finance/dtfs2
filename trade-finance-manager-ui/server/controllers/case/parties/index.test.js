@@ -1,4 +1,6 @@
 import { DEAL_TYPE, TEAM_IDS, TFM_DEAL_CANCELLATION_STATUS } from '@ukef/dtfs2-common';
+import { AxiosError, AxiosHeaders } from 'axios';
+import { format } from 'node:util';
 import partiesController from '.';
 import api from '../../../api';
 import { mockRes } from '../../../test-mocks';
@@ -69,6 +71,35 @@ describe('PartyURN: controllers - case - parties', () => {
               status: TFM_DEAL_CANCELLATION_STATUS.COMPLETED,
             });
           mockGetDealSuccessBannerMessage.mockResolvedValue(mockSuccessBannerMessage);
+        });
+
+        it('should sanitise cancellation lookup errors and preserve the original error and redirect', async () => {
+          // Arrange
+          const headers = new AxiosHeaders({ Authorization: 'user-credential', 'x-api-key': 'tfm-api-credential' });
+
+          const error = new AxiosError('Cancellation lookup failed', 'ERR_BAD_RESPONSE', { headers });
+
+          mockGetDealSuccessBannerMessage.mockRejectedValueOnce(error);
+
+          const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+          const req = { params: { _id: mockDeal._id }, session, flash: jest.fn(() => []) };
+
+          // Act
+          await partiesController.getAllParties(req, res);
+
+          // Assert
+          expect(console.error).toHaveBeenCalledWith('Error rendering all parties page %o', expect.objectContaining({ code: 'ERR_BAD_RESPONSE' }));
+
+          expect(format('%o', consoleErrorSpy.mock.calls)).not.toContain('user-credential');
+          expect(format('%o', consoleErrorSpy.mock.calls)).not.toContain('tfm-api-credential');
+
+          expect(res.redirect).toHaveBeenCalledWith('/not-found');
+
+          expect(error.config.headers.get('Authorization')).toBe('user-credential');
+          expect(error.config.headers.get('x-api-key')).toBe('tfm-api-credential');
+
+          consoleErrorSpy.mockRestore();
         });
 
         it('should render deal template with data', async () => {

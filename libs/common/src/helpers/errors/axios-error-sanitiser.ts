@@ -42,7 +42,7 @@ export const getSafeRequestContext = (req: { method?: unknown; originalUrl?: unk
    */
   const path = rawUrl.split(/[?#]/)[0] ?? '';
   const pathSegments = path.split('/').filter(Boolean);
-  const segments = pathSegments.slice(0, pathSegments[0] === 'reset-password' ? 1 : 2);
+  const segments = pathSegments.slice(0, pathSegments[0]?.toLowerCase() === 'reset-password' ? 1 : 2);
   const coarsePath = segments.length > 0 ? `/${segments.join('/')}` : '[unknown path]';
 
   return `${method} ${coarsePath}`;

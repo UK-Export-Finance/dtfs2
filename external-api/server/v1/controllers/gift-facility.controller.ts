@@ -66,13 +66,10 @@ export const get = async (req: GiftFacilityRequest, res: Response) => {
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
 
-      const responseBody = error?.response?.data;
-
       console.error(
-        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
         sanitiseErrorForLogging(error),
       );
 
@@ -149,13 +146,7 @@ export const getMany = async (req: Request, res: Response) => {
         };
       }
 
-      console.error(
-        'Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s responseBody %o error %o',
-        ids,
-        status,
-        responseBody,
-        sanitiseErrorForLogging(error),
-      );
+      console.error('Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s error %o', ids, status, sanitiseErrorForLogging(error));
 
       return {
         status,
@@ -202,13 +193,10 @@ export const create = async (req: Request, res: Response) => {
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - create facility endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
         sanitiseErrorForLogging(error),
       );
 
@@ -264,13 +252,10 @@ export const amend = async (req: GiftFacilityRequest, res: Response) => {
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - amend facility endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
         sanitiseErrorForLogging(error),
       );
 
@@ -326,13 +311,10 @@ export const multipleAmendments = async (req: GiftFacilityRequest, res: Response
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - multiple amendments endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
         sanitiseErrorForLogging(error),
       );
 

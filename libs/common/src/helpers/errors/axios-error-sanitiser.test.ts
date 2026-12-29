@@ -64,6 +64,18 @@ describe('getSafeRequestContext', () => {
     expect(result).toBe(expected);
     expect(format('%o', result)).not.toContain('credential');
   });
+
+  it.each(['RESET-PASSWORD', 'Reset-Password'])('should omit the reset token for a %s path', (path) => {
+    // Arrange
+    const request = { method: 'get', originalUrl: `/${path}/reset-credential` };
+
+    // Act
+    const result = getSafeRequestContext(request);
+
+    // Assert
+    expect(result).toBe(`GET /${path}`);
+    expect(result).not.toContain('reset-credential');
+  });
 });
 
 describe('redactSensitiveValues', () => {

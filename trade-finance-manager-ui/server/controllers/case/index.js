@@ -570,7 +570,7 @@ const getCaseDocuments = async (req, res) => {
       amendmentsInProgressSubmittedFromPim,
     });
   } catch (error) {
-    console.error('Error getCaseDocuments %o', error);
+    console.error('Error getCaseDocuments %o', sanitiseErrorForLogging(error));
     return res.redirect('/not-found');
   }
 };

@@ -7,6 +7,8 @@ import {
   PORTAL_AMENDMENT_STATUS,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
 } from '@ukef/dtfs2-common';
+import { AxiosError, AxiosHeaders } from 'axios';
+import { format } from 'node:util';
 import caseController from '.';
 import api from '../../api';
 import { mockRes } from '../../test-mocks';
@@ -1073,6 +1075,32 @@ describe('when FF_PORTAL_FACILITY_AMENDMENTS_ENABLED is disabled', () => {
           api.getAmendmentsByDealId = () => Promise.resolve({ data: [] });
           api.getDealCancellation = jest.fn(() => Promise.resolve({}));
           mockGetDealSuccessBannerMessage.mockResolvedValue(mockSuccessBannerMessage);
+        });
+
+        it('should sanitise cancellation lookup errors and preserve the original error and redirect', async () => {
+          // Arrange
+          const headers = new AxiosHeaders({ Authorization: token, 'x-api-key': 'tfm-api-credential' });
+
+          const error = new AxiosError('Cancellation lookup failed', 'ERR_BAD_RESPONSE', { headers });
+
+          mockGetDealSuccessBannerMessage.mockRejectedValueOnce(error);
+          jest.spyOn(console, 'error').mockImplementation(() => {});
+
+          const req = { params: { _id: mockDeal._id }, session, flash: jest.fn(() => []) };
+
+          // Act
+          await caseController.getCaseDocuments(req, res);
+
+          // Assert
+          expect(console.error).toHaveBeenCalledWith('Error getCaseDocuments %o', expect.objectContaining({ code: 'ERR_BAD_RESPONSE' }));
+
+          expect(format('%o', console.error.mock.calls)).not.toContain(token);
+          expect(format('%o', console.error.mock.calls)).not.toContain('tfm-api-credential');
+
+          expect(res.redirect).toHaveBeenCalledWith('/not-found');
+
+          expect(error.config.headers.get('Authorization')).toBe(token);
+          expect(error.config.headers.get('x-api-key')).toBe('tfm-api-credential');
         });
 
         it('should render documents template with data', async () => {
