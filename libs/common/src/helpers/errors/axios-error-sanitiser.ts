@@ -1,6 +1,5 @@
 import axios, { AxiosError } from 'axios';
 import { cloneDeepWith, isPlainObject } from 'lodash';
-import { Stream } from 'node:stream';
 import { SENSITIVE_LOGGING_KEYS } from '../../constants';
 
 /**
@@ -95,7 +94,7 @@ export const redactSensitiveValues = (value: unknown): unknown => {
       return item;
     }
 
-    if (item instanceof Stream || item instanceof FormData) {
+    if ((item !== null && typeof item === 'object' && 'pipe' in item && typeof item.pipe === 'function') || item instanceof FormData) {
       return '[REDACTED]';
     }
 

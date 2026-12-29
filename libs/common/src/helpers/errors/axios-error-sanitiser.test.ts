@@ -133,6 +133,31 @@ describe('redactSensitiveValues', () => {
     expect(input.self).toBe(input);
   });
 
+  it('should omit stream-like objects without invoking their pipe method', () => {
+    // Arrange
+    const stream = { pipe: jest.fn(), contents: 'private file contents' };
+    const input = { description: 'supporting document', file: stream };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual({ description: 'supporting document', file: '[REDACTED]' });
+    expect(stream.pipe).not.toHaveBeenCalled();
+    expect(input.file).toBe(stream);
+  });
+
+  it('should preserve payload fields when pipe is not a function', () => {
+    // Arrange
+    const input = { pipe: 'example', description: 'supporting document' };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual(input);
+  });
+
   it('should preserve unstructured text and non-plain objects unless they contain obvious sensitive names', () => {
     // Arrange
     const file = Buffer.from('sensitive upload');
