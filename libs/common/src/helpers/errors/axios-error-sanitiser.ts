@@ -57,6 +57,7 @@ const containsSensitiveName = (value: string): boolean =>
 
 /**
  * Redacts sensitive names in structured values and obvious unstructured text.
+ * Validation field paths are preserved and may contain user-controlled data.
  * Multipart and stream objects are omitted. Unstructured text and other non-plain objects may still contain undiscovered secrets.
  * @param value The value containing potentially sensitive fields.
  * @returns A redacted logging projection.
@@ -80,7 +81,26 @@ export const redactSensitiveValues = (value: unknown): unknown => {
   }
 
   // Recursively redact sensitive values in objects and arrays.
-  const redacted: unknown = cloneDeepWith(parsed, (item: unknown, key: unknown) => {
+  const redacted: unknown = cloneDeepWith(parsed, (item: unknown, key: unknown, parent: unknown) => {
+    if (key === 'path' && typeof item === 'string' && parent !== null && typeof parent === 'object' && 'type' in parent && parent.type === 'field') {
+      return item;
+    }
+
+    /**
+     * if the current key is 'value' and the parent object has a sensitive path, redact it.
+     * eg { path: 'signInToken', value: 'credential' } would be redacted because 'signInToken' is sensitive.
+     */
+    if (
+      key === 'value' &&
+      parent !== null &&
+      typeof parent === 'object' &&
+      'path' in parent &&
+      typeof parent.path === 'string' &&
+      containsSensitiveName(parent.path)
+    ) {
+      return '[REDACTED]';
+    }
+
     // Redact if the key or the value contains sensitive information.
     if ((typeof key === 'string' && containsSensitiveName(key)) || (typeof item === 'string' && containsSensitiveName(item))) {
       return '[REDACTED]';

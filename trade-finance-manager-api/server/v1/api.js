@@ -1,6 +1,6 @@
 const axios = require('axios');
 const { HttpStatusCode } = require('axios');
-const { HEADERS, InvalidDealIdError, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
+const { HEADERS, InvalidDealIdError, sanitiseErrorForLogging, redactSensitiveValues } = require('@ukef/dtfs2-common');
 const { hasValidUri } = require('./helpers/hasValidUri.helper');
 const { isValidMongoId, isValidPartyUrn, isValidNumericId, isValidCurrencyCode, sanitizeUsername, isValidTeamId } = require('./validation/validateIds');
 require('dotenv').config({ quiet: true });
@@ -2258,7 +2258,7 @@ const createGiftFacility = async (facilityData) => {
       facilityId,
       dealId,
       status,
-      responseBody,
+      redactSensitiveValues(responseBody),
       sanitiseErrorForLogging(error),
     );
 
@@ -2302,7 +2302,7 @@ const findGiftFacilitiesByIds = async (facilityIdsQueryString) => {
       'Unable to get GIFT facilities from external API - facilityIds %o status %s responseBody %o error %o',
       facilityIdsQueryString,
       status,
-      responseBody,
+      redactSensitiveValues(responseBody),
       sanitiseErrorForLogging(error),
     );
 
@@ -2336,7 +2336,7 @@ const amendGiftFacility = async (facilityAmendmentData, facilityId) => {
       'Unable to send GIFT facility amendment to external API - facilityId %s status %s responseBody %o error %o',
       facilityId,
       status,
-      responseBody,
+      redactSensitiveValues(responseBody),
       sanitiseErrorForLogging(error),
     );
 
@@ -2370,7 +2370,7 @@ const multipleGiftFacilityAmendments = async (facilityAmendmentsData, facilityId
       'Unable to send multiple GIFT facility amendments to external API - facilityId %s status %s responseBody %o error %o',
       facilityId,
       status,
-      responseBody,
+      redactSensitiveValues(responseBody),
       sanitiseErrorForLogging(error),
     );
 

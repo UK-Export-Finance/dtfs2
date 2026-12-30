@@ -9,6 +9,7 @@ export const SENSITIVE_LOGGING_KEYS = [
   'authCodeResponse',
   'originalAuthCodeUrlRequest',
   'signInLink',
+  'sign-in-link',
   'hash',
   'salt',
   'hashhex',

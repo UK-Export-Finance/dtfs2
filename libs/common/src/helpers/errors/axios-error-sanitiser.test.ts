@@ -116,6 +116,48 @@ describe('redactSensitiveValues', () => {
     expect(input.requests[0]?.details.token).toBe('a token');
   });
 
+  it('should redact validation values for sensitive paths while preserving other values', () => {
+    // Arrange
+    const input = {
+      errors: [
+        { type: 'field', path: 'signInOTP', value: ' 123456 ', msg: 'Invalid code' },
+        { type: 'field', path: 'signInToken', value: 'credential', msg: 'Invalid token' },
+        { type: 'field', path: 'account.password', value: 'credential', msg: 'Invalid value' },
+        { type: 'field', path: 'username', value: 'a user', msg: 'Invalid username' },
+        { path: null, value: 'another value' },
+        { path: '/login/sign-in-link/credential', value: 'another credential' },
+      ],
+    };
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toEqual({
+      errors: [
+        { type: 'field', path: 'signInOTP', value: '[REDACTED]', msg: 'Invalid code' },
+        { type: 'field', path: 'signInToken', value: '[REDACTED]', msg: '[REDACTED]' },
+        { type: 'field', path: 'account.password', value: '[REDACTED]', msg: 'Invalid value' },
+        { type: 'field', path: 'username', value: 'a user', msg: 'Invalid username' },
+        { path: null, value: 'another value' },
+        { path: '[REDACTED]', value: '[REDACTED]' },
+      ],
+    });
+
+    expect(input.errors[0]?.value).toBe(' 123456 ');
+  });
+
+  it('should redact validation values for sensitive paths in JSON strings', () => {
+    // Arrange
+    const input = JSON.stringify({ errors: [{ type: 'field', path: 'signInOTP', value: ' 123456 ' }] });
+
+    // Act
+    const result = redactSensitiveValues(input);
+
+    // Assert
+    expect(result).toBe(JSON.stringify({ errors: [{ type: 'field', path: 'signInOTP', value: '[REDACTED]' }] }));
+  });
+
   it('should handle circular references while retaining repeated non-circular objects', () => {
     // Arrange
     const shared = { name: 'example' };
