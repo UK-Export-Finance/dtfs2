@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.0.2](https://github.com/UK-Export-Finance/dtfs2/compare/v4.0.1...v4.0.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **DTFS2-8818:** fix tfm user validation not correctly checking session validity ([#5223](https://github.com/UK-Export-Finance/dtfs2/issues/5223)) ([1a0b46e](https://github.com/UK-Export-Finance/dtfs2/commit/1a0b46e26f3505c981f7ed8de40ec947ee8df8b9))
+* **DTFS2-8819:** tfm sso - fix session already exists bug and check token validity ([#5221](https://github.com/UK-Export-Finance/dtfs2/issues/5221)) ([11518bc](https://github.com/UK-Export-Finance/dtfs2/commit/11518bc809088fab2fd8b67f72fcf72b32da9115))
+* **DTFS2-8822:** remove api-key and tokens from console errors ([#5224](https://github.com/UK-Export-Finance/dtfs2/issues/5224)) ([e9be97b](https://github.com/UK-Export-Finance/dtfs2/commit/e9be97bd194c99105201e05e524fa06012669b3b))
+
 ## [4.0.1](https://github.com/UK-Export-Finance/dtfs2/compare/v4.0.0...v4.0.1) (2026-12-03)
 
 
