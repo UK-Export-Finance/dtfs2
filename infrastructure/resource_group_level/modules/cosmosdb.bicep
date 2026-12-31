@@ -434,6 +434,13 @@ var collectionsArray = [
               ]
             }
           }
+          {
+            key: {
+              keys: [
+                'facilitySnapshot.ukefFacilityId'
+              ]
+            }
+          }
         ]
       }
       options: {
@@ -583,6 +590,13 @@ var collectionsArray = [
             key: {
               keys: [
                 '_id'
+              ]
+            }
+          }
+          {
+            key: {
+              keys: [
+                'version'
               ]
             }
           }

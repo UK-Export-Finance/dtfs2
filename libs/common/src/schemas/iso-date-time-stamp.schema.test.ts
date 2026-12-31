@@ -7,4 +7,8 @@ describe('ISO_DATE_TIME_STAMP_SCHEMA', () => {
     getTestObjectWithUpdatedParameter: (newValue) => newValue,
     getUpdatedParameterFromParsedTestObject: (data) => data,
   });
+
+  it('accepts a negative timezone offset', () => {
+    expect(ISO_DATE_TIME_STAMP_SCHEMA.safeParse('2024-05-17T15:35:32.496 -05:00').success).toBe(true);
+  });
 });

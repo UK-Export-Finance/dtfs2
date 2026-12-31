@@ -106,7 +106,7 @@ context('Delete a Bond', () => {
       const { mockFacilities } = MOCK_DEAL;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
 
         dealFacilities.bonds = bonds;
       });

@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { temporarilySuspendedAccessCode, checkYourEmailAccessCode, newAccessCode, resendAnotherAccessCode } = require('../../../../../pages');
 const relative = require('../../../../../relativeURL');
 const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
@@ -55,10 +56,7 @@ context('Portal 2FA Journey - Account suspension - too many access-code resend/r
     it('should show contact information on the suspension page', () => {
       cy.goToSuspendedPage(BANK1_MAKER1);
 
-      temporarilySuspendedAccessCode
-        .contactUsEmail()
-        .should('have.attr', 'href')
-        .and('match', /^mailto:/);
+      temporarilySuspendedAccessCode.contactUsEmail().should('have.attr', 'href').and('match', REGEX.MAILTO_PREFIX);
       cy.assertText(temporarilySuspendedAccessCode.contactUsTimeframe(), 'Monday to Friday, 9am to 5pm (excluding public holidays)');
     });
   });

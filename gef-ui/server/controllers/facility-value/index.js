@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { FACILITY_TYPE } = require('../../constants');
 const { validationErrorHandler } = require('../../utils/helpers');
 const Facility = require('../../models/facility');
@@ -70,7 +71,7 @@ const updateFacilityValue = async (req, res) => {
         payload: {
           coverPercentage: coverPercentage || null,
           interestPercentage: interestPercentage || null,
-          value: value ? value.replace(/,/g, '') : null,
+          value: value ? value.replace(REGEX.COMMA_SEPARATOR, '') : null,
         },
         userToken,
       });

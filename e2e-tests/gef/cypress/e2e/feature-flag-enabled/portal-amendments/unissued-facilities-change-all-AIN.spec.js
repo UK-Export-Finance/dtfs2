@@ -17,11 +17,11 @@ import { BANK1_MAKER1 } from '../../../../../e2e-fixtures/portal-users.fixture';
 import { multipleMockGefFacilities } from '../../../../../e2e-fixtures/mock-gef-facilities';
 import { acbsReconciliation } from '../../../../../e2e-fixtures/acbs';
 import { continueButton, errorSummary, mainHeading } from '../../partials';
-import applicationPreview from '../../pages/application-preview';
-import unissuedFacilityTable from '../../pages/unissued-facilities';
-import aboutFacilityUnissued from '../../pages/unissued-facilities-about-facility';
-import applicationSubmission from '../../pages/application-submission';
-import statusBanner from '../../pages/application-status-banner';
+import { applicationPreview } from '../../pages/application-preview';
+import { unissuedFacilityTable } from '../../pages/unissued-facilities';
+import { aboutFacilityUnissued } from '../../pages/unissued-facilities-about-facility';
+import { applicationSubmission } from '../../pages/application-submission';
+import { statusBanner } from '../../pages/application-status-banner';
 
 const { unissuedCashFacility, issuedCashFacility, unissuedContingentFacility, unissuedCashFacilityWith20MonthsOfCover } = multipleMockGefFacilities({
   facilityEndDateEnabled: true,
@@ -39,8 +39,8 @@ const unissuedFacilitiesArray = [unissuedCashFacility, unissuedContingentFacilit
 context('Unissued Facilities AIN - change all to issued from unissued table - Feature flag enabled', () => {
   before(() => {
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         // creates application and inserts facilities and changes status

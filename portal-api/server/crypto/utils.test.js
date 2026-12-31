@@ -147,7 +147,7 @@ describe('crypto utils', () => {
     });
 
     function is32ByteHex(str) {
-      return /^[0-9a-fA-F]{64}$/.test(str);
+      return str.length === 64 && Buffer.from(str, 'hex').toString('hex') === str.toLowerCase();
     }
   });
 });

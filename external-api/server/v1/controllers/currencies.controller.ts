@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { CURRENCIES, CurrencyInterface, CustomExpressRequest } from '@ukef/dtfs2-common';
-import { sortArrayAlphabetically } from '../../helpers';
+import { sortArrayAlphabetically } from '@ukef/external-api/server/helpers';
 
 const currencies: CurrencyInterface[] = CURRENCIES;
 
 type FindOneCurrencyRequest = CustomExpressRequest<{ params: { id: string } }>;
 
-export const findOneCurrency = (id: string) => currencies.find((c: CurrencyInterface) => c.id.toLowerCase() === id.toLowerCase());
+export const findOneCurrency = (id: string) => currencies.find((currency: CurrencyInterface) => currency.id.toLowerCase() === id.toLowerCase());
 
 export const findAll = (req: Request, res: Response) =>
   res.status(200).send({

@@ -7,7 +7,7 @@ const calculateExpectedGuaranteeFee = (marginFee) => {
 };
 
 const calculateExpectedUkefExposure = (facilityValue, coveredPercentage) => {
-  const strippedFacilityValue = facilityValue.replace(/,/g, '');
+  const strippedFacilityValue = facilityValue.replaceAll(',', '');
 
   const calculation = strippedFacilityValue * (coveredPercentage / 100);
 

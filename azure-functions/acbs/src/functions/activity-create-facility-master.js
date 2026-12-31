@@ -42,6 +42,8 @@ const mandatoryFields = [
  * @throws {Error} - Throws an error if the payload is invalid, if the API request fails, or if any other error occurs.
  */
 const handler = async (payload) => {
+  const dealId = payload?.dealIdentifier;
+
   try {
     if (!payload) {
       throw new Error('Invalid facility master record payload');
@@ -82,8 +84,8 @@ const handler = async (payload) => {
       ...data,
     };
   } catch (error) {
-    console.error('Unable to create facility master record %o', error);
-    throw new Error(`Unable to create facility master record ${error}`);
+    console.error('Unable to create facility master record for facility %s (deal %s) %o', payload?.facilityIdentifier, dealId, error);
+    throw new Error(`Unable to create facility master record for facility ${payload?.facilityIdentifier} (deal ${dealId}) ${error}`);
   }
 };
 

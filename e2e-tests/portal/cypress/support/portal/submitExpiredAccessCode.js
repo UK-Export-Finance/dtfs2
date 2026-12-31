@@ -24,11 +24,11 @@ module.exports = ({ username, password, count = 0 }) => {
   cy.url().should('eq', relative('/login/check-your-email-access-code'));
 
   // each click advances to next page: check -> new -> resend-another
-  for (let i = 0; i < count; i += 1) {
-    if (i === 0) {
+  for (let index = 0; index < count; index += 1) {
+    if (index === 0) {
       checkYourEmailAccessCode.requestCodeLink().click();
       cy.url().should('eq', relative('/login/new-access-code'));
-    } else if (i === 1) {
+    } else if (index === 1) {
       newAccessCode.requestCodeLink().click();
       cy.url().should('eq', relative('/login/resend-another-access-code'));
     }
@@ -40,6 +40,7 @@ module.exports = ({ username, password, count = 0 }) => {
   // The page is determined by how many request-code clicks we just performed:
   // 0 -> check-your-email, 1 -> new-access-code, 2 -> resend-another-access-code.
   let input;
+
   if (count === 1) {
     input = newAccessCode.accessCodeInput();
   } else if (count === 2) {

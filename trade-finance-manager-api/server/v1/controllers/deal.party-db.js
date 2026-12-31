@@ -1,4 +1,4 @@
-const { isSalesforceCustomerCreationEnabled, isCountryUk, UNITED_KINGDOM, DEAL_TYPE, CUSTOMER_TYPE } = require('@ukef/dtfs2-common');
+const { isCountryUk, UNITED_KINGDOM, DEAL_TYPE, CUSTOMER_TYPE } = require('@ukef/dtfs2-common');
 
 const api = require('../api');
 
@@ -70,33 +70,29 @@ const getOrCreatePartyUrn = async ({ companyRegNo, companyName, probabilityOfDef
     return '';
   }
 
-  if (isSalesforceCustomerCreationEnabled()) {
-    if (!companyName) {
-      console.error('An invalid company name has been supplied');
-      return '';
-    }
-
-    if (!probabilityOfDefault) {
-      console.error('An invalid probability of default has been supplied');
-      return '';
-    }
-
-    if (!code) {
-      console.error('An invalid industry code has been supplied');
-      return '';
-    }
-
-    partyDbInfo = await api.getOrCreatePartyDbInfo({
-      code,
-      companyName,
-      companyRegNo,
-      customerType: CUSTOMER_TYPE.COMPANY,
-      isUkEntity,
-      probabilityOfDefault,
-    });
-  } else {
-    partyDbInfo = await api.getPartyDbInfo({ companyRegNo });
+  if (!companyName) {
+    console.error('An invalid company name has been supplied');
+    return '';
   }
+
+  if (!probabilityOfDefault) {
+    console.error('An invalid probability of default has been supplied');
+    return '';
+  }
+
+  if (!code) {
+    console.error('An invalid industry code has been supplied');
+    return '';
+  }
+
+  partyDbInfo = await api.getOrCreatePartyDbInfo({
+    code,
+    companyName,
+    companyRegNo,
+    customerType: CUSTOMER_TYPE.COMPANY,
+    isUkEntity,
+    probabilityOfDefault,
+  });
 
   if (!partyDbInfo) {
     console.error('Invalid APIM customer response has been received');
@@ -154,8 +150,7 @@ const addPartyUrns = async (deal, auditDetails) => {
 
   let exporterPartyExistedBeforeCreate = false;
 
-  const shouldCheckExistingExporterParty =
-    isSalesforceCustomerCreationEnabled() && Boolean(companyRegNo) && Boolean(companyName) && Boolean(probabilityOfDefault) && Boolean(code);
+  const shouldCheckExistingExporterParty = Boolean(companyRegNo) && Boolean(companyName) && Boolean(probabilityOfDefault) && Boolean(code);
 
   if (shouldCheckExistingExporterParty) {
     const existingPartyDbInfo = await api.getPartyDbInfo({ companyRegNo });
@@ -204,8 +199,7 @@ const addPartyUrns = async (deal, auditDetails) => {
   const existingExporterPartyUrn = deal.tfm?.parties?.exporter?.partyUrn;
   const hasExistingExporterPartyUrn = existingExporterPartyUrn && existingExporterPartyUrn.trim().length > 0;
 
-  const newPartyUrnCreated =
-    isSalesforceCustomerCreationEnabled() && Boolean(exporterPartyUrn) && !exporterPartyExistedBeforeCreate && (!isGefDeal || !hasExistingExporterPartyUrn);
+  const newPartyUrnCreated = Boolean(exporterPartyUrn) && !exporterPartyExistedBeforeCreate && (!isGefDeal || !hasExistingExporterPartyUrn);
 
   return {
     deal: {

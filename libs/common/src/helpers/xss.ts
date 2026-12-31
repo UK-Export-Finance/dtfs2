@@ -1,4 +1,5 @@
 import sanitise from 'sanitize-html';
+import { REGEX } from '@ukef/constants/regex';
 import { RequestInput } from '@ukef/types';
 
 /**
@@ -15,7 +16,7 @@ export const xssClean = (input: RequestInput): RequestInput => {
   const options = {
     allowedTags: [],
     allowedAttributes: {},
-    textFilter: (text: string) => text.replace(/&amp;/g, '&'),
+    textFilter: (text: string) => text.replace(REGEX.HTML_ENCODED_AMPERSAND, '&'),
   };
 
   const isString = typeof input === 'string';

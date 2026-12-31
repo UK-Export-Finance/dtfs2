@@ -77,6 +77,14 @@ describe('string helpers', () => {
     `("should return '$expected' directory or file name when supplied with the '$value'", ({ value, expected }: { value: string; expected: string }) => {
       expect(replaceAllSpecialCharacters(value, ' ')).toBe(expected);
     });
+
+    it('trims replacement characters while preserving a file extension', () => {
+      expect(replaceAllSpecialCharacters('!café & file!.txt', '-', true)).toBe('cafe-file.txt');
+    });
+
+    it('retains the existing error for an invalid replacement pattern', () => {
+      expect(() => replaceAllSpecialCharacters('file', '*')).toThrow(SyntaxError);
+    });
   });
 });
 

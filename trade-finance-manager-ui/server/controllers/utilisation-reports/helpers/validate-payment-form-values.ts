@@ -1,6 +1,5 @@
-import { Currency, isNonEmptyString, isCurrencyValid, isPaymentReferenceOverMaxCharacterCount, isMonetaryValueValid } from '@ukef/dtfs2-common';
+import { Currency, isNonEmptyString, isCurrencyValid, isPaymentReferenceOverMaxCharacterCount, isMonetaryValueValid, REGEX } from '@ukef/dtfs2-common';
 import { isBefore, isValid, parseISO, startOfDay } from 'date-fns';
-import { REGEX } from '@tfm-ui/constants';
 import { PaymentErrorsViewModel, PaymentDateErrorViewModel, ErrorSummaryViewModel, AddToAnExistingPaymentErrorsViewModel } from '@tfm-ui/types/view-models';
 import { AddPaymentFormValues } from '@tfm-ui/types/add-payment-form-values';
 import { EditPaymentFormValues } from '@tfm-ui/types/edit-payment-form-values';
@@ -22,15 +21,15 @@ const isAddAnotherPaymentChoiceValid = (addAnotherPaymentChoice: string | undefi
 };
 
 const isValidDay = (day: string) => {
-  return REGEX.INT.test(day) && Number(day) >= 1 && Number(day) <= 31;
+  return REGEX.SIGNED_INTEGER.test(day) && Number(day) >= 1 && Number(day) <= 31;
 };
 
 const isValidMonth = (month: string) => {
-  return REGEX.INT.test(month) && Number(month) >= 1 && Number(month) <= 12;
+  return REGEX.SIGNED_INTEGER.test(month) && Number(month) >= 1 && Number(month) <= 12;
 };
 
 const isValidYear = (year: string) => {
-  return REGEX.YEAR.test(year);
+  return REGEX.ISO_YEAR.test(year);
 };
 
 type DateFieldName = 'day' | 'month' | 'year';

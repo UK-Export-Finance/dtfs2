@@ -1,4 +1,5 @@
 import escapeStringRegexp from 'escape-string-regexp';
+import { REGEX } from '@ukef/dtfs2-common';
 
 /**
  * Get escaped regex from string
@@ -11,4 +12,4 @@ import escapeStringRegexp from 'escape-string-regexp';
  * //=> /^test\*$/i
  * ```
  */
-export const getEscapedRegexFromString = (string: string) => new RegExp(`^${escapeStringRegexp(string)}$`, 'i');
+export const getEscapedRegexFromString = (string: string) => REGEX.CASE_INSENSITIVE_EXACT_PATTERN(escapeStringRegexp(string));

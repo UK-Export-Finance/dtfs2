@@ -6,7 +6,7 @@ import { asUserSession } from '@tfm-ui/helpers/express-session';
 import { BankRequestDateViewModel } from '@tfm-ui/types/view-models';
 import api from '@tfm-ui/api';
 import { canSubmissionTypeBeCancelled } from '@tfm-ui/controllers/helpers';
-import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation-enabled.helper';
+import { isDealCancellationInDraft } from '@tfm-ui/controllers/helpers/deal-cancellation.helper';
 import { getPreviousPageUrlForCancellationFlow } from './helpers/get-previous-page-url';
 import { validateBankRequestDate } from './validation/validate-bank-request-date';
 

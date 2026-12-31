@@ -1,5 +1,6 @@
 import { isValid, parseISO } from 'date-fns';
-import z from 'zod';
+import zod from 'zod';
+import { REGEX } from '@ukef/constants/regex';
 import { DayMonthYearInput, GenericValidationError } from '@ukef/types';
 
 type ValueAndFieldRefs = {
@@ -119,7 +120,7 @@ const validateEachFieldIsValid = ({ day, month, year }: DayMonthYearInput, value
 
   // schema to validate that the year is 4 digits long and only numbers
   let yearFormatError;
-  const yearFormatSchema = z.string().length(4).regex(/^\d+$/);
+  const yearFormatSchema = zod.string().length(4).regex(REGEX.DATE_YEAR_DIGITS);
 
   try {
     yearFormatSchema.parse(year);
@@ -129,7 +130,7 @@ const validateEachFieldIsValid = ({ day, month, year }: DayMonthYearInput, value
 
   // schema which ensures that the month is an integer between 1 and 12 (allows for leading 0s)
   let monthFormatError;
-  const monthFormatSchema = z.string().regex(/^([1-9]|1[012]|0[1-9])$/);
+  const monthFormatSchema = zod.string().regex(REGEX.DATE_MONTH);
 
   try {
     monthFormatSchema.parse(month);
@@ -139,7 +140,7 @@ const validateEachFieldIsValid = ({ day, month, year }: DayMonthYearInput, value
 
   // schema which ensures that the day is an integer between 1 and 31 (allows for leading 0s)
   let dayFormatError;
-  const dayFormatSchema = z.string().regex(/^(3[01]|[12][0-9]|[1-9]|0[1-9])$/);
+  const dayFormatSchema = zod.string().regex(REGEX.DATE_DAY);
 
   try {
     dayFormatSchema.parse(day);

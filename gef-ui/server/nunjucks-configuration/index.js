@@ -16,7 +16,7 @@ const GOV_UK_PACKAGE_DIR = path.dirname(require.resolve('govuk-frontend/package.
 const MOJ_PACKAGE_DIR = path.dirname(require.resolve('@ministryofjustice/frontend/package.json'));
 
 const configureNunjucks = (opts) => {
-  const { CONTACT_US_EMAIL_ADDRESS, FF_FEE_RECORD_CORRECTION_ENABLED } = process.env;
+  const { CONTACT_US_EMAIL_ADDRESS } = process.env;
 
   const appViews = [path.join(GOV_UK_PACKAGE_DIR, 'dist'), MOJ_PACKAGE_DIR, path.resolve(__dirname, '../../templates')];
 
@@ -25,7 +25,6 @@ const configureNunjucks = (opts) => {
   nunjucksEnvironment.addGlobal('govukRebrand', true);
 
   nunjucksEnvironment.addGlobal('CONTACT_US_EMAIL_ADDRESS', CONTACT_US_EMAIL_ADDRESS);
-  nunjucksEnvironment.addGlobal('FF_FEE_RECORD_CORRECTION_ENABLED', FF_FEE_RECORD_CORRECTION_ENABLED);
 
   nunjucksEnvironment.addFilter('localiseTimestamp', filterLocaliseTimestamp);
   nunjucksEnvironment.addFilter('dashIfEmpty', dashIfEmpty);

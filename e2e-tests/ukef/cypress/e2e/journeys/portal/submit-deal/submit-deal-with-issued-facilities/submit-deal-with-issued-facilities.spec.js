@@ -1,6 +1,6 @@
 import relative from '../../../../relativeURL';
 import portalPages from '../../../../../../../portal/cypress/e2e/pages';
-import tfmPages from '../../../../../../../tfm/cypress/e2e/pages';
+import { tfmPages } from '../../../../../../../tfm/cypress/e2e/pages';
 
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
 import MOCK_DEAL_READY_TO_SUBMIT from './test-data/dealReadyToSubmit';
@@ -92,12 +92,12 @@ context('Portal to TFM deal submission', () => {
       // removes GBP before
       const valueInGBP = value.text().split(' ');
       // removes commas
-      const exposureValue = parseFloat(valueInGBP[1].replace(/,/g, '')) * (issuedBond.coveredPercentage / 100);
+      const exposureValue = parseFloat(valueInGBP[1].replaceAll(',', '')) * (issuedBond.coveredPercentage / 100);
 
       // obtain facility exposure value and round to compare calculated exposure value with one on page
       facilityRow.facilityExposure().then((exposure) => {
         const facilityExposure = exposure.text().split(' ');
-        const facilityExposureValue = parseFloat(facilityExposure[1].replace(/,/g, ''));
+        const facilityExposureValue = parseFloat(facilityExposure[1].replaceAll(',', ''));
         // round both numbers to compare
         expect(Math.round(exposureValue)).to.equal(Math.round(facilityExposureValue));
       });
@@ -134,12 +134,12 @@ context('Portal to TFM deal submission', () => {
       // removes GBP before
       const valueInGBP = value.text().split(' ');
       // removes commas
-      const exposureValue = parseFloat(valueInGBP[1].replace(/,/g, '')) * (issuedLoan.coveredPercentage / 100);
+      const exposureValue = parseFloat(valueInGBP[1].replaceAll(',', '')) * (issuedLoan.coveredPercentage / 100);
 
       // obtain facility exposure value and round to compare calculated exposure value with one on page
       facilityRow.facilityExposure().then((exposure) => {
         const facilityExposure = exposure.text().split(' ');
-        const facilityExposureValue = parseFloat(facilityExposure[1].replace(/,/g, ''));
+        const facilityExposureValue = parseFloat(facilityExposure[1].replaceAll(',', ''));
         // round both numbers to compare
         expect(Math.round(exposureValue)).to.equal(Math.round(facilityExposureValue));
       });

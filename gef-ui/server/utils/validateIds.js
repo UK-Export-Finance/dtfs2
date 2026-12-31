@@ -1,5 +1,5 @@
 const validator = require('validator');
-const { UK_POSTCODE_REGEX } = require('../constants');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 /**
  * isValidMongoId
@@ -16,7 +16,7 @@ const isValidMongoId = (value) => (value ? validator.isMongoId(String(value)) : 
  * @param {string} value
  * @returns {boolean}
  */
-const isValidUkPostcode = (value) => UK_POSTCODE_REGEX.test(value);
+const isValidUkPostcode = (value) => REGEX.UK_POSTCODE.test(value);
 
 module.exports = {
   isValidMongoId,

@@ -1,3 +1,5 @@
+const { REGEX } = require('@ukef/dtfs2-common');
+
 const formatAsCurrency = (value) => {
   if (value) {
     const str = String(value);
@@ -7,7 +9,7 @@ const formatAsCurrency = (value) => {
 
     if (!isEmpty) {
       amount = parseFloat(str);
-      amount = amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+      amount = amount.toFixed(2).replace(REGEX.THOUSANDS_SEPARATOR_POSITION, '$&,');
     }
 
     return amount;

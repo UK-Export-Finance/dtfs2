@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const MOCK_USERS = require('../../../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
@@ -37,10 +38,7 @@ context('2FA Page - Temporarily suspended account', () => {
   it('should render contact us section', () => {
     cy.enterUsernameAndPassword(BANK1_MAKER1);
 
-    temporarilySuspendedAccessCode
-      .contactUsEmail()
-      .should('have.attr', 'href')
-      .and('match', /^mailto:/);
+    temporarilySuspendedAccessCode.contactUsEmail().should('have.attr', 'href').and('match', REGEX.MAILTO_PREFIX);
 
     cy.assertText(temporarilySuspendedAccessCode.contactUsTimeframe(), 'Monday to Friday, 9am to 5pm (excluding public holidays)');
   });

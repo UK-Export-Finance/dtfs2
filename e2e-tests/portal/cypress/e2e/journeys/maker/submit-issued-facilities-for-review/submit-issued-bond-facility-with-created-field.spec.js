@@ -2,7 +2,7 @@ const { oneMonth } = require('@ukef/dtfs2-common/test-helpers');
 const pages = require('../../../pages');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 const { FACILITY } = require('../../../../fixtures/constants');
-const dealWithNotStartedFacilityStatuses = require('./dealWithNotStartedFacilityStatuses');
+const { dealWithNotStartedFacilityStatuses } = require('./dealWithNotStartedFacilityStatuses');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
 
@@ -20,7 +20,7 @@ context('Issue Bond Form - Submit issued bond with inserted element on page', ()
 
       const { mockFacilities } = dealWithNotStartedFacilityStatuses;
 
-      const bonds = mockFacilities.filter((f) => f.type === FACILITY.FACILITY_TYPE.BOND);
+      const bonds = mockFacilities.filter((facility) => facility.type === FACILITY.FACILITY_TYPE.BOND);
 
       cy.createFacilities(dealId, bonds, BANK1_MAKER1).then((createdFacilities) => {
         dealFacilities.bonds = createdFacilities;

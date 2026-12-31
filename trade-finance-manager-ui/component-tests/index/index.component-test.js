@@ -18,7 +18,7 @@ describe(page, () => {
   it('should have the correct integrity for "/assets/js/main.js"', () => {
     wrapper
       .expectElement('script[src="/assets/js/main.js"]')
-      .toHaveAttribute('integrity', 'sha512-g1HzaDv34IFAU3It1aKT24TNtHXolnsFJLVFQpC9Q4HSaYdQHx35l5nWyj1H0EmKhVJXFVCvq1jIgIr2Eie/Yg==');
+      .toHaveAttribute('integrity', 'sha512-M+7gY0oCbQCfJKPQAm1eRAVc6yweVUdUU0CX8VUvPQIyZvEgZlPDh7UJLdpc2LDP+CfnuFFvN1oRFzVxOjG7qQ==');
   });
 
   it('should have the correct integrity for "/assets/js/govukFrontend.js"', () => {

@@ -27,9 +27,15 @@ essential information for the developers.
 
 ## Getting Started :rocket:
 
+:new: **New to DTFS?** Start with the [onboarding guide](./doc/onboarding.md)
+for an overview of the domain, services and a first-week checklist before
+diving into the setup steps below.
+
 ### Prerequisites :computer:
 
-- Node.js (Version 20 or later) with npm
+- Node.js (Version 24.17.0 or later) with npm (Version 11.3.0 or later) --
+  see the `engines` field in [package.json](./package.json) for the exact
+  minimum versions required.
 - Docker and Docker Compose
 
 ### Tech Stack :wrench:
@@ -110,13 +116,65 @@ Several services are built:
 
 To access GEF locally, use [http://localhost](http://localhost).
 
+### Running locally with ACBS
+
+After the standard local setup above, run:
+
+```shell
+npm run start-acbs
+```
+
+This starts ACBS Durable Functions on port `7071` and Azurite on ports
+`10000`–`10002`. It also starts or updates External API and TFM API to point
+at the local Functions host, starting their Compose dependencies if needed.
+If you haven't built the other images yet, or you're testing through a UI,
+start the normal stack first.
+
+**After changing ACBS code**, rerun `npm run start-acbs`. Code changes aren't
+picked up live because the source is copied into the Docker image. The command
+rebuilds only `acbs-local`, reusing cached layers where possible. External API
+and TFM API use their existing images. You don't need to run `npm run stop-acbs`
+first.
+
+You don't need Azure Functions Core Tools, a separate Azurite install, or an
+Azure Storage account for ACBS. Stop any manually started Functions host or
+Azurite instance first to free those ports.
+
+To check that the local Functions host can schedule an orchestration without
+sending anything to ACBS:
+
+```shell
+curl -i http://localhost:7071/api/orchestrators/acbs \
+  -H 'Content-Type: application/json' --data 'null'
+```
+
+Expect `202 Accepted`, then poll the returned `statusQueryGetUri` for
+`runtimeStatus: "Completed"`.
+
+Local ACBS uses the same `APIM_TFS_*` and `APIM_MDM_*` settings as External API.
+To send real requests to ACBS, set these values from [.env.sample](./.env.sample)
+in your Git-ignored root `.env` and rerun `npm run start-acbs`. Use approved
+non-production endpoints and credentials only. Each `URL` needs a trailing
+slash, each `KEY` is the HTTP header name, and each `VALUE` is its credential.
+Real amendment requests can write to the remote ACBS environment.
+
+Use `npm run stop-acbs` to stop only ACBS Durable Functions and Azurite. The
+Azurite volume persists between runs. The APIs keep pointing at the local
+Functions host until you restart it or reapply the normal Compose configuration
+with `docker compose up -d external-api trade-finance-manager-api`. The normal
+`npm start` script and the production deployment are unchanged.
+
 ## Stopping the Local Environment :stop_sign:
 
-To stop the local environment, simply exit the running terminal and run:
+To stop and remove the entire local stack, including ACBS and Azurite if you
+started them, run:
 
 ```shell
 npm run stop
 ```
+
+The Azurite data volume is preserved. To stop only the ACBS and Azurite
+containers, use `npm run stop-acbs` instead.
 
 ## Login Credentials :key:
 
@@ -146,11 +204,13 @@ updates the environment accordingly. To update a secret:
 
 ### Run All Tests (E2E, API and UI) :rocket:
 
-With Docker running, execute all tests using the following command:
+There is currently no single command that runs every test suite across the
+monorepo. With Docker running, run each suite individually as described in
+the following sections:
 
-```shell
-npm run pipeline
-```
+- [E2E Tests](#e2e-tests-rocket)
+- [API Tests](#api-tests-rocket)
+- [UI Tests](#ui-tests-rocket)
 
 ### E2E Tests :rocket:
 

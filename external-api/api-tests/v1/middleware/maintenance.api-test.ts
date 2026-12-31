@@ -1,7 +1,7 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from '@ukef/dtfs2-common/test-helpers';
-import { api } from '../../api';
-import { app } from '../../../server/createApp';
+import { api } from '@ukef/external-api/api-tests/api';
+import { app } from '@ukef/external-api/server/createApp';
 
 const { get } = api(app);
 const url = '/countries';
@@ -16,7 +16,7 @@ describe('middleware/maintenance', () => {
 
     // Assert
     expect(response.status).toBe(HttpStatusCode.Ok);
-    expect(response.body).toMatchObject({ count: 216 });
+    expect(response.body).toMatchObject({ count: 228 });
   });
 
   it(`should return ${HttpStatusCode.ServiceUnavailable} on GET countries, when the maintenance mode is active`, async () => {

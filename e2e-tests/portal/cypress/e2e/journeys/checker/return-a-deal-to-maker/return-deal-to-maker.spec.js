@@ -1,4 +1,4 @@
-const { DEAL_SUBMISSION_TYPE, FACILITY_STAGE } = require('@ukef/dtfs2-common');
+const { DEAL_SUBMISSION_TYPE, FACILITY_STAGE, REGEX } = require('@ukef/dtfs2-common');
 const { contract, contractReturnToMaker, contractComments } = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -69,7 +69,7 @@ context('A checker selects to return a deal to maker from the view-contract page
       .successMessageListItem()
       .invoke('text')
       .then((text) => {
-        expect(text.trim()).to.match(/Supply Contract returned to maker./);
+        expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_RETURNED);
       });
 
     // visit the deal and confirm the updates have been made

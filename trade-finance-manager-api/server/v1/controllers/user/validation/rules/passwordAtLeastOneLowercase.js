@@ -1,7 +1,7 @@
-const regexAtLeastOneLowercase = /[a-z]+/;
+const { REGEX } = require('@ukef/dtfs2-common');
 
 module.exports = (user, change) => {
-  if (change && change.password && !change.password.match(regexAtLeastOneLowercase)) {
+  if (change && change.password && !change.password.match(REGEX.PASSWORD_LOWERCASE)) {
     return [
       {
         password: {

@@ -23,7 +23,7 @@ const convertDealCurrencies = async (deal, auditDetails) => {
     } else {
       const { exchangeRate } = currencyExchange;
 
-      const strippedDealValue = Number(dealValue.replace(/,/g, ''));
+      const strippedDealValue = Number(dealValue.replaceAll(',', ''));
 
       // TODO: DTFS2-4704 - rename supplyContractValueInGBP to dealValueInGBP
       const supplyContractValueInGBP = strippedDealValue * exchangeRate;

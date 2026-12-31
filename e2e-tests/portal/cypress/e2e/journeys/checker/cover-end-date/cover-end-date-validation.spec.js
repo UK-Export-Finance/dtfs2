@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const pages = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -28,8 +29,8 @@ context(
           const { mockFacilities } = dealAllAcknowledged;
 
           cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-            const bonds = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
-            const loans = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
+            const bonds = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
+            const loans = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
 
             dealFacilities.bonds = bonds;
             dealFacilities.loans = loans;
@@ -63,7 +64,7 @@ context(
           .successMessageListItem()
           .invoke('text')
           .then((text) => {
-            expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+            expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
           });
       });
     });
@@ -88,8 +89,8 @@ context(
           mockFacilities[2].status = CONSTANTS.DEALS.DEAL_STATUS.READY_FOR_APPROVAL;
 
           cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-            const bonds = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
-            const loans = createdFacilities.filter((f) => f.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
+            const bonds = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.BOND);
+            const loans = createdFacilities.filter((facility) => facility.type === CONSTANTS.FACILITY.FACILITY_TYPE.LOAN);
 
             dealFacilities.bonds = bonds;
             dealFacilities.loans = loans;

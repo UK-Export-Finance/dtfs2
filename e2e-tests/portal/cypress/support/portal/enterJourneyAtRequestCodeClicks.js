@@ -10,10 +10,10 @@ const newAccessCode = require('../../e2e/pages/login/new-access-code');
 module.exports = (requestCodeClicks) => {
   cy.enterUsernameAndPassword(BANK1_MAKER1);
 
-  for (let i = 0; i < requestCodeClicks; i += 1) {
-    if (i === 0) {
+  for (let index = 0; index < requestCodeClicks; index += 1) {
+    if (index === 0) {
       checkYourEmailAccessCode.requestCodeLink().click();
-    } else if (i === 1) {
+    } else if (index === 1) {
       newAccessCode.requestCodeLink().click();
     }
   }

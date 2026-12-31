@@ -1,26 +1,36 @@
+const dotenv = require('dotenv');
 const { isChangeStreamEnabled, isTfmSsoFeatureFlagEnabled } = require('@ukef/dtfs2-common');
+
 const { createAndLogInAsInitialTfmUser, createAndLogInAsInitialUser, deleteInitialUser, deleteInitialTFMUser } = require('./user-helper');
 const { mongoDbClient: db } = require('../drivers/db-client');
 const cleanAllTablesPortal = require('./clean-all-tables-portal');
 const insertMocks = require('./insert-mocks');
+
 // GEF specific
 const cleanAllTablesGef = require('./clean-all-tables-gef');
 const insertMocksGef = require('./insert-mocks-gef');
+
 // TFM specific
 const cleanAllTablesTfm = require('./tfm/clean-all-tables-tfm');
 const insertMocksTfm = require('./tfm/insert-mocks-tfm');
 const { setupDeletionAuditLogsCollection, deleteDeletionAuditLogsCollection } = require('./setup-deletion-audit-logs');
 
+dotenv.config({ quiet: true });
+
 const isTfmSsoEnabled = isTfmSsoFeatureFlagEnabled();
 const isAuditLogEnabled = isChangeStreamEnabled();
+const endToEnd = process.argv.includes('--e2e');
 
+/**
+ * Resets and seeds Portal, GEF and TFM data. With SSO enabled, inserts SSO-ready
+ * TFM accounts directly without starting the Entra mock or changing services.
+ * Otherwise a temporary password-based account is used. On loading failure,
+ * attempts database cleanup before rejecting.
+ *
+ * @returns {Promise<void>} Resolves after seeding and closing the database client.
+ */
 const init = async () => {
-  let endToEnd = false;
   console.info('\n\r⚡ Mock data loader\n\r');
-
-  if (process.argv.includes('--e2e')) {
-    endToEnd = true;
-  }
 
   const commands = process.argv;
 
@@ -53,23 +63,23 @@ const init = async () => {
     await deleteInitialUser(portalToken);
 
     // TFM
-    if (!isTfmSsoEnabled) {
-      console.info('\n\r➕ TFM\n\r');
+    if (isTfmSsoEnabled) {
+      console.info('\n\r🧹 Clean-up (SSO users)\n\r');
+      await cleanAllTablesTfm();
+
+      console.info('\n\r💾 Insertion (SSO users)\n\r');
+      await insertMocksTfm(undefined, { useSso: true });
+    } else {
       const tfmToken = await createAndLogInAsInitialTfmUser();
 
-      // Clean tables
       console.info('\n\r🧹 Clean-up\n\r');
       await cleanAllTablesTfm();
 
-      // Insert mocks
       console.info('\n\r💾 Insertion\n\r');
       await insertMocksTfm(tfmToken);
 
-      // Residual accounts removal
       console.info('\n\r🗑️ Housekeeping\n\r');
       await deleteInitialTFMUser(tfmToken);
-    } else {
-      console.info('\n\r⚠️ Skipping TFM, SSO is enabled.\n\r');
     }
   } catch (error) {
     console.error('❌ An error has occurred while insert mock data');

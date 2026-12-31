@@ -1,5 +1,4 @@
-const { DEAL_STATUS, DEAL_SUBMISSION_TYPE, DEAL_TYPE, FACILITY_TYPE } = require('@ukef/dtfs2-common');
-const { FACILITY_STATUS } = require('@ukef/dtfs2-common');
+const { DEAL_STATUS, DEAL_SUBMISSION_TYPE, DEAL_TYPE, FACILITY_TYPE, FACILITY_STAGE } = require('@ukef/dtfs2-common');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
@@ -76,13 +75,13 @@ const BSS_FACILITY_BOND_UNISSUED = {
 const BSS_FACILITY_BOND_ISSUED_RISK_EXPIRED = {
   type: FACILITY_TYPE.BOND,
   hasBeenIssued: true,
-  facilityStage: FACILITY_STATUS.RISK_EXPIRED,
+  facilityStage: FACILITY_STAGE.RISK_EXPIRED,
 };
 
 const BSS_FACILITY_BOND_UNISSUED_RISK_EXPIRED = {
   type: FACILITY_TYPE.BOND,
   hasBeenIssued: false,
-  facilityStage: FACILITY_STATUS.RISK_EXPIRED,
+  facilityStage: FACILITY_STAGE.RISK_EXPIRED,
 };
 
 const BSS_FACILITY_LOAN = {

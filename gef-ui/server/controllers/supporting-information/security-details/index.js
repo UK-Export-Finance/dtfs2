@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const Application = require('../../../models/application');
 const { validationErrorHandler } = require('../../../utils/helpers');
 const { updateApplication } = require('../../../services/api');
@@ -91,7 +92,7 @@ const postSecurityDetails = async (req, res) => {
         });
       }
 
-      const safeCharsRegex = /^[a-zA-Z\s0-9.,\-!']*$/;
+      const safeCharsRegex = REGEX.SECURITY_DETAILS;
 
       if (content.length && !safeCharsRegex.test(content)) {
         securityDetailsErrors.push({

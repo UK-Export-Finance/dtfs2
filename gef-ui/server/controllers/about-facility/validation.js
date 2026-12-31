@@ -1,5 +1,5 @@
 const { add, isAfter, isBefore, isEqual, set, startOfDay } = require('date-fns');
-const { applyStandardValidationAndParseDateInput } = require('@ukef/dtfs2-common');
+const { applyStandardValidationAndParseDateInput, REGEX } = require('@ukef/dtfs2-common');
 const { isTrueSet } = require('../../utils/helpers');
 const { mapValidationError } = require('../../utils/map-validation-error');
 
@@ -144,7 +144,7 @@ const validateAboutFacility = ({
     });
   }
 
-  if (/[^A-Za-z0-9 .,:;'-]/.test(facilityName)) {
+  if (REGEX.INVALID_APPLICATION_REFERENCE_CHARACTER.test(facilityName)) {
     aboutFacilityErrors.push({
       errRef: 'facilityName',
       errMsg: 'Facility name must only include letters a to z, full stops, commas, colons, semi-colons, hyphens, spaces and apostrophes',
@@ -194,7 +194,7 @@ const validateAboutFacility = ({
   }
 
   // Regex tests to see if value is a number only
-  const digitsRegex = /^[0-9]*$/;
+  const digitsRegex = REGEX.OPTIONAL_DIGITS;
 
   if (monthsOfCover) {
     if (!digitsRegex.test(monthsOfCover)) {

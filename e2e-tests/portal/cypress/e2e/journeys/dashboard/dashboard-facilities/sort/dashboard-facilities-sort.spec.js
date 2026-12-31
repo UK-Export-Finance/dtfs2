@@ -21,12 +21,14 @@ context('Dashboard facilities - sort', () => {
     manyBssDeals.map((deal, index) => {
       cy.insertOneDeal(deal, BANK1_MAKER1).then(({ _id }) => {
         let companyName = '';
+
         // sets one company to lowercase
         if (index === 3) {
           companyName = randomValueGenerator.companyName({ lowerCase: true });
         } else {
           companyName = randomValueGenerator.companyName();
         }
+
         cy.updateDeal(
           _id,
           {
@@ -91,7 +93,7 @@ context('Dashboard facilities - sort', () => {
 
   it('should sort exporter alphabetically ascending if exporter button is clicked on facility page', () => {
     // sorts array alphabetically
-    exporterNames.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    exporterNames.sort((nameA, nameB) => nameA.toLowerCase().localeCompare(nameB.toLowerCase()));
     cy.login(BANK1_MAKER1);
     dashboardFacilities.visit();
 
@@ -110,7 +112,7 @@ context('Dashboard facilities - sort', () => {
 
   it('should sort alphabetically descending if exporter is clicked twice', () => {
     // sorts array and then reverses so in reverse order
-    exporterNames.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).reverse();
+    exporterNames.sort((nameA, nameB) => nameA.toLowerCase().localeCompare(nameB.toLowerCase())).reverse();
     cy.login(BANK1_MAKER1);
     dashboardFacilities.visit();
 

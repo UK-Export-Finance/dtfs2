@@ -1,11 +1,11 @@
 import { CURRENCY, Currency, FEE_RECORD_STATUS, FeeRecordStatus } from '@ukef/dtfs2-common';
+import { PremiumPaymentsTableCheckboxId } from '@tfm-ui/types/premium-payments-table-checkbox-id';
 import {
   getFeeRecordIdsFromPremiumPaymentsCheckboxIds,
   getFeeRecordPaymentCurrencyFromPremiumPaymentsCheckboxId,
   getFeeRecordStatusFromPremiumPaymentsCheckboxId,
   getPremiumPaymentsCheckboxIdsFromObjectKeys,
 } from './premium-payments-table-checkbox-id-helper';
-import { PremiumPaymentsTableCheckboxId } from '../types/premium-payments-table-checkbox-id';
 
 describe('premium payments table checkbox id helper', () => {
   describe('getFeeRecordIdsFromPremiumPaymentsCheckboxIds', () => {
@@ -83,6 +83,14 @@ describe('premium payments table checkbox id helper', () => {
         'feeRecordIds-123-reportedPaymentsCurrency-JPY-status-TO_DO_AMENDED',
         'feeRecordIds-456-reportedPaymentsCurrency-EUR-status-DOES_NOT_MATCH',
       ]);
+    });
+
+    it.each([
+      'feeRecordIds-abc-reportedPaymentsCurrency-GBP-status-TO_DO',
+      'feeRecordIds-123-reportedPaymentsCurrency-INVALID-status-TO_DO',
+      'feeRecordIds-123-reportedPaymentsCurrency-GBP-status-TO_DO_EXTRA',
+    ])('ignores malformed checkbox id %s', (checkboxId) => {
+      expect(getPremiumPaymentsCheckboxIdsFromObjectKeys({ [checkboxId]: 'on' })).toEqual([]);
     });
   });
 

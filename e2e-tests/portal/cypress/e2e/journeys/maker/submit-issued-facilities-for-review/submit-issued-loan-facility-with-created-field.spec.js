@@ -1,7 +1,7 @@
 const pages = require('../../../pages');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 const { FACILITY } = require('../../../../fixtures/constants');
-const dealWithNotStartedFacilityStatuses = require('./dealWithNotStartedFacilityStatuses');
+const { dealWithNotStartedFacilityStatuses } = require('./dealWithNotStartedFacilityStatuses');
 const {
   fillAndSubmitIssueLoanFacilityFormWithoutRequestedCoverStartDate,
 } = require('../fill-and-submit-issue-facility-form/fillAndSubmitIssueLoanFacilityForm');
@@ -23,7 +23,7 @@ context('Issue Loan Form - Submit issued loan with inserted element on page', ()
 
       const { mockFacilities } = dealWithNotStartedFacilityStatuses;
 
-      const loans = mockFacilities.filter((f) => f.type === FACILITY.FACILITY_TYPE.LOAN);
+      const loans = mockFacilities.filter((facility) => facility.type === FACILITY.FACILITY_TYPE.LOAN);
 
       cy.createFacilities(dealId, loans, BANK1_MAKER1).then((createdFacilities) => {
         dealFacilities.loans = createdFacilities;

@@ -1,3 +1,5 @@
+const { REGEX } = require('@ukef/dtfs2-common');
+
 /**
  * Transforms an object of submitted filters into a consistent array of objects.
  * If a submitted filter has just one string value, wrap into an array.
@@ -66,7 +68,7 @@ const submittedFiltersObject = (filtersArray) => {
  */
 const formatFieldValue = (fieldValue) => {
   if (fieldValue || typeof fieldValue === 'boolean') {
-    return String(fieldValue).replace(/[\s/]/g, '-').replace(/'/g, '');
+    return String(fieldValue).replace(REGEX.WHITESPACE_OR_SLASH, '-').replaceAll("'", '');
   }
 
   return null;

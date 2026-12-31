@@ -1,3 +1,4 @@
+const { FACILITY_STAGE } = require('@ukef/dtfs2-common');
 const MOCK_USERS = require('../../../../../../../e2e-fixtures');
 const CONSTANTS = require('../../../../../fixtures/constants');
 const { dashboardFacilities } = require('../../../../pages');
@@ -157,6 +158,10 @@ context('Dashboard Deals filters', () => {
       dashboardFacilities.filters.panel.form.stage.unissued.label().contains(CONSTANTS.FACILITY.FACILITY_STAGE.UNISSUED);
       dashboardFacilities.filters.panel.form.stage.unissued.checkbox().should('exist');
       dashboardFacilities.filters.panel.form.stage.unissued.checkbox().should('not.be.checked');
+
+      dashboardFacilities.filters.panel.form.stage.riskExpired.label().contains(FACILITY_STAGE.RISK_EXPIRED);
+      dashboardFacilities.filters.panel.form.stage.riskExpired.checkbox().should('exist');
+      dashboardFacilities.filters.panel.form.stage.riskExpired.checkbox().should('not.be.checked');
     });
 
     it('should contain the correct aria-label for no facility filters selected', () => {

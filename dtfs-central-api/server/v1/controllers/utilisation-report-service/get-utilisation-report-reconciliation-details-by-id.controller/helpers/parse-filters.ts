@@ -5,9 +5,9 @@ import {
   MIN_PAYMENT_REFERENCE_FILTER_CHARACTER_COUNT,
   PaymentDetailsFilters,
   PremiumPaymentsFilters,
+  REGEX,
   ValidatedPaymentDetailsFilters,
 } from '@ukef/dtfs2-common';
-import { REGEX } from '../../../../../constants';
 
 /**
  * Checks if the payment reference is defined and has a valid length between
@@ -39,7 +39,7 @@ export const parsePaymentDetailsFilters = (paymentDetailsFilters?: PaymentDetail
 
   let facilityIdFilter;
 
-  if (facilityId && REGEX.UKEF_PARTIAL_FACILITY_ID_REGEX.test(facilityId)) {
+  if (facilityId && REGEX.UKEF_PARTIAL_FACILITY_ID.test(facilityId)) {
     facilityIdFilter = facilityId;
   }
 
@@ -77,7 +77,7 @@ export const parsePremiumPaymentsFilters = (premiumPaymentsFilters?: PremiumPaym
 
   let facilityIdFilter;
 
-  if (REGEX.UKEF_PARTIAL_FACILITY_ID_REGEX.test(facilityId)) {
+  if (REGEX.UKEF_PARTIAL_FACILITY_ID.test(facilityId)) {
     facilityIdFilter = facilityId;
   }
 

@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT, REGEX } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -28,7 +28,7 @@ export const postReturnAmendmentToMaker = async (req: PostReturnToMakerRequest, 
 
     // Converts Windows-style line endings (\r\n) to Unix-style (\n)
     // This is necessary because RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT counts \n as 1 character
-    const normalizedComment = comment ? comment.replace(/\r\n/g, '\n') : '';
+    const normalizedComment = comment ? comment.replace(REGEX.CRLF_TO_LF, '\n') : '';
 
     const deal = await api.getApplication({ dealId, userToken });
     const { details: facility } = await api.getFacility({ facilityId, userToken });

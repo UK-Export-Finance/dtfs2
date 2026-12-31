@@ -21,7 +21,7 @@ const convertFacilityCurrency = async (facility, dealSubmissionDate) => {
     };
   } else {
     facilityUpdate = {
-      ukefExposure: Number(String(ukefExposure).replace(/,/g, '')),
+      ukefExposure: Number(String(ukefExposure).replaceAll(',', '')),
       ukefExposureCalculationTimestamp: dealSubmissionDate,
     };
   }

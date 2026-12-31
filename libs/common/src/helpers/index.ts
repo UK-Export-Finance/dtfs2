@@ -7,11 +7,8 @@ export * from './custom-axios-validate-status';
 export * from './date-validation';
 export {
   isChangeStreamEnabled,
-  isFeeRecordCorrectionFeatureFlagEnabled,
-  isTfmDealCancellationFeatureFlagEnabled,
   isTfmSsoFeatureFlagEnabled,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
-  isSalesforceCustomerCreationEnabled,
   isPortal2FAFeatureFlagEnabled,
   isTfmApimGiftIntegrationEnabled,
 } from './is-feature-flag-enabled';

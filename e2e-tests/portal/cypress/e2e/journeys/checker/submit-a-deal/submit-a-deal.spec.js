@@ -1,3 +1,4 @@
+const { REGEX } = require('@ukef/dtfs2-common');
 const { contract, contractConfirmSubmission } = require('../../../pages');
 const { successMessage } = require('../../../partials');
 const relative = require('../../../relativeURL');
@@ -141,7 +142,7 @@ context('A checker selects to submit a contract from the view-contract page', ()
         .successMessageListItem()
         .invoke('text')
         .then((text) => {
-          expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+          expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
         });
     });
   });
@@ -164,7 +165,7 @@ context('A checker selects to submit a contract from the view-contract page', ()
         .successMessageListItem()
         .invoke('text')
         .then((text) => {
-          expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+          expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
         });
     });
   });
@@ -186,7 +187,7 @@ context('A checker selects to submit a contract from the view-contract page', ()
       .successMessageListItem()
       .invoke('text')
       .then((text) => {
-        expect(text.trim()).to.match(/Supply Contract submitted to UKEF./);
+        expect(text.trim()).to.match(REGEX.SUPPLY_CONTRACT_SUBMITTED);
       });
 
     // visit the deal and confirm the updates have been made

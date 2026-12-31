@@ -9,6 +9,7 @@ const noRelativeImportPaths = require('eslint-plugin-no-relative-import-paths');
 const checkFile = require('eslint-plugin-check-file');
 const prettierConfig = require('eslint-config-prettier');
 const prettierPlugin = require('eslint-plugin-prettier');
+const localRules = require('@ukef/eslint-local-rules');
 
 const { rules: prettierConfigRules } = prettierConfig;
 
@@ -92,6 +93,7 @@ module.exports = defineConfig([
       'import-x': importX,
       'no-relative-import-paths': noRelativeImportPaths,
       'check-file': checkFile,
+      'local-rules': localRules,
     },
 
     rules: {
@@ -99,7 +101,10 @@ module.exports = defineConfig([
       'no-underscore-dangle': 'off',
       'class-methods-use-this': 'off',
 
-      // // DTFS gef-ui exception
+      // disallow param names with 1 digit, excluding object property names
+      'id-length': ['error', { min: 2, properties: 'never' }],
+
+      // DTFS gef-ui exception
       // Why: Allow relative import paths for certain exceptions in the project
       'no-relative-import-paths/no-relative-import-paths': 'off',
 
@@ -224,6 +229,14 @@ module.exports = defineConfig([
       'import-x/consistent-type-specifier-style': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'off',
       'import-x/no-useless-path-segments': 'off',
+      'local-rules/require-regex-documentation': 'error',
+    },
+  },
+
+  {
+    files: ['**/webpack.common.config.js'],
+    rules: {
+      'local-rules/require-regex-documentation': 'off',
     },
   },
 
@@ -254,6 +267,19 @@ module.exports = defineConfig([
       globals: {
         ...globals.browser,
       },
+    },
+  },
+
+  {
+    files: ['server/**/*.{js,ts}', 'scripts/**/*.{js,ts}'],
+    ignores: ['**/*.test.{js,ts}', '**/*.spec.{js,ts}', '**/*.api-test.{js,ts}', '**/__tests__/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[regex]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'NewExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+        { selector: 'CallExpression[callee.name="RegExp"]', message: 'Regular expressions must be defined in libs/common/src/constants/regex/.' },
+      ],
     },
   },
 ]);

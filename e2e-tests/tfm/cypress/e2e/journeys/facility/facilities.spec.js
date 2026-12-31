@@ -4,7 +4,7 @@ import relative from '../../relativeURL';
 import MOCK_DEAL_MIA from '../../../fixtures/deal-MIA';
 import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { caseSummary } from '../../partials';
-import pages from '../../pages';
+import { tfmPages as pages } from '../../pages';
 import CONSTANTS from '../../../fixtures/constants';
 
 context('Facility page', () => {
@@ -93,15 +93,15 @@ context('Facility page', () => {
     const expectedFacilityIds = [...dealOneFacilities, ...dealTwoFacilities].map(getFacilityUkefId).filter(Boolean).sort();
 
     // Common properties
-    for (let i = 0; i < totalFacilities; i += 1) {
+    for (let index = 0; index < totalFacilities; index += 1) {
       // Facility ID
-      pages.facilitiesPage.facilityIdCell(i).contains(expectedFacilityIds[i]);
+      pages.facilitiesPage.facilityIdCell(index).contains(expectedFacilityIds[index]);
 
       // Product
-      pages.facilitiesPage.dealTypeCell(i).contains(dealOne.dealType);
+      pages.facilitiesPage.dealTypeCell(index).contains(dealOne.dealType);
 
       // Exporter
-      pages.facilitiesPage.companyNameCell(i).contains('Mock company name');
+      pages.facilitiesPage.companyNameCell(index).contains('Mock company name');
     }
 
     // Unique properties

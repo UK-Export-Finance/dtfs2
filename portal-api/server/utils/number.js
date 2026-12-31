@@ -1,4 +1,5 @@
 const { decimalsCount } = require('@ukef/dtfs2-common/frontend');
+const { REGEX } = require('@ukef/dtfs2-common');
 
 const isNumeric = (value) => typeof value === 'number' && value === Number(value) && Number.isFinite(value);
 
@@ -11,22 +12,22 @@ const stripDecimals = (numb) => {
 
 const roundNumber = (value, digits) => {
   let modifiedValue = value;
-  let d = digits;
+  let modifiedDigits = digits;
 
   if (!digits) {
-    d = 2;
+    modifiedDigits = 2;
   }
 
-  modifiedValue *= 10 ** d;
+  modifiedValue *= 10 ** modifiedDigits;
   modifiedValue = Math.round(modifiedValue);
-  modifiedValue /= 10 ** d;
+  modifiedValue /= 10 ** modifiedDigits;
   return modifiedValue;
 };
 
 const sanitizeCurrency = (currency) => {
   const originalValue = currency ? String(currency) : '';
 
-  const sanitizedValue = originalValue.replace(/,(\d{3})/g, '$1');
+  const sanitizedValue = originalValue.replace(REGEX.COMMA_BEFORE_THREE_DIGITS, '$1');
   const isCurrency = Boolean(Number(sanitizedValue) || sanitizedValue === '0');
 
   return {

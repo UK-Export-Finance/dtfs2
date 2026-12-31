@@ -13,6 +13,15 @@ describe('isNumber', () => {
     expect(isNumber(201, 3)).toEqual(true);
   });
 
+  it('should count leading zeroes in a numeric string', () => {
+    expect(isNumber('007', 3)).toEqual(true);
+    expect(isNumber('007', 2)).toEqual(false);
+  });
+
+  it('should allow an empty string when zero digits are requested', () => {
+    expect(isNumber('', 0)).toEqual(true);
+  });
+
   it('should correctly identify a number with the default number of digits', () => {
     expect(isNumber(7)).toEqual(true);
   });

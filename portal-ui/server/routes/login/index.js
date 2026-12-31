@@ -1,4 +1,5 @@
 const express = require('express');
+const { COOKIE, isHttps } = require('@ukef/dtfs2-common');
 const { postCheckYourEmailAccessCode } = require('../../controllers/login/post-check-your-email-access-code');
 const api = require('../../api');
 const { requestParams, generateErrorSummary, errorHref, validationErrorHandler, getPortalBankListForLoginPage } = require('../../helpers');
@@ -86,6 +87,17 @@ router.post(LANDING_PAGES.LOGIN, postLogin);
  */
 router.get('/logout', (req, res) => {
   req.session.destroy(() => {
+    const secureCookie = isHttps();
+    const cookieName = secureCookie ? COOKIE.NAME.SECURE : COOKIE.NAME.UNSECURE;
+
+    // Clear the session cookie to ensure the user is fully logged out
+    res.clearCookie(cookieName, {
+      path: COOKIE.PATH,
+      httpOnly: COOKIE.HTTP_ONLY,
+      secure: secureCookie,
+      sameSite: COOKIE.SAME_SITE,
+    });
+
     res.redirect(LANDING_PAGES.LOGIN);
   });
 });

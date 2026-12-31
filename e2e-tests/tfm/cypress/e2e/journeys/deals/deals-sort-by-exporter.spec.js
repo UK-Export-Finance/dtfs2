@@ -1,5 +1,5 @@
 import relative from '../../relativeURL';
-import pages from '../../pages';
+import { tfmPages as pages } from '../../pages';
 import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { ALIAS_KEY } from '../../../fixtures/constants';
 import { aliasSelector } from '../../../../../support/alias-selector';
@@ -22,9 +22,9 @@ context('User can view and sort deals by exporter', () => {
 
       cy.get(aliasSelector(ALIAS_KEY.SUBMIT_MANY_DEALS)).then((submittedDeals) => {
         // sort by ascending order
-        ALL_SUBMITTED_DEALS = submittedDeals.sort((a, b) => {
-          const dealASupplier = a.dealSnapshot.submissionDetails['supplier-name'];
-          const dealBSupplier = b.dealSnapshot.submissionDetails['supplier-name'];
+        ALL_SUBMITTED_DEALS = submittedDeals.sort((dealA, dealB) => {
+          const dealASupplier = dealA.dealSnapshot.submissionDetails['supplier-name'];
+          const dealBSupplier = dealB.dealSnapshot.submissionDetails['supplier-name'];
 
           return dealASupplier.localeCompare(dealBSupplier);
         });
@@ -36,6 +36,7 @@ context('User can view and sort deals by exporter', () => {
 
         submittedDeals.forEach((deal) => {
           const { dealSnapshot } = deal;
+
           if (dealSnapshot.facilities && dealSnapshot.facilities.length) {
             ALL_FACILITIES.push(...dealSnapshot.facilities);
           }

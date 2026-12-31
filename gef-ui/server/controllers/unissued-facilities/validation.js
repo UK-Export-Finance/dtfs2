@@ -1,5 +1,5 @@
 const { add, isAfter, isBefore, isEqual, set } = require('date-fns');
-const { zBooleanStrictCoerce, isFacilityEndDateEnabledOnGefVersion, parseDealVersion } = require('@ukef/dtfs2-common');
+const { zBooleanStrictCoerce, isFacilityEndDateEnabledOnGefVersion, parseDealVersion, REGEX } = require('@ukef/dtfs2-common');
 const api = require('../../services/api');
 const { DEAL_SUBMISSION_TYPE } = require('../../constants');
 const { validationErrorHandler } = require('../../utils/helpers');
@@ -297,7 +297,7 @@ const facilityValidation = async ({ body, query, params, facility, userToken }) 
     });
   }
 
-  if (/[^A-Za-z0-9 .,:;'-]/.test(body.facilityName)) {
+  if (REGEX.INVALID_APPLICATION_REFERENCE_CHARACTER.test(body.facilityName)) {
     aboutFacilityErrors.push({
       errRef: 'facilityName',
       errMsg: 'Facility name must only include letters a to z, full stops, commas, colons, semi-colons, hyphens, spaces and apostrophes',
@@ -391,7 +391,7 @@ const facilityValidation = async ({ body, query, params, facility, userToken }) 
   }
 
   // Regex tests to see if value is a number only
-  const digitsRegex = /^[0-9]*$/;
+  const digitsRegex = REGEX.OPTIONAL_DIGITS;
 
   if (body.monthsOfCover) {
     if (!digitsRegex.test(body.monthsOfCover)) {

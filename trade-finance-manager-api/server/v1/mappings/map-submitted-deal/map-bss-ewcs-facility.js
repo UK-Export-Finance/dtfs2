@@ -48,14 +48,14 @@ const mapBssEwcsFacility = (facility) => {
     hasBeenIssuedAndAcknowledged,
   } = facility;
 
-  const cleanUkefExposure = Number(ukefExposure.toString().replace(/,/g, ''));
+  const cleanUkefExposure = Number(ukefExposure.toString().replaceAll(',', ''));
 
   return {
     _id,
     ukefFacilityId,
     type,
     currencyCode: currency && currency.id,
-    value: Number(value.toString().replace(/,/g, '')),
+    value: Number(value.toString().replaceAll(',', '')),
     coverPercentage: Number(coveredPercentage),
     ukefExposure: cleanUkefExposure,
     ukefGuaranteeInMonths,

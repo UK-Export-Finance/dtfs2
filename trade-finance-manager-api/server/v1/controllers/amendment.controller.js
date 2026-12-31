@@ -68,7 +68,7 @@ const parseCoverPercentage = (value) => {
   }
 
   if (typeof value === 'string') {
-    const parsedValue = Number(value.replace(/%/g, '').trim());
+    const parsedValue = Number(value.replaceAll('%', '').trim());
 
     return Number.isFinite(parsedValue) ? parsedValue : null;
   }

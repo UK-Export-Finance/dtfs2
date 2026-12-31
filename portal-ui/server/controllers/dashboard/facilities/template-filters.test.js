@@ -1,7 +1,7 @@
 import { FACILITY_STAGE, FACILITY_TYPE } from '@ukef/dtfs2-common';
+import { FIELD_NAMES } from '@ukef/portal-ui/server/constants';
+import { generateFiltersArray, submissionTypeFilters } from '@ukef/portal-ui/server/controllers/dashboard/filters/generate-template-filters';
 import { typeFilters, facilitiesTemplateFilters, createdByYouFilter, stageFilters } from './template-filters';
-import { FIELD_NAMES } from '../../../constants';
-import { generateFiltersArray, submissionTypeFilters } from '../filters/generate-template-filters';
 
 jest.mock('@ukef/dtfs2-common', () => ({
   ...jest.requireActual('@ukef/dtfs2-common'),
@@ -40,7 +40,7 @@ describe('controllers/dashboard/facilities - template-filters', () => {
 
       const result = stageFilters(mockSubmittedFilters);
 
-      const expectedFieldName = FIELD_NAMES.FACILITY.HAS_BEEN_ISSUED;
+      const expectedFieldName = FIELD_NAMES.FACILITY.STAGE;
 
       const expectedFieldInputs = [
         {
@@ -50,6 +50,10 @@ describe('controllers/dashboard/facilities - template-filters', () => {
         {
           text: FACILITY_STAGE.UNISSUED,
           value: FACILITY_STAGE.UNISSUED,
+        },
+        {
+          text: FACILITY_STAGE.RISK_EXPIRED,
+          value: FACILITY_STAGE.RISK_EXPIRED,
         },
       ];
 

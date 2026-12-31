@@ -1,6 +1,6 @@
 const pages = require('../../../pages');
 const relative = require('../../../relativeURL');
-const dealWithNotStartedFacilityStatuses = require('./dealWithNotStartedFacilityStatuses');
+const { dealWithNotStartedFacilityStatuses } = require('./dealWithNotStartedFacilityStatuses');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 
 const { BANK1_MAKER1 } = MOCK_USERS;
@@ -19,7 +19,7 @@ context("A maker is informed of a loan's status before submitting an issued loan
 
       const { mockFacilities } = dealWithNotStartedFacilityStatuses;
 
-      const loans = mockFacilities.filter((f) => f.type === 'Loan');
+      const loans = mockFacilities.filter((facility) => facility.type === 'Loan');
 
       cy.createFacilities(dealId, loans, BANK1_MAKER1).then((createdFacilities) => {
         dealFacilities.loans = createdFacilities;

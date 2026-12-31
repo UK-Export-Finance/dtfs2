@@ -101,7 +101,7 @@ context('Admin user creates a new user; the new user sets their password and the
       cy.clickSubmitButton();
 
       // Expect failure
-      cy.url().should('match', /change-password/);
+      cy.url().should('include', 'change-password');
 
       changePassword
         .passwordError()
@@ -119,7 +119,7 @@ context('Admin user creates a new user; the new user sets their password and the
       cy.clickSubmitButton();
 
       // Expect failure
-      cy.url().should('match', /change-password/);
+      cy.url().should('include', 'change-password');
 
       cy.assertText(changePassword.currentPasswordError(), 'Error: Current password is not correct.');
 
@@ -181,7 +181,7 @@ context('Admin user creates a new user; the new user sets their password and the
       cy.clickSubmitButton();
 
       // expect failure
-      cy.url().should('match', /change-password/);
+      cy.url().should('include', 'change-password');
 
       changePassword
         .passwordError()

@@ -46,14 +46,18 @@ module.exports = {
   module: {
     rules: [
       {
+        /** Matches paths ending in `.js` for Babel processing. */
         test: /\.js$/,
+        /** Excludes paths containing `node_modules` from Babel processing. */
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
         },
       },
       {
+        /** Matches paths ending in `.ts` for TypeScript processing. */
         test: /\.ts$/,
+        /** Excludes paths containing `node_modules` from TypeScript processing. */
         exclude: /node_modules/,
         use: {
           loader: 'ts-loader',
@@ -63,6 +67,7 @@ module.exports = {
         },
       },
       {
+        /** Matches paths ending in `.css`, `.scss`, or an extension with more `s` characters. */
         test: /\.(s*)css$/,
         use: [
           {

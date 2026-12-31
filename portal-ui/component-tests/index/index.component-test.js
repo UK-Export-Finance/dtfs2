@@ -40,7 +40,7 @@ describe(page, () => {
   it('should have the correct integrity for "/assets/js/main.js"', () => {
     wrapper
       .expectElement('script[src="/assets/js/main.js"]')
-      .toHaveAttribute('integrity', 'sha512-ZvpHdsSmhvDFv+zPaA8MBtsgAGQY5eLphf7sAGDEksUkRIOihhQmCIguF3fyUB2iQANpQQZ4lJNIx5x4y797ag==');
+      .toHaveAttribute('integrity', 'sha512-5nMxxlcxrZfgEtZkeVhpC4JeSKuZgPmH5tL8QBWDGaz4rePBoOSJI6LGbsstfNGYOyI3TqsIoPZ8SSu0RQ0Fqg==');
   });
 
   it('should have the correct integrity for "/assets/js/govukFrontend.js"', () => {

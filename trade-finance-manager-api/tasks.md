@@ -155,7 +155,7 @@ Simple example of 2 groups with multiple tasks
 - `/v1/controllers/deal.tasks.js` - `createDealTasks`: Creates all tasks (with
   conditions depending on the deal). Calls API to update the deal.
 - `/v1/helpers/create-tasks.js` - `createTasks`: Generates an array of all
-  tasks. Handles AIN/MIA specifics.
+  tasks. Handles ain/mia specifics.
 
 ### Main functions for updating tasks
 

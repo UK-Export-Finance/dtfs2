@@ -1,7 +1,7 @@
 const { today, oneMonth, twoMonths } = require('@ukef/dtfs2-common/test-helpers');
 const pages = require('../../../pages');
 const relative = require('../../../relativeURL');
-const mockDeal = require('./MIA-deal-submitted-to-ukef-with-issued-facilities-after-checker-returned-to-maker');
+const mockDeal = require('./mia-deal-submitted-to-ukef-with-issued-facilities-after-checker-returned-to-maker');
 const MOCK_USERS = require('../../../../../../e2e-fixtures');
 
 const { ADMIN, BANK1_MAKER1 } = MOCK_USERS;
@@ -23,8 +23,8 @@ context('Given an MIA deal that has been submitted to UKEF, maker has issued fac
       const { mockFacilities } = mockDeal;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const bonds = createdFacilities.filter((f) => f.type === 'Bond');
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const bonds = createdFacilities.filter((facility) => facility.type === 'Bond');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.bonds = bonds;
         dealFacilities.loans = loans;

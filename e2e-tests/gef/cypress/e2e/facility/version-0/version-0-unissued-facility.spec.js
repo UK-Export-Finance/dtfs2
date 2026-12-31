@@ -1,7 +1,7 @@
 import relative from '../../relativeURL';
 import { BANK1_MAKER1 } from '../../../../../e2e-fixtures/portal-users.fixture';
 
-import aboutFacilityUnissued from '../../pages/unissued-facilities-about-facility';
+import { aboutFacilityUnissued } from '../../pages/unissued-facilities-about-facility';
 import { DEAL_STATUS } from '../../../fixtures/constants';
 
 /**
@@ -23,8 +23,8 @@ context('About unissued facility page - version 0 deal', () => {
       });
     });
     cy.apiLogin(BANK1_MAKER1)
-      .then((t) => {
-        token = t;
+      .then((tokenFromApi) => {
+        token = tokenFromApi;
       })
       .then(() => {
         cy.apiSetApplicationStatus(version0DealId, token, DEAL_STATUS.UKEF_ACKNOWLEDGED);

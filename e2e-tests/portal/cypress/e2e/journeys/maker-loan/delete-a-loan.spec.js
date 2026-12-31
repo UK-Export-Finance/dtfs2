@@ -97,7 +97,7 @@ context('Delete a Loan', () => {
       const { mockFacilities } = MOCK_DEAL;
 
       cy.createFacilities(dealId, mockFacilities, BANK1_MAKER1).then((createdFacilities) => {
-        const loans = createdFacilities.filter((f) => f.type === 'Loan');
+        const loans = createdFacilities.filter((facility) => facility.type === 'Loan');
 
         dealFacilities.loans = loans;
       });

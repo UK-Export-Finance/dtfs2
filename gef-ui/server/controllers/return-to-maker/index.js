@@ -1,4 +1,4 @@
-const { RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT } = require('@ukef/dtfs2-common');
+const { RETURN_TO_MAKER_COMMENT_CHARACTER_COUNT, REGEX } = require('@ukef/dtfs2-common');
 const { getApplication, setApplicationStatus } = require('../../services/api');
 const { validationErrorHandler } = require('../../utils/helpers');
 const CONSTANTS = require('../../constants');
@@ -48,7 +48,7 @@ const postReturnToMaker = async (req, res, next) => {
   try {
     // Converts Windows-style line endings (\r\n) to Unix-style (\n)
     // This is necessary because maxCommentLength counts \n as 1 character
-    const normalizedComment = comment ? comment.replace(/\r\n/g, '\n') : '';
+    const normalizedComment = comment ? comment.replace(REGEX.CRLF_TO_LF, '\n') : '';
 
     if (normalizedComment.length > MAX_COMMENT_LENGTH) {
       const errors = validationErrorHandler({

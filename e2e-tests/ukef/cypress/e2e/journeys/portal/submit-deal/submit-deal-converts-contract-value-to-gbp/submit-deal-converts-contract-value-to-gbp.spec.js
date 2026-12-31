@@ -4,7 +4,7 @@ import portalPages from '../../../../../../../portal/cypress/e2e/pages';
 import tfmPartials from '../../../../../../../tfm/cypress/e2e/partials';
 
 import MOCK_USERS from '../../../../../../../e2e-fixtures/portal-users.fixture';
-import MOCK_DEAL_READY_TO_SUBMIT from '../../test-data/AIN-deal/dealReadyToSubmit';
+import MOCK_DEAL_READY_TO_SUBMIT from '../../test-data/ain-deal/dealReadyToSubmit';
 import { BUSINESS_SUPPORT_USER_1, TFM_URL } from '../../../../../../../e2e-fixtures';
 
 const { BANK1_MAKER1, BANK1_CHECKER1 } = MOCK_USERS;

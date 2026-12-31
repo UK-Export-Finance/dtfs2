@@ -1,8 +1,20 @@
-import { CURRENCY } from '@ukef/constants';
+import { ALL_CURRENCIES_REGEX, CURRENCY, CURRENCY_REGEX } from '@ukef/constants';
 import { CurrencyAndAmount } from '@ukef/types';
 import { getFormattedCurrencyAndAmount, isCurrencyValid, formatCurrencyUpperCase } from './currency';
 
 describe('currency helpers', () => {
+  describe('currency regexes', () => {
+    it('captures GEF currencies and excludes currencies outside the GEF list', () => {
+      expect(CURRENCY_REGEX.exec('GBP')?.groups?.currency).toEqual('GBP');
+      expect(CURRENCY_REGEX.test('AED')).toBe(false);
+    });
+
+    it('captures currencies from the full list and excludes unrecognised codes', () => {
+      expect(ALL_CURRENCIES_REGEX.exec('AED')?.groups?.currency).toEqual('AED');
+      expect(ALL_CURRENCIES_REGEX.test('XXX')).toBe(false);
+    });
+  });
+
   describe('getFormattedCurrencyAndAmount', () => {
     it('gets the formatted the current and amount string with thousands separated by comma', () => {
       // Arrange

@@ -1,4 +1,4 @@
-const { TFM_AMENDMENT_STATUS, formattedNumber } = require('@ukef/dtfs2-common');
+const { TFM_AMENDMENT_STATUS, formattedNumber, REGEX } = require('@ukef/dtfs2-common');
 const api = require('../../../api');
 const { amendFacilityValueValidation } = require('./validation/amendFacilityValue.validate');
 
@@ -87,8 +87,8 @@ const postAmendFacilityValue = async (req, res) => {
 
   try {
     const currentValueAndCurrency = currentFacilityValue.split(' ');
-    const currentValue = Number(currentValueAndCurrency[1].replace(/,/g, ''));
-    coveredPercentage = Number(coveredPercentage.replace(/%/g, ''));
+    const currentValue = Number(currentValueAndCurrency[1].replace(REGEX.COMMA_SEPARATOR, ''));
+    coveredPercentage = Number(coveredPercentage.replace(REGEX.PERCENTAGE_SIGN, ''));
     const ukefExposure = 0;
     const payload = {
       value: Number(value),

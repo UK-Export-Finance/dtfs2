@@ -1,3 +1,5 @@
+const { REGEX } = require('@ukef/dtfs2-common');
+
 const amendmentsPage = {
   amendmentInProgressBar: () => cy.get('[data-cy="amendment--in-progress-bar"]'),
   amendmentInProgressBarLink: () => cy.get('[data-cy="amendment--in-progress-bar-link"]'),
@@ -78,7 +80,7 @@ const amendmentsPage = {
       const headingToUse = matchingHeading || $headings[0];
       const dataCy = headingToUse.getAttribute('data-cy');
 
-      expect(dataCy, 'amendment heading data-cy').to.match(/^amendment--heading-\d+$/);
+      expect(dataCy, 'amendment heading data-cy').to.match(REGEX.AMENDMENT_HEADING_DATA_CY);
 
       return dataCy.replace('amendment--heading-', '');
     }),

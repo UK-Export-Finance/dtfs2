@@ -2,7 +2,7 @@ const { mongoDbClient } = require('../../drivers/db-client');
 const api = require('./api');
 
 const cleanTeams = async () => {
-  console.info('Teams');
+  console.info('Removing Teams');
 
   for (const team of await api.listTeams()) {
     await api.deleteTeam(team);
@@ -10,7 +10,7 @@ const cleanTeams = async () => {
 };
 
 const cleanUsers = async () => {
-  console.info('Users');
+  console.info('Removing Users');
 
   for (const user of await api.listUsers()) {
     if (user.username !== 're-insert-mocks') {
@@ -20,7 +20,7 @@ const cleanUsers = async () => {
 };
 
 const cleanTfmDeals = async () => {
-  console.info('Deals');
+  console.info('Removing Deals');
 
   const tfmDeals = await api.listDeals();
 
@@ -32,15 +32,23 @@ const cleanTfmDeals = async () => {
 };
 
 const cleanTfmFacilities = async () => {
-  console.info('Facilities');
+  console.info('Removing Facilities');
 
   const tfmFacilitiesCollection = await mongoDbClient.getCollection('tfm-facilities');
   await tfmFacilitiesCollection.deleteMany({});
 };
 
+/**
+ * Removes TFM teams, users, deals and facilities before reseeding.
+ * User cleanup preserves the temporary re-insert-mocks account used by the
+ * password-based loader; that account is removed separately after insertion.
+ *
+ * @returns {Promise<void>} Resolves when all TFM cleanup operations complete.
+ */
 const cleanAllTables = async () => {
   await cleanTeams();
   await cleanUsers();
+
   await cleanTfmDeals();
   await cleanTfmFacilities();
 };

@@ -1,6 +1,6 @@
 import { DEAL_WITH_TEST_BUYER_NAME_VARS, DEAL_WITH_TEST_SUPPLIER_NAME_VARS, DEAL_WITH_TEST_MIN_SUBMISSION_TYPE_VARS } from '@ukef/dtfs2-common/test-helpers';
 import relative from '../../relativeURL';
-import pages from '../../pages';
+import { tfmPages as pages } from '../../pages';
 import { primaryNavigation } from '../../partials';
 import { T1_USER_1, BANK1_MAKER1 } from '../../../../../e2e-fixtures';
 import { FACILITY_TYPE, DEAL_TYPE, ALIAS_KEY } from '../../../fixtures/constants';
@@ -30,6 +30,7 @@ context('User can view and filter multiple deals', () => {
 
         submittedDeals.forEach((deal) => {
           const { dealSnapshot } = deal;
+
           if (dealSnapshot.facilities && dealSnapshot.facilities.length) {
             ALL_FACILITIES.push(...dealSnapshot.facilities);
           }
@@ -103,7 +104,7 @@ context('User can view and filter multiple deals', () => {
     const searchString = aUkefDealId;
 
     const bssDealsWithUkefDealId = ALL_SUBMITTED_DEALS.filter(
-      (d) => d.dealSnapshot.details?.ukefDealId === searchString || d.dealSnapshot.ukefDealId === searchString,
+      (deal) => deal.dealSnapshot.details?.ukefDealId === searchString || deal.dealSnapshot.ukefDealId === searchString,
     );
 
     const expectedLength = bssDealsWithUkefDealId.length;
@@ -206,10 +207,11 @@ context('User can view and filter multiple deals', () => {
       const { dealSnapshot } = deal;
 
       if (dealSnapshot.mockFacilities) {
-        if (dealSnapshot.mockFacilities.find((f) => f.type === FACILITY_TYPE.BOND)) {
+        if (dealSnapshot.mockFacilities.find((facility) => facility.type === FACILITY_TYPE.BOND)) {
           return deal;
         }
       }
+
       return null;
     });
 

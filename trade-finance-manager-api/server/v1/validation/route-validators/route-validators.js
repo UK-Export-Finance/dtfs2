@@ -1,5 +1,5 @@
 const { param } = require('express-validator');
-const { isValidIsoMonth, isValidIsoYear } = require('@ukef/dtfs2-common');
+const { isValidIsoMonth, isValidIsoYear, REGEX } = require('@ukef/dtfs2-common');
 
 const userParamEscapingSanitization = param('user').isString('User ID must be a string').escape();
 const userParamValidation = param('user').isMongoId().withMessage('The User ID (user) provided should be a Mongo ID');
@@ -8,14 +8,14 @@ const amendmentIdValidation = param('amendmentId').isMongoId().withMessage('The 
 const dealIdValidation = param('dealId').isMongoId().withMessage('The Deal ID (dealId) provided should be a Mongo ID');
 const groupIdValidation = param('groupId').isInt().withMessage('The Group ID (groupId) provided should be an integer');
 const taskIdValidation = param('taskId').isInt().withMessage('The Task ID (taskId) provided should be an integer');
-const partyURNValidation = param('urn').isString().matches(/^\d+$/).withMessage('The party URN (urn) provided should be a string of numbers');
+const partyURNValidation = param('urn').isString().matches(REGEX.DATE_YEAR_DIGITS).withMessage('The party URN (urn) provided should be a string of numbers');
 
 const bankIdValidation = param('bankId')
   .exists()
   .withMessage('No bank id was provided')
   .isString()
   .withMessage('The bank id provided should be a string of numbers')
-  .matches(/^\d+$/)
+  .matches(REGEX.DATE_YEAR_DIGITS)
   .withMessage('The bank id provided should be a string of numbers');
 
 /**
