@@ -1,4 +1,10 @@
-import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  DayMonthYearInput,
+  PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES,
+  PORTAL_AMENDMENT_STATUS,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { fromUnixTime } from 'date-fns';
 import { Response } from 'express';
 import * as api from '../../../services/api';
@@ -71,7 +77,7 @@ export const getCoverEndDate = async (req: GetCoverEndDateRequest, res: Response
 
     return res.render('partials/amendments/cover-end-date.njk', viewModel);
   } catch (error) {
-    console.error('Error getting amendments cover end date page %o', error);
+    console.error('Error getting amendments cover end date page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

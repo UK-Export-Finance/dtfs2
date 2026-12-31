@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { CreateRecordCorrectionRequestErrorsViewModel, CreateRecordCorrectionRequestViewModel } from '../../../../types/view-models';
 import { asUserSession } from '../../../../helpers/express-session';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../../constants';
@@ -53,7 +53,7 @@ export const getCreateRecordCorrectionRequest = async (req: GetCreateRecordCorre
 
     return res.render(createRecordCorrectionRequestTemplate, viewModel);
   } catch (error) {
-    console.error('Failed to get create record correction request', error);
+    console.error('Failed to get create record correction request', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };
@@ -108,7 +108,7 @@ export const postCreateRecordCorrectionRequest = async (req: PostCreateRecordCor
 
     return res.render(createRecordCorrectionRequestTemplate, viewModel);
   } catch (error) {
-    console.error('Failed to post create record correction request', error);
+    console.error('Failed to post create record correction request', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

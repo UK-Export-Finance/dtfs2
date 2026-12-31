@@ -1,5 +1,5 @@
 import { MOCK_COMPANY_REGISTRATION_NUMBERS } from '@ukef/dtfs2-common/test-helpers';
-import axios, { HttpStatusCode } from 'axios';
+import axios, { AxiosError, HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
 import { CustomExpressRequest, PROBABILITY_OF_DEFAULT, HEADERS, SalesForceParty } from '@ukef/dtfs2-common';
 import { Response } from 'express';
@@ -190,6 +190,22 @@ describe('getOrCreateParty', () => {
 
     expect(mockResponse._getStatusCode()).toBe(HttpStatusCode.InternalServerError);
     expect(mockResponse._getData()).toEqual({ status: HttpStatusCode.InternalServerError, message: 'An unknown error occurred' });
+  });
+
+  it('should log sanitised details when an Axios error is thrown', async () => {
+    // Arrange
+    const error = new AxiosError('Request failed');
+    error.code = 'ERR_BAD_REQUEST';
+    jest.mocked(findACBSIndustrySector).mockRejectedValueOnce(error);
+    jest.spyOn(axios, 'isAxiosError').mockReturnValue(true);
+
+    // Act
+    await getOrCreateParty(mockRequest, mockResponse);
+
+    // Assert
+    expect(console.error).toHaveBeenCalledWith('Error calling Party DB API %o', expect.objectContaining({ code: 'ERR_BAD_REQUEST' }));
+    expect(mockResponse._getStatusCode()).toBe(HttpStatusCode.InternalServerError);
+    expect(mockResponse._getData()).toBe('Error calling Party DB API');
   });
 
   it(`should return ${HttpStatusCode.InternalServerError} when UKEF industry code is not found`, async () => {

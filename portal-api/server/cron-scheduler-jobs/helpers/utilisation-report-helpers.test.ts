@@ -1,5 +1,6 @@
 import { BankReportPeriodSchedule, UtilisationReportStatus, UTILISATION_REPORT_STATUS, PENDING_RECONCILIATION } from '@ukef/dtfs2-common';
 import { difference } from 'lodash';
+import { AxiosError, AxiosHeaders } from 'axios';
 import {
   getReportDueDate,
   getFormattedReportDueDate,
@@ -437,6 +438,41 @@ describe('utilisation-report-helpers', () => {
       expect(sendEmailCallback).toHaveBeenCalledWith(bankTwoEmail, bankTwoTeamName, 'October 2023');
       expect(console.error).toHaveBeenCalledTimes(1);
       expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Failed to send'), expect.any(Error));
+    });
+
+    it('should sanitise a rethrown Axios error without exposing central API credentials', async () => {
+      // Arrange
+      const bank: BankResponse = {
+        ...aBank(),
+        isVisibleInTfmUtilisationReports: true,
+        paymentOfficerTeam: { emails: ['bank@example.com'], teamName: 'Bank Payment Officer Team' },
+      };
+
+      const config = { headers: new AxiosHeaders({ 'x-api-key': 'central-api-secret' }) };
+      const response = { status: 500, statusText: 'Server Error', headers: {}, config, data: { token: 'response-secret' } };
+
+      const error = new AxiosError('Request failed', 'ERR_BAD_RESPONSE', config, undefined, response);
+
+      jest.mocked(api.getAllBanks).mockResolvedValue([bank]);
+      jest.mocked(api.getUtilisationReports).mockRejectedValue(error);
+
+      // Act
+      await sendEmailToAllBanksWhereReportNotReceived({
+        emailDescription: 'report due',
+        sendEmailCallback: jest.fn(),
+      });
+
+      // Assert
+      expect(console.error).toHaveBeenCalledWith(
+        expect.stringContaining('Failed to send'),
+        expect.objectContaining({ responseStatus: 500, data: { token: '[REDACTED]' } }),
+      );
+
+      expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('central-api-secret');
+      expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('response-secret');
+
+      expect(error.response).toBe(response);
+      expect(config.headers.get('x-api-key')).toBe('central-api-secret');
     });
 
     it('sends emails to all banks', async () => {

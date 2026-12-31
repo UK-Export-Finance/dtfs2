@@ -7,6 +7,7 @@ import {
   getOneIndexedMonth,
   getFormattedReportPeriodWithLongMonth,
   REPORT_NOT_RECEIVED,
+  sanitiseErrorForLogging,
 } from '@ukef/dtfs2-common';
 import externalApi from '../../external-api/api';
 import api from '../../v1/api';
@@ -166,7 +167,7 @@ export const sendEmailToAllBanksWhereReportNotReceived = async ({
     try {
       await sendEmailToBankIfReportNotReceived(bank, emailDescription, sendEmailCallback);
     } catch (error) {
-      console.error(`Failed to send '${emailDescription}' email to '${bank.name}' (bank ID: ${bank.id})`, error);
+      console.error(`Failed to send '${emailDescription}' email to '${bank.name}' (bank ID: ${bank.id})`, sanitiseErrorForLogging(error));
     }
   }
 

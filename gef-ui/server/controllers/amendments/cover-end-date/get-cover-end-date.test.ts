@@ -1,7 +1,7 @@
 import * as dtfsCommon from '@ukef/dtfs2-common';
 import { DEAL_STATUS, PORTAL_LOGIN_STATUS, DEAL_SUBMISSION_TYPE, ROLES, PortalFacilityAmendmentWithUkefId, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
 import { aPortalSessionUser } from '@ukef/dtfs2-common/test-helpers';
-import { HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { createMocks } from 'node-mocks-http';
 
 /* eslint-disable import/first */
@@ -74,6 +74,31 @@ describe('getCoverEndDate', () => {
     dealId,
     facilityId,
     amendmentId,
+  });
+
+  it('should omit Axios headers from amendment failure logs', async () => {
+    // Arrange
+    const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', {
+      url: '/amendment',
+      headers: new AxiosHeaders({ Authorization: 'Bearer test-token', 'x-api-key': 'test-key' }),
+    });
+
+    const { req, res } = getHttpMocks();
+    getAmendmentMock.mockRejectedValue(error);
+
+    // Act
+    await getCoverEndDate(req, res);
+
+    // Assert
+    expect(console.error).toHaveBeenCalledWith(
+      'Error getting amendments cover end date page %o',
+      expect.objectContaining({ url: '/amendment', code: 'ERR_BAD_REQUEST' }),
+    );
+
+    expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('test-token');
+    expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('test-key');
+
+    expect(res._getRenderView()).toEqual('partials/problem-with-service.njk');
   });
 
   it('should render the cover end date template if the facility is valid', async () => {

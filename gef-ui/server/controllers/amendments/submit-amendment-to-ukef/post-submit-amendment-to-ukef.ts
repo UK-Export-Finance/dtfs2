@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, TEAM_IDS, nowZeroSeconds } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, TEAM_IDS, nowZeroSeconds, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { getUnixTime } from 'date-fns';
 import { validationErrorHandler } from '../../../utils/helpers';
@@ -99,7 +99,7 @@ export const postSubmitAmendmentToUkef = async (req: PostSubmitAmendmentToUkefRe
 
     return res.redirect(getAmendmentsUrl({ dealId, facilityId, amendmentId, page: PORTAL_AMENDMENT_PAGES.APPROVED_BY_UKEF }));
   } catch (error) {
-    console.error('Error posting submitted amendment to UKEF %o', error);
+    console.error('Error posting submitted amendment to UKEF %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

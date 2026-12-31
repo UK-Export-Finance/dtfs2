@@ -1,4 +1,4 @@
-import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, DayMonthYearInput, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { FacilityEndDateViewModel } from '../../../types/view-models/amendments/facility-end-date-view-model';
@@ -94,7 +94,7 @@ export const postFacilityEndDate = async (req: PostFacilityEndDateRequest, res: 
 
     return res.redirect(nextPage);
   } catch (error) {
-    console.error('Error posting amendments facility end date page %o', error);
+    console.error('Error posting amendments facility end date page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

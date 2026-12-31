@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -62,7 +62,7 @@ export const getEligibility = async (req: GetEligibilityRequest, res: Response) 
 
     return res.render('partials/amendments/eligibility.njk', viewModel);
   } catch (error) {
-    console.error('Error getting amendments eligibility page %o', error);
+    console.error('Error getting amendments eligibility page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

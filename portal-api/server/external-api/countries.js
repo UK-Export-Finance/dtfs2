@@ -1,6 +1,6 @@
 const axios = require('axios');
 const dotenv = require('dotenv');
-const { HEADERS } = require('@ukef/dtfs2-common');
+const { HEADERS, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { isValidRegex } = require('../v1/validation/validateIds');
 const { COUNTRY_CODE } = require('../constants/regex');
 
@@ -23,7 +23,7 @@ const getCountries = async () => {
     url: `${EXTERNAL_API_URL}/countries`,
     headers,
   }).catch((error) => {
-    console.error('Error retrieving countries from External API %o', error);
+    console.error('Error retrieving countries from External API %o', sanitiseErrorForLogging(error));
     return { status: error?.response?.status || 500, data: 'Failed to get countries' };
   });
 
@@ -58,7 +58,7 @@ const getCountry = async (code) => {
     url: `${EXTERNAL_API_URL}/countries/${code}`,
     headers,
   }).catch((error) => {
-    console.error('Error retrieving country from External API %o', error);
+    console.error('Error retrieving country from External API %o', sanitiseErrorForLogging(error));
 
     return {
       status: 500,

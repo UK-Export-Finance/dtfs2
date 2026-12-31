@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, FLASH_TYPES } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, FLASH_TYPES, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
 import { asUserSession } from '../../../helpers/express-session';
 import { canSubmissionTypeBeCancelled, isDealCancellationInDraft } from '../../helpers/deal-cancellation-enabled.helper';
@@ -49,7 +49,7 @@ export const getDealCancellationDetails = async (req: GetDealCancellationDetails
 
     return res.render('case/cancellation/check-details.njk', checkDetailsViewModel);
   } catch (error) {
-    console.error('Error getting deal cancellation details', error);
+    console.error('Error getting deal cancellation details', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -88,7 +88,7 @@ export const postDealCancellationDetails = async (req: PostDealCancellationDetai
 
     return res.redirect(`/case/${_id}/deal`);
   } catch (error) {
-    console.error('Error cancelling deal', error);
+    console.error('Error cancelling deal', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Request, Response } from 'express';
 import api from '../../../api';
 import { asLoggedInUserSession } from '../../../helpers/express-session';
@@ -20,7 +21,7 @@ export const getPreviousReports = async (req: GetPreviousReportsRequest, res: Re
 
     return res.render('utilisation-report-service/previous-reports/previous-reports.njk', previousReportsViewModel);
   } catch (error) {
-    console.error('Failed to get previous reports: %o', error);
+    console.error('Failed to get previous reports: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

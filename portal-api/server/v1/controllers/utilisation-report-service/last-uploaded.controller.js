@@ -1,3 +1,4 @@
+const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 
 const getLastUploadedReportByBankId = async (req, res) => {
@@ -15,7 +16,7 @@ const getLastUploadedReportByBankId = async (req, res) => {
 
     return res.status(200).send(lastUploadedReport);
   } catch (error) {
-    console.error('Unable to get last uploaded report %o', error);
+    console.error('Unable to get last uploaded report %o', sanitiseErrorForLogging(error));
     return res.status(error.response?.status ?? 500).send({ message: 'Failed to get last uploaded report' });
   }
 };

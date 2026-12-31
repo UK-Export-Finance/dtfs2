@@ -1,4 +1,4 @@
-import { UtilisationReportEntity } from '@ukef/dtfs2-common';
+import { UtilisationReportEntity, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { generateReportReconciledEmailVariables } from './generate-report-reconciled-email-variables';
 import externalApi from '../../../../../external-api/api';
 import EMAIL_TEMPLATE_IDS from '../../../../../constants/email-template-ids';
@@ -23,7 +23,7 @@ export const SendReportReconciledEmail = async (report: UtilisationReportEntity)
       ),
     );
   } catch (error) {
-    console.error('Error sending record reconciled email - SendReportReconciledEmail %o', error);
+    console.error('Error sending record reconciled email - SendReportReconciledEmail %o', sanitiseErrorForLogging(error));
 
     throw error;
   }

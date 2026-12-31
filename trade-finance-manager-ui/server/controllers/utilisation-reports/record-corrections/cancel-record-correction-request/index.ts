@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { getLinkToPremiumPaymentsTab } from '../../helpers';
 import { asUserSession } from '../../../../helpers/express-session';
 import api from '../../../../api';
@@ -29,7 +29,7 @@ export const getCancelRecordCorrectionRequest = async (req: GetCancelRecordCorre
 
     return res.redirect(getLinkToPremiumPaymentsTab(reportId, [Number(feeRecordId)]));
   } catch (error) {
-    console.error('Failed to get cancel record correction request %o', error);
+    console.error('Failed to get cancel record correction request %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

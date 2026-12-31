@@ -1,7 +1,7 @@
 import { TestApiError, portalAmendmentToUkefEmailVariables } from '@ukef/dtfs2-common/test-helpers';
 import { createMocks } from 'node-mocks-http';
 import { PORTAL_AMENDMENT_STATUS, AMENDMENT_TYPES, API_ERROR_CODE, AnyObject } from '@ukef/dtfs2-common';
-import { HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { ObjectId } from 'mongodb';
 import { generatePortalAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import { aPortalUser } from '../../../../../test-helpers';
@@ -187,6 +187,41 @@ describe('patchSubmitAmendment', () => {
       expect(sendEmailSpy).toHaveBeenCalledWith(EMAIL_TEMPLATE_IDS.PORTAL_AMENDMENT_SUBMITTED_TO_UKEF_MAKER_EMAIL, emails[0], emailVariables);
       expect(sendEmailSpy).toHaveBeenCalledWith(EMAIL_TEMPLATE_IDS.PORTAL_AMENDMENT_SUBMITTED_TO_UKEF_CHECKER_EMAIL, emails[1], emailVariables);
       expect(sendEmailSpy).toHaveBeenCalledWith(EMAIL_TEMPLATE_IDS.PORTAL_AMENDMENT_SUBMITTED_TO_UKEF_PIM_EMAIL, emails[2], emailVariables);
+    });
+
+    it('should omit Axios headers from email failure logs and return the existing error response', async () => {
+      // Arrange
+      const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', {
+        url: '/email',
+        headers: new AxiosHeaders({ 'x-api-key': 'test-key' }),
+      });
+
+      sendEmailSpy.mockRejectedValue(error);
+
+      const log = jest.spyOn(console, 'error').mockImplementation();
+      const { req, res } = generateHttpMocks({ auditDetails, newStatus, referenceNumber: testReferenceNumber, emailVariables: mockEmailVariables });
+
+      try {
+        // Act
+        await patchSubmitAmendment(req, res);
+
+        // Assert
+        expect(log).toHaveBeenCalledWith(
+          '%s %o',
+          'Error updating portal amendment on submit',
+          expect.objectContaining({ url: '/email', code: 'ERR_BAD_REQUEST' }),
+        );
+
+        expect(JSON.stringify(log.mock.calls)).not.toContain('test-key');
+        expect(res._getStatusCode()).toEqual(HttpStatusCode.InternalServerError);
+
+        expect(res._getData()).toEqual({
+          status: HttpStatusCode.InternalServerError,
+          message: 'Unknown error occurred when updating portal amendment status',
+        });
+      } finally {
+        log.mockRestore();
+      }
     });
 
     it('should return the correct status and body if PortalFacilityAmendmentService.submitPortalFacilityAmendmentToUkef throws an api error', async () => {

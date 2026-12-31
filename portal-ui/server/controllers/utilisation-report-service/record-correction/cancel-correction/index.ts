@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response, Request } from 'express';
 import { asLoggedInUserSession } from '../../../../helpers/express-session';
 import api from '../../../../api';
@@ -30,7 +31,7 @@ export const cancelUtilisationReportCorrection = async (req: CancelUtilisationRe
 
     return res.redirect('/utilisation-report-upload');
   } catch (error) {
-    console.error('Failed to cancel correction: %o', error);
+    console.error('Failed to cancel correction: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

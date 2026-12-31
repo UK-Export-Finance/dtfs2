@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../api';
 
 export type GetAmendmentRequest = CustomExpressRequest<{
@@ -24,7 +24,7 @@ export const getAmendment = async (req: GetAmendmentRequest, res: Response) => {
     return res.status(HttpStatusCode.Ok).send(amendment);
   } catch (error) {
     const errorMessage = 'Failed to get the amendment';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

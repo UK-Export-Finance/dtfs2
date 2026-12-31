@@ -1,5 +1,12 @@
 const FormData = require('form-data');
-const { isValidCompanyRegistrationNumber, InvalidFacilityIdError, InvalidDealIdError, TIMEOUT } = require('@ukef/dtfs2-common');
+const {
+  isValidCompanyRegistrationNumber,
+  InvalidFacilityIdError,
+  InvalidDealIdError,
+  TIMEOUT,
+  sanitiseErrorForLogging,
+  redactSensitiveValues,
+} = require('@ukef/dtfs2-common');
 const { PORTAL_FACILITY_AMENDMENT_WITH_UKEF_ID } = require('@ukef/dtfs2-common/schemas');
 const { HttpStatusCode } = require('axios');
 const { portalApi, externalApi } = require('./axios');
@@ -22,7 +29,8 @@ const validateBank = async ({ dealId, bankId, userToken }) => {
     const { data } = await portalApi.get('/validate/bank', { ...config(userToken), data: { dealId, bankId } });
     return data;
   } catch (error) {
-    console.error('Unable to validate the bank %o', error);
+    console.error('Unable to validate the bank %o', sanitiseErrorForLogging(error));
+
     return { status: error?.response?.status || HttpStatusCode.InternalServerError, data: 'Failed to validate bank' };
   }
 };
@@ -50,7 +58,7 @@ const getTfmTeam = async ({ teamId, userToken }) => {
     const { data } = await portalApi.get(`/tfm/team/${teamId}`, config(userToken));
     return data;
   } catch (error) {
-    console.error('Unable to get TFM team %s %o', teamId, error);
+    console.error('Unable to get TFM team %s %o', teamId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -117,6 +125,7 @@ const updateSupportingInformation = async ({ dealId, application, field, user, u
     const { data } = await portalApi.put(`/gef/application/supporting-information/${dealId}`, { application, field, user }, config(userToken));
     return data;
   } catch (error) {
+    console.error('Unable to update supporting information for deal %s %o', dealId, sanitiseErrorForLogging(error));
     return apiErrorHandler(error);
   }
 };
@@ -244,7 +253,8 @@ const getCompanyByRegistrationNumber = async ({ registrationNumber, userToken })
 
     return { company: data };
   } catch (error) {
-    console.error(`Error calling Portal API 'GET /gef/companies/:registrationNumber': %o`, error);
+    console.error(`Error calling Portal API 'GET /gef/companies/:registrationNumber': %o`, sanitiseErrorForLogging(error));
+
     switch (error?.response?.status) {
       case HttpStatusCode.BadRequest:
         return {
@@ -307,7 +317,7 @@ const getUserDetails = async ({ userId, userToken }) => {
 
 const uploadFile = async ({ files, id, userToken, maxSize: maxFileSize, documentPath }) => {
   if (!files?.length || !id || !userToken) {
-    console.error('uploadFile: API call failed for id %s, number of files %s, user token %s', id, files?.length, userToken);
+    console.error('uploadFile: API call failed for id %s, number of files %s', id, files?.length);
     return false;
   }
 
@@ -342,7 +352,12 @@ const uploadFile = async ({ files, id, userToken, maxSize: maxFileSize, document
 
     return data;
   } catch (error) {
-    console.error('GEF-UI - Error uploading file %o', error);
+    console.error(
+      'GEF-UI - Error uploading file %o. Upload fields %o',
+      sanitiseErrorForLogging(error),
+      redactSensitiveValues({ parentId: id, maxSize: maxFileSize, documentPath }),
+    );
+
     return apiErrorHandler(error);
   }
 };
@@ -355,7 +370,7 @@ const deleteFile = async ({ fileId, userToken, documentPath }) => {
     });
     return data;
   } catch (error) {
-    console.error('Unable to delete the file %o', error);
+    console.error('Unable to delete the file %o', sanitiseErrorForLogging(error));
     return apiErrorHandler(error);
   }
 };
@@ -375,7 +390,7 @@ const downloadFile = async ({ fileId, userToken }) => {
     });
     return data;
   } catch (error) {
-    console.error('Unable to download the file %o', error);
+    console.error('Unable to download the file %o', sanitiseErrorForLogging(error));
     return apiErrorHandler(error);
   }
 };
@@ -406,7 +421,7 @@ const getAmendment = async ({ facilityId, amendmentId, userToken }) => {
 
     throw new Error(`Failed to parse response body from portal-api. ${error}`);
   } catch (error) {
-    console.error('Failed to get the amendment with facility id %s and amendment id %s: %o', facilityId, amendmentId, error);
+    console.error('Failed to get the amendment with facility id %s and amendment id %s: %o', facilityId, amendmentId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -429,7 +444,7 @@ const getAmendmentsOnDeal = async ({ dealId, userToken, statuses }) => {
 
     return response.data;
   } catch (error) {
-    console.error('Failed to get amendments for facilities on deal with id %s: %o', dealId, error);
+    console.error('Failed to get amendments for facilities on deal with id %s: %o', dealId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -455,7 +470,7 @@ const getLatestAmendmentFacilityValueAndCoverEndDate = async ({ facilityId, user
 
     return response.data;
   } catch (error) {
-    console.error('Failed to get latest value and cover end date for the facility %s: %o', facilityId, error);
+    console.error('Failed to get latest value and cover end date for the facility %s: %o', facilityId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -478,7 +493,7 @@ const getPortalAmendmentsOnDeal = async ({ dealId, userToken, statuses }) => {
 
     return response.data;
   } catch (error) {
-    console.error('Failed to get portal amendments for facilities on deal with id %s: %o', dealId, error);
+    console.error('Failed to get portal amendments for facilities on deal with id %s: %o', dealId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -512,7 +527,7 @@ const upsertAmendment = async ({ facilityId, dealId, amendment, userToken }) => 
 
     return data;
   } catch (error) {
-    console.error('Failed to upsert the amendment to facility with id: %s and amendment details: %o: %o', facilityId, payload, error);
+    console.error('Failed to upsert the amendment to facility with id: %s and amendment details: %o: %o', facilityId, payload, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -544,7 +559,13 @@ const updateAmendment = async ({ facilityId, amendmentId, update, userToken }) =
     const { data } = await portalApi.patch(`/gef/facilities/${facilityId}/amendments/${amendmentId}`, payload, { ...config(userToken) });
     return data;
   } catch (error) {
-    console.error('Failed to update the amendment with id %s on facility with id %s with update: %o %o', amendmentId, facilityId, payload, error);
+    console.error(
+      'Failed to update the amendment with id %s on facility with id %s with update: %o %o',
+      amendmentId,
+      facilityId,
+      payload,
+      sanitiseErrorForLogging(error),
+    );
     throw error;
   }
 };
@@ -605,7 +626,13 @@ const updateSubmitAmendment = async ({
     const { data } = await portalApi.patch(`/gef/facilities/${facilityId}/amendments/${amendmentId}/submit-amendment`, payload, { ...config(userToken) });
     return data;
   } catch (error) {
-    console.error('Failed to update the amendment with id %s on facility id %s with update %o %o', amendmentId, facilityId, payload, error);
+    console.error(
+      'Failed to update the amendment with id %s on facility id %s with update %o %o',
+      amendmentId,
+      facilityId,
+      payload,
+      sanitiseErrorForLogging(error),
+    );
     throw error;
   }
 };
@@ -643,7 +670,13 @@ const updateAmendmentStatus = async ({ facilityId, amendmentId, newStatus, userT
     const { data } = await portalApi.patch(`/gef/facilities/${facilityId}/amendments/${amendmentId}/status`, payload, { ...config(userToken) });
     return data;
   } catch (error) {
-    console.error('Failed to update the status of amendment with id %s on facility with id %s to status: %s %o', amendmentId, facilityId, newStatus, error);
+    console.error(
+      'Failed to update the status of amendment with id %s on facility with id %s to status: %s %o',
+      amendmentId,
+      facilityId,
+      newStatus,
+      sanitiseErrorForLogging(error),
+    );
     throw error;
   }
 };
@@ -679,7 +712,7 @@ const deleteAmendment = async ({ facilityId, amendmentId, userToken, makersEmail
 
     return portalApi.delete(`/gef/facilities/${facilityId}/amendments/${amendmentId}`, { ...config(userToken), data: { ...payload } });
   } catch (error) {
-    console.error('Failed to delete the amendment with id %s on facility with id %s %o', amendmentId, facilityId, error);
+    console.error('Failed to delete the amendment with id %s on facility with id %s %o', amendmentId, facilityId, sanitiseErrorForLogging(error));
     throw error;
   }
 };
@@ -712,7 +745,7 @@ const getTfmDeal = async ({ dealId, userToken }) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to get TFM deal %s %o', dealId, error);
+    console.error('Unable to get TFM deal %s %o', dealId, sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -745,7 +778,7 @@ const getTfmFacility = async ({ facilityId, userToken }) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to fetch TFM facility %s %o', facilityId, error);
+    console.error('Unable to fetch TFM facility %s %o', facilityId, sanitiseErrorForLogging(error));
     return false;
   }
 };
@@ -762,7 +795,7 @@ const getFacilityExposurePeriod = async (startDate, endDate, type) => {
 
     return response.data;
   } catch (error) {
-    console.error('Unable to fetch TFM facility exposure period %o', error);
+    console.error('Unable to fetch TFM facility exposure period %o', sanitiseErrorForLogging(error));
     return { status: error?.code || HttpStatusCode.InternalServerError, data: 'Failed to get facility exposure period' };
   }
 };

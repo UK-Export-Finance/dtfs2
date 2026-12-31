@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { AddToAnExistingPaymentViewModel } from '../../../types/view-models';
 import api from '../../../api';
 import { asUserSession } from '../../../helpers/express-session';
@@ -67,7 +67,7 @@ export const addToAnExistingPayment = async (req: AddToAnExistingPaymentRequest,
 
     return res.render('utilisation-reports/add-to-an-existing-payment.njk', addToAnExistingPaymentViewModel);
   } catch (error) {
-    console.error('Failed to add fees to an existing payment: %o', error);
+    console.error('Failed to add fees to an existing payment: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

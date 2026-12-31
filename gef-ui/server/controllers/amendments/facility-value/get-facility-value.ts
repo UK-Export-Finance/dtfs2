@@ -1,4 +1,10 @@
-import { CURRENCY, CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import {
+  CURRENCY,
+  CustomExpressRequest,
+  PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES,
+  PORTAL_AMENDMENT_STATUS,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { FacilityValueViewModel } from '../../../types/view-models/amendments/facility-value-view-model';
@@ -71,7 +77,7 @@ export const getFacilityValue = async (req: GetFacilityValueRequest, res: Respon
 
     return res.render('partials/amendments/facility-value.njk', viewModel);
   } catch (error) {
-    console.error('Error getting amendments facility value page %o', error);
+    console.error('Error getting amendments facility value page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

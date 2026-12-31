@@ -1,4 +1,4 @@
-import { CustomExpressRequest, InvalidAmendmentStatusError, PORTAL_AMENDMENT_STATUS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, InvalidAmendmentStatusError, PORTAL_AMENDMENT_STATUS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -52,7 +52,7 @@ export const postCancelPortalFacilityAmendment = async (req: PostCancelPortalFac
 
     return res.redirect(`/gef/application-details/${dealId}`);
   } catch (error) {
-    console.error('Error posting cancel amendments page %o', error);
+    console.error('Error posting cancel amendments page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

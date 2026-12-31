@@ -3,6 +3,7 @@ import {
   PORTAL_AMENDMENT_STATUS,
   PORTAL_AMENDMENT_SUBMITTED_STATUSES,
   PORTAL_AMENDMENT_INPROGRESS_STATUSES,
+  sanitiseErrorForLogging,
 } from '@ukef/dtfs2-common';
 import api from '../services/api';
 
@@ -39,7 +40,7 @@ export const getSubmittedAmendmentDetails = async (application, userToken) => {
       isPortalAmendmentInProgress,
     };
   } catch (error) {
-    console.error('Error fetching submitted amendment details %o', error);
+    console.error('Error fetching submitted amendment details %o', sanitiseErrorForLogging(error));
     return null;
   }
 };

@@ -24,6 +24,9 @@ describe('getAllAmendmentsInProgress', () => {
 
     expect(axiosMock.history.get[0].headers.Authorization).toEqual('userToken');
 
-    expect(consoleErrorMock).toHaveBeenCalledWith('Unable to get the amendments in progress %o', expect.any(Error));
+    expect(consoleErrorMock).toHaveBeenCalledWith(
+      'Unable to get the amendments in progress %o',
+      expect.objectContaining({ url, responseStatus: HttpStatusCode.InternalServerError }),
+    );
   });
 });

@@ -1,6 +1,6 @@
 import { TestApiError } from '@ukef/dtfs2-common/test-helpers';
 import { QueryRunner } from 'typeorm';
-import { HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { SqlDbDataSource } from '@ukef/dtfs2-common/sql-db-connection';
 import { executeWithSqlTransaction } from './execute-with-sql-transaction';
 import { TransactionFailedError } from '../errors';
@@ -132,6 +132,32 @@ describe('executeWithSqlTransaction', () => {
 
     // Act / Assert
     await expect(executeWithSqlTransaction(functionToExecute)).rejects.toThrow(TransactionFailedError.forError(error));
+  });
+
+  it('should omit Axios headers from transaction error logs while preserving rollback and wrapping', async () => {
+    // Arrange
+    const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', {
+      url: '/email',
+      headers: new AxiosHeaders({ 'x-api-key': 'test-key' }),
+    });
+
+    const functionToExecute = jest.fn().mockRejectedValue(error);
+
+    const log = jest.spyOn(console, 'error').mockImplementation();
+
+    try {
+      // Act
+      const result = executeWithSqlTransaction(functionToExecute);
+
+      // Assert
+      await expect(result).rejects.toThrow(TransactionFailedError.forError(error));
+      expect(mockRollbackTransaction).toHaveBeenCalled();
+
+      expect(log).toHaveBeenCalledWith('Error thrown within SQL transaction: %o', expect.objectContaining({ url: '/email', code: 'ERR_BAD_REQUEST' }));
+      expect(JSON.stringify(log.mock.calls)).not.toContain('test-key');
+    } finally {
+      log.mockRestore();
+    }
   });
 
   it("throws a specific 'TransactionFailedError' if the supplied function throws an 'ApiError'", async () => {

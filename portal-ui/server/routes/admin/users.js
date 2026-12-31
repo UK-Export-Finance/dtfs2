@@ -1,3 +1,4 @@
+const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const express = require('express');
 const api = require('../../api');
 const { getApiData, requestParams, errorHref, generateErrorSummary, constructPayload, convertUserFormDataToRequest } = require('../../helpers');
@@ -338,7 +339,7 @@ router.get('/users/reset-password/:_id', async (req, res) => {
       user,
     });
   } catch (error) {
-    console.error('Error fetching user data for password reset %o', error);
+    console.error('Error fetching user data for password reset %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 });
@@ -383,7 +384,7 @@ router.post('/users/reset-password/:_id', async (req, res) => {
       user,
     });
   } catch (error) {
-    console.error('Error sending reset password link %o', error);
+    console.error('Error sending reset password link %o', sanitiseErrorForLogging(error));
 
     const errorObject = {
       reset: {

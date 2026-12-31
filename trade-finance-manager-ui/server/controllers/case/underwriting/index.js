@@ -25,7 +25,7 @@ const getUnderwriterPage = async (req, res) => {
   const { user, userToken } = req.session;
 
   if (!dealId || !user || !userToken) {
-    console.error('Void request received %s %s %s', dealId, user, userToken);
+    console.error('Void request received %s %s', dealId, user);
     return res.render('_partials/problem-with-service.njk');
   }
 

@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { getEditPaymentsCheckboxIdsFromObjectKeys, getFeeRecordIdsFromEditPaymentsCheckboxIds } from '../../../helpers/edit-payments-table-checkbox-id-helper';
 import { RemoveFeesFromPaymentFormRequestBody } from '../../../helpers/remove-fees-from-payment-helper';
 import api from '../../../api';
@@ -37,7 +37,7 @@ export const postRemoveFeesFromPayment = async (req: RemoveFeesFromPaymentReques
 
     return res.redirect(`/utilisation-reports/${reportId}/edit-payment/${paymentId}?redirectTab=${redirectTab}`);
   } catch (error) {
-    console.error('Failed to remove fees from payment', error);
+    console.error('Failed to remove fees from payment', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

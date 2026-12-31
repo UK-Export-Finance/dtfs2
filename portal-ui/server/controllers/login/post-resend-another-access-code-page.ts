@@ -1,5 +1,5 @@
 import { HttpStatusCode } from 'axios';
-import { CustomExpressRequest, OTP_RESULT_TYPE } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, OTP_RESULT_TYPE, sanitiseErrorForLogging, getSafeRoute } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { attemptOtpLogin } from './attempt-otp-login';
 import { ResendAnotherAccessCodeViewModel } from '../../types/view-models/2fa/resend-another-access-code-view-model';
@@ -33,7 +33,7 @@ export const postResendAnotherAccessCodePage = async (req: PostResendAnotherAcce
     } = req;
 
     if (!userId || !userToken) {
-      console.error('UserId %s or userToken %s was not found', userId, userToken);
+      console.error('UserId %s or userToken was not found', userId);
       return res.redirect('/not-found');
     }
 
@@ -99,7 +99,7 @@ export const postResendAnotherAccessCodePage = async (req: PostResendAnotherAcce
 
     return res.redirect('/dashboard');
   } catch (error) {
-    console.error('Error submitting access code %o', error);
+    console.error('Error submitting access code %o', sanitiseErrorForLogging(error, getSafeRoute(req)));
 
     return res.render('_partials/problem-with-service.njk');
   }

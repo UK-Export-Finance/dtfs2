@@ -1,7 +1,7 @@
 import { aPortalSessionUser, TestApiError, portalAmendmentToUkefEmailVariables } from '@ukef/dtfs2-common/test-helpers';
 import { ObjectId } from 'mongodb';
 import httpMocks from 'node-mocks-http';
-import { HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { PORTAL_AMENDMENT_STATUS, AMENDMENT_TYPES, PortalFacilityAmendmentWithUkefId } from '@ukef/dtfs2-common';
 import { generatePortalAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import api from '../../api';
@@ -131,6 +131,37 @@ describe('controllers - facility amendment', () => {
       expect(res._getStatusCode()).toEqual(HttpStatusCode.InternalServerError);
       expect(res._getData()).toEqual({ message: 'Failed to update the amendment', status: HttpStatusCode.InternalServerError });
       expect(console.error).toHaveBeenCalledTimes(1);
+    });
+
+    it('should omit Axios headers from amendment failure logs', async () => {
+      // Arrange
+      const error = new AxiosError('Request failed', 'ERR_BAD_REQUEST', {
+        url: '/amendment',
+        headers: new AxiosHeaders({ 'x-api-key': 'test-key' }),
+      });
+
+      jest.mocked(api.patchPortalFacilitySubmitAmendment).mockRejectedValue(error);
+
+      const { req, res } = httpMocks.createMocks<PatchSubmitAmendmentRequest>({
+        params: { facilityId, amendmentId },
+        body: { newStatus, referenceNumber: testReferenceNumber },
+        user,
+      });
+
+      // Act
+      await patchSubmitAmendment(req, res);
+
+      // Assert
+      expect(console.error).toHaveBeenCalledWith(
+        '%s %o',
+        'Failed to update the amendment',
+        expect.objectContaining({ url: '/amendment', code: 'ERR_BAD_REQUEST' }),
+      );
+
+      expect(JSON.stringify(jest.mocked(console.error).mock.calls)).not.toContain('test-key');
+
+      expect(res._getStatusCode()).toEqual(HttpStatusCode.InternalServerError);
+      expect(res._getData()).toEqual({ message: 'Failed to update the amendment', status: HttpStatusCode.InternalServerError });
     });
   });
 });

@@ -2,7 +2,7 @@ import axios, { AxiosError, HttpStatusCode } from 'axios';
 import { Response } from 'express';
 import * as dotenv from 'dotenv';
 
-import { CustomExpressRequest, HEADERS, isValidCompanyRegistrationNumber } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, HEADERS, isValidCompanyRegistrationNumber, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -38,7 +38,7 @@ export const getCompanyByRegistrationNumber = async (req: GetCompanyByRegistrati
     const url: string = `${APIM_MDM_URL}v1/companies?registrationNumber=${encodeURIComponent(registrationNumber)}`;
 
     response = await axios.get(url, { headers }).catch((error: AxiosError) => {
-      console.error(`Error calling MDM API 'GET /companies?registrationNumber=': %o`, error);
+      console.error(`Error calling MDM API 'GET /companies?registrationNumber=': %o`, sanitiseErrorForLogging(error));
       return { status: error.response?.status, data: error.response?.data };
     });
   }

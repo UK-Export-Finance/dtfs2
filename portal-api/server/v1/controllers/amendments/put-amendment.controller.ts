@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest, PortalFacilityAmendmentUserValues } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, PortalFacilityAmendmentUserValues, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { generatePortalAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import api from '../../api';
 
@@ -34,7 +34,7 @@ export const putAmendment = async (req: PutAmendmentRequest, res: Response) => {
     return res.status(HttpStatusCode.Ok).send(amendmentResponse);
   } catch (error) {
     const errorMessage = 'Failed to update the amendment';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

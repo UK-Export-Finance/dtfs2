@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, TEAM_IDS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, TEAM_IDS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -66,7 +66,7 @@ export const getManualApprovalNeeded = async (req: GetManualApprovalNeededReques
 
     return res.render('partials/amendments/manual-approval-needed.njk', viewModel);
   } catch (error) {
-    console.error('Error getting manual approval needed amendment page %o', error);
+    console.error('Error getting manual approval needed amendment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

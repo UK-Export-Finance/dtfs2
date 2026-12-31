@@ -1,4 +1,5 @@
 import { MOCK_DEAL_AIN, fourDaysAgo, oneMonth, today, twoMonths, yearWithZeroLetter } from '@ukef/dtfs2-common/test-helpers';
+import { differenceInCalendarMonths, startOfMonth } from 'date-fns';
 import relative from '../../../relativeURL';
 import { errorSummary } from '../../../partials';
 import facilityPage from '../../../pages/facilityPage';
@@ -10,7 +11,32 @@ import { calculateTestFacilityTenorValue } from '../../../../support/utils/facil
 context('Amendments - automatic approval journey', () => {
   const facilityTenor = calculateTestFacilityTenorValue();
 
+  /**
+   * gets the amended tenor for a given facility
+   * @param {string} facilityId
+   * @returns {string} The amended tenor in months, formatted as "X month(s)".
+   */
+  const getAmendedTenor = (facilityId) => {
+    const url = `${Cypress.config('centralApiProtocol')}${Cypress.config('centralApiHost')}:${Cypress.config('centralApiPort')}`;
+
+    return cy
+      .request({
+        url: `${url}/v1/tfm/facilities/${facilityId}/amendments`,
+        headers: { 'x-api-key': Cypress.config('apiKey') },
+      })
+      .then(({ body }) => {
+        expect(body).to.have.length(1);
+        const tenor = body[0]?.tfm?.amendmentExposurePeriodInMonths;
+        expect(tenor).to.be.a('number').and.be.greaterThan(0);
+
+        return `${tenor} ${tenor === 1 ? 'month' : 'months'}`;
+      });
+  };
+
   describe('Amendment details - Change the Cover end date AND Facility value', () => {
+    const coverStartDate = startOfMonth(Number(MOCK_DEAL_AIN.mockFacilities[0].requestedCoverStartDate));
+    const originalFacilityTenor = `${differenceInCalendarMonths(oneMonth.date, coverStartDate) + 1} months`;
+    const amendedFacilityTenor = `${differenceInCalendarMonths(twoMonths.date, coverStartDate) + 1} months`;
     let dealId;
     let ukefFacilityId;
     const dealFacilities = [];
@@ -20,8 +46,10 @@ context('Amendments - automatic approval journey', () => {
         dealId = insertedDeal?._id || insertedDeal?.deal?._id;
 
         const { dealType, mockFacilities } = MOCK_DEAL_AIN;
+        const coverStartTimestamp = coverStartDate.getTime().toString();
+        const facility = { ...mockFacilities[0], issuedDate: coverStartTimestamp, requestedCoverStartDate: coverStartTimestamp };
 
-        return cy.createFacilities(dealId, [mockFacilities[0]], BANK1_MAKER1).then((createdFacilities) => {
+        return cy.createFacilities(dealId, [facility], BANK1_MAKER1).then((createdFacilities) => {
           dealFacilities.push(...createdFacilities);
           ukefFacilityId = createdFacilities[0]?.ukefFacilityId;
 
@@ -42,7 +70,7 @@ context('Amendments - automatic approval journey', () => {
       const facilityId = dealFacilities[0]._id;
 
       cy.visit(relative(`/case/${dealId}/deal`));
-      caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().contains(facilityTenor);
+      caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().contains(originalFacilityTenor);
       caseDealPage.dealFacilitiesTable.row(facilityId).facilityCoverEndDate().contains(oneMonth.d_MMMM_yyyy);
       caseDealPage.dealFacilitiesTable.row(facilityId).exportCurrency().contains(`${CURRENCY.GBP} 12,345.00`);
       caseDealPage.dealFacilitiesTable.row(facilityId).valueGBP().contains(`${CURRENCY.GBP} 12,345.00`);
@@ -57,7 +85,7 @@ context('Amendments - automatic approval journey', () => {
       facilityPage.facilityMaximumUkefExposure().contains(`${CURRENCY.GBP} 2,469.00`);
 
       facilityPage.facilityCoverEndDate().contains(oneMonth.d_MMMM_yyyy);
-      facilityPage.facilityTenor().contains(facilityTenor);
+      facilityPage.facilityTenor().contains(originalFacilityTenor);
     });
 
     it('should take you to `Check your answers page` page', () => {
@@ -211,7 +239,7 @@ context('Amendments - automatic approval journey', () => {
       const facilityId = dealFacilities[0]._id;
 
       cy.visit(relative(`/case/${dealId}/deal`));
-      caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().should('not.contain', facilityTenor);
+      caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().should('have.text', amendedFacilityTenor).and('not.have.text', originalFacilityTenor);
       caseDealPage.dealFacilitiesTable.row(facilityId).facilityCoverEndDate().contains(twoMonths.d_MMMM_yyyy);
       caseDealPage.dealFacilitiesTable.row(facilityId).exportCurrency().contains(`${CURRENCY.GBP} 123.00`);
       caseDealPage.dealFacilitiesTable.row(facilityId).valueGBP().contains(`${CURRENCY.GBP} 123.00`);
@@ -226,7 +254,7 @@ context('Amendments - automatic approval journey', () => {
       facilityPage.facilityMaximumUkefExposure().contains(`${CURRENCY.GBP} 24.60`);
 
       facilityPage.facilityCoverEndDate().contains(twoMonths.d_MMMM_yyyy);
-      facilityPage.facilityTenor().should('not.contain', facilityTenor);
+      facilityPage.facilityTenor().should('have.text', amendedFacilityTenor).and('not.have.text', originalFacilityTenor);
     });
   });
 
@@ -378,8 +406,10 @@ context('Amendments - automatic approval journey', () => {
       cy.login(PIM_USER_1);
       const facilityId = dealFacilities[0]._id;
 
+      getAmendedTenor(facilityId).as('amendedTenor');
+
       cy.visit(relative(`/case/${dealId}/deal`));
-      caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().should('not.contain', facilityTenor);
+      cy.get('@amendedTenor').then((tenor) => caseDealPage.dealFacilitiesTable.row(facilityId).facilityTenor().should('have.text', tenor));
       caseDealPage.dealFacilitiesTable.row(facilityId).facilityCoverEndDate().contains(twoMonths.d_MMMM_yyyy);
       caseDealPage.dealFacilitiesTable.row(facilityId).exportCurrency().contains(`${CURRENCY.GBP} 12,345.00`);
       caseDealPage.dealFacilitiesTable.row(facilityId).valueGBP().contains(`${CURRENCY.GBP} 12,345.00`);
@@ -392,7 +422,7 @@ context('Amendments - automatic approval journey', () => {
       facilityPage.facilityMaximumUkefExposure().contains(`${CURRENCY.GBP} 2,469.00`);
 
       facilityPage.facilityCoverEndDate().contains(twoMonths.d_MMMM_yyyy);
-      facilityPage.facilityTenor().should('not.contain', facilityTenor);
+      cy.get('@amendedTenor').then((tenor) => facilityPage.facilityTenor().should('have.text', tenor));
     });
   });
 

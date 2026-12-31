@@ -1,4 +1,4 @@
-import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_ASSIGNED_TO_MAKER_STATUSES, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import * as api from '../../../services/api';
 import { CancelAmendmentViewModel } from '../../../types/view-models/amendments/cancel-amendment-view-model';
@@ -56,7 +56,7 @@ export const getCancelPortalFacilityAmendment = async (req: GetCancelPortalFacil
 
     return res.render('partials/amendments/cancel.njk', viewModel);
   } catch (error) {
-    console.error('Error getting cancel portal facility amendment page %o', error);
+    console.error('Error getting cancel portal facility amendment page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

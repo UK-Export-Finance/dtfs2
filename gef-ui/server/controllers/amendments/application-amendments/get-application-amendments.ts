@@ -1,5 +1,11 @@
 import { Response } from 'express';
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, TFM_AMENDMENT_STATUS, isPortalFacilityAmendmentsFeatureFlagEnabled } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  PORTAL_AMENDMENT_STATUS,
+  TFM_AMENDMENT_STATUS,
+  isPortalFacilityAmendmentsFeatureFlagEnabled,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
 import { getSubmittedAmendmentDetails } from '../../../utils/submitted-amendment-details';
@@ -78,7 +84,7 @@ export const getApplicationAmendments = async (req: GetApplicationAmendmentsRequ
 
     return res.render('partials/amendments/application-amendments.njk', viewModel);
   } catch (error) {
-    console.error('Error getting application amendments page %o', error);
+    console.error('Error getting application amendments page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

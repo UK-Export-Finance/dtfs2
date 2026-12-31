@@ -1,5 +1,5 @@
 import { EntityManager } from 'typeorm';
-import { ApiError } from '@ukef/dtfs2-common';
+import { ApiError, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { SqlDbDataSource } from '@ukef/dtfs2-common/sql-db-connection';
 import { TransactionFailedError } from '../errors';
 
@@ -71,7 +71,7 @@ export const executeWithSqlTransaction = async <ReturnValue>(functionToExecute: 
 
     return result;
   } catch (error) {
-    console.error('Error thrown within SQL transaction: %o', error);
+    console.error('Error thrown within SQL transaction: %o', sanitiseErrorForLogging(error));
 
     await queryRunner.rollbackTransaction();
     if (error instanceof ApiError) {

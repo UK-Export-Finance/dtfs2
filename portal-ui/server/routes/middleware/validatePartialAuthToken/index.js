@@ -1,3 +1,4 @@
+const { sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const destroySessionAndRedirectToStart = require('../../../utils/destroy-session-and-redirect-to-start');
 const api = require('../../../api');
 /**
@@ -26,7 +27,7 @@ const validatePartialAuthToken = async (req, res, next) => {
     await api.validatePartialAuthToken(userToken);
     return next();
   } catch (error) {
-    console.error('Partial auth token is not valid, destroying the session %o', error);
+    console.error('Partial auth token is not valid, destroying the session %o', sanitiseErrorForLogging(error));
     return destroySessionAndRedirectToStart(req, res);
   }
 };

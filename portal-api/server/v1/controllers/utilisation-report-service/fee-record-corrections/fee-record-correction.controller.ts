@@ -1,4 +1,4 @@
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import api from '../../../api';
@@ -43,7 +43,7 @@ export const getFeeRecordCorrection = async (req: FeeRecordCorrectionRequest, re
   } catch (error) {
     const errorMessage = 'Failed to get fee record correction';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 
@@ -67,7 +67,7 @@ export const saveFeeRecordCorrection = async (req: FeeRecordCorrectionRequest, r
   } catch (error) {
     const errorMessage = 'Failed to save fee record correction';
 
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     const errorStatus = (isAxiosError(error) && error.response?.status) || HttpStatusCode.InternalServerError;
 

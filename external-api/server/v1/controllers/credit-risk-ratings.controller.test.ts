@@ -48,6 +48,10 @@ let mockResponse: MockResponse<Response>;
 
 jest.mock('axios');
 
+beforeEach(() => {
+  jest.spyOn(axios, 'isAxiosError').mockImplementation((value) => jest.requireActual<typeof import('axios')>('axios').isAxiosError(value));
+});
+
 describe('findAll', () => {
   beforeEach(() => {
     ({ req: mockRequest, res: mockResponse } = httpMocks.createMocks());
@@ -62,7 +66,7 @@ describe('findAll', () => {
 
   it(`should return ${HttpStatusCode.InternalServerError} when an error is thrown`, async () => {
     // Arrange
-    const mockError = new Error('Mock error');
+    const mockError = Object.assign(new Error('Mock error'), { code: 'ECONNRESET', isAxiosError: true });
 
     jest.mocked(axios).mockRejectedValueOnce(mockError);
 
@@ -72,7 +76,7 @@ describe('findAll', () => {
     // Assert
     expect(console.error).toHaveBeenCalledTimes(2);
 
-    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling Credit Risk Ratings API %o', mockError);
+    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling Credit Risk Ratings API %o', expect.objectContaining({ code: 'ECONNRESET' }));
 
     expect(console.error).toHaveBeenNthCalledWith(
       2,
@@ -84,9 +88,23 @@ describe('findAll', () => {
     expect(mockResponse._getData()).toEqual({ status: HttpStatusCode.InternalServerError, message: 'Error occurred during credit risk ratings endpoint call' });
   });
 
+  it('should log non-Axios errors without sanitising them', async () => {
+    // Arrange
+    const error = new Error('Unexpected error');
+    jest.mocked(axios).mockRejectedValueOnce(error);
+
+    // Act
+    await findAll(mockRequest, mockResponse);
+
+    // Assert
+    expect(console.error).toHaveBeenNthCalledWith(1, 'Error calling Credit Risk Ratings API %o', error);
+    expect(mockResponse._getStatusCode()).toBe(HttpStatusCode.InternalServerError);
+  });
+
   it(`should forward non-${HttpStatusCode.Ok} status and body when APIM MDM returns an HTTP error response`, async () => {
     // Arrange
     const mockAxiosError = {
+      isAxiosError: true,
       response: {
         status: HttpStatusCode.BadGateway,
         data: {
@@ -104,7 +122,10 @@ describe('findAll', () => {
 
     // Assert
     expect(console.error).toHaveBeenCalledTimes(1);
-    expect(console.error).toHaveBeenCalledWith('Error calling Credit Risk Ratings API %o', mockAxiosError);
+    expect(console.error).toHaveBeenCalledWith(
+      'Error calling Credit Risk Ratings API %o',
+      expect.objectContaining({ responseStatus: mockAxiosError.response.status, data: mockAxiosError.response.data }),
+    );
 
     expect(mockResponse._getStatusCode()).toBe(mockAxiosError.response.status);
     expect(mockResponse._getData()).toEqual(mockAxiosError.response.data);

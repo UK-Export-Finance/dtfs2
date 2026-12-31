@@ -10,6 +10,7 @@ const {
   AMENDMENT_BANK_DECISION,
   isPortalFacilityAmendmentsFeatureFlagEnabled,
   isFutureEffectiveDate,
+  sanitiseErrorForLogging,
 } = require('@ukef/dtfs2-common');
 const api = require('../../api');
 const {
@@ -113,7 +114,7 @@ const getCaseDeal = async (req, res) => {
       formattedFutureEffectiveDatePortalAmendments,
     });
   } catch (error) {
-    console.error('Unable to render deal %o', error);
+    console.error('Unable to render deal %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -569,7 +570,7 @@ const getCaseDocuments = async (req, res) => {
       amendmentsInProgressSubmittedFromPim,
     });
   } catch (error) {
-    console.error('Error getCaseDocuments %o', error);
+    console.error('Error getCaseDocuments %o', sanitiseErrorForLogging(error));
     return res.redirect('/not-found');
   }
 };

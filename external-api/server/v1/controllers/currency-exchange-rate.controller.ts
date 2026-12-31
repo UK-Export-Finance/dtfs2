@@ -32,7 +32,7 @@ Additional aspects:
 import { Response } from 'express';
 import axios from 'axios';
 import * as dotenv from 'dotenv';
-import { CURRENCY, CustomExpressRequest, HEADERS } from '@ukef/dtfs2-common';
+import { CURRENCY, CustomExpressRequest, HEADERS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { isValidCurrency, isValidDate } from '../../helpers';
 
 dotenv.config({ quiet: true });
@@ -108,7 +108,7 @@ export const getExchangeRate = async (req: GetExchangeRateRequest, res: Response
       headers,
       timeout: APIM_MDM_TIMEOUT_MS,
     }).catch((error: any) => {
-      console.error('Error calling Exchange rate API, %o', error);
+      console.error('Error calling Exchange rate API, %o', sanitiseErrorForLogging(error));
       return { data: error.response.data, status: error.response.status };
     });
 
@@ -134,7 +134,7 @@ export const getExchangeRate = async (req: GetExchangeRateRequest, res: Response
 
     return res.status(status).send(exchange);
   } catch (error) {
-    console.error('🚩 Error occurred during currencies/exchange endpoint call %o', error);
+    console.error('🚩 Error occurred during currencies/exchange endpoint call %o', sanitiseErrorForLogging(error));
     return res.status(400);
   }
 };

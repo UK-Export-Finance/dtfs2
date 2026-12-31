@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { format } from 'date-fns';
-import { CustomExpressRequest, getFormattedCurrencyAndAmount } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, getFormattedCurrencyAndAmount, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../../api';
 import { GetPaymentDetailsWithoutFeeRecordsResponseBody } from '../../../api-response-types';
 import { ConfirmDeletePaymentViewModel } from '../../../types/view-models';
@@ -63,7 +63,7 @@ export const getConfirmDeletePayment = async (req: GetConfirmDeletePaymentReques
 
     return res.render('utilisation-reports/confirm-delete-payment.njk', viewModel);
   } catch (error) {
-    console.error('Failed to render confirm delete payment page: %o', error);
+    console.error('Failed to render confirm delete payment page: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -90,7 +90,7 @@ export const postConfirmDeletePayment = async (req: PostConfirmDeletePaymentRequ
 
     return res.redirect(`/utilisation-reports/${reportId}/edit-payment/${paymentId}?redirectTab=${redirectTab}`);
   } catch (error) {
-    console.error('Failed to delete payment: %o', error);
+    console.error('Failed to delete payment: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

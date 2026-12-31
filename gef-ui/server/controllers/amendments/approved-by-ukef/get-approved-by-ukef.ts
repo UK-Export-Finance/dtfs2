@@ -1,5 +1,5 @@
 import { format, fromUnixTime } from 'date-fns';
-import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, DATE_FORMATS } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, PORTAL_AMENDMENT_STATUS, DATE_FORMATS, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import api from '../../../services/api';
 import { asLoggedInUserSession } from '../../../utils/express-session';
@@ -42,7 +42,7 @@ export const getApprovedByUkef = async (req: GetApprovedByUkefRequest, res: Resp
 
     return res.render('partials/amendments/submitted-page.njk', viewModel);
   } catch (error) {
-    console.error('Error getting approval by ukef page %o', error);
+    console.error('Error getting approval by ukef page %o', sanitiseErrorForLogging(error));
     return res.render('partials/problem-with-service.njk');
   }
 };

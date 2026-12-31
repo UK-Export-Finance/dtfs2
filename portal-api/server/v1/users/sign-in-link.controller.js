@@ -1,6 +1,6 @@
 const { HttpStatusCode } = require('axios');
 const { generateNoUserLoggedInAuditDetails, generatePortalAuditDetails } = require('@ukef/dtfs2-common/change-stream');
-const { PORTAL_LOGIN_STATUS, OTP_ERROR_CAUSES } = require('@ukef/dtfs2-common');
+const { PORTAL_LOGIN_STATUS, OTP_ERROR_CAUSES, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const { SIGN_IN_LINK, HTTP_ERROR_CAUSES } = require('../../constants');
 const { UserNotFoundError, InvalidSignInTokenError, InvalidUserIdError, InvalidOTPError } = require('../errors');
 const UserBlockedError = require('../errors/user-blocked.error');
@@ -311,7 +311,7 @@ class SignInLinkController {
 
       return res.status(HttpStatusCode.Ok).json({ numberOfSignInOtpAttemptsRemaining: signInOTPSendCount });
     } catch (error) {
-      console.error('Error creating email sign in OTP %o', error);
+      console.error('Error creating email sign in OTP %o', sanitiseErrorForLogging(error));
       if (error instanceof UserBlockedError) {
         return res.status(HttpStatusCode.Forbidden).send({
           error: 'Forbidden',

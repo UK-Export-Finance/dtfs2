@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest, mapReasonsToDisplayValues, getFormattedReportPeriodWithLongMonth } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, mapReasonsToDisplayValues, getFormattedReportPeriodWithLongMonth, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { RecordCorrectionRequestInformationViewModel, ProblemWithServiceViewModel } from '../../../../types/view-models';
 import { asUserSession } from '../../../../helpers/express-session';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../../constants';
@@ -71,7 +71,7 @@ export const getRecordCorrectionRequestInformation = async (req: RecordCorrectio
 
     return res.render('utilisation-reports/record-corrections/check-the-information.njk', checkTheInformationViewModel);
   } catch (error) {
-    console.error('Failed to render create record correction request - "check the information" page %o', error);
+    console.error('Failed to render create record correction request - "check the information" page %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };
@@ -98,7 +98,7 @@ export const postRecordCorrectionRequestInformation = async (req: RecordCorrecti
 
     return res.redirect(`/utilisation-reports/${reportId}/create-record-correction-request/${feeRecordId}/request-sent`);
   } catch (error) {
-    console.error('Failed to create record correction: %o', error);
+    console.error('Failed to create record correction: %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

@@ -1,4 +1,4 @@
-import { CustomExpressRequest, isStatusToDoOrToDoAmended } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, isStatusToDoOrToDoAmended, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { Response } from 'express';
 import axios from 'axios';
 import { PremiumPaymentsTableCheckboxSelectionsRequestBody } from '../../helpers';
@@ -96,7 +96,7 @@ export const postInitiateRecordCorrectionRequest = async (req: PostInitiateRecor
 
     return res.redirect(`/utilisation-reports/${reportId}/create-record-correction-request/${selectedFeeRecordId}`);
   } catch (error) {
-    console.error('Failed to initiate record correction request %o', error);
+    console.error('Failed to initiate record correction request %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }
 };

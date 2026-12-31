@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { format, startOfMonth, addMonths } from 'date-fns';
-import { getFormattedReportPeriodWithLongMonth, isFeeRecordCorrectionFeatureFlagEnabled, ReportPeriod } from '@ukef/dtfs2-common';
+import { getFormattedReportPeriodWithLongMonth, isFeeRecordCorrectionFeatureFlagEnabled, ReportPeriod, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { extractCsvData, removeCellAddressesFromArray } from '../../../utils/csv-utils';
 import { getUploadErrors, UtilisationReportUploadErrors } from './utilisation-report-upload-errors';
 import { getDueReportPeriodsByBankId, getReportDueDate } from './utilisation-report-status';
@@ -114,7 +114,7 @@ export const getUtilisationReportUpload = async (req: Request, res: Response) =>
       ...lastUploadedReportDetails,
     });
   } catch (error) {
-    console.error('Failed to render utilisation-report-upload:', error);
+    console.error('Failed to render utilisation-report-upload:', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -220,7 +220,7 @@ export const postUtilisationReportUpload = async (req: Request, res: Response) =
 
     return res.redirect('/utilisation-report-upload/confirm-and-send');
   } catch (error) {
-    console.error('Failed to upload utilisation report:', error);
+    console.error('Failed to upload utilisation report:', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -286,7 +286,7 @@ export const postReportConfirmAndSend = async (req: Request, res: Response) => {
     console.error('Error saving utilisation report %o', response);
     return res.render('_partials/problem-with-service.njk', { user });
   } catch (error) {
-    console.error('Error saving utilisation report %o', error);
+    console.error('Error saving utilisation report %o', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };
@@ -312,7 +312,7 @@ export const getReportConfirmation = (req: Request, res: Response) => {
       paymentOfficerEmails,
     });
   } catch (error) {
-    console.error(error);
+    console.error(sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk', { user });
   }
 };

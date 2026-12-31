@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { generateTfmAuditDetails } from '@ukef/dtfs2-common/change-stream';
 import api from '../../api';
 
@@ -27,7 +27,7 @@ export const deleteDealCancellation = async (req: DeleteDealCancellationRequest,
     return res.sendStatus(HttpStatusCode.NoContent);
   } catch (error) {
     const errorMessage = 'Failed to delete deal cancellation';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

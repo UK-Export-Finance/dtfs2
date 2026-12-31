@@ -1,6 +1,6 @@
 import { HttpStatusCode } from 'axios';
 import { Response } from 'express';
-import { ApiError, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { ApiError, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import api from '../../api';
 
 export type GetDealCancellationRequest = CustomExpressRequest<{
@@ -23,7 +23,7 @@ export const getDealCancellation = async (req: GetDealCancellationRequest, res: 
     return res.status(HttpStatusCode.Ok).send(dealCancellation);
   } catch (error) {
     const errorMessage = 'Failed to get deal cancellation';
-    console.error('%s %o', errorMessage, error);
+    console.error('%s %o', errorMessage, sanitiseErrorForLogging(error));
 
     if (error instanceof ApiError) {
       return res.status(error.status).send({

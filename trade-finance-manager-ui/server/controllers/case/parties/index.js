@@ -1,4 +1,4 @@
-const { FLASH_TYPES } = require('@ukef/dtfs2-common');
+const { FLASH_TYPES, sanitiseErrorForLogging } = require('@ukef/dtfs2-common');
 const api = require('../../../api');
 const { userCanEdit, isEmptyString, partyType } = require('./helpers');
 const validatePartyURN = require('./partyUrnValidation.validate');
@@ -60,7 +60,7 @@ const getAllParties = async (req, res) => {
       amendmentsInProgressSubmittedFromPim,
     });
   } catch (error) {
-    console.error('Error rendering all parties page %o', error);
+    console.error('Error rendering all parties page %o', sanitiseErrorForLogging(error));
     return res.redirect('/not-found');
   }
 };

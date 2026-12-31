@@ -1,5 +1,10 @@
 import { Response } from 'express';
-import { CustomExpressRequest, getFormattedReportPeriodWithLongMonth, UTILISATION_REPORT_STATUS_TAG_COLOURS } from '@ukef/dtfs2-common';
+import {
+  CustomExpressRequest,
+  getFormattedReportPeriodWithLongMonth,
+  UTILISATION_REPORT_STATUS_TAG_COLOURS,
+  sanitiseErrorForLogging,
+} from '@ukef/dtfs2-common';
 import { asUserSession } from '../../../../helpers/express-session';
 import api from '../../../../api';
 import { mapToRecordCorrectionStatus } from '../../helpers/map-record-correction-status';
@@ -43,7 +48,7 @@ export const getRecordCorrectionLogDetails = async (req: GetRecordCorrectionLogD
 
     return res.render('utilisation-reports/record-corrections/record-correction-log-details.njk', viewModel);
   } catch (error) {
-    console.error('Error getting record correction log details: %o', error);
+    console.error('Error getting record correction log details: %o', sanitiseErrorForLogging(error));
 
     return res.render('_partials/problem-with-service.njk', { user: req.session.user });
   }

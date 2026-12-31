@@ -1,3 +1,5 @@
+import { sanitiseErrorForLogging } from './axios-error-sanitiser';
+
 /**
  * Registers global handlers for unhandled promise rejections and uncaught exceptions.
  *
@@ -11,9 +13,9 @@
  */
 export const exceptionHandlers = () => {
   process.on('unhandledRejection', (error) => {
-    console.error('An unhandled promise rejection was caught %o', error);
+    console.error('An unhandled promise rejection was caught %o', sanitiseErrorForLogging(error));
   });
   process.on('uncaughtException', (error) => {
-    console.error('An uncaught exception was caught %o', error);
+    console.error('An uncaught exception was caught %o', sanitiseErrorForLogging(error));
   });
 };

@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { CustomExpressRequest } from '@ukef/dtfs2-common';
+import { CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { PRIMARY_NAVIGATION_KEYS } from '../../../constants';
 import { asUserSession } from '../../../helpers/express-session';
 import { ReasonForCancellingViewModel } from '../../../types/view-models';
@@ -47,7 +47,7 @@ export const getReasonForCancelling = async (req: GetReasonForCancellingRequest,
     };
     return res.render('case/cancellation/reason-for-cancelling.njk', reasonForCancellingViewModel);
   } catch (error) {
-    console.error('Error getting reason for cancelling', error);
+    console.error('Error getting reason for cancelling', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };
@@ -97,7 +97,7 @@ export const postReasonForCancelling = async (req: PostReasonForCancellingReques
 
     return res.redirect(`/case/${_id}/cancellation/bank-request-date`);
   } catch (error) {
-    console.error('Error updating reason for cancelling', error);
+    console.error('Error updating reason for cancelling', sanitiseErrorForLogging(error));
     return res.render('_partials/problem-with-service.njk');
   }
 };

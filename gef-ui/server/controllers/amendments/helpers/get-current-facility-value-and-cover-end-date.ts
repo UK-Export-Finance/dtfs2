@@ -1,3 +1,4 @@
+import { sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 import { getUnixTime } from 'date-fns';
 import { Facility } from '../../../types/facility';
 import api from '../../../services/api';
@@ -30,7 +31,7 @@ export const getCurrentFacilityValueAndCoverEndDate = async (facilityId: string,
 
     return { currentCoverEndDate, currentValue };
   } catch (error) {
-    console.error('Error getting current facility value and cover end date: %o', error);
+    console.error('Error getting current facility value and cover end date: %o', sanitiseErrorForLogging(error));
     throw error;
   }
 };

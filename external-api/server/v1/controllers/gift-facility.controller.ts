@@ -28,7 +28,7 @@ Additional aspects:
 import { Request, Response } from 'express';
 import axios, { HttpStatusCode } from 'axios';
 import * as dotenv from 'dotenv';
-import { HEADERS, CustomExpressRequest } from '@ukef/dtfs2-common';
+import { HEADERS, CustomExpressRequest, sanitiseErrorForLogging } from '@ukef/dtfs2-common';
 
 dotenv.config({ quiet: true });
 
@@ -66,14 +66,11 @@ export const get = async (req: GiftFacilityRequest, res: Response) => {
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
 
-      const responseBody = error?.response?.data;
-
       console.error(
-        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - get facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
-        error,
+        sanitiseErrorForLogging(error),
       );
 
       return {
@@ -93,13 +90,13 @@ export const get = async (req: GiftFacilityRequest, res: Response) => {
 
     return res.status(status).send(responseData);
   } catch (error: any) {
-    console.error('Error calling APIM TFS GIFT - get facility %s endpoint %o', facilityId, error);
+    console.error('Error calling APIM TFS GIFT - get facility %s endpoint %o', facilityId, sanitiseErrorForLogging(error));
 
     if (error?.response?.status) {
       return res.sendStatus(error.response.status);
     }
 
-    console.error('🚩 Error occurred during APIM TFS GIFT - get facility %s endpoint call %o', facilityId, error);
+    console.error('🚩 Error occurred during APIM TFS GIFT - get facility %s endpoint call %o', facilityId, sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)
@@ -149,7 +146,7 @@ export const getMany = async (req: Request, res: Response) => {
         };
       }
 
-      console.error('Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s responseBody %o error %o', ids, status, responseBody, error);
+      console.error('Error calling APIM TFS GIFT - get facilities endpoint - ids %s status %s error %o', ids, status, sanitiseErrorForLogging(error));
 
       return {
         status,
@@ -161,13 +158,13 @@ export const getMany = async (req: Request, res: Response) => {
 
     return res.status(response.status).send(responseData);
   } catch (error: any) {
-    console.error('Error calling APIM TFS GIFT - get facilities endpoint %o', error);
+    console.error('Error calling APIM TFS GIFT - get facilities endpoint %o', sanitiseErrorForLogging(error));
 
     if (error?.response?.status) {
       return res.sendStatus(error.response.status);
     }
 
-    console.error('🚩 Error occurred during APIM TFS GIFT - get facilities endpoint call %o', error);
+    console.error('🚩 Error occurred during APIM TFS GIFT - get facilities endpoint call %o', sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)
@@ -196,14 +193,11 @@ export const create = async (req: Request, res: Response) => {
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - create facility endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - create facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
-        error,
+        sanitiseErrorForLogging(error),
       );
 
       return {
@@ -223,13 +217,13 @@ export const create = async (req: Request, res: Response) => {
 
     return res.status(status).send(responseData);
   } catch (error: any) {
-    console.error('Error calling APIM TFS GIFT - create facility endpoint for facility %s %o', facilityId, error);
+    console.error('Error calling APIM TFS GIFT - create facility endpoint for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     if (error?.response?.status) {
       return res.sendStatus(error.response.status);
     }
 
-    console.error('🚩 Error occurred during APIM TFS GIFT - create facility endpoint call for facility %s %o', facilityId, error);
+    console.error('🚩 Error occurred during APIM TFS GIFT - create facility endpoint call for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)
@@ -258,14 +252,11 @@ export const amend = async (req: GiftFacilityRequest, res: Response) => {
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - amend facility endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - amend facility endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
-        error,
+        sanitiseErrorForLogging(error),
       );
 
       return {
@@ -285,13 +276,13 @@ export const amend = async (req: GiftFacilityRequest, res: Response) => {
       success: true,
     });
   } catch (error: any) {
-    console.error('Error calling APIM TFS GIFT - amend facility endpoint for facility %s %o', facilityId, error);
+    console.error('Error calling APIM TFS GIFT - amend facility endpoint for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     if (error?.response?.status) {
       return res.sendStatus(error.response.status);
     }
 
-    console.error('🚩 Error occurred during APIM TFS GIFT - amend facility endpoint call for facility %s %o', facilityId, error);
+    console.error('🚩 Error occurred during APIM TFS GIFT - amend facility endpoint call for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)
@@ -320,14 +311,11 @@ export const multipleAmendments = async (req: GiftFacilityRequest, res: Response
       data: req.body,
     }).catch((error: any) => {
       const status = error?.response?.status ?? HttpStatusCode.InternalServerError;
-      const responseBody = error?.response?.data ?? { message: 'No response received from APIM TFS GIFT - multiple amendments endpoint' };
-
       console.error(
-        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s responseBody %o error %o',
+        'Error calling APIM TFS GIFT - multiple amendments endpoint - facilityId %s status %s error %o',
         facilityId,
         status,
-        responseBody,
-        error,
+        sanitiseErrorForLogging(error),
       );
 
       return { status };
@@ -345,13 +333,13 @@ export const multipleAmendments = async (req: GiftFacilityRequest, res: Response
       success: true,
     });
   } catch (error: any) {
-    console.error('Error calling APIM TFS GIFT - multiple amendments endpoint for facility %s %o', facilityId, error);
+    console.error('Error calling APIM TFS GIFT - multiple amendments endpoint for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     if (error?.response?.status) {
       return res.sendStatus(error.response.status);
     }
 
-    console.error('🚩 Error occurred during APIM TFS GIFT - multiple amendments endpoint call for facility %s %o', facilityId, error);
+    console.error('🚩 Error occurred during APIM TFS GIFT - multiple amendments endpoint call for facility %s %o', facilityId, sanitiseErrorForLogging(error));
 
     return res
       .status(HttpStatusCode.InternalServerError)
